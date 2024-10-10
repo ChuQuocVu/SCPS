@@ -1,0 +1,6 @@
+<RCC>
+    <qresource prefix="/">
+        <file>IMG/Main.png</file>
+        <file>IMG/SCPS.png</file>
+    </qresource>
+</RCC>

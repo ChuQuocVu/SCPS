@@ -2,6 +2,7 @@
 #define MAINWINDOW_H
 
 #include <QMainWindow>
+#include <QScreen>
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -16,6 +17,10 @@ class MainWindow : public QMainWindow
 public:
     MainWindow(QWidget *parent = nullptr);
     ~MainWindow();
+    void updateChild(QWidget *childWidget,const double&,const double&,const double&,const double&);
+    Ui::MainWindow* getUi();
+    void fitToScreen();
+
 
 private:
     Ui::MainWindow *ui;
