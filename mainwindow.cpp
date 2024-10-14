@@ -16,9 +16,13 @@ MainWindow::~MainWindow()
 
 void MainWindow::updateChild(QWidget *childWidget,const double & _top, const double & _left, const double & _bottom, const double & _right)
 {
-    double childWidth = this->width() - _left - _right;
-    double childHeight = this->height() - _top - _bottom;
-    childWidget->setGeometry(_left, _top, childWidth, childHeight);
+    double left_1 = (this->width()  * _left) / W;
+    double right_1 = (this->width()  * _right) / W;
+    double top_1 = (this->height()  * _top) / H;
+    double bottom_1 = (this->height()  * _bottom) / H;
+    double childWidth = this->width() - left_1 - right_1;
+    double childHeight = this->height() - top_1 - bottom_1;
+    childWidget->setGeometry(left_1, top_1, childWidth, childHeight);
 }
 
 Ui::MainWindow* MainWindow::getUi(){

@@ -3,6 +3,12 @@
 
 #include <QMainWindow>
 #include <QScreen>
+const double W = 375;
+const double H= 812;
+const double t= 207;
+const double l= 89;
+const double b= 411;
+const double r= 87;
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
