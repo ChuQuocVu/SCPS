@@ -25,5 +25,5 @@ int SCPSApplication::runSCPSApplication()
 
     pAppController->onFinalize();
 
-    return rRtn;
+    return nRtn;
 }
