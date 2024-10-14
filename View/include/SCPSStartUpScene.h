@@ -13,7 +13,7 @@ class SCPS_API SCPSStartUpScene : public SCPSBaseScene
 public:
 	SCPSStartUpScene(QWidget* parent = nullptr);
     ~SCPSStartUpScene() = default;
-	void init() override;
+    bool init() override;
     void updateChildStartUp(QWidget *childWidget,const double&,const double&,const double&,const double&);
     void fitToScreen();
 

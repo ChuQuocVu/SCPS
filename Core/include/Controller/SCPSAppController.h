@@ -8,9 +8,12 @@ class SCPS_API SCPSAppController
 public:
 	SCPSAppController();
     ~SCPSAppController() = default;
+    bool onInitialize();
 	void run();
+    void onFinalize();
+
 	void showSCPSStartUpScene();
 private:
-	bool Init();
 	SCPSInitScene* pSCPSSceneInit;
+    SCPSBaseScene* pStartUpScene;
 };

@@ -5,26 +5,34 @@ SCPSAppController::SCPSAppController()
 	pSCPSSceneInit = new SCPSInitScene();
 }
 
-bool SCPSAppController::Init()
+bool SCPSAppController::onInitialize()
 {
-	return true;
+    bool bRtn = true;
+    pStartUpScene = pSCPSSceneInit->InitScene(SCPSScene::StartUpScene);
+    if (!pStartUpScene)
+    {
+        qDebug() << "Create Scene Fail";
+        bRtn = false;
+    }
+    else
+    {
+        if (!pStartUpScene->init())
+        {
+            qDebug() << "InitScene Fail";
+            bRtn = false;
+        }
+    }
+
+    return bRtn;
 }
 
 void SCPSAppController::run()
 {
-    showSCPSStartUpScene();
+    pStartUpScene->show();
 }
 
-void SCPSAppController::showSCPSStartUpScene()
+void SCPSAppController::onFinalize()
 {
-	SCPSBaseScene* pStartUpScene = pSCPSSceneInit->InitScene(SCPSScene::StartUpScene);
-	if (!pStartUpScene)
-	{
-		qDebug() << "InitScene Fail";
-	}
-	else
-	{
-		pStartUpScene->init();
-        pStartUpScene->show();
-	}
+    SCPS_FREE_MEMORY(pSCPSSceneInit)
+    SCPS_FREE_MEMORY(pStartUpScene)
 }

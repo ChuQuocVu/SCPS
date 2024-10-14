@@ -2,7 +2,7 @@
 
 SCPSApplication::SCPSApplication(int& argc, char** argv) : QApplication(argc, argv)
 {
-	pAppController = new SCPSAppController();
+    pAppController = new SCPSAppController();
 }
 
 SCPSApplication::~SCPSApplication()
@@ -12,6 +12,18 @@ SCPSApplication::~SCPSApplication()
 
 int SCPSApplication::runSCPSApplication()
 {
-	pAppController->run();
-	return exec();
+    int nRtn = EXIT_SUCCESS;
+
+    if (!pAppController->onInitialize())
+    {
+        return EXIT_FAILURE;
+    }
+
+    pAppController->run();
+
+    nRtn = exec();
+
+    pAppController->onFinalize();
+
+    return rRtn;
 }

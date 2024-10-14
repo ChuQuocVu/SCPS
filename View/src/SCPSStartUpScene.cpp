@@ -7,7 +7,7 @@ SCPSStartUpScene::SCPSStartUpScene(QWidget* parent) : SCPSBaseScene(parent)
     fitToScreen();
 }
 
-void SCPSStartUpScene::init()
+bool SCPSStartUpScene::init()
 {
     updateChildStartUp(pFrameStart,t,l,b,r);
     pFrameStart->setStyleSheet(QString("QFrame { \
@@ -17,6 +17,8 @@ void SCPSStartUpScene::init()
         background-size: cover; \
         border: none; \
     }"));
+
+    return true;
 }
 
 void SCPSStartUpScene::updateChildStartUp(QWidget *childWidget,const double & _top, const double & _left, const double & _bottom, const double & _right)
