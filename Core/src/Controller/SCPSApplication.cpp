@@ -2,7 +2,8 @@
 
 SCPSApplication::SCPSApplication(int& argc, char** argv) : QApplication(argc, argv)
 {
-    pAppController = new SCPSAppController();
+    pListScene = new QStackedWidget();
+    pAppController = new SCPSAppController(pListScene);
 }
 
 SCPSApplication::~SCPSApplication()
@@ -18,7 +19,7 @@ int SCPSApplication::runSCPSApplication()
     {
         return EXIT_FAILURE;
     }
-
+    pListScene->show();
     pAppController->run();
 
     nRtn = exec();

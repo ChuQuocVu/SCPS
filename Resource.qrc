@@ -1,6 +1,9 @@
 <RCC>
-    <qresource prefix="/images">
-        <file>IMG/Main.png</file>
-        <file>IMG/SCPS.png</file>
+    <qresource prefix="/Start_Screen">
+        <file>Assest/Images/Start_Screen/Main.png</file>
+        <file>Assest/Images/Start_Screen/SCPS.png</file>
+    </qresource>
+    <qresource prefix="/Fonts">
+        <file>Assest/Fonts/Roboto/Roboto-Bold.ttf</file>
     </qresource>
 </RCC>

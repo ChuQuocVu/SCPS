@@ -7,6 +7,8 @@ SCPSBaseScene* SCPSInitScene::InitScene(SCPSScene Scene)
 	{
 		case SCPSScene::StartUpScene:
 			return new SCPSStartUpScene();
+		case SCPSScene::SignUpScene:
+			return new SCPSSSignUpScene();
 		default:
 			return nullptr;
 

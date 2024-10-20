@@ -11,4 +11,5 @@ public:
 	~SCPSApplication();
 private:
 	SCPSAppController* pAppController;
+	QStackedWidget* pListScene;
 };

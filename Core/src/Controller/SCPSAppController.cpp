@@ -1,14 +1,30 @@
 #include <Controller/SCPSAppController.h>
 
-SCPSAppController::SCPSAppController()
+SCPSAppController::SCPSAppController(QStackedWidget* stackedScene) : pListSceneSCPS(stackedScene)
 {
 	pSCPSSceneInit = new SCPSInitScene();
+    if (pSCPSSceneInit)
+    {
+        pStartUpScene = pSCPSSceneInit->InitScene(SCPSScene::StartUpScene);
+        pSignUpScene = pSCPSSceneInit->InitScene(SCPSScene::SignUpScene);
+    }
+
+    connect(dynamic_cast<SCPSStartUpScene*>(pStartUpScene), &SCPSStartUpScene::StartUpSceneFinished, this, &SCPSAppController::onStartUpSceneFinished);
+
+    if (!pListSceneSCPS->addWidget(pStartUpScene))
+    {
+        qDebug() << "Add Start Scene Fail";
+    }
+
+    if (!pListSceneSCPS->addWidget(pSignUpScene))
+    {
+        qDebug() << "Add Sign Up Scene Fail";
+    }
 }
 
 bool SCPSAppController::onInitialize()
 {
     bool bRtn = true;
-    pStartUpScene = pSCPSSceneInit->InitScene(SCPSScene::StartUpScene);
     if (!pStartUpScene)
     {
         qDebug() << "Create Scene Fail";
@@ -28,7 +44,14 @@ bool SCPSAppController::onInitialize()
 
 void SCPSAppController::run()
 {
-    pStartUpScene->show();
+    /*pStartUpScene->show();*/
+    pListSceneSCPS->setCurrentWidget(pStartUpScene);
+}
+
+
+void SCPSAppController::onStartUpSceneFinished()
+{
+    pListSceneSCPS->setCurrentWidget(pSignUpScene);
 }
 
 void SCPSAppController::onFinalize()

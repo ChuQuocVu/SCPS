@@ -10,6 +10,7 @@ const double r= 87;
 
 class SCPS_API SCPSStartUpScene : public SCPSBaseScene
 {
+    Q_OBJECT
 public:
 	SCPSStartUpScene(QWidget* parent = nullptr);
     ~SCPSStartUpScene() = default;
@@ -17,6 +18,15 @@ public:
     void updateChildStartUp(QWidget *childWidget,const double&,const double&,const double&,const double&);
     void fitToScreen();
 
+signals:
+    void StartUpSceneFinished();
+
+private slots:
+    void onTimerStartupScene();
+
 private:
-    QFrame* pFrameStart;
+    QFrame* pFrameLogoStart;
+    QFrame* pFrameNameLogo;
+    QLabel* pNameApp;
+    QFont robotoFont;
 };

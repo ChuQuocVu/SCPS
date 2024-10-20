@@ -51,6 +51,10 @@
 #include<QHBoxLayout>
 #include<QGridLayout>
 #include<QFormLayout>
+#include<QFontDatabase>
+#include<QLabel>
+#include<QStackedWidget>
+#include <QObject>
 
 // Qt Events
 #include<QEventLoop>

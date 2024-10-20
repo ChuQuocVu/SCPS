@@ -5,10 +5,13 @@
 enum class SCPSScene
 {
     None = 0,
-    StartUpScene
+    StartUpScene,
+    SignUpScene
 };
 
-class SCPSBaseScene : public QWidget {
+class SCPSBaseScene : public QWidget 
+{
+    Q_OBJECT
 public:
     SCPSBaseScene(QWidget* parent = nullptr) : QWidget(parent) {}
     virtual ~SCPSBaseScene() = default;
