@@ -1,4 +1,5 @@
 #include <Controller/SCPSAppController.h>
+#include <Factory/Creator.h>
 
 SCPSAppController::SCPSAppController(QStackedWidget* stackedScene) : pListSceneSCPS(stackedScene)
 {

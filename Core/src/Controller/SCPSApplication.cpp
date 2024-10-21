@@ -1,4 +1,5 @@
 #include <Controller/SCPSApplication.h>
+#include <Factory/Creator.h>
 
 SCPSApplication::SCPSApplication(int& argc, char** argv) : QApplication(argc, argv)
 {
@@ -14,6 +15,8 @@ SCPSApplication::~SCPSApplication()
 int SCPSApplication::runSCPSApplication()
 {
     int nRtn = EXIT_SUCCESS;
+
+    g_pCreator = createSCPSCreator();
 
     if (!pAppController->onInitialize())
     {

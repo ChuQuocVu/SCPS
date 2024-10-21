@@ -54,7 +54,10 @@
 #include<QFontDatabase>
 #include<QLabel>
 #include<QStackedWidget>
-#include <QObject>
+#include<QObject>
+#include<QRegularExpression>
+#include<QRegularExpressionMatchIterator>
+#include<QRegularExpressionMatch>
 
 // Qt Events
 #include<QEventLoop>

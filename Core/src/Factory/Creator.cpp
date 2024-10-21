@@ -1,0 +1,57 @@
+#include<Factory/Creator.h>
+#include<Component/SCPSScene.h>
+
+SCPSCreator *g_pCreator = nullptr;
+
+SCPSCreator *createSCPSCreator()
+{
+    if (!g_pCreator)
+    {
+        g_pCreator = new SCPSCreator();
+    }
+    return g_pCreator;
+}
+
+void destroySCPSCreator()
+{
+    SCPS_FREE_MEMORY(g_pCreator)
+}
+
+WidgetBase* SCPSCreator::createComponent(const ecWidgetType & _type, const std::string & _id, QWidget * _parent, WidgetBase * _ref)
+{
+    WidgetBase *component = nullptr;
+    if (!_parent || ecWidgetType::None == _type)
+    {
+        qDebug() << "Parent widget is null or Component type is None!";
+        return component;
+    }
+
+    switch (_type)
+    {
+    case ecWidgetType::Button:
+        break;
+    case ecWidgetType::Label:
+        qDebug() << "Label component type is not supported yet!";
+        break;
+    case ecWidgetType::TextField:
+        break;
+    case ecWidgetType::Frame:
+        break;
+    case ecWidgetType::Scene:
+        component = new SCPSScene(_parent, _ref, _id);
+        break;
+    case ecWidgetType::List:
+        // Implement create ModBusListView here...
+        break;
+    default:
+        qDebug() << "Invalid component type!";
+        break;
+    }
+
+    return component;
+}
+
+void SCPSCreator::destroyComponent(WidgetBase * _widget)
+{
+    SCPS_FREE_MEMORY(_widget)
+}
