@@ -8,11 +8,11 @@ public:
     virtual ~SCPSResource();
     static SCPSResource* getInstance();
 
-    std::string getImagePath(const ecWidgetType& _type, const std::string& _id);
+    void getImagePath(const ecWidgetType& _type, const std::string& _id, std::string* _stateArr);
     std::string getCSSPath(const ecWidgetType& _type, const std::string& _id);
     std::string getQSSPath(const ecWidgetType& _type, const std::string& _id);
 
 private:
-    static SCPSResource() = default;
+    SCPSResource() = default;
     static SCPSResource* m_pInstance;
 };

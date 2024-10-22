@@ -54,6 +54,7 @@
 #include<QFontDatabase>
 #include<QLabel>
 #include<QStackedWidget>
+#include<QScreen>
 #include<QObject>
 #include<QRegularExpression>
 #include<QRegularExpressionMatchIterator>

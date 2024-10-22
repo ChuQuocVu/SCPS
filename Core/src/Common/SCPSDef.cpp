@@ -2,7 +2,7 @@
 
 std::vector<std::string> CommonFunc::splitString(const std::string &_originStr, const char &_delimiter)
 {
-    std::stringstream ss(_str);
+    std::stringstream ss(_originStr);
     std::vector<std::string> result;
     std::string token = "";
 

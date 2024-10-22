@@ -6,7 +6,7 @@ class WidgetBase
 {
 public:
     WidgetBase(WidgetBase* _parent = nullptr, const std::string& _id = "") : m_parent(_parent), m_id(_id) {}
-    virtual ~WidgetBase() = default;
+    virtual ~WidgetBase();
 
     virtual bool onInitialize(const std::string&) = 0;
     virtual void onUpdate() = 0;
@@ -17,9 +17,12 @@ public:
     virtual WidgetBase* getChild(const std::string&);
     virtual QList<WidgetBase*> getChildLists() {return m_childs;}
     virtual CSS_MAP getCSSMap() {return m_cssMap;}
+    virtual void setMainFormat();
+    virtual bool makeStyleSheet();
+    virtual void activateStyleSheet();
 
     QWidget* toWidgetInterface();
-    static WidgetBase* toWidgetBaseInterface(QWidget*, const ecComponentType&);
+    static WidgetBase* toWidgetBaseInterface(QWidget*, const ecWidgetType&);
 
     /*
         Set position for widget:
@@ -34,7 +37,7 @@ protected:
     virtual QString readContentFromFile(const std::string&);
     virtual bool initChilds();
 
-private:
+protected:
     std::string m_id;
     ecWidgetType m_type {ecWidgetType::None};
     std::string m_mainStyle;

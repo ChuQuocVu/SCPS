@@ -1,21 +1,32 @@
 #include<Interface/WidgetBase.h>
+#include<Component/SCPSFrame.h>
 #include<Component/SCPSScene.h>
 #include<Factory/Creator.h>
+#include<Common/SCPSResource.h>
+#include<Common/SCPSEnumDeclare.h>
+
+WidgetBase::~WidgetBase()
+{
+
+}
 
 void WidgetBase::setPosition(const double& _top, const double& _left, const double& _bottom, const double& _right)
 {
+    double parentWidth = m_parent->toWidgetInterface()->width();
+    double parentHeigh = m_parent->toWidgetInterface()->height();
+
     // Get dynamic align base on actual device size
-    double left_align = (this->width()  * _left) / WINDOW_WIDTH;
-    double right_align = (this->width()  * _right) / WINDOW_WIDTH;
-    double top_align = (this->height()  * _top) / WINDOW_HEIGHT;
-    double bottom_align = (this->height()  * _bottom) / WINDOW_HEIGHT;
+    double left_align = (parentWidth  * _left) / m_parent->m_mainFormat.mFigmaWidth;
+    double right_align = (parentWidth  * _right) / m_parent->m_mainFormat.mFigmaWidth;
+    double top_align = (parentHeigh  * _top) / m_parent->m_mainFormat.mFigmaHeigh;
+    double bottom_align = (parentHeigh  * _bottom) / m_parent->m_mainFormat.mFigmaHeigh;
 
     // Get width, height of widget
-    double childWidth = this->width() - left_align - right_align;
-    double childHeight = this->height() - top_align - bottom_align;
+    double dynamicWidth = parentWidth - left_align - right_align;
+    double dynamicHeight = parentHeigh - top_align - bottom_align;
 
     // Set widget location
-    childWidget->setGeometry(left_align, top_align, childWidth, childHeight);
+    toWidgetInterface()->setGeometry(left_align, top_align, dynamicWidth, dynamicHeight);
 }
 
 void WidgetBase::fitToScreen()
@@ -24,10 +35,10 @@ void WidgetBase::fitToScreen()
     QRect screenGeometry = screen->geometry();
 
     // Set the size of the main window to fit the screen
-    resize(screenGeometry.width(), screenGeometry.height());
+    toWidgetInterface()->resize(screenGeometry.width(), screenGeometry.height());
 
     // Optionally, move the window to the top-left corner of the screen
-    this->move(0, 0);
+    toWidgetInterface()->move(0, 0);
 }
 
 QWidget* WidgetBase::toWidgetInterface()
@@ -41,7 +52,7 @@ QWidget* WidgetBase::toWidgetInterface()
     }
     case ecWidgetType::Frame:
     {
-        qDebug() << "Frame type is not support yet!";
+        pWidget = dynamic_cast<SCPSFrame*>(this);
         break;
     }
     case ecWidgetType::Button:
@@ -161,7 +172,7 @@ bool WidgetBase::makeChildList(const CSS_MAP& _cssMap)
 
         if (child)
         {
-            m_childs.emplace_back(child);
+            m_childs.push_back(child);
         }
     }
 
@@ -182,7 +193,7 @@ bool WidgetBase::initChilds()
             std::string sCSSStyle = m_cssMap[std::string(".").append(pChild->m_id)];
             if (!pChild->onInitialize(sCSSStyle))
             {
-                qDebug() << "Failed to init component " << pChild->m_id;
+                qDebug() << "Failed to init component " << pChild->m_id.c_str();
                 bRtn = false;
                 break;
             }
@@ -226,7 +237,7 @@ QString WidgetBase::readContentFromFile(const std::string & _filePath)
 void WidgetBase::loadCSSMap(const std::string & _cssStyle)
 {
     QRegularExpression ruleRegex(CSS_REGEX_RULE);
-    QRegularExpressionMatchIterator iter = ruleRegex.globalMatch(_cssStyle);
+    QRegularExpressionMatchIterator iter = ruleRegex.globalMatch(QString(_cssStyle.c_str()));
 
     while (iter.hasNext())
     {
@@ -241,4 +252,146 @@ void WidgetBase::loadCSSMap(const std::string & _cssStyle)
             m_mainStyle = rule;
         }
     }
+}
+
+void WidgetBase::setMainFormat()
+{
+    if (m_type == ecWidgetType::Scene)
+    {
+        return;
+    }
+
+    std::vector<std::string> properties = CommonFunc::splitString(m_mainStyle, ';');
+    for (auto prop : properties)
+    {
+        std::vector<std::string> vTemp = CommonFunc::splitString(prop, ':');
+        if (vTemp.at(0).compare("type") == 0)
+        {
+            continue;
+        }
+
+        if (vTemp.at(0).compare("padding") == 0)
+        {
+            std::vector<std::string> paddingArr = CommonFunc::splitString(vTemp.at(1), ' ');
+            m_mainFormat.mTopPadding = std::stod(paddingArr.at(ePaddingIndex::Top));
+            m_mainFormat.mLeftPadding = std::stod(paddingArr.at(ePaddingIndex::Left));
+            m_mainFormat.mBottomPadding = std::stod(paddingArr.at(ePaddingIndex::Bottom));
+            m_mainFormat.mRightPadding = std::stod(paddingArr.at(ePaddingIndex::Right));
+        }
+        else if (vTemp.at(0).compare("color") == 0)
+        {
+            m_mainFormat.mTextColor = vTemp.at(1);
+        }
+        else if (vTemp.at(0).compare("text-align") == 0)
+        {
+            if (vTemp.at(1).compare("center") == 0)
+            {
+                m_mainFormat.mTextAlign = Qt::AlignCenter;
+            }
+            else
+            {
+                qDebug() << "Alignment " << vTemp.at(1).c_str() << " does not support yet!";
+            }
+        }
+        else if (vTemp.at(0).compare("font-size") == 0)
+        {
+            m_mainFormat.mFontSize = std::stod(vTemp.at(1));
+        }
+        else if (vTemp.at(0).compare("font-family") == 0)
+        {
+            m_mainFormat.mFontFamily = RESOURCE_PREFIX + std::string("Fonts/") + vTemp.at(1);
+        }
+        else if (vTemp.at(0).compare("content") == 0)
+        {
+            m_mainFormat.mContent = vTemp.at(1);
+        }
+        else
+        {
+            qDebug() << "Invalid propety!" << vTemp.at(0).c_str();
+        }
+    }
+}
+
+bool WidgetBase::makeStyleSheet()
+{
+    std::string qssFullPath = SCPSResource::getInstance()->getQSSPath(m_type, m_id);
+    bool bRtn = true;
+
+    QTextStream* pQSSTextStream = nullptr;
+    QFile* pQSSFile = new QFile(QString(qssFullPath.c_str()));
+    if (!pQSSFile->open(QFile::Text | QFile::ReadOnly))
+    {
+        qDebug() << "Cannot open qssFile!";
+        bRtn = false;
+    }
+    else
+    {
+        pQSSTextStream = new QTextStream(pQSSFile);
+
+        if (!pQSSTextStream)
+        {
+            qDebug() << "Cannot set qss text stream!";
+            bRtn = false;
+        }
+        else
+        {
+            // Read all contents in css file
+            QString styleSheet = pQSSTextStream->readAll();
+            pQSSFile->close();
+
+            if ("" == styleSheet)
+            {
+                qDebug() << "QSS StyleSheet is Empty! QSS file is empty or something went wrong while read StyleSheet!";
+                bRtn = false;
+            }
+            else
+            {
+                /* Replace BackGround Url in QSS StyleSheet
+                Ex: border-image: url(DEFAULT) 0 0 0 0 stretch stretch
+                 -> border-image: url(file:///Resource/Image/Frame/frame-main-content/frame-main-content-default.png) 0 0 0 0 stretch stretch;
+                */
+                std::string sTargetImagePath[3];
+                SCPSResource::getInstance()->getImagePath(m_type, m_id, sTargetImagePath);
+                // Get temp string as std::string class from styleSheet
+                std::string sTmp = styleSheet.toStdString();
+
+                // Replace all state as specific image's path
+                CommonFunc::replaceSubString(sTmp, DEFAULT_STATE_STR, sTargetImagePath[eState::DEFAULT]);
+                CommonFunc::replaceSubString(sTmp, PRESSED_STATE_STR, sTargetImagePath[eState::PRESS]);
+                CommonFunc::replaceSubString(sTmp, DISABLE_STATE_STR, sTargetImagePath[eState::DISABLE]);
+
+                // Covert std::string sTmp back to styleSheet as QString
+                styleSheet = QString(sTmp.c_str());
+
+                // Apply styleSheet to main format
+                m_mainFormat.mStyle = styleSheet;
+            }
+        }
+    }
+
+    // Free memories
+    SCPS_FREE_MEMORY(pQSSTextStream)
+    SCPS_FREE_MEMORY(pQSSFile)
+
+    return bRtn;
+}
+
+void WidgetBase::activateStyleSheet()
+{
+    toWidgetInterface()->setStyleSheet(m_mainFormat.mStyle);
+}
+
+WidgetBase* WidgetBase::getChild(const std::string & _id)
+{
+    WidgetBase* pResult = nullptr;
+    for (auto pChild : m_childs)
+    {
+        if (pChild->m_id == _id)
+        {
+            pResult = pChild;
+            break;
+        }
+    }
+
+    return pResult;
 }

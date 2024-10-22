@@ -1,8 +1,9 @@
-#pragma once 
+#pragma once
 
 #include<pch.h>
-#include<SCPSScene/SCPSInitScene.h>
 
+class SCPSScene;
+class WidgetBase;
 class SCPS_API SCPSAppController : public QObject
 {
 	Q_OBJECT
@@ -16,7 +17,8 @@ public slots:
 	void onStartUpSceneFinished();
 private:
 	QStackedWidget* pListSceneSCPS;
-	SCPSInitScene* pSCPSSceneInit;
-    SCPSBaseScene* pStartUpScene;
-	SCPSBaseScene* pSignUpScene;
+//	SCPSInitScene* pSCPSSceneInit;
+//    SCPSBaseScene* pStartUpScene;
+//	SCPSBaseScene* pSignUpScene;
+    WidgetBase* pStartUpScene;
 };

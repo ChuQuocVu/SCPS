@@ -9,7 +9,7 @@ public:
     SCPSCreator() = default;
     virtual ~SCPSCreator() = default;
 
-    virtual WidgetBase *createComponent(const ecComponentType &, const std::string &, QWidget *, WidgetBase*);
+    virtual WidgetBase *createComponent(const ecWidgetType &, const std::string &, QWidget *, WidgetBase*);
     virtual void destroyComponent(WidgetBase *);
 };
 

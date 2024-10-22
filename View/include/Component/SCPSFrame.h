@@ -1,8 +1,8 @@
 #pragma once
 #include<pch.h>
+#include<Interface/WidgetBase.h>
 
-class WidgetBase;
-class SCPSFrame : public QWidget, public WidgetBase
+class SCPSFrame : public QFrame, public WidgetBase
 {
 public:
     SCPSFrame(QWidget* _parent=nullptr, WidgetBase* _ref=nullptr, const std::string& _id="");

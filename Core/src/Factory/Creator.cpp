@@ -33,8 +33,6 @@ WidgetBase* SCPSCreator::createComponent(const ecWidgetType & _type, const std::
     case ecWidgetType::Label:
         qDebug() << "Label component type is not supported yet!";
         break;
-    case ecWidgetType::TextField:
-        break;
     case ecWidgetType::Frame:
         break;
     case ecWidgetType::Scene:

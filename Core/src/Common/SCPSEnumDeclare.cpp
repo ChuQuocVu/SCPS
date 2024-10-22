@@ -108,7 +108,7 @@ bool SCPSEnumDeclare::onInitialize()
 //    return true;
 //}
 
-bool SCPSEnumDeclare::initializeComponentType()
+bool SCPSEnumDeclare::initializeWidgetType()
 {
     for (int i = (int)ecWidgetType::None; i < (int)ecWidgetType::MAX; i++)
     {

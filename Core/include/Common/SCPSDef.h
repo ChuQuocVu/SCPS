@@ -28,6 +28,21 @@ enum class ecWidgetType
     MAX
 };
 
+enum ePaddingIndex
+{
+    Top = 0,
+    Left,
+    Bottom,
+    Right
+};
+
+enum eState
+{
+    DEFAULT = 0,
+    PRESS,
+    DISABLE
+};
+
 // Main format of widget
 struct stFormat
 {
@@ -36,11 +51,20 @@ struct stFormat
     double mLeftPadding;
     double mBottomPadding;
     double mRightPadding;
+    double mFigmaWidth {0};
+    double mFigmaHeigh {0};
     QString mStyle;
     std::string mBackgroundUrl;
     std::string mQSSUrl;
 
-    stComponentFormat():
+    // Attribute for QLabel only
+    std::string mTextColor {""};
+    Qt::AlignmentFlag mTextAlign {Qt::AlignCenter};
+    std::string mFontFamily {""};
+    double mFontSize {0};
+    std::string mContent {""};
+
+    stFormat():
         mTopPadding(0),
         mLeftPadding(0),
         mBottomPadding(0),
@@ -51,7 +75,7 @@ struct stFormat
     {
     }
 
-    ~stComponentFormat()
+    ~stFormat()
     {
     }
 };

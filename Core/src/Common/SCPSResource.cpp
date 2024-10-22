@@ -13,14 +13,16 @@ SCPSResource* SCPSResource::getInstance()
     return m_pInstance;
 }
 
-SCPSResource::SCPSResource()
+SCPSResource::~SCPSResource()
 {
     SCPS_FREE_MEMORY(m_pInstance)
 }
 
-std::string SCPSResource::getImagePath(const ecWidgetType &_type, const std::string &_id)
+void SCPSResource::getImagePath(const ecWidgetType &_type, const std::string &_id, std::string* _stateArr)
 {
-    return RESOURCE_PREFIX + SCPSEnumDeclare::getInstance()->convertToWidgetTypeString(_type) + "/" + _id + ".png";
+    _stateArr[DEFAULT] = RESOURCE_PREFIX + SCPSEnumDeclare::getInstance()->convertToWidgetTypeString(_type) + "/" + _id + ".png";
+    _stateArr[PRESS] = RESOURCE_PREFIX + SCPSEnumDeclare::getInstance()->convertToWidgetTypeString(_type) + "/" + _id + "-press" ".png";
+    _stateArr[DISABLE] = RESOURCE_PREFIX + SCPSEnumDeclare::getInstance()->convertToWidgetTypeString(_type) + "/" + _id + "-disable" ".png";
 }
 
 std::string SCPSResource::getCSSPath(const ecWidgetType &_type, const std::string &_id)
