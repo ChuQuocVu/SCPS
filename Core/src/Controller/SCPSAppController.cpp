@@ -60,6 +60,7 @@ bool SCPSAppController::onInitialize()
             qDebug() << "InitScene Fail";
             bRtn = false;
         }
+        pListSceneSCPS->addWidget(pStartUpScene->toWidgetInterface());
     }
 
     return bRtn;

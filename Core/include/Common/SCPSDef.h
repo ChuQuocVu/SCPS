@@ -7,8 +7,8 @@
 
 /* ---------------- UI Definition ---------------- */
 
+#define CSS_REGEX_RULE R"((\.[\w-]+)\s*\{((?:[^{}]|\{(?:[^{}]*|\{[^{}]*\})*\})*)\})" 
 #define CSS_MAP std::unordered_map<std::string, std::string>
-#define CSS_REGEX_RULE R"(([^{}]+)\{([^{}]+)\})"
 #define RESOURCE_PREFIX ":/Resource/Assest/"
 
 #define DEFAULT_STATE_STR "DEFAULT"

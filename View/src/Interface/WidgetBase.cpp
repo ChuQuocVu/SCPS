@@ -234,10 +234,10 @@ QString WidgetBase::readContentFromFile(const std::string & _filePath)
     return styleSheet;
 }
 
-void WidgetBase::loadCSSMap(const std::string & _cssStyle)
+void WidgetBase::loadCSSMap(const std::string& _filePath)
 {
     QRegularExpression ruleRegex(CSS_REGEX_RULE);
-    QRegularExpressionMatchIterator iter = ruleRegex.globalMatch(QString(_cssStyle.c_str()));
+    QRegularExpressionMatchIterator iter = ruleRegex.globalMatch(QString(_filePath.c_str()));
 
     while (iter.hasNext())
     {

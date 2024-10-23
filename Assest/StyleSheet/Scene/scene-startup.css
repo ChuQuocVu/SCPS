@@ -1,26 +1,29 @@
 .main {
-	type: Scene;
-	acb: abc;
+	width: 1080px;
+	height: 768px;
 }
 
-.frame-logo-startup {
-	.main 
+.frame-logo-startup 
+{
+	.main
 	{
 		type: Frame;
 		padding: 207 89.02 411.23 87;
 	}
 }
 
-.frame-logo-name-startup {
-	.main 
+.frame-logo-name-startup 
+{
+	.main
 	{
 		type: Frame;
 		padding: 405.81 100 363.62 100.35;
 	}
 }
 
-.lable-name-startup {
-	.main 
+.lable-name-startup 
+{
+	.main
 	{
 		type: Label;
 		padding: 466 93 328 95;

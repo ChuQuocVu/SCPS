@@ -1,5 +1,6 @@
 #include<Factory/Creator.h>
 #include<Component/SCPSScene.h>
+#include<Component/SCPSFrame.h>
 
 SCPSCreator *g_pCreator = nullptr;
 
@@ -34,6 +35,7 @@ WidgetBase* SCPSCreator::createComponent(const ecWidgetType & _type, const std::
         qDebug() << "Label component type is not supported yet!";
         break;
     case ecWidgetType::Frame:
+        component = new SCPSFrame(_parent, _ref, _id);
         break;
     case ecWidgetType::Scene:
         component = new SCPSScene(_parent, _ref, _id);
