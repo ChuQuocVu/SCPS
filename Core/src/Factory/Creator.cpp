@@ -20,7 +20,7 @@ void destroySCPSCreator()
 WidgetBase* SCPSCreator::createComponent(const ecWidgetType & _type, const std::string & _id, QWidget * _parent, WidgetBase * _ref)
 {
     WidgetBase *component = nullptr;
-    if (!_parent || ecWidgetType::None == _type)
+    if ((!_parent && _type != ecWidgetType::Scene) || ecWidgetType::None == _type)
     {
         qDebug() << "Parent widget is null or Component type is None!";
         return component;

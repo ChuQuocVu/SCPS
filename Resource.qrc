@@ -1,9 +1,8 @@
 <RCC>
-    <qresource prefix="/Start_Screen">
-        <file>Assest/Images/Start_Screen/Main.png</file>
-        <file>Assest/Images/Start_Screen/SCPS.png</file>
-    </qresource>
-    <qresource prefix="/Fonts">
-        <file>Assest/Fonts/Roboto/Roboto-Bold.ttf</file>
+    <qresource prefix="/Resource">
+        <file>Assest/Images/Frame/frame-logo-startup.png</file>
+        <file>Assest/Images/Frame/frame-logo-name-startup.png</file>
+        <file>Assest/StyleSheet/Scene/scene-startup.css</file>
+        <file>Assest/StyleSheet/Scene/frame-logo-startup.qss</file>
     </qresource>
 </RCC>

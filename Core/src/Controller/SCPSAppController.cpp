@@ -3,6 +3,7 @@
 #include<Common/SCPSResource.h>
 #include <Factory/Creator.h>
 #include<Interface/WidgetBase.h>
+#include<Common/SCPSEnumDeclare.h>
 
 extern SCPSCreator* createSCPSCreator();
 extern void destroySCPSCreator();
@@ -29,14 +30,21 @@ SCPSAppController::SCPSAppController(QStackedWidget* stackedScene) :
     //        qDebug() << "Add Sign Up Scene Fail";
     //    }
 
-    g_pCreator = createSCPSCreator();
-    pStartUpScene = g_pCreator->createComponent(ecWidgetType::Scene, "scene-startup", nullptr, nullptr);
+   
 
 }
 
 bool SCPSAppController::onInitialize()
 {
     bool bRtn = true;
+    if (!SCPSEnumDeclare::getInstance()->onInitialize())
+    {
+        return false;
+    }
+
+    g_pCreator = createSCPSCreator();
+    pStartUpScene = g_pCreator->createComponent(ecWidgetType::Scene, "scene-startup", nullptr, nullptr);
+
     if (!pStartUpScene)
     {
         qDebug() << "Create Scene Fail";
@@ -44,7 +52,10 @@ bool SCPSAppController::onInitialize()
     }
     else
     {
-        if (!pStartUpScene->onInitialize(SCPSResource::getInstance()->getCSSPath(pStartUpScene->getType(), pStartUpScene->getId())));
+        std::string id = pStartUpScene->getId();
+        ecWidgetType type = pStartUpScene->getType();
+        std::string s = SCPSResource::getInstance()->getCSSPath(type,id);
+        if (!pStartUpScene->onInitialize(s))
         {
             qDebug() << "InitScene Fail";
             bRtn = false;

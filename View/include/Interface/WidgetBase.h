@@ -12,8 +12,8 @@ public:
     virtual void onUpdate() = 0;
     virtual void onFinalize() = 0;
 
-    SCPS_FORCE_INLINE virtual ecWidgetType getType() {return m_type;}
-    SCPS_FORCE_INLINE virtual std::string getId() {return m_id;}
+    virtual ecWidgetType getType() {return m_type;}
+    virtual std::string getId() {return m_id;}
     virtual WidgetBase* getChild(const std::string&);
     virtual QList<WidgetBase*> getChildLists() {return m_childs;}
     virtual CSS_MAP getCSSMap() {return m_cssMap;}

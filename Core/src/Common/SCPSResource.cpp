@@ -20,17 +20,17 @@ SCPSResource::~SCPSResource()
 
 void SCPSResource::getImagePath(const ecWidgetType &_type, const std::string &_id, std::string* _stateArr)
 {
-    _stateArr[DEFAULT] = RESOURCE_PREFIX + SCPSEnumDeclare::getInstance()->convertToWidgetTypeString(_type) + "/" + _id + ".png";
-    _stateArr[PRESS] = RESOURCE_PREFIX + SCPSEnumDeclare::getInstance()->convertToWidgetTypeString(_type) + "/" + _id + "-press" ".png";
+    _stateArr[DEFAULT] = RESOURCE_PREFIX + std::string("Images/") + SCPSEnumDeclare::getInstance()->convertToWidgetTypeString(_type) + "/" + _id + ".png";
+    _stateArr[PRESS] = RESOURCE_PREFIX + std::string("Images/") + SCPSEnumDeclare::getInstance()->convertToWidgetTypeString(_type) + "/" + _id + "-press" ".png";
     _stateArr[DISABLE] = RESOURCE_PREFIX + SCPSEnumDeclare::getInstance()->convertToWidgetTypeString(_type) + "/" + _id + "-disable" ".png";
 }
 
 std::string SCPSResource::getCSSPath(const ecWidgetType &_type, const std::string &_id)
 {
-    return RESOURCE_PREFIX + SCPSEnumDeclare::getInstance()->convertToWidgetTypeString(_type) + "/" + _id + ".css";
+    return RESOURCE_PREFIX + std::string("StyleSheet/") +  SCPSEnumDeclare::getInstance()->convertToWidgetTypeString(_type) + "/" + _id + ".css";
 }
 
 std::string SCPSResource::getQSSPath(const ecWidgetType &_type, const std::string &_id)
 {
-    return RESOURCE_PREFIX + SCPSEnumDeclare::getInstance()->convertToWidgetTypeString(_type) + "/" + _id + ".qss";
+    return RESOURCE_PREFIX + std::string("StyleSheet/") +  SCPSEnumDeclare::getInstance()->convertToWidgetTypeString(_type) + "/" + _id + ".qss";
 }

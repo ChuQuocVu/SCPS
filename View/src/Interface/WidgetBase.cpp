@@ -126,7 +126,7 @@ bool WidgetBase::makeChildList(const CSS_MAP& _cssMap)
 
     for (auto pair : _cssMap)
     {
-        if (pair.first.compare("main") == 0)
+        if (pair.first.compare(".main") == 0)
         {
             continue;
         }
