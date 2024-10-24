@@ -287,7 +287,7 @@ void WidgetBase::setMainFormat()
         {
             if (vTemp.at(1).compare("center") == 0)
             {
-                m_mainFormat.mTextAlign = Qt::AlignCenter;
+                m_mainFormat.mTextAlign = Qt::AlignHCenter;
             }
             else
             {

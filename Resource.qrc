@@ -7,5 +7,7 @@
         <file>Assest/StyleSheet/Frame/frame-logo-name-startup.qss</file>
         <file>Assest/StyleSheet/Frame/frame-logo-startup.qss</file>
         <file>Assest/Fonts/Roboto/Roboto-Bold.ttf</file>
+        <file>Assest/StyleSheet/Label/label-name-startup.qss</file>
+        <file>Assest/Fonts/Roboto/Roboto-Italic.ttf</file>
     </qresource>
 </RCC>

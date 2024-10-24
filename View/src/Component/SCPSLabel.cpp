@@ -16,11 +16,25 @@ bool SCPSLabel::onInitialize(const std::string & _inputStr)
     // Set main format from CSS Style
     this->setMainFormat();
 
-    // Move widget to correct location
-    this->setPosition(m_mainFormat.mTopPadding, m_mainFormat.mLeftPadding, m_mainFormat.mBottomPadding, m_mainFormat.mRightPadding);
+    //Set content label
+    this->setText(QString(m_mainFormat.mContent.c_str()));
 
-    toWidgetInterface();
+    //Set font
+    QString _fontForLabel;
+    int fontId = QFontDatabase::addApplicationFont(QString(m_mainFormat.mFontFamily.c_str()));
+    QStringList fontFamilies = QFontDatabase::applicationFontFamilies(fontId);
+    if (!fontFamilies.isEmpty()) {
+        _fontForLabel = fontFamilies.at(0);
+    }
+    //_fontForLabel.setPointSize(m_mainFormat.mFontSize);
+    QFont customFont = QFontDatabase::font("Roboto", "Regular", 16);
+    this->setFont(customFont);
+    this->setAlignment(m_mainFormat.mTextAlign);
+    this->adjustSize();
+    this->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
 
+   
+    
     // Make StyleSheet
     if (!this->makeStyleSheet())
     {
@@ -29,6 +43,9 @@ bool SCPSLabel::onInitialize(const std::string & _inputStr)
 
     // Activate StyleSheet
     this->activateStyleSheet();
+
+    // Move widget to correct location
+    this->setPosition(m_mainFormat.mTopPadding, m_mainFormat.mLeftPadding, m_mainFormat.mBottomPadding, m_mainFormat.mRightPadding);
 
     if (!this->makeChildList(m_cssMap))
     {
