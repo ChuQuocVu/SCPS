@@ -1,0 +1,60 @@
+#include<Component/SCPSLabel.h>.h>
+#include<Interface/WidgetBase.h>
+
+SCPSLabel::SCPSLabel(QWidget *_parent, WidgetBase *_ref, const std::string &_id) :
+    QLabel(_parent),
+    WidgetBase(_ref, _id)
+{
+    m_type = ecWidgetType::Label;
+}
+
+bool SCPSLabel::onInitialize(const std::string & _inputStr)
+{
+    // Load CSS Map from CSS File
+    this->loadCSSMap(_inputStr);
+
+    // Set main format from CSS Style
+    this->setMainFormat();
+
+    // Move widget to correct location
+    this->setPosition(m_mainFormat.mTopPadding, m_mainFormat.mLeftPadding, m_mainFormat.mBottomPadding, m_mainFormat.mRightPadding);
+
+    toWidgetInterface();
+
+    // Make StyleSheet
+    if (!this->makeStyleSheet())
+    {
+        qDebug() << "Do not make styleSheet";
+    }
+
+    // Activate StyleSheet
+    this->activateStyleSheet();
+
+    if (!this->makeChildList(m_cssMap))
+    {
+        qDebug() << "Failed to create child list of Frame: " << m_id.c_str();
+        return false;
+    }
+
+    if (!this->initChilds())
+    {
+        qDebug() << "Failed to init child list of Frame: " << m_id.c_str();
+        return false;
+    }
+
+    return true;
+}
+
+void SCPSLabel::onUpdate()
+{
+
+}
+
+void SCPSLabel::onFinalize()
+{
+    for (auto child : m_childs)
+    {
+        child->onFinalize();
+        SCPS_FREE_MEMORY(child)
+    }
+}

@@ -6,5 +6,6 @@
         <file>Assest/StyleSheet/Scene/frame-logo-startup.qss</file>
         <file>Assest/StyleSheet/Frame/frame-logo-name-startup.qss</file>
         <file>Assest/StyleSheet/Frame/frame-logo-startup.qss</file>
+        <file>Assest/Fonts/Roboto/Roboto-Bold.ttf</file>
     </qresource>
 </RCC>

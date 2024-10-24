@@ -1,6 +1,7 @@
 #include<Interface/WidgetBase.h>
 #include<Component/SCPSFrame.h>
 #include<Component/SCPSScene.h>
+#include<Component/SCPSLabel.h>
 #include<Factory/Creator.h>
 #include<Common/SCPSResource.h>
 #include<Common/SCPSEnumDeclare.h>
@@ -62,7 +63,7 @@ QWidget* WidgetBase::toWidgetInterface()
     }
     case ecWidgetType::Label:
     {
-        qDebug() << "Label type is not support yet!";
+        pWidget = dynamic_cast<SCPSLabel*>(this);
         break;
     }
     case ecWidgetType::List:
