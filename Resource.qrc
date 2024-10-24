@@ -9,5 +9,7 @@
         <file>Assest/Fonts/Roboto/Roboto-Bold.ttf</file>
         <file>Assest/StyleSheet/Label/label-name-startup.qss</file>
         <file>Assest/Fonts/Roboto/Roboto-Italic.ttf</file>
+        <file>Assest/Images/Button/button-test.png</file>
+        <file>Assest/StyleSheet/Button/button-test.qss</file>
     </qresource>
 </RCC>

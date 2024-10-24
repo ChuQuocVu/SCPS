@@ -2,6 +2,7 @@
 #include<Component/SCPSScene.h>
 #include<Component/SCPSFrame.h>
 #include<Component/SCPSLabel.h>
+#include<Component/SCPSButton.h>
 
 SCPSCreator *g_pCreator = nullptr;
 
@@ -31,6 +32,7 @@ WidgetBase* SCPSCreator::createComponent(const ecWidgetType & _type, const std::
     switch (_type)
     {
     case ecWidgetType::Button:
+        component = new SCPSButton(_parent, _ref, _id);
         break;
     case ecWidgetType::Label:
         component = new SCPSLabel(_parent, _ref, _id);

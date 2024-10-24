@@ -2,6 +2,7 @@
 #include<Component/SCPSFrame.h>
 #include<Component/SCPSScene.h>
 #include<Component/SCPSLabel.h>
+#include<Component/SCPSButton.h>
 #include<Factory/Creator.h>
 #include<Common/SCPSResource.h>
 #include<Common/SCPSEnumDeclare.h>
@@ -58,7 +59,7 @@ QWidget* WidgetBase::toWidgetInterface()
     }
     case ecWidgetType::Button:
     {
-        qDebug() << "Button type is not support yet!";
+        pWidget = dynamic_cast<SCPSButton*>(this);
         break;
     }
     case ecWidgetType::Label:
@@ -96,12 +97,12 @@ WidgetBase* WidgetBase::toWidgetBaseInterface(QWidget * _widget, const ecWidgetT
     }
     case ecWidgetType::Button:
     {
-        qDebug() << "Button type is not support yet!";
+        pRef = dynamic_cast<SCPSButton*>(_widget);
         break;
     }
     case ecWidgetType::Label:
     {
-        qDebug() << "Label type is not support yet!";
+        pRef = dynamic_cast<SCPSLabel*>(_widget);
         break;
     }
     case ecWidgetType::List:
