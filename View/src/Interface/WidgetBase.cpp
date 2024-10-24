@@ -298,6 +298,10 @@ void WidgetBase::setMainFormat()
         {
             m_mainFormat.mFontSize = std::stod(vTemp.at(1));
         }
+        else if (vTemp.at(0).compare("font-type") == 0)
+        {
+            m_mainFormat.mFontType = vTemp.at(1);
+        }
         else if (vTemp.at(0).compare("font-family") == 0)
         {
             m_mainFormat.mFontFamily = RESOURCE_PREFIX + std::string("Fonts/") + vTemp.at(1);

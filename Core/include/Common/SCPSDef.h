@@ -60,6 +60,7 @@ struct stFormat
     // Attribute for QLabel only
     std::string mTextColor {""};
     Qt::AlignmentFlag mTextAlign {Qt::AlignCenter};
+    std::string mFontType {""};
     std::string mFontFamily {""};
     double mFontSize {0};
     std::string mContent {""};
