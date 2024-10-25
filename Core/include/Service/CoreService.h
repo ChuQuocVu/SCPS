@@ -1,19 +1,16 @@
 #pragma once
-#include<Event/SCPSEventReceiver.h>
+#include<Service/Interface/ServiceBase.h>
 
-class MethodEvent;
-class SCPSMethod;
-class SCPSCoreService : public SCPSEventReceiver
+class SCPSCoreService : public ServiceBase
 {
 public:
-    SCPSCoreService() = default;
+    SCPSCoreService();
     virtual ~SCPSCoreService() = default;
-    virtual bool onInitialize();
-    virtual void onFinalize();
-    virtual void onUpdate();
-    virtual void dispatchEvent(EventBase* _event);
+    virtual bool onInitialize() override;
+    virtual void onFinalize() override;
+    virtual void onUpdate() override;
+    virtual void dispatchEvent(EventBase* _event) override;
 
 protected:
-    virtual	void dispatchMethodEvent(MethodEvent* _methodEvent);
-    SCPSMethod* m_pMethod;
+    virtual	void dispatchMethodEvent(MethodEvent* _methodEvent) override;
 };

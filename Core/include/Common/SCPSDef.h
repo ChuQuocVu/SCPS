@@ -130,6 +130,16 @@ enum class ecEventRun
     SingleShot
 };
 
+/* ---------------- Core Definition ---------------- */
+
+enum class ecServiceId
+{
+    None = -1,
+    Core,
+
+    MAX
+};
+
 /* ---------------- Common Definition ---------------- */
 #define LOG_INFO(content) qDebug() << content
 #define LOG_WARNING(content) qDebug() << content

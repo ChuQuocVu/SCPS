@@ -39,6 +39,18 @@ bool SCPSAppController::onInitialize()
 
     g_pCreator = createSCPSCreator();
 
+    if (!g_pCreator->createService())
+    {
+        LOG_ERROR ("Failed to create Service!");
+        return false;
+    }
+
+    if (!g_pCreator->initService())
+    {
+        LOG_ERROR ("Failed to init Service!");
+        return false;
+    }
+
     if (!(pListSceneSCPS = new QStackedWidget()))
     {
         LOG_ERROR("Failed to create List Stack Scene! Exit!");

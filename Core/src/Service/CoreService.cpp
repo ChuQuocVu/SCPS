@@ -4,6 +4,12 @@
 #include<Factory/Creator.h>
 #include<Service/SCPSMethod.h>
 
+SCPSCoreService::SCPSCoreService() :
+    SCPSEventReceiver(ecReceiverId::Core)
+{
+    m_serviceId = ecServiceId::Core;
+}
+
 bool SCPSCoreService::onInitialize()
 {
     if(!SCPSEventHandler::getInstance()->addReceiver(this))
