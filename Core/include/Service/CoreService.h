@@ -2,6 +2,7 @@
 #include<Event/SCPSEventReceiver.h>
 
 class MethodEvent;
+class SCPSMethod;
 class SCPSCoreService : public SCPSEventReceiver
 {
 public:
@@ -14,4 +15,5 @@ public:
 
 protected:
     virtual	void dispatchMethodEvent(MethodEvent* _methodEvent);
+    SCPSMethod* m_pMethod;
 };

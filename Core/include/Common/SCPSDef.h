@@ -6,6 +6,9 @@
 #define DWORD_MAX	0xFFFFFFFF
 #define QWORD_MAX	0xFFFFFFFFFFFFFFFF
 
+#define SCPS_FPS 85
+#define SCPS_MAIN_DELAYTIME 1/SCPS_FPS
+
 /* Figma size Definition */
 #define WINDOW_WIDTH 375
 #define WINDOW_HEIGHT 812
@@ -104,7 +107,10 @@ const std::vector<std::pair<SCPSSceneList, std::string>> mSCPSSceneList =
 enum class ecMethodId
 {
     None = 0,
-    Scene_NextButtonPressed
+    Scene_Global_Next_Button_Pressed,
+    Scene_SignIn_Button_Pressed,
+
+    MAX
 
     // Clicked Widget method...
 };
@@ -125,11 +131,11 @@ enum class ecEventRun
 };
 
 /* ---------------- Common Definition ---------------- */
-#define MODBUSLOG_INFO(content) qDebug() << content
-#define MODBUSLOG_WARNING(content) qDebug() << content
-#define MODBUSLOG_DEBUG(content) qDebug() << content
-#define MODBUSLOG_ERROR(content) qDebug() << content
-#define MODBUSLOG_FATAL(content) qDebug() << content
+#define LOG_INFO(content) qDebug() << content
+#define LOG_WARNING(content) qDebug() << content
+#define LOG_DEBUG(content) qDebug() << content
+#define LOG_ERROR(content) qDebug() << content
+#define LOG_FATAL(content) qDebug() << content
 
 namespace CommonFunc {
 std::vector<std::string> splitString(const std::string& _originStr, const char& _delimiter);

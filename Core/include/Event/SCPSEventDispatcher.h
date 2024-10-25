@@ -7,6 +7,7 @@ class SCPSEventDispatcher
 {
 public:
     friend class SCPSEventReceiver;
+    friend class SCPSEventHandler;
     struct EventCommand
     {
         ecReceiverId m_receiverId;

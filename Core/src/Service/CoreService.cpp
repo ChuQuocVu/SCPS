@@ -2,12 +2,28 @@
 #include<Event/SCPSEventHandler.h>
 #include<Event/MethodEvent.h>
 #include<Factory/Creator.h>
+#include<Service/SCPSMethod.h>
 
-bool SCPSCoreService::onInitialize(ModBusSceneController* _externalSceneController)
+bool SCPSCoreService::onInitialize()
 {
-    if(!ModBusEventHandler::getInstance()->addReceiver(this))
+    if(!SCPSEventHandler::getInstance()->addReceiver(this))
     {
-        MODBUSLOG_ERROR("Failed to register ModBusScreen to receiver list");
+        LOG_ERROR("Failed to register Screen to receiver list");
+        return false;
+    }
+    
+    m_pMethod = new SCPSMethod();
+    if (m_pMethod)
+    {
+        if (!m_pMethod->onInitialize())
+        {
+            LOG_ERROR("Failed to init SCPSMethod!");
+            return false;
+        }
+    }
+    else
+    {
+        LOG_ERROR("Failed to create SCPSMethod!");
         return false;
     }
 
@@ -16,9 +32,9 @@ bool SCPSCoreService::onInitialize(ModBusSceneController* _externalSceneControll
 
 void SCPSCoreService::onFinalize()
 {
-    if(!ModBusEventHandler::getInstance()->removeReceiver(this))
+    if(!SCPSEventHandler::getInstance()->removeReceiver(this))
     {
-        MODBUSLOG_ERROR("Failed to unregister ModBusScreen from receiver list!");
+        LOG_ERROR("Failed to unregister Screen from receiver list!");
     }
 }
 
@@ -31,7 +47,7 @@ void SCPSCoreService::dispatchEvent(EventBase* _event)
 {
     if(!_event || ecEventType::None == _event->getType())
     {
-        MODBUSLOG_ERROR("Event is invalid");
+        LOG_ERROR("Event is invalid");
         return;
     }
 
@@ -45,7 +61,7 @@ void SCPSCoreService::dispatchEvent(EventBase* _event)
         }
         else
         {
-            MODBUSLOG_ERROR("Failed to get MethodEvent!");
+            LOG_ERROR("Failed to get MethodEvent!");
             return;
         }
         break;
@@ -56,10 +72,10 @@ void SCPSCoreService::dispatchMethodEvent(MethodEvent* _methodEvent)
 {
     if(_methodEvent)
     {
-        m_pModBusMethod->runMethod(_methodEvent->m_methodId, _methodEvent->m_objectName, _methodEvent->m_keyword, _methodEvent->m_arg1, _methodEvent->m_arg2);
+        m_pMethod->runMethod(_methodEvent->m_methodId, _methodEvent->m_objectName, _methodEvent->m_keyWord, _methodEvent->m_arg1, _methodEvent->m_arg2);
     }
     else
     {
-        MODBUSLOG_ERROR("MethodEvent is invalid!");
+        LOG_ERROR("MethodEvent is invalid!");
     }
 }

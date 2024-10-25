@@ -44,7 +44,7 @@ WidgetBase* SCPSCreator::createComponent(const ecWidgetType & _type, const std::
         component = new SCPSScene(_parent, _ref, _id);
         break;
     case ecWidgetType::List:
-        // Implement create ModBusListView here...
+        // Implement create ListView here...
         break;
     default:
         qDebug() << "Invalid component type!";

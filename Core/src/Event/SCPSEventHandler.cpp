@@ -11,7 +11,7 @@ std::string convertReceiverIdToString(const ecReceiverId& _receiverId)
         result = "CoreSerivce";
         break;
     default:
-        MODBUSLOG_FATAL("ReceiverId is None or not supported");
+        LOG_FATAL("ReceiverId is None or not supported");
         break;
     }
 
@@ -41,14 +41,14 @@ bool SCPSEventHandler::onInitialize()
         m_dispatcher = new SCPSEventDispatcher();
         if(!m_dispatcher)
         {
-            MODBUSLOG_ERROR("Failed to create dispatcher!");
+            LOG_ERROR("Failed to create dispatcher!");
             return false;
         }
     }
 
     if(!m_dispatcher->onInitialize())
     {
-        MODBUSLOG_ERROR("Failed to initialize dispatcher!");
+        LOG_ERROR("Failed to initialize dispatcher!");
         return false;
     }
 
@@ -59,7 +59,7 @@ void SCPSEventHandler::onFinalize()
 {
     if(!m_dispatcher)
     {
-        MODBUSLOG_ERROR("Dispatcher is NULL!");
+        LOG_ERROR("Dispatcher is NULL!");
         return;
     }
 
@@ -69,11 +69,11 @@ void SCPSEventHandler::onFinalize()
     SCPS_FREE_MEMORY(m_dispatcher)
 }
 
-void SCPSEventHandler::addEvent(const ecReceiverId& _receiverId, ModBusEventBase* _event, const ecEventRun& _eventRun)
+void SCPSEventHandler::addEvent(const ecReceiverId& _receiverId, EventBase* _event, const ecEventRun& _eventRun)
 {
     if(!m_dispatcher)
     {
-        MODBUSLOG_ERROR("Dispatcher is NULL!");
+        LOG_ERROR("Dispatcher is NULL!");
         return;
     }
 
@@ -84,7 +84,7 @@ void SCPSEventHandler::dispatchEvent()
 {
     if(!m_dispatcher)
     {
-        MODBUSLOG_ERROR("Dispatcher is NULL!");
+        LOG_ERROR("Dispatcher is NULL!");
         return;
     }
 
@@ -107,7 +107,7 @@ void SCPSEventHandler::clearEvent()
 {
     if(!m_dispatcher)
     {
-        MODBUSLOG_ERROR("Dispatcher is NULL!");
+        LOG_ERROR("Dispatcher is NULL!");
         return;
     }
 
@@ -119,7 +119,7 @@ bool SCPSEventHandler::addReceiver(SCPSEventReceiver* _receiver)
     bool bRtn = false;
     if(!_receiver || ecReceiverId::None == _receiver->getRecevierId())
     {
-        MODBUSLOG_ERROR("Receiver is invalid!");
+        LOG_ERROR("Receiver is invalid!");
         return bRtn;
     }
 
@@ -131,7 +131,7 @@ bool SCPSEventHandler::addReceiver(SCPSEventReceiver* _receiver)
     }
     else
     {
-        MODBUSLOG_FATAL("Receiver is already existed!");
+        LOG_FATAL("Receiver is already existed!");
     }
     return bRtn;
 }
@@ -145,6 +145,6 @@ bool SCPSEventHandler::removeReceiver(SCPSEventReceiver* _receiver)
         return true;
     }
 
-    MODBUSLOG_ERROR("Recevier is not existed!");
+    LOG_ERROR("Recevier is not existed!");
     return false;
 }

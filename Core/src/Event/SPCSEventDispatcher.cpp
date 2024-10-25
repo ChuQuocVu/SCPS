@@ -8,12 +8,6 @@ SCPSEventDispatcher::SCPSEventDispatcher() :
 
 }
 
-SCPSEventDispatcher::SCPSEventDispatcher() :
-    SCPSEventDispatcher()
-{
-
-}
-
 bool SCPSEventDispatcher::onInitialize()
 {
     // Do nothing at this moment.
@@ -29,7 +23,7 @@ void SCPSEventDispatcher::addEvent(const ecReceiverId& _receiverId, EventBase* _
 {
     if(!_event)
     {
-        MODBUSLOG_ERROR("[Added event failed] Event is NULL!");
+        LOG_ERROR("[Added event failed] Event is NULL!");
         return;
     }
 
@@ -72,7 +66,7 @@ void SCPSEventDispatcher::addEvent(const ecReceiverId& _receiverId, EventBase* _
         {
             std::stringstream ss;
             ss << "There is no receivers match receiverId " << convertReceiverIdToString(_receiverId) << " !\n";
-            MODBUSLOG_INFO(ss.str().c_str());
+            LOG_INFO(ss.str().c_str());
         }
 
         SCPS_FREE_MEMORY(_event)
@@ -81,7 +75,7 @@ void SCPSEventDispatcher::addEvent(const ecReceiverId& _receiverId, EventBase* _
     }
     else
     {
-        MODBUSLOG_ERROR("[Added event failed] EventRun is not supported!");
+        LOG_ERROR("[Added event failed] EventRun is not supported!");
         SCPS_FREE_MEMORY(_event);
     }
 }
@@ -104,7 +98,7 @@ void SCPSEventDispatcher::dispatchEvent()
     {
         if(!eventCommand.m_event)
         {
-            MODBUSLOG_ERROR("Event is NULL!");
+            LOG_ERROR("Event is NULL!");
             continue;
         }
 
@@ -122,7 +116,7 @@ void SCPSEventDispatcher::dispatchEvent()
         {
             std::stringstream ss;
             ss << "There is no receivers match receiverId " << convertReceiverIdToString(eventCommand.m_receiverId) << " !\n";
-            MODBUSLOG_INFO(ss.str().c_str());
+            LOG_INFO(ss.str().c_str());
         }
         SCPS_FREE_MEMORY(eventCommand.m_event)
     }
@@ -156,7 +150,7 @@ bool SCPSEventDispatcher::checkEventList(const ecReceiverId& _recevierId, const 
     bool bRtn = false;
     if(ecReceiverId::None == _recevierId || ecEventType::None == _eventType)
     {
-        MODBUSLOG_ERROR("Invalid ReceiverId or EventType");
+        LOG_ERROR("Invalid ReceiverId or EventType");
         return bRtn;
     }
 
@@ -182,23 +176,23 @@ bool SCPSEventDispatcher::checkEventList(const ecReceiverId& _recevierId, const 
                     }
                     else
                     {
-                        MODBUSLOG_ERROR("Convert to method event failed!");
+                        LOG_ERROR("Convert to method event failed!");
                     }
                 }
             }
         }
         break;
 //    case(int)ecEventType::Popup:
-//        MODBUSLOG_ERROR("EventType Popup is not supported yet!");
+//        LOG_ERROR("EventType Popup is not supported yet!");
 //        break;
 //    case(int)ecEventType::Notify:
-//        MODBUSLOG_ERROR("EventType Notify is not supported yet!");
+//        LOG_ERROR("EventType Notify is not supported yet!");
 //        break;
 //    case(int)ecEventType::Transition:
-//        MODBUSLOG_ERROR("EventType Transition is not supported yet!");
+//        LOG_ERROR("EventType Transition is not supported yet!");
 //        break;
     default:
-        MODBUSLOG_ERROR("EventType is not supported yet!");
+        LOG_ERROR("EventType is not supported yet!");
         break;
     }
 

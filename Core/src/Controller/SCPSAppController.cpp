@@ -1,31 +1,26 @@
 #include <Controller/SCPSAppController.h>
-#include<Component/SCPSScene.h>
-#include<Common/SCPSResource.h>
+#include <Component/SCPSScene.h>
+#include <Common/SCPSResource.h>
 #include <Factory/Creator.h>
-#include<Interface/WidgetBase.h>
-#include<Common/SCPSEnumDeclare.h>
+#include <Interface/WidgetBase.h>
+#include <Common/SCPSEnumDeclare.h>
+#include <Event/SCPSEventHandler.h>
+#include <Timer/SCPSTimer.h>
 
-extern SCPSCreator* createSCPSCreator();
+extern SCPSCreator *createSCPSCreator();
 extern void destroySCPSCreator();
 
-SCPSAppController::SCPSAppController(QStackedWidget* stackedScene) :
-    pListSceneSCPS(stackedScene)
-{
-    registerScenes();
-}
-
-void SCPSAppController::registerScenes()
+void SCPSAppController::createScenes()
 {
     g_pCreator = createSCPSCreator();
 
-    for (const auto& [type, id] : mSCPSSceneList)
+    for (const auto &[type, id] : mSCPSSceneList)
     {
-        SCPSSceneFactory[type] = [id]() 
+        SCPSSceneFactory[type] = [id]()
         {
             return g_pCreator->createComponent(ecWidgetType::Scene, id, nullptr, nullptr);
         };
     }
-
 }
 
 bool SCPSAppController::onInitialize()
@@ -36,39 +31,35 @@ bool SCPSAppController::onInitialize()
         return false;
     }
 
-    /*g_pCreator = createSCPSCreator();
-    pStartUpScene = g_pCreator->createComponent(ecWidgetType::Scene, "scene-startup", nullptr, nullptr);*/
-
-    /*if (!pStartUpScene)
+    if (!SCPSEventHandler::getInstance()->onInitialize())
     {
-        qDebug() << "Create Scene Fail";
-        bRtn = false;
+        LOG_ERROR("Failed to init Event Handler! Exit!");
+        return false;
     }
-    else
+
+    g_pCreator = createSCPSCreator();
+
+    if (!(pListSceneSCPS = new QStackedWidget()))
     {
-        std::string id = pStartUpScene->getId();
-        ecWidgetType type = pStartUpScene->getType();
-        std::string s = SCPSResource::getInstance()->getCSSPath(type,id);
-        if (!pStartUpScene->onInitialize(s))
-        {
-            qDebug() << "InitScene Fail";
-            bRtn = false;
-        }
-        pListSceneSCPS->addWidget(pStartUpScene->toWidgetInterface());
-    }*/
+        LOG_ERROR("Failed to create List Stack Scene! Exit!");
+        return false;
+    }
 
-    for (const auto& entry : SCPSSceneFactory) {
+    createScenes();
+
+    for (const auto &entry : SCPSSceneFactory)
+    {
         SCPSSceneList _type = entry.first;
-        WidgetBase* _scene = entry.second();
+        WidgetBase *_scene = entry.second();
 
-        if (_scene) 
+        if (_scene)
         {
             if (_scene->onInitialize(SCPSResource::getInstance()->getCSSPath(_scene->getType(), _scene->getId())))
             {
                 pListSceneSCPS->addWidget(_scene->toWidgetInterface());
                 m_scenesMap[_type] = _scene;
             }
-            else 
+            else
             {
                 qDebug() << "Cannot initialize screen with SceneType:" << static_cast<int>(_type);
                 SCPS_FREE_MEMORY(_scene)
@@ -81,22 +72,32 @@ bool SCPSAppController::onInitialize()
 
 void SCPSAppController::run()
 {
-    /*pStartUpScene->show();*/
-    /*pListSceneSCPS->setCurrentWidget(pStartUpScene->toWidgetInterface());*/
+    // Start timer for main Loop
+    SCPSTimer::getInstance()->m_timer.start(SCPS_MAIN_DELAYTIME);
+    // Show List Scene on the Screen
+    pListSceneSCPS->show();
+    // Set startup scene
     switchToScene(SCPSSceneList::SCPSStartup);
 }
 
-void SCPSAppController::switchToScene(const SCPSSceneList& _typeScene)
+void SCPSAppController::switchToScene(const SCPSSceneList &_typeScene)
 {
     auto it = m_scenesMap.find(_typeScene);
-    if (it != m_scenesMap.end()) {
+    if (it != m_scenesMap.end())
+    {
         pListSceneSCPS->setCurrentWidget(it->second->toWidgetInterface());
     }
-    else {
+    else
+    {
         qDebug() << "Screen does not exist for SceneType:" << static_cast<int>(_typeScene);
     }
 }
 
+void SCPSAppController::mainLoop()
+{
+    onUpdate();
+    onRendering();
+}
 
 void SCPSAppController::onStartUpSceneFinished()
 {
@@ -106,4 +107,14 @@ void SCPSAppController::onStartUpSceneFinished()
 void SCPSAppController::onFinalize()
 {
     SCPS_FREE_MEMORY(pStartUpScene)
+}
+
+void SCPSAppController::onUpdate()
+{
+    SCPSEventHandler::getInstance()->dispatchEvent();
+}
+
+void SCPSAppController::onRendering()
+{
+    // Will be implementd later...
 }
