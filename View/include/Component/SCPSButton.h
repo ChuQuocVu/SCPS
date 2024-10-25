@@ -12,6 +12,6 @@ public:
     virtual void onUpdate() override;
     virtual void onFinalize() override;
 
-public slots:
-    void click();
+protected:
+    void mousePressEvent(QMouseEvent *e) override;
 };
