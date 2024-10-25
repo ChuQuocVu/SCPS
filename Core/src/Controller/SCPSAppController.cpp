@@ -11,26 +11,20 @@ extern void destroySCPSCreator();
 SCPSAppController::SCPSAppController(QStackedWidget* stackedScene) :
     pListSceneSCPS(stackedScene)
 {
-    //	pSCPSSceneInit = new SCPSInitScene();
-    //    if (pSCPSSceneInit)
-    //    {
-    //        pStartUpScene = pSCPSSceneInit->InitScene(SCPSScene::StartUpScene);
-    //        pSignUpScene = pSCPSSceneInit->InitScene(SCPSScene::SignUpScene);
-    //    }
+    registerScenes();
+}
 
-    //    connect(dynamic_cast<SCPSStartUpScene*>(pStartUpScene), &SCPSStartUpScene::StartUpSceneFinished, this, &SCPSAppController::onStartUpSceneFinished);
+void SCPSAppController::registerScenes()
+{
+    g_pCreator = createSCPSCreator();
 
-    //    if (!pListSceneSCPS->addWidget(pStartUpScene))
-    //    {
-    //        qDebug() << "Add Start Scene Fail";
-    //    }
-
-    //    if (!pListSceneSCPS->addWidget(pSignUpScene))
-    //    {
-    //        qDebug() << "Add Sign Up Scene Fail";
-    //    }
-
-   
+    for (const auto& [type, id] : mSCPSSceneList)
+    {
+        SCPSSceneFactory[type] = [id]() 
+        {
+            return g_pCreator->createComponent(ecWidgetType::Scene, id, nullptr, nullptr);
+        };
+    }
 
 }
 
@@ -42,10 +36,10 @@ bool SCPSAppController::onInitialize()
         return false;
     }
 
-    g_pCreator = createSCPSCreator();
-    pStartUpScene = g_pCreator->createComponent(ecWidgetType::Scene, "scene-startup", nullptr, nullptr);
+    /*g_pCreator = createSCPSCreator();
+    pStartUpScene = g_pCreator->createComponent(ecWidgetType::Scene, "scene-startup", nullptr, nullptr);*/
 
-    if (!pStartUpScene)
+    /*if (!pStartUpScene)
     {
         qDebug() << "Create Scene Fail";
         bRtn = false;
@@ -61,6 +55,25 @@ bool SCPSAppController::onInitialize()
             bRtn = false;
         }
         pListSceneSCPS->addWidget(pStartUpScene->toWidgetInterface());
+    }*/
+
+    for (const auto& entry : SCPSSceneFactory) {
+        SCPSSceneList _type = entry.first;
+        WidgetBase* _scene = entry.second();
+
+        if (_scene) 
+        {
+            if (_scene->onInitialize(SCPSResource::getInstance()->getCSSPath(_scene->getType(), _scene->getId())))
+            {
+                pListSceneSCPS->addWidget(_scene->toWidgetInterface());
+                m_scenesMap[_type] = _scene;
+            }
+            else 
+            {
+                qDebug() << "Cannot initialize screen with SceneType:" << static_cast<int>(_type);
+                SCPS_FREE_MEMORY(_scene)
+            }
+        }
     }
 
     return bRtn;
@@ -69,7 +82,19 @@ bool SCPSAppController::onInitialize()
 void SCPSAppController::run()
 {
     /*pStartUpScene->show();*/
-    pListSceneSCPS->setCurrentWidget(pStartUpScene->toWidgetInterface());
+    /*pListSceneSCPS->setCurrentWidget(pStartUpScene->toWidgetInterface());*/
+    switchToScene(SCPSSceneList::SCPSStartup);
+}
+
+void SCPSAppController::switchToScene(const SCPSSceneList& _typeScene)
+{
+    auto it = m_scenesMap.find(_typeScene);
+    if (it != m_scenesMap.end()) {
+        pListSceneSCPS->setCurrentWidget(it->second->toWidgetInterface());
+    }
+    else {
+        qDebug() << "Screen does not exist for SceneType:" << static_cast<int>(_typeScene);
+    }
 }
 
 

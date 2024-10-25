@@ -28,6 +28,12 @@ enum class ecWidgetType
     MAX
 };
 
+enum class SCPSSceneList {
+    None = 0,
+    SCPSStartup,
+    SCPSSignUp,
+};
+
 enum ePaddingIndex
 {
     Top = 0,
@@ -79,6 +85,12 @@ struct stFormat
     ~stFormat()
     {
     }
+};
+
+const std::vector<std::pair<SCPSSceneList, std::string>> mSCPSSceneList = 
+{
+       {SCPSSceneList::SCPSStartup, "scene-startup"},
+       {SCPSSceneList::SCPSSignUp, "scene-signup"}
 };
 
 /* ---------------- Core Definition ---------------- */

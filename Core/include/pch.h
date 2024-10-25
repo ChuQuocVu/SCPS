@@ -28,6 +28,7 @@
 #include<bitset>
 #include<map>
 #include<unordered_map>
+#include<functional>
 
 // Qt framework
 #include<QApplication>

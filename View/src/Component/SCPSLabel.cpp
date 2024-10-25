@@ -1,4 +1,4 @@
-#include<Component/SCPSLabel.h>.h>
+#include<Component/SCPSLabel.h>
 #include<Interface/WidgetBase.h>
 
 SCPSLabel::SCPSLabel(QWidget *_parent, WidgetBase *_ref, const std::string &_id) :
