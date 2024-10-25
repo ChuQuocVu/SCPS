@@ -19,6 +19,7 @@ find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets)
 include_directories(
     ${CMAKE_SOURCE_DIR}/Core/include
     ${CMAKE_SOURCE_DIR}/View/include
+    ${CMAKE_SOURCE_DIR}/Vendors/include
 )
 
 file(GLOB_RECURSE CORE_SOURCES 
