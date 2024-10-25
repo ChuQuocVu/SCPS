@@ -136,11 +136,31 @@ void destroyService()
         if (servicePtr.second)
         {
             servicePtr.second->onFinalize();
-            MOD_FREE_MEMORY(servicePtr.second);
+            SCPS_FREE_MEMORY(servicePtr.second)
         }
     }
 
     // Clear service map
     g_servicePtrList.clear();
-    std::unordered_map<ecServiceType, ModBusService*>().swap(g_servicePtrList);
+    std::unordered_map<ecServiceId, ServiceBase*>().swap(g_servicePtrList);
+}
+
+bool SCPSCreator::initService()
+{
+    for (auto servicePtr : g_servicePtrList)
+    {
+        if (servicePtr.second)
+        {
+            if (!servicePtr.second->onInitialize())
+            {
+                return false;
+            }
+        }
+        else
+        {
+            LOG_FATAL("There are one or some Services is NULL!");
+            return false;
+        }
+    }
+    return true;
 }

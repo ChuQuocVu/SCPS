@@ -16,6 +16,7 @@ public:
     virtual bool createService();
     virtual bool addServicePtr(ServiceBase* _service);
     virtual ServiceBase* getServicePtr(const ecServiceId& _serviceType);
+    virtual bool initService();
 };
 
 extern std::unordered_map<ecServiceId, ServiceBase*> g_servicePtrList;

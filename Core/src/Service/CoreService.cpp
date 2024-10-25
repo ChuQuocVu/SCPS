@@ -4,9 +4,9 @@
 #include<Factory/Creator.h>
 #include<Service/SCPSMethod.h>
 
-SCPSCoreService::SCPSCoreService() :
-    SCPSEventReceiver(ecReceiverId::Core)
-{
+SCPSCoreService::SCPSCoreService() : ServiceBase()
+{   
+    m_receiverId = ecReceiverId::Core;
     m_serviceId = ecServiceId::Core;
 }
 
