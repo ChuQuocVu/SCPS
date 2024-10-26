@@ -27,7 +27,7 @@ bool SCPSLabel::onInitialize(const std::string & _inputStr)
         _fontForLabel = fontFamilies.at(0);
     }
     //_fontForLabel.setPointSize(m_mainFormat.mFontSize);
-    QFont customFont = QFontDatabase::font(_fontForLabel, QString(m_mainFormat.mFontType.c_str()), 16);
+    QFont customFont = QFontDatabase::font(_fontForLabel, QString(m_mainFormat.mFontType.c_str()), m_mainFormat.mFontSize);
     this->setFont(customFont);
     this->setAlignment(m_mainFormat.mTextAlign);
     this->adjustSize();

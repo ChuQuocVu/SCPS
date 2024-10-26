@@ -1,0 +1,120 @@
+.main {
+	type: Scene;
+}
+
+.frame-logo-signup
+{
+	.main
+	{
+		type: Frame;
+		padding: 71 155 663.46 141;
+	}
+}
+
+.frame-logo-name-signup 
+{
+	.main
+	{
+		type: Frame;
+		padding: 152 178 643 158;
+	}
+}
+
+.label-login-your-account 
+{
+	.main
+	{
+		type: Label;
+		padding: 199 16 577 136;
+		color: #333333;
+		text-align: left;
+		font-size: 26;
+                font-type: Bold;
+                font-family: Roboto/Roboto-Italic.ttf;
+		content: Login your account;
+	}
+}
+
+.button-signin
+{
+        .main
+        {
+            type: Button;
+            padding: 565 14 199 18;
+        }
+}
+
+.textField-enter-your-phone-number
+{
+        .main
+        {
+            type: TextField;
+            padding: 288 12 476 20;
+            place-content: Enter your phone number;
+            font-size: 22;
+            font-type: Regular;
+            font-family: Roboto/Roboto-Italic.ttf;
+
+        }
+}
+
+.textField-enter-your-password
+{
+        .main
+        {
+            type: TextField;
+            padding: 356 12 408 20;
+            place-content: Enter your password;
+            font-size: 22;
+            font-type: Regular;
+            font-family: Roboto/Roboto-Italic.ttf;
+
+        }
+}
+
+.label-forgot-password
+{
+	.main
+	{
+		type: Label;
+		padding: 416 234 372 20;
+		color: #555;
+		text-align: right;
+		font-size: 16;
+                font-type: Regular;
+                font-family: Roboto/Roboto-Italic.ttf;
+		content: Forgot password;
+	}
+}
+
+.label-not-have-acc
+{
+	.main
+	{
+		type: Label;
+		padding: 678 75 114 130;
+		color: #333;
+		text-align: right;
+		font-size: 14;
+                font-type: Regular;
+                font-family: Roboto/Roboto-Italic.ttf;
+		content: You don’t have an account?;
+	}
+}
+
+.label-sign-up
+{
+	.main
+	{
+		type: Label;
+		padding: 678 253 114 75;
+		color: #6467DC;
+		text-align: left;
+		font-size: 14;
+                font-type: Regular;
+                font-family: Roboto/Roboto-Italic.ttf;
+		content: Sign up;
+	}
+}
+
+

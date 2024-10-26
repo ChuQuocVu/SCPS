@@ -119,10 +119,10 @@ bool SCPSEnumDeclare::initializeWidgetType()
             m_mapWidgetTypeString.emplace(type, "Label");
             m_mapWidgetType.emplace("Label", type);
             break;
-//        case ecWidgetType::TextField:
-//            m_mapWidgetTypeString.emplace(type, "TextField");
-//            m_mapWidgetType.emplace("TextField", type);
-//            break;
+        case ecWidgetType::TextField:
+           m_mapWidgetTypeString.emplace(type, "TextField");
+           m_mapWidgetType.emplace("TextField", type);
+           break;
         case ecWidgetType::Frame:
             m_mapWidgetTypeString.emplace(type, "Frame");
             m_mapWidgetType.emplace("Frame", type);

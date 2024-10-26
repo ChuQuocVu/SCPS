@@ -3,6 +3,7 @@
 #include<Component/SCPSScene.h>
 #include<Component/SCPSLabel.h>
 #include<Component/SCPSButton.h>
+#include<Component/SCPSTextField.h>
 #include<Factory/Creator.h>
 #include<Common/SCPSResource.h>
 #include<Common/SCPSEnumDeclare.h>
@@ -72,6 +73,11 @@ QWidget* WidgetBase::toWidgetInterface()
         qDebug() << "List type is not support yet!";
         break;
     }
+    case ecWidgetType::TextField:
+    {
+        pWidget = dynamic_cast<SCPSTextField*>(this);
+        break;
+    }
     default:
         qDebug() << "Unknown type!";
         break;
@@ -92,7 +98,7 @@ WidgetBase* WidgetBase::toWidgetBaseInterface(QWidget * _widget, const ecWidgetT
     }
     case ecWidgetType::Frame:
     {
-        qDebug() << "Frame type is not support yet!";
+        pRef = dynamic_cast<SCPSFrame*>(_widget);
         break;
     }
     case ecWidgetType::Button:
@@ -108,6 +114,11 @@ WidgetBase* WidgetBase::toWidgetBaseInterface(QWidget * _widget, const ecWidgetT
     case ecWidgetType::List:
     {
         qDebug() << "List type is not support yet!";
+        break;
+    }
+    case ecWidgetType::TextField:
+    {
+        pRef = dynamic_cast<SCPSTextField*>(_widget);
         break;
     }
     default:
@@ -164,7 +175,7 @@ bool WidgetBase::makeChildList(const CSS_MAP& _cssMap)
         }
         else if (sCheckType.compare("type: Te") == 0)
         {
-            qDebug() << "TextField widget is not supported yet!";
+            child = g_pCreator->createComponent(ecWidgetType::TextField, pair.first.substr(1), this->toWidgetInterface(), this);
         }
         else
         {
@@ -290,6 +301,14 @@ void WidgetBase::setMainFormat()
             {
                 m_mainFormat.mTextAlign = Qt::AlignHCenter;
             }
+            else if (vTemp.at(1).compare("left") == 0)
+            {
+                m_mainFormat.mTextAlign = Qt::AlignLeft;
+            }
+            else if (vTemp.at(1).compare("right") == 0)
+            {
+                m_mainFormat.mTextAlign = Qt::AlignRight;
+            }
             else
             {
                 qDebug() << "Alignment " << vTemp.at(1).c_str() << " does not support yet!";
@@ -311,6 +330,15 @@ void WidgetBase::setMainFormat()
         {
             m_mainFormat.mContent = vTemp.at(1);
         }
+        else if (vTemp.at(0).compare("place-content") == 0)
+        {
+            m_mainFormat.mPlaceContent = vTemp.at(1);
+        }
+
+        // else if (vTemp.at(0).compare("line-height") == 0)
+        // {
+        //     m_mainFormat.mLineHeight = std::stod(vTemp.at(1));
+        // }
         else
         {
             qDebug() << "Invalid propety!" << vTemp.at(0).c_str();

@@ -60,7 +60,9 @@
 #include<QRegularExpression>
 #include<QRegularExpressionMatchIterator>
 #include<QRegularExpressionMatch>
-
+#include<QLineEdit>
+#include<QPalette>
+#include<QColor>
 // Qt Events
 #include<QEventLoop>
 #include<QKeyEvent>

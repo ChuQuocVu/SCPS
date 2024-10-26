@@ -1,7 +1,0 @@
-QFrame {
-        border-image: url(DEFAULT) 0 0 0 0 stretch stretch;
-        background-position: center;
-        background-repeat: no-repeat;
-        background-size: cover;
-        border: none;
-    }

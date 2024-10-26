@@ -1,6 +1,5 @@
 .main {
-	width: 1080px;
-	height: 768px;
+	type: Scene;
 }
 
 .frame-logo-startup 
@@ -36,12 +35,4 @@
 	}
 }
 
-.button-signin
-{
-        .main
-        {
-            type: Button;
-            padding: 565 14 199 18;
-        }
-}
 

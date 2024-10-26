@@ -33,6 +33,7 @@ enum class ecWidgetType
     Button,
     Label,
     List,
+    TextField,
     MAX
 };
 
@@ -78,6 +79,10 @@ struct stFormat
     std::string mFontFamily {""};
     double mFontSize {0};
     std::string mContent {""};
+    double mLineHeight{0};
+
+    //Atribute for TextField
+    std::string mPlaceContent{""};
 
     stFormat():
         mTopPadding(0),

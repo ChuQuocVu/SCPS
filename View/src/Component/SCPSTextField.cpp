@@ -1,0 +1,75 @@
+#include<Component/SCPSTextField.h>
+#include<Interface/WidgetBase.h>
+
+SCPSTextField::SCPSTextField(QWidget* _parent, WidgetBase* _ref, const std::string& _id) :
+    QLineEdit(_parent),
+    WidgetBase(_ref, _id)
+{
+    m_type = ecWidgetType::TextField;
+}
+
+bool SCPSTextField::onInitialize(const std::string& _inputStr)
+{
+    // Load CSS Map from CSS File
+    this->loadCSSMap(_inputStr);
+
+    // Set main format from CSS Style
+    this->setMainFormat();
+
+    // Move widget to correct location
+    this->setPosition(m_mainFormat.mTopPadding, m_mainFormat.mLeftPadding, m_mainFormat.mBottomPadding, m_mainFormat.mRightPadding);
+
+    //Set Placeholdertext
+    this->setPlaceholderText(QString(m_mainFormat.mPlaceContent.c_str()));
+    QPalette t = this->palette();
+    t.setColor(QPalette::PlaceholderText, QColor("#989898"));
+    this->setPalette(t);
+
+    //Set font for text field
+    QString _fontForLabel;
+    int fontId = QFontDatabase::addApplicationFont(QString(m_mainFormat.mFontFamily.c_str()));
+    QStringList fontFamilies = QFontDatabase::applicationFontFamilies(fontId);
+    if (!fontFamilies.isEmpty()) {
+        _fontForLabel = fontFamilies.at(0);
+    }
+    QFont customFont = QFontDatabase::font(_fontForLabel, QString(m_mainFormat.mFontType.c_str()), m_mainFormat.mFontSize);
+    this->setFont(customFont);
+
+
+    // Make StyleSheet
+    if (!this->makeStyleSheet())
+    {
+        return false;
+    }
+
+    // Activate StyleSheet
+    this->activateStyleSheet();
+
+    if (!this->makeChildList(m_cssMap))
+    {
+        qDebug() << "Failed to create child list of Frame: " << m_id.c_str();
+        return false;
+    }
+
+    if (!this->initChilds())
+    {
+        qDebug() << "Failed to init child list of Frame: " << m_id.c_str();
+        return false;
+    }
+
+    return true;
+}
+
+void SCPSTextField::onUpdate()
+{
+
+}
+
+void SCPSTextField::onFinalize()
+{
+    for (auto child : m_childs)
+    {
+        child->onFinalize();
+        SCPS_FREE_MEMORY(child)
+    }
+}

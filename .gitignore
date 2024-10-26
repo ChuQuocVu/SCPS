@@ -4,4 +4,4 @@ CMakePresets.json
 build/
 .vs/
 .vscode/
-
+out/

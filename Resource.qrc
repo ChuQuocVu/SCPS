@@ -3,7 +3,6 @@
         <file>Assest/Images/Frame/frame-logo-startup.png</file>
         <file>Assest/Images/Frame/frame-logo-name-startup.png</file>
         <file>Assest/StyleSheet/Scene/scene-startup.css</file>
-        <file>Assest/StyleSheet/Scene/frame-logo-startup.qss</file>
         <file>Assest/StyleSheet/Frame/frame-logo-name-startup.qss</file>
         <file>Assest/StyleSheet/Frame/frame-logo-startup.qss</file>
         <file>Assest/Fonts/Roboto/Roboto-Bold.ttf</file>
@@ -11,5 +10,16 @@
         <file>Assest/Fonts/Roboto/Roboto-Italic.ttf</file>
         <file>Assest/Images/Button/button-signin.png</file>
         <file>Assest/StyleSheet/Button/button-signin.qss</file>
+        <file>Assest/Images/Frame/frame-logo-name-signup.png</file>
+        <file>Assest/Images/Frame/frame-logo-signup.png</file>
+        <file>Assest/StyleSheet/Frame/frame-logo-name-signup.qss</file>
+        <file>Assest/StyleSheet/Frame/frame-logo-signup.qss</file>
+        <file>Assest/StyleSheet/Label/label-login-your-account.qss</file>
+        <file>Assest/StyleSheet/Scene/scene-signup.css</file>
+        <file>Assest/StyleSheet/TextField/textField-enter-your-phone-number.qss</file>
+        <file>Assest/StyleSheet/TextField/textField-enter-your-password.qss</file>
+        <file>Assest/StyleSheet/Label/label-forgot-password.qss</file>
+        <file>Assest/StyleSheet/Label/label-not-have-acc.qss</file>
+        <file>Assest/StyleSheet/Label/label-sign-up.qss</file>
     </qresource>
 </RCC>
