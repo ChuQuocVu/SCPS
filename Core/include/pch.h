@@ -65,6 +65,10 @@
 #include<QPalette>
 #include<QColor>
 #include<QFontMetrics>
+#include<QAbstractListModel>
+#include<QListView>
+#include<QStyledItemDelegate>
+
 // Qt Events
 #include<QEventLoop>
 #include<QKeyEvent>
