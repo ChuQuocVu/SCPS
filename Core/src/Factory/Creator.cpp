@@ -3,8 +3,10 @@
 #include<Component/SCPSFrame.h>
 #include<Component/SCPSLabel.h>
 #include<Component/SCPSButton.h>
+#include<Service/CoreService.h>
 
 SCPSCreator *g_pCreator = nullptr;
+std::unordered_map<ecServiceId, ServiceBase*> g_servicePtrList = {};
 
 SCPSCreator *createSCPSCreator()
 {
@@ -44,7 +46,7 @@ WidgetBase* SCPSCreator::createComponent(const ecWidgetType & _type, const std::
         component = new SCPSScene(_parent, _ref, _id);
         break;
     case ecWidgetType::List:
-        // Implement create ModBusListView here...
+        // Implement create ListView here...
         break;
     default:
         qDebug() << "Invalid component type!";
@@ -57,4 +59,108 @@ WidgetBase* SCPSCreator::createComponent(const ecWidgetType & _type, const std::
 void SCPSCreator::destroyComponent(WidgetBase * _widget)
 {
     SCPS_FREE_MEMORY(_widget)
+}
+
+ServiceBase* SCPSCreator::getServicePtr(const ecServiceId& _serviceType)
+{
+    auto iter = g_servicePtrList.find(_serviceType);
+    if (g_servicePtrList.end() != iter)
+    {
+        return (*iter).second;
+    }
+
+    LOG_FATAL("Cannot find service in serviceList");
+    return nullptr;
+}
+
+bool SCPSCreator::addServicePtr(ServiceBase* _service)
+{
+    for (auto servicePtr : g_servicePtrList)
+    {
+        if (_service == servicePtr.second)
+        {
+            LOG_INFO("Service is allready registered");
+            return false;
+        }
+    }
+    g_servicePtrList.emplace(_service->getServiceId(), _service);
+    return true;
+}
+
+bool SCPSCreator::createService()
+{
+    bool bRtn = true;
+    for (int i = (int)ecServiceId::None; i < (int)ecServiceId::MAX; i++)
+    {
+        ecServiceId servicePtr = static_cast<ecServiceId>(i);
+        switch (servicePtr)
+        {
+        case ecServiceId::Core:
+            if (!addServicePtr(new SCPSCoreService()))
+            {
+                LOG_ERROR("Failed to add SystemService");
+                bRtn = false;
+            }
+            break;
+        default:
+            break;
+        }
+    }
+    return bRtn;
+}
+
+bool initService()
+{
+    for (auto servicePtr : g_servicePtrList)
+    {
+        if (servicePtr.second)
+        {
+            if (!servicePtr.second->onInitialize())
+            {
+                return false;
+            }
+        }
+        else
+        {
+            LOG_FATAL("There are one or some Services is NULL!");
+            return false;
+        }
+    }
+    return true;
+}
+
+void destroyService()
+{
+    for (auto servicePtr : g_servicePtrList)
+    {
+        if (servicePtr.second)
+        {
+            servicePtr.second->onFinalize();
+            SCPS_FREE_MEMORY(servicePtr.second)
+        }
+    }
+
+    // Clear service map
+    g_servicePtrList.clear();
+    std::unordered_map<ecServiceId, ServiceBase*>().swap(g_servicePtrList);
+}
+
+bool SCPSCreator::initService()
+{
+    for (auto servicePtr : g_servicePtrList)
+    {
+        if (servicePtr.second)
+        {
+            if (!servicePtr.second->onInitialize())
+            {
+                return false;
+            }
+        }
+        else
+        {
+            LOG_FATAL("There are one or some Services is NULL!");
+            return false;
+        }
+    }
+    return true;
 }

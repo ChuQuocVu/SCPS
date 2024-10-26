@@ -1,0 +1,53 @@
+#include<Service/SCPSMethod.h>
+
+bool SCPSMethod::onInitialize()
+{
+    m_bSceneChanged = false;
+    return true;
+}
+
+void SCPSMethod::onFinalize()
+{
+    // Do nothing at this time
+}
+
+void SCPSMethod::onUpdate()
+{
+    if (m_bSceneChanged)
+    {
+        m_bSceneChanged = false;
+    }
+}
+
+void SCPSMethod::onSceneChanged()
+{
+    m_bSceneChanged = true;
+}
+
+bool SCPSMethod::runMethod(const ecMethodId& _methodId, const std::string& _objectName, const std::string& _keyword, const int& _arg1, const int& _arg2)
+{
+    // Get current method's information
+    MethodInfo currentMethodInfo;
+    currentMethodInfo.set(_methodId, _objectName, _keyword, _arg1, _arg2);
+
+    /*if (m_prevMethodInfo != currentMethodInfo)*/
+    {
+        m_prevMethodInfo = currentMethodInfo;
+        return runInternalMethod(_methodId, _objectName, _keyword, _arg1, _arg2);
+    }
+    /*else
+    {
+        LOG_WARNING ("MethodId is requested again with too short interval!");
+        return false;
+    }*/
+}
+
+bool SCPSMethod::runInternalMethod(const ecMethodId& _methodId, const std::string& _objectName, const std::string& _keyword, const int& _arg1, const int& _arg2)
+{
+    bool bRtn = true;
+
+    // Run all methodId  in SCPS
+    bRtn |= scene_method(_methodId, _objectName, _keyword, _arg1, _arg2);
+
+    return bRtn;
+}

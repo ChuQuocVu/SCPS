@@ -1,6 +1,14 @@
 #pragma once
 #include<pch.h>
 
+#define BYTE_MAX	0xFF
+#define WORD_MAX	0xFFFF
+#define DWORD_MAX	0xFFFFFFFF
+#define QWORD_MAX	0xFFFFFFFFFFFFFFFF
+
+#define SCPS_FPS 85
+#define SCPS_MAIN_DELAYTIME 1/SCPS_FPS
+
 /* Figma size Definition */
 #define WINDOW_WIDTH 375
 #define WINDOW_HEIGHT 812
@@ -99,14 +107,49 @@ const std::vector<std::pair<SCPSSceneList, std::string>> mSCPSSceneList =
 enum class ecMethodId
 {
     None = 0,
+    Scene_Global_Next_Button_Pressed,
+    Scene_SignIn_Button_Pressed,
+
+    MAX
 
     // Clicked Widget method...
 };
 
+enum class ecReceiverId
+{
+    None = -1,
+    Core
+};
+
+enum class ecEventRun
+{
+    None = -1,
+    AddBack,
+    AddFront,
+    RunNow,
+    SingleShot
+};
+
+/* ---------------- Core Definition ---------------- */
+
+enum class ecServiceId
+{
+    None = -1,
+    Core,
+
+    MAX
+};
+
 /* ---------------- Common Definition ---------------- */
-//#define LOG(##content) qDebug() << #content
+#define LOG_INFO(content) qDebug() << content
+#define LOG_WARNING(content) qDebug() << content
+#define LOG_DEBUG(content) qDebug() << content
+#define LOG_ERROR(content) qDebug() << content
+#define LOG_FATAL(content) qDebug() << content
 
 namespace CommonFunc {
 std::vector<std::string> splitString(const std::string& _originStr, const char& _delimiter);
 void replaceSubString(std::string& _originString, const std::string& _oldString, const std::string& _newString);
 }
+
+extern std::string convertReceiverIdToString(const ecReceiverId& _receiverId);

@@ -36,3 +36,12 @@
 	}
 }
 
+.button-signin
+{
+        .main
+        {
+            type: Button;
+            padding: 565 14 199 18;
+        }
+}
+

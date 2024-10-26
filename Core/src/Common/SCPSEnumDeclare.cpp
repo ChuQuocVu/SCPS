@@ -9,7 +9,7 @@ SCPSEnumDeclare::SCPSEnumDeclare()
 
 SCPSEnumDeclare* SCPSEnumDeclare::getInstance()
 {
-    if (!m_pInstance)
+    if(!m_pInstance)
     {
         m_pInstance = new SCPSEnumDeclare();
     }
@@ -18,19 +18,19 @@ SCPSEnumDeclare* SCPSEnumDeclare::getInstance()
 
 bool SCPSEnumDeclare::onInitialize()
 {
-//    if (!initializeSceneId())
+//    if(!initializeSceneId())
 //    {
-//        MODBUSLOG_ERROR ("Failed to init SceneId's map!");
+//        LOG_ERROR("Failed to init SceneId's map!");
 //        return false;
 //    }
 
-//    if (!initializeMethodId())
-//    {
-//        MODBUSLOG_ERROR ("Failed to init MethodId's map!");
-//        return false;
-//    }
+    if(!initializeMethodId())
+    {
+        LOG_ERROR("Failed to init MethodId's map!");
+        return false;
+    }
 
-    if (!initializeWidgetType())
+    if(!initializeWidgetType())
     {
         qDebug() << "Failed to init ComponentType's map!";
         return false;
@@ -39,49 +39,41 @@ bool SCPSEnumDeclare::onInitialize()
     return true;
 }
 
-//bool SCPSEnumDeclare::initializeMethodId()
-//{
-//    for (int i = (int)ecMethodId::None; i <= (int)ecMethodId::MAX; i++)
-//    {
-//        ecMethodId methodId = static_cast<ecMethodId>(i);
-//        switch (methodId)
-//        {
-//        case ecMethodId::None:
-//            m_mapMethodId.emplace("ecMethodId_None", methodId);
-//            m_mapMethodString.emplace(methodId, "ecMethodId_None");
-//            break;
-//        case ecMethodId::System_Quit:
-//            m_mapMethodId.emplace("ecMethodId_System_Quit", methodId);
-//            m_mapMethodString.emplace(methodId, "ecMethodId_System_Quit");
-//            break;
-//        case ecMethodId::Read_VoltAmpeValue:
-//            m_mapMethodId.emplace("ecMethodId_Read_VoltAmpeValue", methodId);
-//            m_mapMethodString.emplace(methodId, "ecMethodId_Read_VoltAmpeValue");
-//            break;
-//        case ecMethodId::Read_RegisterAddress:
-//            m_mapMethodId.emplace("ecMethodId_Read_RegisterAddress", methodId);
-//            m_mapMethodString.emplace(methodId, "ecMethodId_Read_RegisterAddress");
-//            break;
-//        case ecMethodId::Read_RegisterName:
-//            m_mapMethodId.emplace("ecMethodId_Read_RegisterName", methodId);
-//            m_mapMethodString.emplace(methodId, "ecMethodId_Read_RegisterName");
-//            break;
-//        default:
-//            m_mapMethodId.emplace("ecMethodId_MAX", methodId);
-//            m_mapMethodString.emplace(methodId, "ecMethodId_MAX");
-//            break;
-//        }
-//    }
+bool SCPSEnumDeclare::initializeMethodId()
+{
+    for(int i =(int)ecMethodId::None; i <=(int)ecMethodId::MAX; i++)
+    {
+        ecMethodId methodId = static_cast<ecMethodId>(i);
+        switch(methodId)
+        {
+        case ecMethodId::None:
+            m_mapMethodId.emplace("ecMethodId_None", methodId);
+            m_mapMethodString.emplace(methodId, "ecMethodId_None");
+            break;
+        case ecMethodId::Scene_Global_Next_Button_Pressed:
+            m_mapMethodId.emplace("button-global-next", methodId);
+            m_mapMethodString.emplace(methodId, "button-global-next");
+            break;
+        case ecMethodId::Scene_SignIn_Button_Pressed:
+            m_mapMethodId.emplace("button-signin", methodId);
+            m_mapMethodString.emplace(methodId, "button-signin");
+            break;
+        default:
+            m_mapMethodId.emplace("ecMethodId_MAX", methodId);
+            m_mapMethodString.emplace(methodId, "ecMethodId_MAX");
+            break;
+        }
+    }
 
-//    return true;
-//}
+    return true;
+}
 
 //bool SCPSEnumDeclare::initializeSceneId()
 //{
-//    for (int i = (int)ecSceneId::None; i < (int)ecSceneId::MAX; i++)
+//    for(int i =(int)ecSceneId::None; i <(int)ecSceneId::MAX; i++)
 //    {
 //        ecSceneId sceneId = static_cast<ecSceneId>(i);
-//        switch (sceneId)
+//        switch(sceneId)
 //        {
 //        case ecSceneId::None:
 //            m_mapSceneId.emplace("SceneId_None", sceneId);
@@ -110,10 +102,10 @@ bool SCPSEnumDeclare::onInitialize()
 
 bool SCPSEnumDeclare::initializeWidgetType()
 {
-    for (int i = (int)ecWidgetType::None; i < (int)ecWidgetType::MAX; i++)
+    for(int i =(int)ecWidgetType::None; i <(int)ecWidgetType::MAX; i++)
     {
         ecWidgetType type = static_cast<ecWidgetType>(i);
-        switch (type)
+        switch(type)
         {
         case ecWidgetType::None:
             m_mapWidgetTypeString.emplace(type, "None");
@@ -158,12 +150,12 @@ bool SCPSEnumDeclare::initializeWidgetType()
 //{
 //    auto iter = m_mapSceneString.find(_sceneId);
 
-//    if (m_mapSceneString.end() != iter)
+//    if(m_mapSceneString.end() != iter)
 //    {
-//        return (*iter).second;
+//        return(*iter).second;
 //    }
 
-//    MODBUSLOG_ERROR ("SceneId is invalid!");
+//    LOG_ERROR("SceneId is invalid!");
 //    return "";
 //}
 
@@ -171,50 +163,49 @@ bool SCPSEnumDeclare::initializeWidgetType()
 //{
 //    auto iter = m_mapSceneId.find(_sceneString);
 
-//    if (m_mapSceneId.end() != iter)
+//    if(m_mapSceneId.end() != iter)
 //    {
-//        return (*iter).second;
+//        return(*iter).second;
 //    }
 
-//    MODBUSLOG_ERROR ("SceneString is invalid!");
+//    LOG_ERROR("SceneString is invalid!");
 //    return ecSceneId::None;
 
 //}
 
-//std::string SCPSEnumDeclare::convertToMethodString(const ecMethodId& _methodId)
-//{
-//    auto iter = m_mapMethodString.find(_methodId);
+std::string SCPSEnumDeclare::convertToMethodString(const ecMethodId& _methodId)
+{
+    auto iter = m_mapMethodString.find(_methodId);
 
-//    if (m_mapMethodString.end() != iter)
-//    {
-//        return (*iter).second;
-//    }
+    if(m_mapMethodString.end() != iter)
+    {
+        return(*iter).second;
+    }
 
-//    MODBUSLOG_ERROR ("MethodId is invalid!");
-//    return "";
-//}
+    LOG_ERROR("MethodId is invalid!");
+    return "";
+}
 
-//ecMethodId SCPSEnumDeclare::convertToMethodId(const std::string& _methodString)
-//{
-//    auto iter = m_mapMethodId.find(_methodString);
+ecMethodId SCPSEnumDeclare::convertToMethodId(const std::string& _methodString)
+{
+    auto iter = m_mapMethodId.find(_methodString);
 
-//    if (m_mapMethodId.end() != iter)
-//    {
-//        return (*iter).second;
-//    }
+    if(m_mapMethodId.end() != iter)
+    {
+        return(*iter).second;
+    }
 
-//    MODBUSLOG_ERROR ("MethodString is invalid!");
-//    return ecMethodId::None;
-//}
-
+    LOG_ERROR("MethodString is invalid!");
+    return ecMethodId::None;
+}
 
 std::string SCPSEnumDeclare::convertToWidgetTypeString(const ecWidgetType& _type)
 {
     auto iter = m_mapWidgetTypeString.find(_type);
 
-    if (m_mapWidgetTypeString.end() != iter)
+    if(m_mapWidgetTypeString.end() != iter)
     {
-        return (*iter).second;
+        return(*iter).second;
     }
 
     qDebug() << "ComponentType is invalid!";
@@ -225,9 +216,9 @@ ecWidgetType SCPSEnumDeclare::convertToWidgetType(const std::string& _componentT
 {
     auto iter = m_mapWidgetType.find(_componentTypeStr);
 
-    if (m_mapWidgetType.end() != iter)
+    if(m_mapWidgetType.end() != iter)
     {
-        return (*iter).second;
+        return(*iter).second;
     }
 
     qDebug() << "ComponentType string is invalid!";

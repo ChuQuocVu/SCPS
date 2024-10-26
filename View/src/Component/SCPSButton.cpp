@@ -1,5 +1,8 @@
 #include<Component/SCPSButton.h>
 #include<Interface/WidgetBase.h>
+#include<Event/SCPSEventHandler.h>
+#include<Common/SCPSEnumDeclare.h>
+#include<Event/MethodEvent.h>
 
 SCPSButton::SCPSButton(QWidget* _parent, WidgetBase* _ref, const std::string& _id) :
     QPushButton(_parent),
@@ -55,4 +58,10 @@ void SCPSButton::onFinalize()
         child->onFinalize();
         SCPS_FREE_MEMORY(child)
     }
+}
+
+void SCPSButton::mousePressEvent(QMouseEvent *e)
+{
+    ecMethodId methodId = SCPSEnumDeclare::getInstance()->convertToMethodId(m_id);
+    SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new MethodEvent(methodId));
 }
