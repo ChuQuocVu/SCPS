@@ -1,0 +1,155 @@
+#pragma once
+#include<pch.h>
+
+#define BYTE_MAX	0xFF
+#define WORD_MAX	0xFFFF
+#define DWORD_MAX	0xFFFFFFFF
+#define QWORD_MAX	0xFFFFFFFFFFFFFFFF
+
+#define SCPS_FPS 85
+#define SCPS_MAIN_DELAYTIME 1/SCPS_FPS
+
+/* Figma size Definition */
+#define WINDOW_WIDTH 375
+#define WINDOW_HEIGHT 812
+
+/* ---------------- UI Definition ---------------- */
+
+#define CSS_REGEX_RULE R"((\.[\w-]+)\s*\{((?:[^{}]|\{(?:[^{}]*|\{[^{}]*\})*\})*)\})" 
+#define CSS_MAP std::unordered_map<std::string, std::string>
+#define RESOURCE_PREFIX ":/Resource/Assest/"
+
+#define DEFAULT_STATE_STR "DEFAULT"
+#define PRESSED_STATE_STR "PRESSED"
+#define LOADING_STATE_STR "LOADING"
+#define DISABLE_STATE_STR "DISABLE"
+
+// Type of all widget in SPCS
+enum class ecWidgetType
+{
+    None = 0,
+    Scene,
+    Frame,
+    Button,
+    Label,
+    List,
+    MAX
+};
+
+enum class SCPSSceneList {
+    None = 0,
+    SCPSStartup,
+    SCPSSignUp,
+};
+
+enum ePaddingIndex
+{
+    Top = 0,
+    Left,
+    Bottom,
+    Right
+};
+
+enum eState
+{
+    DEFAULT = 0,
+    PRESS,
+    DISABLE
+};
+
+// Main format of widget
+struct stFormat
+{
+    // These value must be read from figma
+    double mTopPadding;
+    double mLeftPadding;
+    double mBottomPadding;
+    double mRightPadding;
+    double mFigmaWidth {0};
+    double mFigmaHeigh {0};
+    QString mStyle;
+    std::string mBackgroundUrl;
+    std::string mQSSUrl;
+
+    // Attribute for QLabel only
+    std::string mTextColor {""};
+    Qt::AlignmentFlag mTextAlign {Qt::AlignCenter};
+    std::string mFontType {""};
+    std::string mFontFamily {""};
+    double mFontSize {0};
+    std::string mContent {""};
+
+    stFormat():
+        mTopPadding(0),
+        mLeftPadding(0),
+        mBottomPadding(0),
+        mRightPadding(0),
+        mStyle(QString()),
+        mBackgroundUrl(""),
+        mQSSUrl("")
+    {
+    }
+
+    ~stFormat()
+    {
+    }
+};
+
+const std::vector<std::pair<SCPSSceneList, std::string>> mSCPSSceneList = 
+{
+       {SCPSSceneList::SCPSStartup, "scene-startup"},
+       {SCPSSceneList::SCPSSignUp, "scene-signup"}
+};
+
+/* ---------------- Core Definition ---------------- */
+
+// MethodId definition
+enum class ecMethodId
+{
+    None = 0,
+    Scene_Global_Next_Button_Pressed,
+    Scene_SignIn_Button_Pressed,
+
+    MAX
+
+    // Clicked Widget method...
+};
+
+enum class ecReceiverId
+{
+    None = -1,
+    Core
+};
+
+enum class ecEventRun
+{
+    None = -1,
+    AddBack,
+    AddFront,
+    RunNow,
+    SingleShot
+};
+
+/* ---------------- Core Definition ---------------- */
+
+enum class ecServiceId
+{
+    None = -1,
+    Core,
+
+    MAX
+};
+
+/* ---------------- Common Definition ---------------- */
+#define LOG_INFO(content) qDebug() << content
+#define LOG_WARNING(content) qDebug() << content
+#define LOG_DEBUG(content) qDebug() << content
+#define LOG_ERROR(content) qDebug() << content
+#define LOG_FATAL(content) qDebug() << content
+
+namespace CommonFunc {
+std::vector<std::string> splitString(const std::string& _originStr, const char& _delimiter);
+void replaceSubString(std::string& _originString, const std::string& _oldString, const std::string& _newString);
+}
+
+extern std::string convertReceiverIdToString(const ecReceiverId& _receiverId);

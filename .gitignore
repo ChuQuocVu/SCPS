@@ -1,3 +1,7 @@
 CMakeLists.txt.user
+CMakeUserPresets.json
+CMakePresets.json
 build/
+.vs/
+.vscode/
 

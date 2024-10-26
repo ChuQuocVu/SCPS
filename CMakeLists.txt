@@ -9,48 +9,74 @@ set(CMAKE_AUTORCC ON)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
+#set(Definiation_flag
+#    -g
+#)
 find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Widgets)
 find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets)
 
+
+include_directories(
+    ${CMAKE_SOURCE_DIR}/Core/include
+    ${CMAKE_SOURCE_DIR}/View/include
+    ${CMAKE_SOURCE_DIR}/Vendors/include
+)
+
+file(GLOB_RECURSE CORE_SOURCES 
+    ${CMAKE_SOURCE_DIR}/Core/include/*.h
+    ${CMAKE_SOURCE_DIR}/Core/src/*.cpp
+)
+
+file(GLOB_RECURSE VIEW_SOURCES 
+    ${CMAKE_SOURCE_DIR}/View/include/*.h
+    ${CMAKE_SOURCE_DIR}/View/src/*.cpp
+)
+
+add_subdirectory(Core)
+add_subdirectory(View)
+
 set(PROJECT_SOURCES
         main.cpp
-        mainwindow.cpp
-        mainwindow.h
-        mainwindow.ui
+        ${CORE_SOURCES}
+        ${VIEW_SOURCES}
 )
 
 if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
-    qt_add_executable(SCPS
+    qt_add_executable(${PROJECT_NAME}
         MANUAL_FINALIZATION
         ${PROJECT_SOURCES}
+        Resource.qrc
     )
 # Define target properties for Android with Qt 6 as:
-#    set_property(TARGET SCPS APPEND PROPERTY QT_ANDROID_PACKAGE_SOURCE_DIR
+#    set_property(TARGET ${PROJECT_NAME} APPEND PROPERTY QT_ANDROID_PACKAGE_SOURCE_DIR
 #                 ${CMAKE_CURRENT_SOURCE_DIR}/android)
 # For more information, see https://doc.qt.io/qt-6/qt-add-executable.html#target-creation
 else()
     if(ANDROID)
-        add_library(SCPS SHARED
+        add_library(${PROJECT_NAME} SHARED
             ${PROJECT_SOURCES}
         )
 # Define properties for Android with Qt 5 after find_package() calls as:
 #    set(ANDROID_PACKAGE_SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/android")
     else()
-        add_executable(SCPS
+        add_executable(${PROJECT_NAME}
             ${PROJECT_SOURCES}
         )
     endif()
 endif()
 
-target_link_libraries(SCPS PRIVATE Qt${QT_VERSION_MAJOR}::Widgets)
+
+target_link_libraries(${PROJECT_NAME} PRIVATE Qt${QT_VERSION_MAJOR}::Widgets Core View)
+#target_compile_options(${PROJECT_NAME} PUBLIC ${Definiation_flag})
+target_precompile_headers(${PROJECT_NAME} PUBLIC ${CMAKE_SOURCE_DIR}/Core/include/pch.h)
 
 # Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.
 # If you are developing for iOS or macOS you should consider setting an
 # explicit, fixed bundle identifier manually though.
 if(${QT_VERSION} VERSION_LESS 6.1.0)
-  set(BUNDLE_ID_OPTION MACOSX_BUNDLE_GUI_IDENTIFIER com.example.SCPS)
+  set(BUNDLE_ID_OPTION MACOSX_BUNDLE_GUI_IDENTIFIER com.example.${PROJECT_NAME})
 endif()
-set_target_properties(SCPS PROPERTIES
+set_target_properties(${PROJECT_NAME} PROPERTIES
     ${BUNDLE_ID_OPTION}
     MACOSX_BUNDLE_BUNDLE_VERSION ${PROJECT_VERSION}
     MACOSX_BUNDLE_SHORT_VERSION_STRING ${PROJECT_VERSION_MAJOR}.${PROJECT_VERSION_MINOR}
@@ -59,12 +85,15 @@ set_target_properties(SCPS PROPERTIES
 )
 
 include(GNUInstallDirs)
-install(TARGETS SCPS
+install(TARGETS ${PROJECT_NAME}
     BUNDLE DESTINATION .
     LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
     RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
 )
 
+set(ANDROID_PACKAGE_SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/android")
+set(ANDROID_ASSETS_DIR "${ANDROID_PACKAGE_SOURCE_DIR}/assets")
+
 if(QT_VERSION_MAJOR EQUAL 6)
-    qt_finalize_executable(SCPS)
+    qt_finalize_executable(${PROJECT_NAME})
 endif()

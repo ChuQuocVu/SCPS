@@ -1,0 +1,15 @@
+<RCC>
+    <qresource prefix="/Resource">
+        <file>Assest/Images/Frame/frame-logo-startup.png</file>
+        <file>Assest/Images/Frame/frame-logo-name-startup.png</file>
+        <file>Assest/StyleSheet/Scene/scene-startup.css</file>
+        <file>Assest/StyleSheet/Scene/frame-logo-startup.qss</file>
+        <file>Assest/StyleSheet/Frame/frame-logo-name-startup.qss</file>
+        <file>Assest/StyleSheet/Frame/frame-logo-startup.qss</file>
+        <file>Assest/Fonts/Roboto/Roboto-Bold.ttf</file>
+        <file>Assest/StyleSheet/Label/label-name-startup.qss</file>
+        <file>Assest/Fonts/Roboto/Roboto-Italic.ttf</file>
+        <file>Assest/Images/Button/button-signin.png</file>
+        <file>Assest/StyleSheet/Button/button-signin.qss</file>
+    </qresource>
+</RCC>
