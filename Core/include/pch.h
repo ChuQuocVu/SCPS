@@ -60,6 +60,9 @@
 #include<QRegularExpression>
 #include<QRegularExpressionMatchIterator>
 #include<QRegularExpressionMatch>
+#include<QAbstractListModel>
+#include<QListView>
+#include<QStyledItemDelegate>
 
 // Qt Events
 #include<QEventLoop>

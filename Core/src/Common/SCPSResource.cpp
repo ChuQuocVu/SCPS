@@ -21,7 +21,7 @@ SCPSResource::~SCPSResource()
 void SCPSResource::getImagePath(const ecWidgetType &_type, const std::string &_id, std::string* _stateArr)
 {
     _stateArr[DEFAULT] = RESOURCE_PREFIX + std::string("Images/") + SCPSEnumDeclare::getInstance()->convertToWidgetTypeString(_type) + "/" + _id + ".png";
-    _stateArr[PRESS] = RESOURCE_PREFIX + std::string("Images/") + SCPSEnumDeclare::getInstance()->convertToWidgetTypeString(_type) + "/" + _id + "-press" ".png";
+    _stateArr[PRESSED] = RESOURCE_PREFIX + std::string("Images/") + SCPSEnumDeclare::getInstance()->convertToWidgetTypeString(_type) + "/" + _id + "-press" ".png";
     _stateArr[DISABLE] = RESOURCE_PREFIX + SCPSEnumDeclare::getInstance()->convertToWidgetTypeString(_type) + "/" + _id + "-disable" ".png";
 }
 

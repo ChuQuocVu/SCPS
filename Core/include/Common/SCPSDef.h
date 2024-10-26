@@ -33,6 +33,7 @@ enum class ecWidgetType
     Button,
     Label,
     List,
+    ListItem,
     MAX
 };
 
@@ -53,7 +54,7 @@ enum ePaddingIndex
 enum eState
 {
     DEFAULT = 0,
-    PRESS,
+    PRESSED,
     DISABLE
 };
 

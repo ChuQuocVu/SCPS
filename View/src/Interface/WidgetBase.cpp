@@ -118,7 +118,7 @@ WidgetBase* WidgetBase::toWidgetBaseInterface(QWidget * _widget, const ecWidgetT
     return pRef;
 }
 
-bool WidgetBase::makeChildList(const CSS_MAP& _cssMap)
+bool WidgetBase::makeChildList(CSS_MAP& _cssMap)
 {
     if (_cssMap.empty())
     {
@@ -363,7 +363,7 @@ bool WidgetBase::makeStyleSheet()
 
                 // Replace all state as specific image's path
                 CommonFunc::replaceSubString(sTmp, DEFAULT_STATE_STR, sTargetImagePath[eState::DEFAULT]);
-                CommonFunc::replaceSubString(sTmp, PRESSED_STATE_STR, sTargetImagePath[eState::PRESS]);
+                CommonFunc::replaceSubString(sTmp, PRESSED_STATE_STR, sTargetImagePath[eState::PRESSED]);
                 CommonFunc::replaceSubString(sTmp, DISABLE_STATE_STR, sTargetImagePath[eState::DISABLE]);
 
                 // Covert std::string sTmp back to styleSheet as QString
