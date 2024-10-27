@@ -23,5 +23,6 @@
         <file>Assest/StyleSheet/Label/label-sign-up.qss</file>
         <file>Assest/StyleSheet/Frame/show-password.qss</file>
         <file>Assest/Images/Frame/show-password.png</file>
+        <file>Assest/Fonts/Roboto/Roboto-Regular.ttf</file>
     </qresource>
 </RCC>

@@ -14,9 +14,10 @@ void SCPSAppController::createScenes()
 {
     g_pCreator = createSCPSCreator();
 
-    for (const auto &[type, id] : mSCPSSceneList)
+    for (const auto pair : mSCPSSceneList)
     {
-        SCPSSceneFactory[type] = [id]()
+        std::string id = pair.second;
+        SCPSSceneFactory[pair.first] = [id]()
         {
             return g_pCreator->createComponent(ecWidgetType::Scene, id, nullptr, nullptr);
         };

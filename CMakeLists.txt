@@ -38,6 +38,10 @@ set(PROJECT_SOURCES
         ${VIEW_SOURCES}
 )
 
+set(WINDOW_FLAG 
+    WINDOW_RUNNING
+)
+
 if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
     qt_add_executable(${PROJECT_NAME}
         MANUAL_FINALIZATION
@@ -62,6 +66,10 @@ else()
     endif()
 endif()
 
+if(${CMAKE_CXX_COMPILER_ID} STREQUAL MSVC)
+    message("Compiler: ${CMAKE_CXX_COMPILER_ID}")
+    target_compile_definitions(${PROJECT_NAME} PUBLIC ${WINDOW_FLAG})
+endif()
 
 target_link_libraries(${PROJECT_NAME} PRIVATE Qt${QT_VERSION_MAJOR}::Widgets Core View)
 #target_compile_options(${PROJECT_NAME} PUBLIC ${Definiation_flag})
