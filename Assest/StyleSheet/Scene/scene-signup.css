@@ -28,7 +28,7 @@
 		padding: 199 16 577 136;
 		color: #333333;
 		text-align: left;
-                font-type: Bold;
+                font-type: Regular;
                 font-family: Roboto/Roboto-Bold.ttf;
 		content: Login your account;
 	}
@@ -74,7 +74,7 @@
             .main
             {
                 type: Frame;
-                padding: 12 317 12 2;
+                padding: 12 303 12 16;
             }
 
         }
