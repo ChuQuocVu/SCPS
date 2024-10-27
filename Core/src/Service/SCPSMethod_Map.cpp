@@ -1,7 +1,8 @@
 #include<Service/SCPSMethod.h>
 #include<Common/SCPSEnumDeclare.h>
+#include<Component/SCPSTextField.h>
 
-bool SCPSMethod::scene_method(const ecMethodId& _methodId, const std::string& _objectName, const std::string& _keyword, const int& _arg1, const int& _arg2)
+bool SCPSMethod::scene_method(const ecMethodId& _methodId, WidgetBase*_object, const std::string& _objectName, const std::string& _keyword, const int& _arg1, const int& _arg2)
 {
     // All methodIds related to Scene will be implemented here!
     std::string methodMsg = "-- scene_method -- Trigger MethodId: " + SCPSEnumDeclare::getInstance()->convertToMethodString(_methodId);
@@ -19,6 +20,14 @@ bool SCPSMethod::scene_method(const ecMethodId& _methodId, const std::string& _o
     {
         LOG_INFO(std::string("Clicked on button: " + SCPSEnumDeclare::getInstance()->convertToMethodString(_methodId)).c_str());
 
+        break;
+    }
+    case ecMethodId::Scene_Show_PassWord:
+    {
+
+        WidgetBase *parent = _object->getParent();
+        SCPSTextField * ptextField = dynamic_cast<SCPSTextField*>(parent->toWidgetInterface());
+        ptextField->setType();
         break;
     }
     default:

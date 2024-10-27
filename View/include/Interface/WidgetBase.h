@@ -15,6 +15,7 @@ public:
     virtual ecWidgetType getType() {return m_type;}
     virtual std::string getId() {return m_id;}
     virtual WidgetBase* getChild(const std::string&);
+    virtual WidgetBase* getParent(){return m_parent;}
     virtual QList<WidgetBase*> getChildLists() {return m_childs;}
     virtual CSS_MAP getCSSMap() {return m_cssMap;}
     virtual void setMainFormat();

@@ -35,6 +35,9 @@ bool SCPSTextField::onInitialize(const std::string& _inputStr)
     QFont customFont = QFontDatabase::font(_fontForLabel, QString(m_mainFormat.mFontType.c_str()), (qMin(this->width(), this->height())/3));
     this->setFont(customFont);
 
+    //Set for type password
+    this->setEchoMode(m_mainFormat.mTypeTextField);
+
 
     // Make StyleSheet
     if (!this->makeStyleSheet())
@@ -72,4 +75,10 @@ void SCPSTextField::onFinalize()
         child->onFinalize();
         SCPS_FREE_MEMORY(child)
     }
+}
+
+void SCPSTextField::setType()
+{
+    QLineEdit::EchoMode mode = this->echoMode() == QLineEdit::Normal ? QLineEdit::Password : QLineEdit::Normal;
+    this->setEchoMode(mode);
 }

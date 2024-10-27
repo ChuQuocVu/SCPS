@@ -355,6 +355,14 @@ void WidgetBase::setMainFormat()
             m_mainFormat.mFigmaWidth = std::stod(tokens.at(0));
             m_mainFormat.mFigmaHeigh = std::stod(tokens.at(1));
         }
+        else if (vTemp.at(0).compare("type-textField") == 0)
+        {
+            if(vTemp.at(1) == "password")
+            {
+                m_mainFormat.mTypeTextField = QLineEdit::Password;
+            }
+
+        }
 
         // else if (vTemp.at(0).compare("line-height") == 0)
         // {

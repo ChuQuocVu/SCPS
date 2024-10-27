@@ -1,5 +1,8 @@
 #include<Component/SCPSFrame.h>
 #include<Interface/WidgetBase.h>
+#include<Event/SCPSEventHandler.h>
+#include<Event/MethodEvent.h>
+#include<Common/SCPSEnumDeclare.h>
 
 SCPSFrame::SCPSFrame(QWidget *_parent, WidgetBase *_ref, const std::string &_id) :
     QFrame(_parent),
@@ -58,4 +61,10 @@ void SCPSFrame::onFinalize()
         child->onFinalize();
         SCPS_FREE_MEMORY(child)
     }
+}
+
+void SCPSFrame::mousePressEvent(QMouseEvent *e)
+{
+    ecMethodId methodId = SCPSEnumDeclare::getInstance()->convertToMethodId(m_id);
+    SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new MethodEvent(methodId,this));
 }

@@ -24,7 +24,7 @@ void SCPSMethod::onSceneChanged()
     m_bSceneChanged = true;
 }
 
-bool SCPSMethod::runMethod(const ecMethodId& _methodId, const std::string& _objectName, const std::string& _keyword, const int& _arg1, const int& _arg2)
+bool SCPSMethod::runMethod(const ecMethodId& _methodId,WidgetBase*_object, const std::string& _objectName, const std::string& _keyword, const int& _arg1, const int& _arg2)
 {
     // Get current method's information
     MethodInfo currentMethodInfo;
@@ -33,7 +33,7 @@ bool SCPSMethod::runMethod(const ecMethodId& _methodId, const std::string& _obje
     /*if (m_prevMethodInfo != currentMethodInfo)*/
     {
         m_prevMethodInfo = currentMethodInfo;
-        return runInternalMethod(_methodId, _objectName, _keyword, _arg1, _arg2);
+        return runInternalMethod(_methodId,_object, _objectName, _keyword, _arg1, _arg2);
     }
     /*else
     {
@@ -42,12 +42,12 @@ bool SCPSMethod::runMethod(const ecMethodId& _methodId, const std::string& _obje
     }*/
 }
 
-bool SCPSMethod::runInternalMethod(const ecMethodId& _methodId, const std::string& _objectName, const std::string& _keyword, const int& _arg1, const int& _arg2)
+bool SCPSMethod::runInternalMethod(const ecMethodId& _methodId,WidgetBase*_object, const std::string& _objectName, const std::string& _keyword, const int& _arg1, const int& _arg2)
 {
     bool bRtn = true;
 
     // Run all methodId  in SCPS
-    bRtn |= scene_method(_methodId, _objectName, _keyword, _arg1, _arg2);
+    bRtn |= scene_method(_methodId, _object, _objectName, _keyword, _arg1, _arg2);
 
     return bRtn;
 }

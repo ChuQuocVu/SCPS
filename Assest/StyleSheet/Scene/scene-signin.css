@@ -2,7 +2,7 @@
 	type: Scene;
 }
 
-.frame-logo-signup
+.frame-logo-signin-up
 {
 	.main
 	{
@@ -11,7 +11,7 @@
 	}
 }
 
-.frame-logo-name-signup 
+.frame-logo-name-signin-up
 {
 	.main
 	{
@@ -67,6 +67,7 @@
 			figma-size: 343 48;
             font-type: Regular;
             font-family: Roboto/Roboto-Regular.ttf;
+			type-textField: password;
 
         }
         .show-password
@@ -108,7 +109,7 @@
 	}
 }
 
-.label-sign-up
+.label-sign-in
 {
 	.main
 	{

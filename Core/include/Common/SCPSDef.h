@@ -40,7 +40,7 @@ enum class ecWidgetType
 enum class SCPSSceneList {
     None = 0,
     SCPSStartup,
-    SCPSSignUp,
+    SCPSSignIn,
 };
 
 enum ePaddingIndex
@@ -84,6 +84,7 @@ struct stFormat
     //Atribute for TextField
     std::string mPlaceContent{""};
     std::string mZ_Oder {""};
+    QLineEdit::EchoMode mTypeTextField {QLineEdit::Normal};
 
     stFormat():
         mTopPadding(0),
@@ -104,7 +105,7 @@ struct stFormat
 const std::vector<std::pair<SCPSSceneList, std::string>> mSCPSSceneList = 
 {
        {SCPSSceneList::SCPSStartup, "scene-startup"},
-       {SCPSSceneList::SCPSSignUp, "scene-signup"}
+       {SCPSSceneList::SCPSSignIn, "scene-signin"}
 };
 
 /* ---------------- Core Definition ---------------- */
@@ -115,6 +116,7 @@ enum class ecMethodId
     None = 0,
     Scene_Global_Next_Button_Pressed,
     Scene_SignIn_Button_Pressed,
+    Scene_Show_PassWord,
 
     MAX
 

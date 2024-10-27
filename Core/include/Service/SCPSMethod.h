@@ -1,6 +1,7 @@
 #pragma once
 #include<pch.h>
 #include<Common/SCPSDef.h>
+#include<Interface/WidgetBase.h>
 
 class SCPSMethod
 {
@@ -79,11 +80,11 @@ public:
     virtual void onUpdate();
     SCPS_FORCE_INLINE void onSceneChanged();
 
-    bool runMethod(const ecMethodId& _methodId, const std::string& _objectName, const std::string& _keyword, const int& _arg1 = (int)DWORD_MAX, const int& _arg2 = (int)DWORD_MAX);
+    bool runMethod(const ecMethodId& _methodId, WidgetBase*_object, const std::string& _objectName, const std::string& _keyword, const int& _arg1 = (int)DWORD_MAX, const int& _arg2 = (int)DWORD_MAX);
 
 protected:
-    bool runInternalMethod(const ecMethodId& _methodId, const std::string& _objectName, const std::string& _keyword, const int& _arg1 = (int)DWORD_MAX, const int& _arg2 = (int)DWORD_MAX);
-    bool scene_method(const ecMethodId& _methodId, const std::string& _objectName, const std::string& _keyword, const int& _arg1 = (int)DWORD_MAX, const int& _arg2 = (int)DWORD_MAX);
+    bool runInternalMethod(const ecMethodId& _methodId,WidgetBase*_object, const std::string& _objectName, const std::string& _keyword, const int& _arg1 = (int)DWORD_MAX, const int& _arg2 = (int)DWORD_MAX);
+    bool scene_method(const ecMethodId& _methodId,WidgetBase*_object, const std::string& _objectName, const std::string& _keyword, const int& _arg1 = (int)DWORD_MAX, const int& _arg2 = (int)DWORD_MAX);
 
 protected:
     MethodInfo m_prevMethodInfo;
