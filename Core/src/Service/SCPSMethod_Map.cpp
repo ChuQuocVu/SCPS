@@ -1,6 +1,7 @@
 #include<Service/SCPSMethod.h>
 #include<Common/SCPSEnumDeclare.h>
 #include<Component/SCPSTextField.h>
+#include<Component/SCPSFrame.h>
 
 bool SCPSMethod::scene_method(const ecMethodId& _methodId, WidgetBase*_object, const std::string& _objectName, const std::string& _keyword, const int& _arg1, const int& _arg2)
 {
@@ -24,10 +25,31 @@ bool SCPSMethod::scene_method(const ecMethodId& _methodId, WidgetBase*_object, c
     }
     case ecMethodId::Scene_Show_PassWord:
     {
+        WidgetBase *parent = _object->getParent();
+        SCPSTextField * ptextField = dynamic_cast<SCPSTextField*>(parent->toWidgetInterface());
+        ptextField->setType();
+
+        SCPSFrame* showPassWordButton = dynamic_cast<SCPSFrame*>(parent->getChild("show-password"));
+        SCPSFrame* hidePassWordButton = dynamic_cast<SCPSFrame*>(parent->getChild("hide-password"));
+
+        showPassWordButton->setVisible(false);
+        hidePassWordButton->setVisible(true);
+        
+        break;
+    }
+    case ecMethodId::Scene_Hide_PassWord:
+    {
 
         WidgetBase *parent = _object->getParent();
         SCPSTextField * ptextField = dynamic_cast<SCPSTextField*>(parent->toWidgetInterface());
         ptextField->setType();
+
+        SCPSFrame* showPassWordButton = dynamic_cast<SCPSFrame*>(parent->getChild("show-password"));
+        SCPSFrame* hidePassWordButton = dynamic_cast<SCPSFrame*>(parent->getChild("hide-password"));
+
+        showPassWordButton->setVisible(true);
+        hidePassWordButton->setVisible(false);
+
         break;
     }
     default:

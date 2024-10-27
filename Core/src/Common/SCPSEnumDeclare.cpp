@@ -62,6 +62,10 @@ bool SCPSEnumDeclare::initializeMethodId()
             m_mapMethodId.emplace("show-password", methodId);
             m_mapMethodString.emplace(methodId, "show-password");
             break;
+        case ecMethodId::Scene_Hide_PassWord:
+            m_mapMethodId.emplace("hide-password", methodId);
+            m_mapMethodString.emplace(methodId, "hide-password");
+            break;
         default:
             m_mapMethodId.emplace("ecMethodId_MAX", methodId);
             m_mapMethodString.emplace(methodId, "ecMethodId_MAX");

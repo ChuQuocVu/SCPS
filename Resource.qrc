@@ -15,7 +15,6 @@
         <file>Assest/StyleSheet/TextField/textField-enter-your-password.qss</file>
         <file>Assest/StyleSheet/Label/label-forgot-password.qss</file>
         <file>Assest/StyleSheet/Label/label-not-have-acc.qss</file>
-        <file>Assest/StyleSheet/Label/label-sign-up.qss</file>
         <file>Assest/StyleSheet/Frame/show-password.qss</file>
         <file>Assest/Images/Frame/show-password.png</file>
         <file>Assest/Fonts/Roboto/Roboto-Regular.ttf</file>
@@ -24,5 +23,8 @@
         <file>Assest/StyleSheet/Frame/frame-logo-signin-up.qss</file>
         <file>Assest/Images/Frame/frame-logo-name-signin-up.png</file>
         <file>Assest/Images/Frame/frame-logo-signin-up.png</file>
+        <file>Assest/StyleSheet/Label/label-sign-in.qss</file>
+        <file>Assest/StyleSheet/Frame/hide-password.qss</file>
+        <file>Assest/Images/Frame/hide-password.png</file>
     </qresource>
 </RCC>

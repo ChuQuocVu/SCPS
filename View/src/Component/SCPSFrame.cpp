@@ -46,6 +46,8 @@ bool SCPSFrame::onInitialize(const std::string & _inputStr)
         return false;
     }
 
+    this->setVisible(m_mainFormat.mVisible);
+
     return true;
 }
 

@@ -85,6 +85,7 @@ struct stFormat
     std::string mPlaceContent{""};
     std::string mZ_Oder {""};
     QLineEdit::EchoMode mTypeTextField {QLineEdit::Normal};
+    bool mVisible{ true };
 
     stFormat():
         mTopPadding(0),
@@ -116,7 +117,8 @@ enum class ecMethodId
     None = 0,
     Scene_Global_Next_Button_Pressed,
     Scene_SignIn_Button_Pressed,
-    Scene_Show_PassWord,
+	Scene_Show_PassWord,
+    Scene_Hide_PassWord,
 
     MAX
 

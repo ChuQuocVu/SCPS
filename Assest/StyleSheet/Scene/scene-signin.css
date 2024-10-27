@@ -79,6 +79,16 @@
             }
 
         }
+		.hide-password
+        {
+            .main
+            {
+                type: Frame;
+                padding: 12 303 12 16;
+				visibility: false;
+            }
+
+        }
 }
 
 .label-forgot-password

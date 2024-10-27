@@ -361,9 +361,18 @@ void WidgetBase::setMainFormat()
             {
                 m_mainFormat.mTypeTextField = QLineEdit::Password;
             }
-
         }
-
+        else if (vTemp.at(0).compare("visibility") == 0)
+        {
+            if (vTemp.at(1) == "true")
+            {
+                m_mainFormat.mVisible = true;
+            }
+            else
+            {
+                m_mainFormat.mVisible = false;
+            }
+        }
         // else if (vTemp.at(0).compare("line-height") == 0)
         // {
         //     m_mainFormat.mLineHeight = std::stod(vTemp.at(1));
