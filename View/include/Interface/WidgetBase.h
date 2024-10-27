@@ -20,6 +20,7 @@ public:
     virtual void setMainFormat();
     virtual bool makeStyleSheet();
     virtual void activateStyleSheet();
+    virtual void setZOder(const std::string&);
 
     QWidget* toWidgetInterface();
     static WidgetBase* toWidgetBaseInterface(QWidget*, const ecWidgetType&);

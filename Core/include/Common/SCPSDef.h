@@ -83,6 +83,7 @@ struct stFormat
 
     //Atribute for TextField
     std::string mPlaceContent{""};
+    std::string mZ_Oder {""};
 
     stFormat():
         mTopPadding(0),

@@ -21,5 +21,7 @@
         <file>Assest/StyleSheet/Label/label-forgot-password.qss</file>
         <file>Assest/StyleSheet/Label/label-not-have-acc.qss</file>
         <file>Assest/StyleSheet/Label/label-sign-up.qss</file>
+        <file>Assest/StyleSheet/Frame/show-password.qss</file>
+        <file>Assest/Images/Frame/show-password.png</file>
     </qresource>
 </RCC>

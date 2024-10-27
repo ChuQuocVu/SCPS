@@ -44,6 +44,14 @@ void WidgetBase::fitToScreen()
     toWidgetInterface()->move(0, 0);
 }
 
+void WidgetBase::setZOder(const std::string & _zString)
+{
+    if(_zString.compare("raise") == 0)
+    {
+        toWidgetInterface()->raise();
+    }
+}
+
 QWidget* WidgetBase::toWidgetInterface()
 {
     QWidget* pWidget = nullptr;
@@ -333,6 +341,10 @@ void WidgetBase::setMainFormat()
         else if (vTemp.at(0).compare("place-content") == 0)
         {
             m_mainFormat.mPlaceContent = vTemp.at(1);
+        }
+        else if (vTemp.at(0).compare("z-oder") == 0)
+        {
+            m_mainFormat.mZ_Oder = vTemp.at(1);
         }
 
         // else if (vTemp.at(0).compare("line-height") == 0)

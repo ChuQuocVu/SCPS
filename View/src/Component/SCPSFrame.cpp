@@ -19,6 +19,9 @@ bool SCPSFrame::onInitialize(const std::string & _inputStr)
     // Move widget to correct location
     this->setPosition(m_mainFormat.mTopPadding, m_mainFormat.mLeftPadding, m_mainFormat.mBottomPadding, m_mainFormat.mRightPadding);
 
+    //Set Z-Oder
+    this->setZOder(m_mainFormat.mZ_Oder);
+
     // Make StyleSheet
     if (!this->makeStyleSheet())
     {

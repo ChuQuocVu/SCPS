@@ -70,6 +70,16 @@
             font-family: Roboto/Roboto-Italic.ttf;
 
         }
+        .show-password
+        {
+            .main
+            {
+                type: Frame;
+                padding: 368 303 12 16;
+                z-oder: raise;
+            }
+
+        }
 }
 
 .label-forgot-password
