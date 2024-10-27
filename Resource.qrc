@@ -26,5 +26,11 @@
         <file>Assest/StyleSheet/Label/label-sign-in.qss</file>
         <file>Assest/StyleSheet/Frame/hide-password.qss</file>
         <file>Assest/Images/Frame/hide-password.png</file>
+        <file>Assest/Images/Button/button-signup.png</file>
+        <file>Assest/StyleSheet/Scene/scene-signup.css</file>
+        <file>Assest/StyleSheet/TextField/textField-confirm-your-password.qss</file>
+        <file>Assest/StyleSheet/TextField/textField-enter-your-citizen-identification-number.qss</file>
+        <file>Assest/StyleSheet/Button/button-signup.qss</file>
+        <file>Assest/StyleSheet/Label/label-create-your-account.qss</file>
     </qresource>
 </RCC>

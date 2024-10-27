@@ -91,7 +91,8 @@ void SCPSAppController::run()
     pListSceneSCPS->show();
     // Set startup scene
     /*switchToScene(SCPSSceneList::SCPSStartup);*/
-    switchToScene(SCPSSceneList::SCPSSignIn);
+    //switchToScene(SCPSSceneList::SCPSSignIn);
+    switchToScene(SCPSSceneList::SCPSSignUp);
 }
 
 void SCPSAppController::switchToScene(const SCPSSceneList &_typeScene)

@@ -41,6 +41,7 @@ enum class SCPSSceneList {
     None = 0,
     SCPSStartup,
     SCPSSignIn,
+    SCPSSignUp
 };
 
 enum ePaddingIndex
@@ -106,7 +107,8 @@ struct stFormat
 const std::vector<std::pair<SCPSSceneList, std::string>> mSCPSSceneList = 
 {
        {SCPSSceneList::SCPSStartup, "scene-startup"},
-       {SCPSSceneList::SCPSSignIn, "scene-signin"}
+       {SCPSSceneList::SCPSSignIn, "scene-signin"},
+       {SCPSSceneList::SCPSSignUp, "scene-signup"}
 };
 
 /* ---------------- Core Definition ---------------- */
