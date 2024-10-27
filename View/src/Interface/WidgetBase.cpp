@@ -18,11 +18,14 @@ void WidgetBase::setPosition(const double& _top, const double& _left, const doub
     double parentWidth = m_parent->toWidgetInterface()->width();
     double parentHeigh = m_parent->toWidgetInterface()->height();
 
+    double parentFigmaWidth = (m_parent->getType() == ecWidgetType::Scene) ? m_parent->m_mainFormat.mFigmaWidth : parentWidth;
+    double parentFigmaHeight = (m_parent->getType() == ecWidgetType::Scene) ? m_parent->m_mainFormat.mFigmaHeigh : parentHeigh;
+
     // Get dynamic align base on actual device size
-    double left_align = (parentWidth  * _left) / m_parent->m_mainFormat.mFigmaWidth;
-    double right_align = (parentWidth  * _right) / m_parent->m_mainFormat.mFigmaWidth;
-    double top_align = (parentHeigh  * _top) / m_parent->m_mainFormat.mFigmaHeigh;
-    double bottom_align = (parentHeigh  * _bottom) / m_parent->m_mainFormat.mFigmaHeigh;
+    double left_align = (parentWidth  * _left) / parentFigmaWidth;
+    double right_align = (parentWidth  * _right) / parentFigmaWidth;
+    double top_align = (parentHeigh  * _top) / parentFigmaHeight;
+    double bottom_align = (parentHeigh  * _bottom) / parentFigmaHeight;
 
     // Get width, height of widget
     double dynamicWidth = parentWidth - left_align - right_align;
@@ -345,6 +348,12 @@ void WidgetBase::setMainFormat()
         else if (vTemp.at(0).compare("z-oder") == 0)
         {
             m_mainFormat.mZ_Oder = vTemp.at(1);
+        }
+        else if (vTemp.at(0).compare("figma-size") == 0)
+        {
+            std::vector<std::string> tokens = CommonFunc::splitString(vTemp.at(1), ' ');
+            m_mainFormat.mFigmaWidth = std::stod(tokens.at(0));
+            m_mainFormat.mFigmaHeigh = std::stod(tokens.at(1));
         }
 
         // else if (vTemp.at(0).compare("line-height") == 0)

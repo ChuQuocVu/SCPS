@@ -32,7 +32,7 @@ bool SCPSTextField::onInitialize(const std::string& _inputStr)
     if (!fontFamilies.isEmpty()) {
         _fontForLabel = fontFamilies.at(0);
     }
-    QFont customFont = QFontDatabase::font(_fontForLabel, QString(m_mainFormat.mFontType.c_str()), m_mainFormat.mFontSize);
+    QFont customFont = QFontDatabase::font(_fontForLabel, QString(m_mainFormat.mFontType.c_str()), (qMin(this->width(), this->height())/4));
     this->setFont(customFont);
 
 

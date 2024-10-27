@@ -18,7 +18,7 @@ bool SCPSScene::onInitialize(const std::string & _inputStr)
     m_mainFormat.mFigmaWidth = WINDOW_WIDTH;
 
 #ifdef WINDOW_RUNNING
-    this->setFixedSize(WINDOW_WIDTH + 20, WINDOW_HEIGHT - 50);
+    this->setFixedSize(WINDOW_WIDTH + 50, WINDOW_HEIGHT);
 #else
     // With Scene, it must be fit to actual screen of device
     this->fitToScreen();

@@ -28,7 +28,6 @@
 		padding: 199 16 577 136;
 		color: #333333;
 		text-align: left;
-		font-size: 26;
                 font-type: Bold;
                 font-family: Roboto/Roboto-Bold.ttf;
 		content: Login your account;
@@ -50,8 +49,8 @@
         {
             type: TextField;
             padding: 288 12 476 20;
+			figma-size: 343 48;
             place-content: Enter your phone number;
-            font-size: 16;
             font-type: Regular;
             font-family: Roboto/Roboto-Regular.ttf;
 
@@ -65,7 +64,7 @@
             type: TextField;
             padding: 356 12 408 20;
             place-content: Enter your password;
-            font-size: 16;
+			figma-size: 343 48;
             font-type: Regular;
             font-family: Roboto/Roboto-Regular.ttf;
 
@@ -75,8 +74,7 @@
             .main
             {
                 type: Frame;
-                padding: 368 303 12 16;
-                z-oder: raise;
+                padding: 12 317 12 2;
             }
 
         }
@@ -90,7 +88,6 @@
 		padding: 416 234 372 20;
 		color: #555;
 		text-align: right;
-		font-size: 16;
                 font-type: Regular;
                 font-family: Roboto/Roboto-Regular.ttf;
 		content: Forgot password;
@@ -105,7 +102,6 @@
 		padding: 678 75 114 130;
 		color: #333;
 		text-align: right;
-		font-size: 14;
                 font-type: Regular;
                 font-family: Roboto/Roboto-Regular.ttf;
 		content: You don’t have an account?;
@@ -120,7 +116,6 @@
 		padding: 678 253 114 75;
 		color: #6467DC;
 		text-align: left;
-		font-size: 14;
                 font-type: Regular;
                 font-family: Roboto/Roboto-Regular.ttf;
 		content: Sign up;
