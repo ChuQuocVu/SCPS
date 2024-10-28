@@ -32,5 +32,12 @@
         <file>Assest/StyleSheet/TextField/textField-enter-your-citizen-identification-number.qss</file>
         <file>Assest/StyleSheet/Button/button-signup.qss</file>
         <file>Assest/StyleSheet/Label/label-create-your-account.qss</file>
+        <file>Assest/StyleSheet/Label/label-forgot-password-true.qss</file>
+        <file>Assest/StyleSheet/Label/label-noti-incorrect.qss</file>
+        <file>Assest/StyleSheet/Scene/scene-forgot-password.css</file>
+        <file>Assest/Images/Button/button-next.png</file>
+        <file>Assest/StyleSheet/Label/label-forgot-password-scene-forgot.qss</file>
+        <file>Assest/StyleSheet/Label/label-noti-enter-citizen.qss</file>
+        <file>Assest/StyleSheet/Button/button-next.qss</file>
     </qresource>
 </RCC>

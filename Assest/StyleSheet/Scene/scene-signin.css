@@ -48,7 +48,7 @@
         .main
         {
             type: TextField;
-            padding: 288 12 476 20;
+            padding: 267 16 497 16;
 			figma-size: 343 48;
             place-content: Enter your phone number;
             font-type: Regular;
@@ -62,7 +62,7 @@
         .main
         {
             type: TextField;
-            padding: 356 12 408 20;
+            padding: 335 16 429 16;
             place-content: Enter your password;
 			figma-size: 343 48;
             font-type: Regular;
@@ -103,6 +103,36 @@
                 font-family: Roboto/Roboto-Regular.ttf;
 		content: Forgot password;
 	}
+}
+
+.label-forgot-password-true
+{
+	.main
+	{
+		type: Label;
+		padding: 445 238 343 16;
+		color: #555;
+		text-align: right;
+                font-type: Regular;
+                font-family: Roboto/Roboto-Regular.ttf;
+		content: Forgot password;
+		visible: false;
+	}
+}
+
+.label-noti-incorrect
+{
+	.main
+        {
+                type: Label;
+                padding: 395 16 379 16;
+                color: #555;
+                text-align: left;
+                font-type: Regular;
+                font-family: Roboto/Roboto-Regular.ttf;
+                content: Oh no ! Your account or password is incorrect, please check again.;
+				visible: false;
+        }
 }
 
 .label-not-have-acc

@@ -41,7 +41,8 @@ enum class SCPSSceneList {
     None = 0,
     SCPSStartup,
     SCPSSignIn,
-    SCPSSignUp
+    SCPSSignUp,
+    SCPSForgotPassWord
 };
 
 enum ePaddingIndex
@@ -81,6 +82,7 @@ struct stFormat
     double mFontSize {0};
     std::string mContent {""};
     double mLineHeight{0};
+    bool mLVisible{ true };
 
     //Atribute for TextField
     std::string mPlaceContent{""};
@@ -108,7 +110,8 @@ const std::vector<std::pair<SCPSSceneList, std::string>> mSCPSSceneList =
 {
        {SCPSSceneList::SCPSStartup, "scene-startup"},
        {SCPSSceneList::SCPSSignIn, "scene-signin"},
-       {SCPSSceneList::SCPSSignUp, "scene-signup"}
+       {SCPSSceneList::SCPSSignUp, "scene-signup"},
+       {SCPSSceneList::SCPSForgotPassWord, "scene-forgot-password"}
 };
 
 /* ---------------- Core Definition ---------------- */

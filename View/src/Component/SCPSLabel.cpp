@@ -32,6 +32,7 @@ bool SCPSLabel::onInitialize(const std::string & _inputStr)
     this->setAlignment(m_mainFormat.mTextAlign);
     this->adjustSize();
     this->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
+    this->setWordWrap(true);
 
     // Make StyleSheet
     if (!this->makeStyleSheet())
@@ -56,6 +57,7 @@ bool SCPSLabel::onInitialize(const std::string & _inputStr)
         qDebug() << "Failed to init child list of Frame: " << m_id.c_str();
         return false;
     }
+    this->setVisible(m_mainFormat.mLVisible);
 
     return true;
 }

@@ -374,6 +374,17 @@ void WidgetBase::setMainFormat()
                 m_mainFormat.mVisible = false;
             }
         }
+        else if (vTemp.at(0).compare("visible") == 0)
+        {
+            if (vTemp.at(1) == "true")
+            {
+                m_mainFormat.mLVisible = true;
+            }
+            else
+            {
+                m_mainFormat.mLVisible = false;
+            }
+        }
         // else if (vTemp.at(0).compare("line-height") == 0)
         // {
         //     m_mainFormat.mLineHeight = std::stod(vTemp.at(1));

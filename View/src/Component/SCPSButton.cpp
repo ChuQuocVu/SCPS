@@ -63,5 +63,5 @@ void SCPSButton::onFinalize()
 void SCPSButton::mousePressEvent(QMouseEvent *e)
 {
     ecMethodId methodId = SCPSEnumDeclare::getInstance()->convertToMethodId(m_id);
-    SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new MethodEvent(methodId));
+    SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new MethodEvent(methodId,this));
 }
