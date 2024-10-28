@@ -6,6 +6,7 @@
 #include <Common/SCPSEnumDeclare.h>
 #include <Event/SCPSEventHandler.h>
 #include <Timer/SCPSTimer.h>
+#include <Common/SCPSLogger.h>
 
 extern SCPSCreator *createSCPSCreator();
 extern void destroySCPSCreator();
@@ -26,6 +27,14 @@ void SCPSAppController::createScenes()
 
 bool SCPSAppController::onInitialize()
 {
+    if (!SCPSLogger::getInstance()->onInitialize())
+    {
+        SCPSLOG_ERROR("Failded to init logger");
+        return false;
+    }
+
+    SCPSLOG_INFO("Runapp");
+
     bool bRtn = true;
     if (!SCPSEnumDeclare::getInstance()->onInitialize())
     {
