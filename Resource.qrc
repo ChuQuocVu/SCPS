@@ -37,7 +37,6 @@
         <file>Assest/StyleSheet/Scene/scene-forgot-password.css</file>
         <file>Assest/Images/Button/button-next.png</file>
         <file>Assest/StyleSheet/Label/label-forgot-password-scene-forgot.qss</file>
-        <file>Assest/StyleSheet/Label/label-noti-enter-citizen.qss</file>
         <file>Assest/StyleSheet/Button/button-next.qss</file>
         <file>Assest/Images/Button/button-arrow-left.png</file>
         <file>Assest/StyleSheet/Button/button-arrow-left.qss</file>
@@ -48,8 +47,7 @@
         <file>Assest/StyleSheet/Label/label-reset-password.qss</file>
         <file>Assest/StyleSheet/TextField/textField-confirm-your-new-password.qss</file>
         <file>Assest/StyleSheet/TextField/textField-enter-your-new-password.qss</file>
-        <file>Assest/StyleSheet/TextField/textField-enter-birthday.qss</file>
         <file>Assest/StyleSheet/TextField/textField-enter-full-name.qss</file>
-        <file>Assest/StyleSheet/TextField/textField-enter-gender.qss</file>
+        <file>Assest/StyleSheet/Label/label-noti-enter-yourphone.qss</file>
     </qresource>
 </RCC>

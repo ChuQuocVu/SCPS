@@ -39,21 +39,7 @@
         .main
         {
             type: Button;
-            padding: 696 16 68 16;
-        }
-}
-
-.textField-enter-your-citizen-identification-number
-{
-        .main
-        {
-            type: TextField;
-            padding: 219 16 545 16;
-			figma-size: 343 48;
-            place-content: Enter your citizen identification number;
-            font-type: Regular;
-            font-family: Roboto/Roboto-Regular.ttf;
-
+            padding: 550 16 214 16;
         }
 }
 
@@ -62,7 +48,7 @@
         .main
         {
             type: TextField;
-            padding: 287 16 477 16;
+            padding: 239 16 525 16;
 			figma-size: 343 48;
             place-content: Enter your phone number;
             font-type: Regular;
@@ -76,7 +62,7 @@
         .main
         {
             type: TextField;
-            padding: 356 16 408 16;
+            padding: 307 16 457 16;
             place-content: Enter your password;
 			figma-size: 343 48;
             font-type: Regular;
@@ -110,7 +96,7 @@
         .main
         {
             type: TextField;
-            padding: 424 16 340 16;
+            padding: 375 16 389 16;
             place-content: Confirm your password;
 			figma-size: 343 48;
             font-type: Regular;
@@ -144,7 +130,7 @@
         .main
         {
             type: TextField;
-            padding: 494 16 270 16;
+            padding: 443 16 321 16;
 			figma-size: 343 48;
             place-content: Full Name;
             font-type: Regular;
@@ -153,41 +139,12 @@
         }
 }
 
-.textField-enter-gender
-{
-        .main
-        {
-            type: TextField;
-            padding: 563 16 201 16;
-			figma-size: 343 48;
-            place-content: Gender;
-            font-type: Regular;
-            font-family: Roboto/Roboto-Regular.ttf;
-
-        }
-}
-
-.textField-enter-birthday
-{
-        .main
-        {
-            type: TextField;
-            padding: 630 16 134 16;
-			figma-size: 343 48;
-            place-content: DD/MM/YYYY;
-            font-type: Regular;
-            font-family: Roboto/Roboto-Regular.ttf;
-
-        }
-}
-
-
 .label-not-have-acc
 {
 	.main
 	{
 		type: Label;
-		padding: 758 92 34 124;
+		padding: 660 86 132 130;
 		color: #333;
 		text-align: right;
                 font-type: Regular;
@@ -201,7 +158,7 @@
 	.main
 	{
 		type: Label;
-		padding: 758 259 34 74;
+		padding: 660 253 132 80;
 		color: #6467DC;
 		text-align: left;
                 font-type: Regular;

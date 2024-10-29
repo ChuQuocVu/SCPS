@@ -282,7 +282,7 @@ void WidgetBase::setMainFormat()
 {
     if (m_type == ecWidgetType::Scene)
     {
-        this->toWidgetInterface()->setStyleSheet("background-color: #FFF;");
+        this->toWidgetInterface()->setStyleSheet("background-color: #FFFFFF;");
         return;
     }
 

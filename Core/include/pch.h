@@ -63,6 +63,7 @@
 #include<QLineEdit>
 #include<QPalette>
 #include<QColor>
+#include<QFontMetrics>
 // Qt Events
 #include<QEventLoop>
 #include<QKeyEvent>
