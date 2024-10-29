@@ -42,7 +42,8 @@ enum class SCPSSceneList {
     SCPSStartup,
     SCPSSignIn,
     SCPSSignUp,
-    SCPSForgotPassWord
+    SCPSForgotPassWord,
+    SCPSResetPassWord
 };
 
 enum ePaddingIndex
@@ -111,7 +112,8 @@ const std::vector<std::pair<SCPSSceneList, std::string>> mSCPSSceneList =
        {SCPSSceneList::SCPSStartup, "scene-startup"},
        {SCPSSceneList::SCPSSignIn, "scene-signin"},
        {SCPSSceneList::SCPSSignUp, "scene-signup"},
-       {SCPSSceneList::SCPSForgotPassWord, "scene-forgot-password"}
+       {SCPSSceneList::SCPSForgotPassWord, "scene-forgot-password"},
+       {SCPSSceneList::SCPSResetPassWord, "scene-reset-password"},
 };
 
 /* ---------------- Core Definition ---------------- */
@@ -124,6 +126,7 @@ enum class ecMethodId
     Scene_SignIn_Button_Pressed,
 	Scene_Show_PassWord,
     Scene_Hide_PassWord,
+    Scene_Arrow_Left_Button,
 
     MAX
 

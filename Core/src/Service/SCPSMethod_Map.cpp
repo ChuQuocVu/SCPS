@@ -3,6 +3,8 @@
 #include<Component/SCPSTextField.h>
 #include<Component/SCPSFrame.h>
 #include<Component/SCPSLabel.h>
+#include<Common/SCPSDef.h>
+#include<Controller/SCPSAppController.h>
 
 bool SCPSMethod::scene_method(const ecMethodId& _methodId, WidgetBase*_object, const std::string& _objectName, const std::string& _keyword, const int& _arg1, const int& _arg2)
 {
@@ -64,6 +66,19 @@ bool SCPSMethod::scene_method(const ecMethodId& _methodId, WidgetBase*_object, c
         hidePassWordButton->setVisible(false);
 
         break;
+    }
+    case ecMethodId::Scene_Arrow_Left_Button:
+    {   
+        WidgetBase* parent = _object->getParent();
+        if (parent->getId() == "scene-reset-password")
+        {
+            SCPSAppController::getInstance()->switchToScene(SCPSSceneList::SCPSForgotPassWord);
+        }
+        else
+        {
+            SCPSAppController::getInstance()->switchToScene(SCPSSceneList::SCPSSignIn);
+        }
+        
     }
     default:
         break;

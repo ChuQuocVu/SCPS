@@ -19,7 +19,8 @@ int SCPSApplication::runSCPSApplication()
     g_pCreator = createSCPSCreator();
     QTimer& timer = SCPSTimer::getInstance()->m_timer;
 
-    pAppController = new SCPSAppController();
+    SCPSAppController* pAppController = SCPSAppController::getInstance();
+    /*pAppController = new SCPSAppController();*/
     if (!pAppController->onInitialize())
     {
         return EXIT_FAILURE;

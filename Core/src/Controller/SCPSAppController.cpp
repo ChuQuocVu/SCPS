@@ -10,6 +10,21 @@
 
 extern SCPSCreator *createSCPSCreator();
 extern void destroySCPSCreator();
+SCPSAppController* SCPSAppController::m_pInstance = nullptr;
+
+SCPSAppController::SCPSAppController()
+{
+
+}
+
+SCPSAppController* SCPSAppController::getInstance()
+{
+    if (!m_pInstance)
+    {
+        m_pInstance = new SCPSAppController();
+    }
+    return m_pInstance;
+}
 
 void SCPSAppController::createScenes()
 {
@@ -101,8 +116,9 @@ void SCPSAppController::run()
     // Set startup scene
     /*switchToScene(SCPSSceneList::SCPSStartup);*/
     /*switchToScene(SCPSSceneList::SCPSSignIn);*/
-    /*switchToScene(SCPSSceneList::SCPSSignUp);*/
-    switchToScene(SCPSSceneList::SCPSForgotPassWord);
+    switchToScene(SCPSSceneList::SCPSSignUp);
+    //switchToScene(SCPSSceneList::SCPSForgotPassWord);
+    /*switchToScene(SCPSSceneList::SCPSResetPassWord);*/
 }
 
 void SCPSAppController::switchToScene(const SCPSSceneList &_typeScene)
@@ -126,12 +142,12 @@ void SCPSAppController::mainLoop()
 
 void SCPSAppController::onStartUpSceneFinished()
 {
-    pListSceneSCPS->setCurrentWidget(pStartUpScene->toWidgetInterface());
+
 }
 
 void SCPSAppController::onFinalize()
 {
-    SCPS_FREE_MEMORY(pStartUpScene)
+    SCPS_FREE_MEMORY(pListSceneSCPS)
 }
 
 void SCPSAppController::onUpdate()
