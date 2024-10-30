@@ -1,0 +1,57 @@
+.main {
+	type: Scene;
+}
+
+.frame-logo-signin-up
+{
+	.main
+	{
+		type: Frame;
+		padding: 102 148 632.46 148;
+	}
+}
+
+.frame-logo-name-signin-up
+{
+	.main
+	{
+		type: Frame;
+		padding: 183 171 612 165;
+	}
+}
+
+.button-home
+{
+        .main
+        {
+            type: Button;
+            padding: 263 128 463 129;
+        }
+}
+
+.button-my-booking
+{
+        .main
+        {
+            type: Button;
+            padding: 415 128 312 129;
+        }
+}
+
+.button-invoice
+{
+        .main
+        {
+            type: Button;
+            padding: 562 128 164 129;
+        }
+}
+
+.frame-navigation-bar
+{
+	.main
+	{
+		type: Frame;
+		padding: 722 0 0 0;
+	}
+}

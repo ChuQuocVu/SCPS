@@ -49,5 +49,14 @@
         <file>Assest/StyleSheet/TextField/textField-enter-your-new-password.qss</file>
         <file>Assest/StyleSheet/TextField/textField-enter-full-name.qss</file>
         <file>Assest/StyleSheet/Label/label-noti-enter-yourphone.qss</file>
+        <file>Assest/StyleSheet/Scene/scene-home.css</file>
+        <file>Assest/Images/Button/button-home.png</file>
+        <file>Assest/Images/Button/button-invoice.png</file>
+        <file>Assest/Images/Button/button-my-booking.png</file>
+        <file>Assest/Images/Frame/frame-navigation-bar.png</file>
+        <file>Assest/StyleSheet/Frame/frame-navigation-bar.qss</file>
+        <file>Assest/StyleSheet/Button/button-home.qss</file>
+        <file>Assest/StyleSheet/Button/button-invoice.qss</file>
+        <file>Assest/StyleSheet/Button/button-my-booking.qss</file>
     </qresource>
 </RCC>

@@ -118,7 +118,8 @@ void SCPSAppController::run()
     /*switchToScene(SCPSSceneList::SCPSSignIn);*/
     /*switchToScene(SCPSSceneList::SCPSSignUp);*/
     //switchToScene(SCPSSceneList::SCPSForgotPassWord);
-    switchToScene(SCPSSceneList::SCPSResetPassWord);
+    // switchToScene(SCPSSceneList::SCPSResetPassWord);
+    switchToScene(SCPSSceneList::SCPSHome);
 }
 
 void SCPSAppController::switchToScene(const SCPSSceneList &_typeScene)

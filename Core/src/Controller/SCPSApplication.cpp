@@ -27,6 +27,8 @@ int SCPSApplication::runSCPSApplication()
     }
 
     QObject::connect(&timer, &QTimer::timeout, pAppController, &SCPSAppController::mainLoop);
+    QApplication::setAttribute(Qt::AA_EnableHighDpiScaling);
+    QApplication::setAttribute(Qt::AA_UseHighDpiPixmaps);
     pAppController->run();
 
     nRtn = exec();
