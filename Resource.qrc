@@ -58,5 +58,11 @@
         <file>Assest/StyleSheet/Button/button-home.qss</file>
         <file>Assest/StyleSheet/Button/button-invoice.qss</file>
         <file>Assest/StyleSheet/Button/button-my-booking.qss</file>
+        <file>Assest/StyleSheet/Button/button-navigation-home.qss</file>
+        <file>Assest/StyleSheet/Button/button-navigation-notifications.qss</file>
+        <file>Assest/StyleSheet/Button/button-navigation-profile.qss</file>
+        <file>Assest/Images/Button/button-navigation-home.png</file>
+        <file>Assest/Images/Button/button-navigation-notifications.png</file>
+        <file>Assest/Images/Button/button-navigation-profile.png</file>
     </qresource>
 </RCC>

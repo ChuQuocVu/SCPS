@@ -1,5 +1,5 @@
 QFrame {
-	background-color: #E0E0E0;
+	background-color: #FFFFFF;
 	background-position: center;
 	background-repeat: no-repeat;
 	background-size: cover;
