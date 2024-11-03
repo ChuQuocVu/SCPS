@@ -38,7 +38,7 @@ void WidgetBase::setPosition(const double& _top, const double& _left, const doub
 void WidgetBase::fitToScreen()
 {
     QScreen *screen = QGuiApplication::primaryScreen();
-    QRect screenGeometry = screen->geometry();
+    QRect screenGeometry = screen->availableGeometry();
 
     // Set the size of the main window to fit the screen
     toWidgetInterface()->resize(screenGeometry.width(), screenGeometry.height());

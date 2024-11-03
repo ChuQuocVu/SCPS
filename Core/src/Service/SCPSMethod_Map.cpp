@@ -77,8 +77,7 @@ bool SCPSMethod::scene_method(const ecMethodId& _methodId, WidgetBase*_object, c
         else
         {
             SCPSAppController::getInstance()->switchToScene(SCPSSceneList::SCPSSignIn);
-        }
-        
+        }  
     }
     default:
         break;

@@ -20,13 +20,27 @@
 	}
 }
 
-.button-home
+.button-my-car
 {
         .main
         {
             type: Button;
-            padding: 263 128 463 129;
+            padding: 252 149 482 148;
         }
+}
+
+.label-my-car-home
+{
+	.main
+	{
+		type: Label;
+		padding: 333 164 455 160;
+		color: #333;
+		text-align: center;
+                font-type: Regular;
+                font-family: Roboto/Roboto-Regular.ttf;
+		content: My Car;
+	}
 }
 
 .button-my-booking
@@ -34,8 +48,22 @@
         .main
         {
             type: Button;
-            padding: 415 128 312 129;
+            padding: 400 149 333 148;
         }
+}
+
+.label-my-booking-home
+{
+	.main
+	{
+		type: Label;
+		padding: 482 149 306 141;
+		color: #333;
+		text-align: center;
+                font-type: Regular;
+                font-family: Roboto/Roboto-Regular.ttf;
+		content: My Booking;
+	}
 }
 
 .button-invoice
@@ -43,39 +71,47 @@
         .main
         {
             type: Button;
-            padding: 562 128 164 129;
+            padding: 549 149 184 148;
         }
 }
 
-.frame-navigation-bar
+.label-invoice-home
 {
 	.main
 	{
-		type: Frame;
-		padding: 705 0 51 0;
+		type: Label;
+		padding: 629 165 159 158;
+		color: #333;
+		text-align: center;
+                font-type: Regular;
+                font-family: Roboto/Roboto-Regular.ttf;
+		content: Invoice;
 	}
-	.button-navigation-home
-	{
+}
+
+.button-navigation-home
+{
 		.main
         {
             type: Button;
-            padding: 0 0 0 250;
+            padding: 756 0 0 250;
         }
-	}
-	.button-navigation-notifications
-	{
+}
+
+.button-navigation-notifications
+{
 		.main
         {
             type: Button;
-            padding: 0 0 0 0;
+            padding: 756 125 0 125;
         }
-	}
-	.button-navigation-profile
-	{
+}
+
+.button-navigation-profile
+{
 		.main
         {
             type: Button;
-            padding: 0 250 0 0;
+            padding: 756 250 0 0;
         }
-	}
 }

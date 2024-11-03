@@ -1,0 +1,133 @@
+.main {
+	type: Scene;
+}
+
+.label-my-car
+{
+    .main
+    {
+        type: Label;
+        padding: 55 50 733 266;
+        color: #333333;
+		text-align: left;
+                font-type: Regular;
+                font-family: Roboto/Roboto-Bold.ttf;
+		content: My Car;
+    }
+}
+
+.button-arrow-left
+{
+        .main
+        {
+                type: Button;
+                padding: 55 16 733 335;
+        }
+}
+
+.label-license-plate
+{
+    .main
+    {
+        type: Label;
+        padding: 124 41 655 234;
+        color: #000;
+		text-align: left;
+                font-type: Regular;
+                font-family: Roboto/Roboto-Bold.ttf;
+		content: License plate;
+    }
+}
+
+.label-brand
+{
+    .main
+    {
+        type: Label;
+        padding: 253 41 528 284;
+        color: #000;
+		text-align: left;
+                font-type: Regular;
+                font-family: Roboto/Roboto-Bold.ttf;
+		content: Brand;
+    }
+}
+
+.textField-license-plate
+{
+        .main
+        {
+            type: TextField;
+            padding: 157 40 607 40;
+			figma-size: 295 48;
+            place-content: Input;
+            font-type: Regular;
+            font-family: Roboto/Roboto-Regular.ttf;
+
+        }
+}
+
+.textField-brand
+{
+        .main
+        {
+            type: TextField;
+            padding: 284 40 480 40;
+			figma-size: 295 48;
+            place-content: Input;
+            font-type: Regular;
+            font-family: Roboto/Roboto-Regular.ttf;
+
+        }
+}
+
+.button-navigation-home
+{
+		.main
+        {
+            type: Button;
+            padding: 756 0 0 250;
+        }
+}
+
+.button-add-this-car
+{
+		.main
+        {
+            type: Button;
+            padding: 386 114 387 121;
+        }
+}
+
+.button-navigation-notifications
+{
+		.main
+        {
+            type: Button;
+            padding: 756 125 0 125;
+        }
+}
+
+.button-navigation-profile
+{
+		.main
+        {
+            type: Button;
+            padding: 756 250 0 0;
+        }
+}
+
+.label-this-license-plate-has-been-registered
+{
+	.main
+        {
+                type: Label;
+                padding: 207 40 593 45;
+                color: #555;
+                text-align: left;
+                font-type: Regular;
+                font-family: Roboto/Roboto-Regular.ttf;
+                content: This license plate has been registered. Please check again.;
+				visible: true;
+        }
+}

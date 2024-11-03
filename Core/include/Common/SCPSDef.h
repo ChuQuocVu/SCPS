@@ -44,7 +44,8 @@ enum class SCPSSceneList {
     SCPSSignUp,
     SCPSForgotPassWord,
     SCPSResetPassWord,
-    SCPSHome
+    SCPSHome,
+    SCPSAddNewCar
 };
 
 enum ePaddingIndex
@@ -115,7 +116,8 @@ const std::vector<std::pair<SCPSSceneList, std::string>> mSCPSSceneList =
        {SCPSSceneList::SCPSSignUp, "scene-signup"},
        {SCPSSceneList::SCPSForgotPassWord, "scene-forgot-password"},
        {SCPSSceneList::SCPSResetPassWord, "scene-reset-password"},
-       {SCPSSceneList::SCPSHome, "scene-home"}
+       {SCPSSceneList::SCPSHome, "scene-home"},
+       {SCPSSceneList::SCPSAddNewCar, "scene-add-new-car"}
 };
 
 /* ---------------- Core Definition ---------------- */

@@ -50,12 +50,10 @@
         <file>Assest/StyleSheet/TextField/textField-enter-full-name.qss</file>
         <file>Assest/StyleSheet/Label/label-noti-enter-yourphone.qss</file>
         <file>Assest/StyleSheet/Scene/scene-home.css</file>
-        <file>Assest/Images/Button/button-home.png</file>
         <file>Assest/Images/Button/button-invoice.png</file>
         <file>Assest/Images/Button/button-my-booking.png</file>
         <file>Assest/Images/Frame/frame-navigation-bar.png</file>
         <file>Assest/StyleSheet/Frame/frame-navigation-bar.qss</file>
-        <file>Assest/StyleSheet/Button/button-home.qss</file>
         <file>Assest/StyleSheet/Button/button-invoice.qss</file>
         <file>Assest/StyleSheet/Button/button-my-booking.qss</file>
         <file>Assest/StyleSheet/Button/button-navigation-home.qss</file>
@@ -64,5 +62,19 @@
         <file>Assest/Images/Button/button-navigation-home.png</file>
         <file>Assest/Images/Button/button-navigation-notifications.png</file>
         <file>Assest/Images/Button/button-navigation-profile.png</file>
+        <file>Assest/StyleSheet/Scene/scene-add-new-car.css</file>
+        <file>Assest/Images/Button/button-add-this-car.png</file>
+        <file>Assest/StyleSheet/Button/button-add-this-car.qss</file>
+        <file>Assest/StyleSheet/TextField/textField-brand.qss</file>
+        <file>Assest/StyleSheet/TextField/textField-license-plate.qss</file>
+        <file>Assest/StyleSheet/Label/label-brand.qss</file>
+        <file>Assest/StyleSheet/Label/label-license-plate.qss</file>
+        <file>Assest/StyleSheet/Label/label-my-car.qss</file>
+        <file>Assest/StyleSheet/Label/label-this-license-plate-has-been-registered.qss</file>
+        <file>Assest/Images/Button/button-my-car.png</file>
+        <file>Assest/StyleSheet/Label/label-invoice-home.qss</file>
+        <file>Assest/StyleSheet/Label/label-my-booking-home.qss</file>
+        <file>Assest/StyleSheet/Label/label-my-car-home.qss</file>
+        <file>Assest/StyleSheet/Button/button-my-car.qss</file>
     </qresource>
 </RCC>
