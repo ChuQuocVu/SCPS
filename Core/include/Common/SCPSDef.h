@@ -177,8 +177,6 @@ enum class ecEventRun
     SingleShot
 };
 
-/* ---------------- Core Definition ---------------- */
-
 enum class ecServiceId
 {
     None = -1,
@@ -186,6 +184,14 @@ enum class ecServiceId
 
     MAX
 };
+
+/* ---------------- Thread Definition ---------------- */
+
+// Define all threadIds that will be run in program here!
+#define THREAD_ID_OTA "Thread_OTA"
+
+// Define all timerIds that will be run in program here!
+#define TIMER_ID_OTA "Timer_OTA"
 
 /* ---------------- Common Definition ---------------- */
 #define LOG_INFO(content) qDebug() << content

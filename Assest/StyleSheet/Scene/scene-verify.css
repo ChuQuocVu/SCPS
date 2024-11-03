@@ -1,0 +1,111 @@
+.main {
+	type: Scene;
+}
+
+.frame-logo-signup
+{
+	.main
+	{
+		type: Frame;
+		padding: 65 148 663.46 141;
+	}
+}
+
+.frame-logo-name-signup 
+{
+	.main
+	{
+		type: Frame;
+		padding: 152 178 643 158;
+	}
+}
+
+.label-otp-code-sent
+{
+	.main
+	{
+		type: Label;
+		padding: 187 15 589 189;
+		color: #333333;
+		text-align: left;
+                font-type: Regular;
+                font-family: Roboto/Roboto-Bold.ttf;
+		content: OTP code sent;
+	}
+}
+
+.button-submit
+{
+        .main
+        {
+            type: Button;
+            padding: 433 17 331 15;
+        }
+}
+
+.button-resend
+{
+        .main
+        {
+            type: Button;
+            padding: 433 200 339 38;
+        }
+}
+
+.textField-otp-code
+{
+        .main
+        {
+            type: TextField;
+            padding: 288 12 476 20;
+			figma-size: 343 48;
+            place-content: Enter your phone number;
+            font-type: Regular;
+            font-family: Roboto/Roboto-Regular.ttf;
+
+        }
+}
+
+.label-otp-expired
+{
+	.main
+	{
+		type: Label;
+		padding: 322 20 466 20;
+		color: #E94242;
+		text-align: right;
+                font-type: Regular;
+                font-family: Roboto/Roboto-Regular.ttf;
+		content: OTP code has expired. Please click resend OTP;
+	}
+}
+
+.label-not-have-acc
+{
+	.main
+	{
+		type: Label;
+		padding: 678 75 114 130;
+		color: #333;
+		text-align: right;
+                font-type: Regular;
+                font-family: Roboto/Roboto-Regular.ttf;
+		content: Enter the OTP code sent via SMS to the registered phone number:;
+	}
+}
+
+.label-exit
+{
+	.main
+	{
+		type: Label;
+		padding: 678 253 114 75;
+		color: #6467DC;
+		text-align: left;
+                font-type: Regular;
+                font-family: Roboto/Roboto-Regular.ttf;
+		content: Sign up;
+	}
+}
+
+
