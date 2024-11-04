@@ -37,7 +37,7 @@ enum class ecWidgetType
     MAX
 };
 
-enum class SCPSSceneList {
+enum class ecSCPSScene {
     None = 0,
     SCPSStartup,
     SCPSSignIn,
@@ -115,17 +115,17 @@ struct stFormat
     }
 };
 
-const std::vector<std::pair<SCPSSceneList, std::string>> mSCPSSceneList = 
+const std::vector<std::pair<ecSCPSScene, std::string>> g_vecSCPSScene =
 {
-       {SCPSSceneList::SCPSStartup, "scene-startup"},
-       {SCPSSceneList::SCPSSignIn, "scene-signin"},
-       {SCPSSceneList::SCPSSignUp, "scene-signup"},
-       {SCPSSceneList::SCPSForgotPassWord, "scene-forgot-password"},
-       {SCPSSceneList::SCPSResetPassWord, "scene-reset-password"},
-       {SCPSSceneList::SCPSHome, "scene-home"},
-       {SCPSSceneList::SCPSAddNewCar, "scene-add-new-car"},
-       {SCPSSceneList::SCPSMyCar, "scene-my-car"},
-       {SCPSSceneList::SCPSBooking, "scene-booking"}
+       {ecSCPSScene::SCPSStartup, "scene-startup"},
+       {ecSCPSScene::SCPSSignIn, "scene-signin"},
+       {ecSCPSScene::SCPSSignUp, "scene-signup"},
+       {ecSCPSScene::SCPSForgotPassWord, "scene-forgot-password"},
+       {ecSCPSScene::SCPSResetPassWord, "scene-reset-password"},
+       {ecSCPSScene::SCPSHome, "scene-home"},
+       {ecSCPSScene::SCPSAddNewCar, "scene-add-new-car"},
+       {ecSCPSScene::SCPSMyCar, "scene-my-car"},
+       {ecSCPSScene::SCPSBooking, "scene-booking"}
 };
 
 /* ---------------- Core Definition ---------------- */

@@ -30,7 +30,7 @@ void SCPSAppController::createScenes()
 {
     g_pCreator = createSCPSCreator();
 
-    for (const auto pair : mSCPSSceneList)
+    for (const auto pair : g_vecSCPSScene)
     {
         std::string id = pair.second;
         SCPSSceneFactory[pair.first] = [id]()
@@ -86,7 +86,7 @@ bool SCPSAppController::onInitialize()
 
     for (const auto &entry : SCPSSceneFactory)
     {
-        SCPSSceneList _type = entry.first;
+        ecSCPSScene _type = entry.first;
         WidgetBase *_scene = entry.second();
 
         if (_scene)
@@ -114,18 +114,18 @@ void SCPSAppController::run()
     // Show List Scene on the Screen
     pListSceneSCPS->show();
     // Set startup scene
-    /*switchToScene(SCPSSceneList::SCPSStartup);*/
-    /*switchToScene(SCPSSceneList::SCPSSignIn);*/
-    /*switchToScene(SCPSSceneList::SCPSSignUp);*/
-    //switchToScene(SCPSSceneList::SCPSForgotPassWord);
-    // switchToScene(SCPSSceneList::SCPSResetPassWord);
-    //switchToScene(SCPSSceneList::SCPSHome);
-    /*switchToScene(SCPSSceneList::SCPSAddNewCar);*/
-    /*switchToScene(SCPSSceneList::SCPSMyCar);*/
-    switchToScene(SCPSSceneList::SCPSBooking);
+    /*switchToScene(ecSCPSScene::SCPSStartup);*/
+    /*switchToScene(ecSCPSScene::SCPSSignIn);*/
+    /*switchToScene(ecSCPSScene::SCPSSignUp);*/
+    //switchToScene(ecSCPSScene::SCPSForgotPassWord);
+    // switchToScene(ecSCPSScene::SCPSResetPassWord);
+    //switchToScene(ecSCPSScene::SCPSHome);
+    /*switchToScene(ecSCPSScene::SCPSAddNewCar);*/
+    /*switchToScene(ecSCPSScene::SCPSMyCar);*/
+    switchToScene(ecSCPSScene::SCPSBooking);
 }
 
-void SCPSAppController::switchToScene(const SCPSSceneList &_typeScene)
+void SCPSAppController::switchToScene(const ecSCPSScene &_typeScene)
 {
     auto it = m_scenesMap.find(_typeScene);
     if (it != m_scenesMap.end())

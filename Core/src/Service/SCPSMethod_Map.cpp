@@ -72,11 +72,11 @@ bool SCPSMethod::scene_method(const ecMethodId& _methodId, WidgetBase*_object, c
         WidgetBase* parent = _object->getParent();
         if (parent->getId() == "scene-reset-password")
         {
-            SCPSAppController::getInstance()->switchToScene(SCPSSceneList::SCPSForgotPassWord);
+            SCPSAppController::getInstance()->switchToScene(ecSCPSScene::SCPSForgotPassWord);
         }
         else
         {
-            SCPSAppController::getInstance()->switchToScene(SCPSSceneList::SCPSSignIn);
+            SCPSAppController::getInstance()->switchToScene(ecSCPSScene::SCPSSignIn);
         }  
     }
     default:
