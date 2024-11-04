@@ -385,6 +385,22 @@ void WidgetBase::setMainFormat()
                 m_mainFormat.mLVisible = false;
             }
         }
+        else if (vTemp.at(0).compare("content-text") == 0)
+        {
+            m_mainFormat.mContentButton = vTemp.at(1);
+        }
+        else if (vTemp.at(0).compare("readOnly") == 0)
+        {
+            m_mainFormat.mContentButton = vTemp.at(1);
+            if (vTemp.at(1) == "true")
+            {
+                m_mainFormat.mReadOnly = true;
+            }
+            else
+            {
+                m_mainFormat.mReadOnly = false;
+            }
+        }
         // else if (vTemp.at(0).compare("line-height") == 0)
         // {
         //     m_mainFormat.mLineHeight = std::stod(vTemp.at(1));

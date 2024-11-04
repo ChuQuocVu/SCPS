@@ -45,7 +45,9 @@ enum class SCPSSceneList {
     SCPSForgotPassWord,
     SCPSResetPassWord,
     SCPSHome,
-    SCPSAddNewCar
+    SCPSAddNewCar,
+    SCPSMyCar,
+    SCPSBooking
 };
 
 enum ePaddingIndex
@@ -92,6 +94,10 @@ struct stFormat
     std::string mZ_Oder {""};
     QLineEdit::EchoMode mTypeTextField {QLineEdit::Normal};
     bool mVisible{ true };
+    bool mReadOnly {false};
+
+    //Atribute for Button
+    std::string mContentButton{ "" };
 
     stFormat():
         mTopPadding(0),
@@ -117,7 +123,9 @@ const std::vector<std::pair<SCPSSceneList, std::string>> mSCPSSceneList =
        {SCPSSceneList::SCPSForgotPassWord, "scene-forgot-password"},
        {SCPSSceneList::SCPSResetPassWord, "scene-reset-password"},
        {SCPSSceneList::SCPSHome, "scene-home"},
-       {SCPSSceneList::SCPSAddNewCar, "scene-add-new-car"}
+       {SCPSSceneList::SCPSAddNewCar, "scene-add-new-car"},
+       {SCPSSceneList::SCPSMyCar, "scene-my-car"},
+       {SCPSSceneList::SCPSBooking, "scene-booking"}
 };
 
 /* ---------------- Core Definition ---------------- */

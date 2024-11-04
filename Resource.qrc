@@ -76,5 +76,25 @@
         <file>Assest/StyleSheet/Label/label-my-booking-home.qss</file>
         <file>Assest/StyleSheet/Label/label-my-car-home.qss</file>
         <file>Assest/StyleSheet/Button/button-my-car.qss</file>
+        <file>Assest/StyleSheet/Scene/scene-booking.css</file>
+        <file>Assest/StyleSheet/Scene/scene-my-car.css</file>
+        <file>Assest/StyleSheet/Button/button-new-in-mycar.qss</file>
+        <file>Assest/Images/Button/button-new-in-mycar.png</file>
+        <file>Assest/StyleSheet/Label/label-booking.qss</file>
+        <file>Assest/StyleSheet/Frame/frame-entry-map.qss</file>
+        <file>Assest/Images/Frame/frame-entry-map.png</file>
+        <file>Assest/StyleSheet/Button/button-rectangle-a1.qss</file>
+        <file>Assest/StyleSheet/Button/button-rectangle-a3.qss</file>
+        <file>Assest/Images/Button/button-rectangle-a1.png</file>
+        <file>Assest/Images/Button/button-rectangle-a3.png</file>
+        <file>Assest/Images/Button/button-day.png</file>
+        <file>Assest/Images/Button/button-hour.png</file>
+        <file>Assest/Images/Button/button-month.png</file>
+        <file>Assest/StyleSheet/Button/button-day.qss</file>
+        <file>Assest/StyleSheet/Button/button-hour.qss</file>
+        <file>Assest/StyleSheet/Button/button-month.qss</file>
+        <file>Assest/StyleSheet/TextField/textField-amount.qss</file>
+        <file>Assest/Images/Button/button-rectangle-a2.png</file>
+        <file>Assest/StyleSheet/Button/button-rectangle-a2.qss</file>
     </qresource>
 </RCC>

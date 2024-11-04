@@ -37,7 +37,9 @@ bool SCPSTextField::onInitialize(const std::string& _inputStr)
 
     //Set for type password
     this->setEchoMode(m_mainFormat.mTypeTextField);
-
+    
+    //Disable text field
+    this->setReadOnly(m_mainFormat.mReadOnly);
 
     // Make StyleSheet
     if (!this->makeStyleSheet())

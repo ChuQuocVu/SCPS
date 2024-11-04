@@ -1,0 +1,134 @@
+.main {
+	type: Scene;
+}
+
+.label-booking
+{
+    .main
+    {
+        type: Label;
+        padding: 55 50 733 260;
+        color: #333333;
+		text-align: left;
+                font-type: Regular;
+                font-family: Roboto/Roboto-Bold.ttf;
+		content: Booking;
+    }
+}
+
+.frame-entry-map
+{
+	.main
+	{
+		type: Frame;
+		padding: 89 32 210 32;
+	}
+}
+
+.button-rectangle-a1
+{
+    .main
+    {
+            type: Button;
+            padding: 125 66 588 242;
+            content-text: A1;
+    }
+}
+
+.button-rectangle-a3
+{
+    .main
+    {
+            type: Button;
+            padding: 125 151 588 157;
+            content-text: A2;
+    }
+}
+
+.button-rectangle-a2
+{
+    .main
+    {
+            type: Button;
+            padding: 125 238 588 71;
+            content-text: A3;
+    }
+}
+
+.button-hour
+{
+    .main
+    {
+            type: Button;
+            padding: 616 32 169.35 276;
+    }
+}
+
+.button-day
+{
+    .main
+    {
+            type: Button;
+            padding: 616 154 169.35 154;
+    }
+}
+
+.button-month
+{
+    .main
+    {
+            type: Button;
+            padding: 616 276 169.35 32;
+    }
+}
+
+.textField-amount
+{
+        .main
+        {
+            type: TextField;
+            padding: 658 147 106 146;
+			figma-size: 343 48;
+            place-content: Amount;
+            font-type: Regular;
+            font-family: Roboto/Roboto-Regular.ttf;
+            readOnly: true;
+
+        }
+}
+
+.button-arrow-left
+{
+        .main
+        {
+                type: Button;
+                padding: 55 16 733 335;
+        }
+}
+
+.button-navigation-home
+{
+		.main
+        {
+            type: Button;
+            padding: 756 0 0 250;
+        }
+}
+
+.button-navigation-notifications
+{
+		.main
+        {
+            type: Button;
+            padding: 756 125 0 125;
+        }
+}
+
+.button-navigation-profile
+{
+		.main
+        {
+            type: Button;
+            padding: 756 250 0 0;
+        }
+}

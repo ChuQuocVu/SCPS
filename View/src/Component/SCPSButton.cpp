@@ -30,6 +30,8 @@ bool SCPSButton::onInitialize(const std::string& _inputStr)
 
     // Activate StyleSheet
     this->activateStyleSheet();
+    
+    this->setText(QString(m_mainFormat.mContentButton.c_str()));
 
     if (!this->makeChildList(m_cssMap))
     {
