@@ -10,14 +10,13 @@
 
 extern SCPSCreator *createSCPSCreator();
 extern void destroySCPSCreator();
-SCPSAppController* SCPSAppController::m_pInstance = nullptr;
+SCPSAppController *SCPSAppController::m_pInstance = nullptr;
 
 SCPSAppController::SCPSAppController()
 {
-
 }
 
-SCPSAppController* SCPSAppController::getInstance()
+SCPSAppController *SCPSAppController::getInstance()
 {
     if (!m_pInstance)
     {
@@ -30,7 +29,7 @@ void SCPSAppController::createScenes()
 {
     g_pCreator = createSCPSCreator();
 
-    for (const auto pair : g_vecSCPSScene)
+    for (const auto pair : g_vSCPSSceneList)
     {
         std::string id = pair.second;
         SCPSSceneFactory[pair.first] = [id]()
@@ -66,13 +65,13 @@ bool SCPSAppController::onInitialize()
 
     if (!g_pCreator->createService())
     {
-        LOG_ERROR ("Failed to create Service!");
+        LOG_ERROR("Failed to create Service!");
         return false;
     }
 
     if (!g_pCreator->initService())
     {
-        LOG_ERROR ("Failed to init Service!");
+        LOG_ERROR("Failed to init Service!");
         return false;
     }
 
@@ -114,22 +113,8 @@ void SCPSAppController::run()
     // Show List Scene on the Screen
     pListSceneSCPS->show();
     // Set startup scene
-    // switchToScene(ecSCPSScene::SCPSStartup);
-    // switchToScene(ecSCPSScene::SCPSSignIn);
-    /*switchToScene(ecSCPSScene::SCPSSignUp);*/
-    //switchToScene(ecSCPSScene::SCPSForgotPassWord);
-    // switchToScene(ecSCPSScene::SCPSResetPassWord);
-     switchToScene(ecSCPSScene::SCPSHome);
-    // switchToScene(ecSCPSScene::SCPSAddNewCar);
-    //switchToScene(ecSCPSScene::SCPSMyCar);
-    // switchToScene(ecSCPSScene::SCPSBooking);
-    //switchToScene(ecSCPSScene::SCPSProfile);
-    //switchToScene(ecSCPSScene::SCPSAccountOptions);
-    //switchToScene(ecSCPSScene::SCPSPersonalInformation);
-    //switchToScene(ecSCPSScene::SCPSEditName);
-    //switchToScene(ecSCPSScene::SCPSEditPhoneNumber);
-    //switchToScene(ecSCPSScene::SCPSEditPassWord);
-    //switchToScene(ecSCPSScene::SCPSSupportAndHelp);
+    /*switchToScene(ecSCPSScene::SCPSStartup);*/
+    switchToScene(ecSCPSScene::SCPSSignUp);
 }
 
 void SCPSAppController::switchToScene(const ecSCPSScene &_typeScene)
@@ -153,7 +138,6 @@ void SCPSAppController::mainLoop()
 
 void SCPSAppController::onStartUpSceneFinished()
 {
-
 }
 
 void SCPSAppController::onFinalize()

@@ -1,19 +1,18 @@
-#include<Interface/WidgetBase.h>
-#include<Component/SCPSFrame.h>
-#include<Component/SCPSScene.h>
-#include<Component/SCPSLabel.h>
-#include<Component/SCPSButton.h>
-#include<Component/SCPSTextField.h>
-#include<Factory/Creator.h>
-#include<Common/SCPSResource.h>
-#include<Common/SCPSEnumDeclare.h>
+#include <Interface/WidgetBase.h>
+#include <Component/SCPSFrame.h>
+#include <Component/SCPSScene.h>
+#include <Component/SCPSLabel.h>
+#include <Component/SCPSButton.h>
+#include <Component/SCPSTextField.h>
+#include <Factory/Creator.h>
+#include <Common/SCPSResource.h>
+#include <Common/SCPSEnumDeclare.h>
 
 WidgetBase::~WidgetBase()
 {
-
 }
 
-void WidgetBase::setPosition(const double& _top, const double& _left, const double& _bottom, const double& _right)
+void WidgetBase::setPosition(const double &_top, const double &_left, const double &_bottom, const double &_right)
 {
     double parentWidth = m_parent->toWidgetInterface()->width();
     double parentHeigh = m_parent->toWidgetInterface()->height();
@@ -22,10 +21,10 @@ void WidgetBase::setPosition(const double& _top, const double& _left, const doub
     double parentFigmaHeight = (m_parent->getType() == ecWidgetType::Scene) ? m_parent->m_mainFormat.mFigmaHeigh : parentHeigh;
 
     // Get dynamic align base on actual device size
-    double left_align = (parentWidth  * _left) / parentFigmaWidth;
-    double right_align = (parentWidth  * _right) / parentFigmaWidth;
-    double top_align = (parentHeigh  * _top) / parentFigmaHeight;
-    double bottom_align = (parentHeigh  * _bottom) / parentFigmaHeight;
+    double left_align = (parentWidth * _left) / parentFigmaWidth;
+    double right_align = (parentWidth * _right) / parentFigmaWidth;
+    double top_align = (parentHeigh * _top) / parentFigmaHeight;
+    double bottom_align = (parentHeigh * _bottom) / parentFigmaHeight;
 
     // Get width, height of widget
     double dynamicWidth = parentWidth - left_align - right_align;
@@ -47,36 +46,37 @@ void WidgetBase::fitToScreen()
     toWidgetInterface()->move(0, 0);
 }
 
-void WidgetBase::setZOder(const std::string & _zString)
+void WidgetBase::setZOder(const std::string &_zString)
 {
-    if(_zString.compare("raise") == 0)
+    if (_zString.compare("raise") == 0)
     {
         toWidgetInterface()->raise();
     }
 }
 
-QWidget* WidgetBase::toWidgetInterface()
+QWidget *WidgetBase::toWidgetInterface()
 {
-    QWidget* pWidget = nullptr;
-    switch (m_type) {
+    QWidget *pWidget = nullptr;
+    switch (m_type)
+    {
     case ecWidgetType::Scene:
     {
-        pWidget = dynamic_cast<SCPSScene*>(this);
+        pWidget = dynamic_cast<SCPSScene *>(this);
         break;
     }
     case ecWidgetType::Frame:
     {
-        pWidget = dynamic_cast<SCPSFrame*>(this);
+        pWidget = dynamic_cast<SCPSFrame *>(this);
         break;
     }
     case ecWidgetType::Button:
     {
-        pWidget = dynamic_cast<SCPSButton*>(this);
+        pWidget = dynamic_cast<SCPSButton *>(this);
         break;
     }
     case ecWidgetType::Label:
     {
-        pWidget = dynamic_cast<SCPSLabel*>(this);
+        pWidget = dynamic_cast<SCPSLabel *>(this);
         break;
     }
     case ecWidgetType::List:
@@ -86,7 +86,7 @@ QWidget* WidgetBase::toWidgetInterface()
     }
     case ecWidgetType::TextField:
     {
-        pWidget = dynamic_cast<SCPSTextField*>(this);
+        pWidget = dynamic_cast<SCPSTextField *>(this);
         break;
     }
     default:
@@ -97,29 +97,30 @@ QWidget* WidgetBase::toWidgetInterface()
     return pWidget;
 }
 
-WidgetBase* WidgetBase::toWidgetBaseInterface(QWidget * _widget, const ecWidgetType & _type)
+WidgetBase *WidgetBase::toWidgetBaseInterface(QWidget *_widget, const ecWidgetType &_type)
 {
-    WidgetBase* pRef = nullptr;
+    WidgetBase *pRef = nullptr;
 
-    switch (_type) {
+    switch (_type)
+    {
     case ecWidgetType::Scene:
     {
-        pRef = dynamic_cast<SCPSScene*>(_widget);
+        pRef = dynamic_cast<SCPSScene *>(_widget);
         break;
     }
     case ecWidgetType::Frame:
     {
-        pRef = dynamic_cast<SCPSFrame*>(_widget);
+        pRef = dynamic_cast<SCPSFrame *>(_widget);
         break;
     }
     case ecWidgetType::Button:
     {
-        pRef = dynamic_cast<SCPSButton*>(_widget);
+        pRef = dynamic_cast<SCPSButton *>(_widget);
         break;
     }
     case ecWidgetType::Label:
     {
-        pRef = dynamic_cast<SCPSLabel*>(_widget);
+        pRef = dynamic_cast<SCPSLabel *>(_widget);
         break;
     }
     case ecWidgetType::List:
@@ -129,7 +130,7 @@ WidgetBase* WidgetBase::toWidgetBaseInterface(QWidget * _widget, const ecWidgetT
     }
     case ecWidgetType::TextField:
     {
-        pRef = dynamic_cast<SCPSTextField*>(_widget);
+        pRef = dynamic_cast<SCPSTextField *>(_widget);
         break;
     }
     default:
@@ -140,7 +141,7 @@ WidgetBase* WidgetBase::toWidgetBaseInterface(QWidget * _widget, const ecWidgetT
     return pRef;
 }
 
-bool WidgetBase::makeChildList(const CSS_MAP& _cssMap)
+bool WidgetBase::makeChildList(const CSS_MAP &_cssMap)
 {
     if (_cssMap.empty())
     {
@@ -154,7 +155,7 @@ bool WidgetBase::makeChildList(const CSS_MAP& _cssMap)
         {
             continue;
         }
-        WidgetBase* child = nullptr;
+        WidgetBase *child = nullptr;
         std::string sPivotStr = "type: ";
         int nFirstTypeIdx = pair.second.find(sPivotStr);
         if (nFirstTypeIdx == std::string::npos)
@@ -227,10 +228,10 @@ bool WidgetBase::initChilds()
     return bRtn;
 }
 
-QString WidgetBase::readContentFromFile(const std::string & _filePath)
+QString WidgetBase::readContentFromFile(const std::string &_filePath)
 {
-    QFile* pCSSFile = new QFile(QString(_filePath.c_str()));
-    QTextStream* pTextStream = nullptr;
+    QFile *pCSSFile = new QFile(QString(_filePath.c_str()));
+    QTextStream *pTextStream = nullptr;
     QString styleSheet = QString("");
 
     // Tring to open CSS file
@@ -258,7 +259,7 @@ QString WidgetBase::readContentFromFile(const std::string & _filePath)
     return styleSheet;
 }
 
-void WidgetBase::loadCSSMap(const std::string& _filePath)
+void WidgetBase::loadCSSMap(const std::string &_filePath)
 {
     QRegularExpression ruleRegex(CSS_REGEX_RULE);
     QRegularExpressionMatchIterator iter = ruleRegex.globalMatch(QString(_filePath.c_str()));
@@ -358,7 +359,7 @@ void WidgetBase::setMainFormat()
         }
         else if (vTemp.at(0).compare("type-textField") == 0)
         {
-            if(vTemp.at(1) == "password")
+            if (vTemp.at(1) == "password")
             {
                 m_mainFormat.mTypeTextField = QLineEdit::Password;
             }
@@ -372,17 +373,6 @@ void WidgetBase::setMainFormat()
             else
             {
                 m_mainFormat.mVisible = false;
-            }
-        }
-        else if (vTemp.at(0).compare("visible") == 0)
-        {
-            if (vTemp.at(1) == "true")
-            {
-                m_mainFormat.mLVisible = true;
-            }
-            else
-            {
-                m_mainFormat.mLVisible = false;
             }
         }
         else if (vTemp.at(0).compare("content-text") == 0)
@@ -417,8 +407,8 @@ bool WidgetBase::makeStyleSheet()
     std::string qssFullPath = SCPSResource::getInstance()->getQSSPath(m_type, m_id);
     bool bRtn = true;
 
-    QTextStream* pQSSTextStream = nullptr;
-    QFile* pQSSFile = new QFile(QString(qssFullPath.c_str()));
+    QTextStream *pQSSTextStream = nullptr;
+    QFile *pQSSFile = new QFile(QString(qssFullPath.c_str()));
     if (!pQSSFile->open(QFile::Text | QFile::ReadOnly))
     {
         qDebug() << "Cannot open qssFile!";
@@ -481,9 +471,9 @@ void WidgetBase::activateStyleSheet()
     toWidgetInterface()->setStyleSheet(m_mainFormat.mStyle);
 }
 
-WidgetBase* WidgetBase::getChild(const std::string & _id)
+WidgetBase *WidgetBase::getChild(const std::string &_id)
 {
-    WidgetBase* pResult = nullptr;
+    WidgetBase *pResult = nullptr;
     for (auto pChild : m_childs)
     {
         if (pChild->m_id == _id)

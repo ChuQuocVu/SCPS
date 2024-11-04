@@ -54,7 +54,8 @@ enum class ecSCPSScene {
     SCPSEditName,
     SCPSEditPhoneNumber,
     SCPSEditPassWord,
-    SCPSSupportAndHelp
+    SCPSSupportAndHelp,
+    SCPSVerify
 };
 
 enum ePaddingIndex
@@ -94,7 +95,6 @@ struct stFormat
     double mFontSize {0};
     std::string mContent {""};
     double mLineHeight{0};
-    bool mLVisible{ true };
 
     //Atribute for TextField
     std::string mPlaceContent{""};
@@ -122,7 +122,7 @@ struct stFormat
     }
 };
 
-const std::vector<std::pair<ecSCPSScene, std::string>> g_vecSCPSScene =
+const std::vector<std::pair<ecSCPSScene, std::string>> g_vSCPSSceneList =
 {
        {ecSCPSScene::SCPSStartup, "scene-startup"},
        {ecSCPSScene::SCPSSignIn, "scene-signin"},
@@ -139,7 +139,8 @@ const std::vector<std::pair<ecSCPSScene, std::string>> g_vecSCPSScene =
        {ecSCPSScene::SCPSEditName, "scene-edit-name"},
        {ecSCPSScene::SCPSEditPhoneNumber, "scene-edit-phone-number"},
        {ecSCPSScene::SCPSEditPassWord, "scene-edit-password"},
-       {ecSCPSScene::SCPSSupportAndHelp, "scene-support-and-help"}
+       {ecSCPSScene::SCPSSupportAndHelp, "scene-support-and-help"},
+       {ecSCPSScene::SCPSVerify, "scene-verify"}  
 };
 
 /* ---------------- Core Definition ---------------- */
