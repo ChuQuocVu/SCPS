@@ -1,0 +1,30 @@
+.main {
+	type: Scene;
+}
+
+.button-arrow-left
+{
+        .main
+        {
+                type: Button;
+                padding: 55 16 733 335;
+        }
+}
+
+.button-call-phone-support
+{
+    .main
+    {
+        type: Button;
+        padding: 109 16 655 16;
+    }
+}
+
+.button-email-support
+{
+    .main
+    {
+        type: Button;
+        padding: 173 16 591 16;
+    }
+}

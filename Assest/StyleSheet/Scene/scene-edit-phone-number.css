@@ -1,0 +1,47 @@
+.main {
+	type: Scene;
+}
+
+.button-arrow-left
+{
+        .main
+        {
+                type: Button;
+                padding: 55 16 733 335;
+        }
+}
+
+.label-phone-number-personal-information
+{
+	.main
+	{
+		type: Label;
+		padding: 149 16 639 200;
+		color: #989898;
+		text-align: left;
+                font-type: Regular;
+                font-family: Roboto/Roboto-Regular.ttf;
+		content: Phone Number;
+	}
+}
+
+.textField-edit-phone-number-edit-phone-number
+{
+        .main
+        {
+            type: TextField;
+            padding: 181 16 583 16;
+			figma-size: 343 48;
+            font-type: Regular;
+            font-family: Roboto/Roboto-Regular.ttf;
+        }
+}
+
+.button-save
+{
+        .main
+        {
+            type: Button;
+            padding: 334 16 430 16;
+        }
+}

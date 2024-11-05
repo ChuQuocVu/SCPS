@@ -96,5 +96,42 @@
         <file>Assest/StyleSheet/TextField/textField-amount.qss</file>
         <file>Assest/Images/Button/button-rectangle-a2.png</file>
         <file>Assest/StyleSheet/Button/button-rectangle-a2.qss</file>
+        <file>Assest/StyleSheet/Scene/scene-profile.css</file>
+        <file>Assest/StyleSheet/Button/button-account-profile.qss</file>
+        <file>Assest/StyleSheet/Button/button-log-out-profile.qss</file>
+        <file>Assest/StyleSheet/Button/button-support-help-profile.qss</file>
+        <file>Assest/Images/Button/button-account-profile.png</file>
+        <file>Assest/Images/Button/button-log-out-profile.png</file>
+        <file>Assest/Images/Button/button-support-help-profile.png</file>
+        <file>Assest/StyleSheet/Label/label-name-profile.qss</file>
+        <file>Assest/StyleSheet/Scene/scene-account-options.css</file>
+        <file>Assest/StyleSheet/Button/button-delete-account-account-options.qss</file>
+        <file>Assest/StyleSheet/Button/button-password-account-options.qss</file>
+        <file>Assest/StyleSheet/Button/button-personal-information-account-options.qss</file>
+        <file>Assest/Images/Button/button-delete-account-account-options.png</file>
+        <file>Assest/Images/Button/button-password-account-options.png</file>
+        <file>Assest/Images/Button/button-personal-information-account-options.png</file>
+        <file>Assest/StyleSheet/Scene/scene-personal-information.css</file>
+        <file>Assest/StyleSheet/Label/label-name-personal-information.qss</file>
+        <file>Assest/StyleSheet/Label/label-phone-number-personal-information.qss</file>
+        <file>Assest/Images/Frame/icon-edit-text-field-name.png</file>
+        <file>Assest/StyleSheet/Frame/icon-edit-text-field-name.qss</file>
+        <file>Assest/StyleSheet/TextField/textField-edit-name-information.qss</file>
+        <file>Assest/StyleSheet/TextField/textField-edit-phone-number-information.qss</file>
+        <file>Assest/StyleSheet/Scene/scene-edit-name.css</file>
+        <file>Assest/StyleSheet/TextField/textField-edit-name-edit-name.qss</file>
+        <file>Assest/StyleSheet/Scene/scene-edit-phone-number.css</file>
+        <file>Assest/StyleSheet/TextField/textField-edit-phone-number-edit-phone-number.qss</file>
+        <file>Assest/StyleSheet/Scene/scene-edit-password.css</file>
+        <file>Assest/Images/Button/button-change-password.png</file>
+        <file>Assest/StyleSheet/Label/label-new-password-edit-password.qss</file>
+        <file>Assest/StyleSheet/Label/label-old-password-edit-password.qss</file>
+        <file>Assest/StyleSheet/Button/button-change-password.qss</file>
+        <file>Assest/StyleSheet/TextField/textField-enter-your-old-password.qss</file>
+        <file>Assest/StyleSheet/Scene/scene-support-and-help.css</file>
+        <file>Assest/Images/Button/button-call-phone-support.png</file>
+        <file>Assest/Images/Button/button-email-support.png</file>
+        <file>Assest/StyleSheet/Button/button-call-phone-support.qss</file>
+        <file>Assest/StyleSheet/Button/button-email-support.qss</file>
     </qresource>
 </RCC>

@@ -47,7 +47,14 @@ enum class ecSCPSScene {
     SCPSHome,
     SCPSAddNewCar,
     SCPSMyCar,
-    SCPSBooking
+    SCPSBooking,
+    SCPSProfile,
+    SCPSAccountOptions,
+    SCPSPersonalInformation,
+    SCPSEditName,
+    SCPSEditPhoneNumber,
+    SCPSEditPassWord,
+    SCPSSupportAndHelp
 };
 
 enum ePaddingIndex
@@ -125,7 +132,14 @@ const std::vector<std::pair<ecSCPSScene, std::string>> g_vecSCPSScene =
        {ecSCPSScene::SCPSHome, "scene-home"},
        {ecSCPSScene::SCPSAddNewCar, "scene-add-new-car"},
        {ecSCPSScene::SCPSMyCar, "scene-my-car"},
-       {ecSCPSScene::SCPSBooking, "scene-booking"}
+       {ecSCPSScene::SCPSBooking, "scene-booking"},
+       {ecSCPSScene::SCPSProfile, "scene-profile"},
+       {ecSCPSScene::SCPSAccountOptions, "scene-account-options"},
+       {ecSCPSScene::SCPSPersonalInformation, "scene-personal-information"},
+       {ecSCPSScene::SCPSEditName, "scene-edit-name"},
+       {ecSCPSScene::SCPSEditPhoneNumber, "scene-edit-phone-number"},
+       {ecSCPSScene::SCPSEditPassWord, "scene-edit-password"},
+       {ecSCPSScene::SCPSSupportAndHelp, "scene-support-and-help"}
 };
 
 /* ---------------- Core Definition ---------------- */
@@ -139,6 +153,9 @@ enum class ecMethodId
 	Scene_Show_PassWord,
     Scene_Hide_PassWord,
     Scene_Arrow_Left_Button,
+    Scene_Button_Account_Profile,
+    Scene_Button_Support_Help_Profile,
+    Scene_Button_Log_Out_Profile,
 
     MAX
 

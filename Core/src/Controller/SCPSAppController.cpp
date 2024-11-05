@@ -114,15 +114,22 @@ void SCPSAppController::run()
     // Show List Scene on the Screen
     pListSceneSCPS->show();
     // Set startup scene
-    /*switchToScene(ecSCPSScene::SCPSStartup);*/
-    /*switchToScene(ecSCPSScene::SCPSSignIn);*/
+    // switchToScene(ecSCPSScene::SCPSStartup);
+    // switchToScene(ecSCPSScene::SCPSSignIn);
     /*switchToScene(ecSCPSScene::SCPSSignUp);*/
     //switchToScene(ecSCPSScene::SCPSForgotPassWord);
     // switchToScene(ecSCPSScene::SCPSResetPassWord);
-    //switchToScene(ecSCPSScene::SCPSHome);
-    /*switchToScene(ecSCPSScene::SCPSAddNewCar);*/
-    /*switchToScene(ecSCPSScene::SCPSMyCar);*/
-    switchToScene(ecSCPSScene::SCPSBooking);
+    // switchToScene(ecSCPSScene::SCPSHome);
+    // switchToScene(ecSCPSScene::SCPSAddNewCar);
+    //switchToScene(ecSCPSScene::SCPSMyCar);
+    // switchToScene(ecSCPSScene::SCPSBooking);
+    //switchToScene(ecSCPSScene::SCPSProfile);
+    //switchToScene(ecSCPSScene::SCPSAccountOptions);
+    //switchToScene(ecSCPSScene::SCPSPersonalInformation);
+    //switchToScene(ecSCPSScene::SCPSEditName);
+    //switchToScene(ecSCPSScene::SCPSEditPhoneNumber);
+    //switchToScene(ecSCPSScene::SCPSEditPassWord);
+    switchToScene(ecSCPSScene::SCPSSupportAndHelp);
 }
 
 void SCPSAppController::switchToScene(const ecSCPSScene &_typeScene)

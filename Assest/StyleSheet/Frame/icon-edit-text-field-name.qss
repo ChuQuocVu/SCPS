@@ -1,0 +1,8 @@
+QFrame {
+        background-image: url(DEFAULT);
+        background-color: #FFFFFF;
+        background-position: right;
+	background-repeat: no-repeat;
+	background-size: contain;
+	border: none;
+}

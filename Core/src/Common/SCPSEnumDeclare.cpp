@@ -66,9 +66,21 @@ bool SCPSEnumDeclare::initializeMethodId()
             m_mapMethodId.emplace("hide-password", methodId);
             m_mapMethodString.emplace(methodId, "hide-password");
             break;
-        case ecMethodId::Scene_Arrow_Left_Button :
+        case ecMethodId::Scene_Arrow_Left_Button:
             m_mapMethodId.emplace("button-arrow-left", methodId);
             m_mapMethodString.emplace(methodId, "button-arrow-left");
+            break;
+        case ecMethodId::Scene_Button_Account_Profile:
+            m_mapMethodId.emplace("button-account-profile", methodId);
+            m_mapMethodString.emplace(methodId, "button-account-profile");
+            break;
+        case ecMethodId::Scene_Button_Support_Help_Profile:
+            m_mapMethodId.emplace("button-support-help-profile", methodId);
+            m_mapMethodString.emplace(methodId, "button-support-help-profile");
+            break;
+        case ecMethodId::Scene_Button_Log_Out_Profile:
+            m_mapMethodId.emplace("button-log-out-profile", methodId);
+            m_mapMethodString.emplace(methodId, "button-log-out-profile");
             break;
         default:
             m_mapMethodId.emplace("ecMethodId_MAX", methodId);

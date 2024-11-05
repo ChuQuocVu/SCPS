@@ -1,0 +1,71 @@
+.main {
+	type: Scene;
+}
+
+.label-name-profile
+{
+    .main
+    {
+        type: Label;
+        padding: 160 125 628 120;
+        color: #333333;
+		text-align: left;
+                font-type: bold;
+                font-family: Roboto/Roboto-Bold.ttf;
+		content: Name Profile;
+    }
+}
+
+.button-account-profile
+{
+    .main
+    {
+        type: Button;
+        padding: 211 16 553 16;
+    }
+}
+
+.button-support-help-profile
+{
+    .main
+    {
+        type: Button;
+        padding: 275 16 489 16;
+    }
+}
+
+.button-log-out-profile
+{
+    .main
+    {
+        type: Button;
+        padding: 339 16 425 16;
+    }
+}
+
+.button-navigation-home
+{
+		.main
+        {
+            type: Button;
+            padding: 756 0 0 250;
+        }
+}
+
+.button-navigation-notifications
+{
+		.main
+        {
+            type: Button;
+            padding: 756 125 0 125;
+        }
+}
+
+.button-navigation-profile
+{
+		.main
+        {
+            type: Button;
+            padding: 756 250 0 0;
+        }
+}

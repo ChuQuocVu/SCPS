@@ -78,6 +78,22 @@ bool SCPSMethod::scene_method(const ecMethodId& _methodId, WidgetBase*_object, c
         {
             SCPSAppController::getInstance()->switchToScene(ecSCPSScene::SCPSSignIn);
         }  
+        break;
+    }
+    case ecMethodId::Scene_Button_Account_Profile:
+    {
+        qDebug() << "Account profile";
+        break;
+    }
+    case ecMethodId::Scene_Button_Support_Help_Profile:
+    {
+        qDebug() << "Sp profile";
+        break;
+    }
+    case ecMethodId::Scene_Button_Log_Out_Profile:
+    {
+        qDebug() << "Log out profile";
+        break;
     }
     default:
         break;
