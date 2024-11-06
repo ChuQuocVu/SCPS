@@ -133,5 +133,7 @@
         <file>Assest/Images/Button/button-email-support.png</file>
         <file>Assest/StyleSheet/Button/button-call-phone-support.qss</file>
         <file>Assest/StyleSheet/Button/button-email-support.qss</file>
+        <file>Assest/StyleSheet/Label/label-top-near-arrow-button.qss</file>
+        <file>Assest/Images/Button/button-navigation-home-press.png</file>
     </qresource>
 </RCC>

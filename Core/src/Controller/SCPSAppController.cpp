@@ -119,7 +119,7 @@ void SCPSAppController::run()
     /*switchToScene(ecSCPSScene::SCPSSignUp);*/
     //switchToScene(ecSCPSScene::SCPSForgotPassWord);
     // switchToScene(ecSCPSScene::SCPSResetPassWord);
-    // switchToScene(ecSCPSScene::SCPSHome);
+     switchToScene(ecSCPSScene::SCPSHome);
     // switchToScene(ecSCPSScene::SCPSAddNewCar);
     //switchToScene(ecSCPSScene::SCPSMyCar);
     // switchToScene(ecSCPSScene::SCPSBooking);
@@ -129,7 +129,7 @@ void SCPSAppController::run()
     //switchToScene(ecSCPSScene::SCPSEditName);
     //switchToScene(ecSCPSScene::SCPSEditPhoneNumber);
     //switchToScene(ecSCPSScene::SCPSEditPassWord);
-    switchToScene(ecSCPSScene::SCPSSupportAndHelp);
+    //switchToScene(ecSCPSScene::SCPSSupportAndHelp);
 }
 
 void SCPSAppController::switchToScene(const ecSCPSScene &_typeScene)
