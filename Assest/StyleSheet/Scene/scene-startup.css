@@ -1,6 +1,5 @@
 .main {
-	width: 1080px;
-	height: 768px;
+	type: Scene;
 }
 
 .frame-logo-startup 
@@ -31,17 +30,9 @@
 		text-align: center;
 		font-size: 16;
                 font-type : Regular;
-                font-family: Roboto/Roboto-Italic.ttf;
+                font-family: Roboto/Roboto-Regular.ttf;
 		content: Smart Car Parking System;
 	}
 }
 
-.button-signin
-{
-        .main
-        {
-            type: Button;
-            padding: 565 14 199 18;
-        }
-}
 

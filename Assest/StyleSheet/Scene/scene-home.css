@@ -1,0 +1,117 @@
+.main {
+	type: Scene;
+}
+
+.frame-logo-signin-up
+{
+	.main
+	{
+		type: Frame;
+		padding: 102 148 632.46 148;
+	}
+}
+
+.frame-logo-name-signin-up
+{
+	.main
+	{
+		type: Frame;
+		padding: 183 171 612 165;
+	}
+}
+
+.button-my-car
+{
+        .main
+        {
+            type: Button;
+            padding: 252 149 482 148;
+        }
+}
+
+.label-my-car-home
+{
+	.main
+	{
+		type: Label;
+		padding: 333 164 455 160;
+		color: #333;
+		text-align: center;
+                font-type: Regular;
+                font-family: Roboto/Roboto-Regular.ttf;
+		content: My Car;
+	}
+}
+
+.button-my-booking
+{
+        .main
+        {
+            type: Button;
+            padding: 400 149 333 148;
+        }
+}
+
+.label-my-booking-home
+{
+	.main
+	{
+		type: Label;
+		padding: 482 149 306 141;
+		color: #333;
+		text-align: center;
+                font-type: Regular;
+                font-family: Roboto/Roboto-Regular.ttf;
+		content: My Booking;
+	}
+}
+
+.button-invoice
+{
+        .main
+        {
+            type: Button;
+            padding: 549 149 184 148;
+        }
+}
+
+.label-invoice-home
+{
+	.main
+	{
+		type: Label;
+		padding: 629 165 159 158;
+		color: #333;
+		text-align: center;
+                font-type: Regular;
+                font-family: Roboto/Roboto-Regular.ttf;
+		content: Invoice;
+	}
+}
+
+.button-navigation-home
+{
+		.main
+        {
+            type: Button;
+            padding: 756 0 0 250;
+        }
+}
+
+.button-navigation-notifications
+{
+		.main
+        {
+            type: Button;
+            padding: 756 125 0 125;
+        }
+}
+
+.button-navigation-profile
+{
+		.main
+        {
+            type: Button;
+            padding: 756 250 0 0;
+        }
+}

@@ -6,17 +6,34 @@
 #include <Common/SCPSEnumDeclare.h>
 #include <Event/SCPSEventHandler.h>
 #include <Timer/SCPSTimer.h>
+#include <Common/SCPSLogger.h>
 
 extern SCPSCreator *createSCPSCreator();
 extern void destroySCPSCreator();
+SCPSAppController* SCPSAppController::m_pInstance = nullptr;
+
+SCPSAppController::SCPSAppController()
+{
+
+}
+
+SCPSAppController* SCPSAppController::getInstance()
+{
+    if (!m_pInstance)
+    {
+        m_pInstance = new SCPSAppController();
+    }
+    return m_pInstance;
+}
 
 void SCPSAppController::createScenes()
 {
     g_pCreator = createSCPSCreator();
 
-    for (const auto &[type, id] : mSCPSSceneList)
+    for (const auto pair : g_vecSCPSScene)
     {
-        SCPSSceneFactory[type] = [id]()
+        std::string id = pair.second;
+        SCPSSceneFactory[pair.first] = [id]()
         {
             return g_pCreator->createComponent(ecWidgetType::Scene, id, nullptr, nullptr);
         };
@@ -25,6 +42,14 @@ void SCPSAppController::createScenes()
 
 bool SCPSAppController::onInitialize()
 {
+    if (!SCPSLogger::getInstance()->onInitialize())
+    {
+        SCPSLOG_ERROR("Failded to init logger");
+        return false;
+    }
+
+    SCPSLOG_INFO("Runapp");
+
     bool bRtn = true;
     if (!SCPSEnumDeclare::getInstance()->onInitialize())
     {
@@ -61,7 +86,7 @@ bool SCPSAppController::onInitialize()
 
     for (const auto &entry : SCPSSceneFactory)
     {
-        SCPSSceneList _type = entry.first;
+        ecSCPSScene _type = entry.first;
         WidgetBase *_scene = entry.second();
 
         if (_scene)
@@ -89,10 +114,25 @@ void SCPSAppController::run()
     // Show List Scene on the Screen
     pListSceneSCPS->show();
     // Set startup scene
-    switchToScene(SCPSSceneList::SCPSStartup);
+    // switchToScene(ecSCPSScene::SCPSStartup);
+    // switchToScene(ecSCPSScene::SCPSSignIn);
+    /*switchToScene(ecSCPSScene::SCPSSignUp);*/
+    //switchToScene(ecSCPSScene::SCPSForgotPassWord);
+    // switchToScene(ecSCPSScene::SCPSResetPassWord);
+     switchToScene(ecSCPSScene::SCPSHome);
+    // switchToScene(ecSCPSScene::SCPSAddNewCar);
+    //switchToScene(ecSCPSScene::SCPSMyCar);
+    // switchToScene(ecSCPSScene::SCPSBooking);
+    //switchToScene(ecSCPSScene::SCPSProfile);
+    //switchToScene(ecSCPSScene::SCPSAccountOptions);
+    //switchToScene(ecSCPSScene::SCPSPersonalInformation);
+    //switchToScene(ecSCPSScene::SCPSEditName);
+    //switchToScene(ecSCPSScene::SCPSEditPhoneNumber);
+    //switchToScene(ecSCPSScene::SCPSEditPassWord);
+    //switchToScene(ecSCPSScene::SCPSSupportAndHelp);
 }
 
-void SCPSAppController::switchToScene(const SCPSSceneList &_typeScene)
+void SCPSAppController::switchToScene(const ecSCPSScene &_typeScene)
 {
     auto it = m_scenesMap.find(_typeScene);
     if (it != m_scenesMap.end())
@@ -113,12 +153,12 @@ void SCPSAppController::mainLoop()
 
 void SCPSAppController::onStartUpSceneFinished()
 {
-    pListSceneSCPS->setCurrentWidget(pStartUpScene->toWidgetInterface());
+
 }
 
 void SCPSAppController::onFinalize()
 {
-    SCPS_FREE_MEMORY(pStartUpScene)
+    SCPS_FREE_MEMORY(pListSceneSCPS)
 }
 
 void SCPSAppController::onUpdate()

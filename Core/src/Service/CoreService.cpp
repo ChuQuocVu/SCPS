@@ -78,7 +78,7 @@ void SCPSCoreService::dispatchMethodEvent(MethodEvent* _methodEvent)
 {
     if(_methodEvent)
     {
-        m_pMethod->runMethod(_methodEvent->m_methodId, _methodEvent->m_objectName, _methodEvent->m_keyWord, _methodEvent->m_arg1, _methodEvent->m_arg2);
+        m_pMethod->runMethod(_methodEvent->m_methodId,_methodEvent->m_object, _methodEvent->m_objectName, _methodEvent->m_keyWord, _methodEvent->m_arg1, _methodEvent->m_arg2);
     }
     else
     {

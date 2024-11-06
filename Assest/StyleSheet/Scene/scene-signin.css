@@ -1,0 +1,166 @@
+.main {
+	type: Scene;
+}
+
+.frame-logo-signin-up
+{
+	.main
+	{
+		type: Frame;
+		padding: 71 155 663.46 141;
+	}
+}
+
+.frame-logo-name-signin-up
+{
+	.main
+	{
+		type: Frame;
+		padding: 152 178 643 158;
+	}
+}
+
+.label-login-your-account 
+{
+	.main
+	{
+		type: Label;
+		padding: 199 16 577 136;
+		color: #333333;
+		text-align: left;
+                font-type: Regular;
+                font-family: Roboto/Roboto-Bold.ttf;
+		content: Login your account;
+	}
+}
+
+.button-signin
+{
+        .main
+        {
+            type: Button;
+            padding: 565 14 199 18;
+        }
+}
+
+.textField-enter-your-phone-number
+{
+        .main
+        {
+            type: TextField;
+            padding: 267 16 497 16;
+			figma-size: 343 48;
+            place-content: Enter your phone number;
+            font-type: Regular;
+            font-family: Roboto/Roboto-Regular.ttf;
+
+        }
+}
+
+.textField-enter-your-password
+{
+        .main
+        {
+            type: TextField;
+            padding: 335 16 429 16;
+            place-content: Enter your password;
+			figma-size: 343 48;
+            font-type: Regular;
+            font-family: Roboto/Roboto-Regular.ttf;
+			type-textField: password;
+
+        }
+        .show-password
+        {
+            .main
+            {
+                type: Frame;
+                padding: 12 303 12 16;
+            }
+
+        }
+		.hide-password
+        {
+            .main
+            {
+                type: Frame;
+                padding: 12 303 12 16;
+				visibility: false;
+            }
+
+        }
+}
+
+.label-forgot-password
+{
+	.main
+	{
+		type: Label;
+		padding: 416 234 372 20;
+		color: #555;
+		text-align: right;
+                font-type: Regular;
+                font-family: Roboto/Roboto-Regular.ttf;
+		content: Forgot password;
+	}
+}
+
+.label-forgot-password-true
+{
+	.main
+	{
+		type: Label;
+		padding: 445 238 343 16;
+		color: #555;
+		text-align: right;
+                font-type: Regular;
+                font-family: Roboto/Roboto-Regular.ttf;
+		content: Forgot password;
+		visible: false;
+	}
+}
+
+.label-noti-incorrect
+{
+	.main
+        {
+                type: Label;
+                padding: 395 16 379 16;
+                color: #555;
+                text-align: left;
+                font-type: Regular;
+                font-family: Roboto/Roboto-Regular.ttf;
+                content: Oh no ! Your account or password is incorrect, please check again.;
+				visible: false;
+        }
+}
+
+.label-not-have-acc
+{
+	.main
+	{
+		type: Label;
+		padding: 678 75 114 130;
+		color: #333;
+		text-align: right;
+                font-type: Regular;
+                font-family: Roboto/Roboto-Regular.ttf;
+		content: You don’t have an account?;
+	}
+}
+
+.label-sign-in
+{
+	.main
+	{
+		type: Label;
+		padding: 678 253 114 75;
+		color: #6467DC;
+		text-align: left;
+                font-type: Regular;
+                font-family: Roboto/Roboto-Regular.ttf;
+		content: Sign up;
+	}
+}
+
+

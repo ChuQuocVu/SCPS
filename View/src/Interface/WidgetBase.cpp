@@ -3,6 +3,7 @@
 #include<Component/SCPSScene.h>
 #include<Component/SCPSLabel.h>
 #include<Component/SCPSButton.h>
+#include<Component/SCPSTextField.h>
 #include<Factory/Creator.h>
 #include<Common/SCPSResource.h>
 #include<Common/SCPSEnumDeclare.h>
@@ -17,11 +18,14 @@ void WidgetBase::setPosition(const double& _top, const double& _left, const doub
     double parentWidth = m_parent->toWidgetInterface()->width();
     double parentHeigh = m_parent->toWidgetInterface()->height();
 
+    double parentFigmaWidth = (m_parent->getType() == ecWidgetType::Scene) ? m_parent->m_mainFormat.mFigmaWidth : parentWidth;
+    double parentFigmaHeight = (m_parent->getType() == ecWidgetType::Scene) ? m_parent->m_mainFormat.mFigmaHeigh : parentHeigh;
+
     // Get dynamic align base on actual device size
-    double left_align = (parentWidth  * _left) / m_parent->m_mainFormat.mFigmaWidth;
-    double right_align = (parentWidth  * _right) / m_parent->m_mainFormat.mFigmaWidth;
-    double top_align = (parentHeigh  * _top) / m_parent->m_mainFormat.mFigmaHeigh;
-    double bottom_align = (parentHeigh  * _bottom) / m_parent->m_mainFormat.mFigmaHeigh;
+    double left_align = (parentWidth  * _left) / parentFigmaWidth;
+    double right_align = (parentWidth  * _right) / parentFigmaWidth;
+    double top_align = (parentHeigh  * _top) / parentFigmaHeight;
+    double bottom_align = (parentHeigh  * _bottom) / parentFigmaHeight;
 
     // Get width, height of widget
     double dynamicWidth = parentWidth - left_align - right_align;
@@ -34,13 +38,21 @@ void WidgetBase::setPosition(const double& _top, const double& _left, const doub
 void WidgetBase::fitToScreen()
 {
     QScreen *screen = QGuiApplication::primaryScreen();
-    QRect screenGeometry = screen->geometry();
+    QRect screenGeometry = screen->availableGeometry();
 
     // Set the size of the main window to fit the screen
     toWidgetInterface()->resize(screenGeometry.width(), screenGeometry.height());
 
     // Optionally, move the window to the top-left corner of the screen
     toWidgetInterface()->move(0, 0);
+}
+
+void WidgetBase::setZOder(const std::string & _zString)
+{
+    if(_zString.compare("raise") == 0)
+    {
+        toWidgetInterface()->raise();
+    }
 }
 
 QWidget* WidgetBase::toWidgetInterface()
@@ -72,6 +84,11 @@ QWidget* WidgetBase::toWidgetInterface()
         qDebug() << "List type is not support yet!";
         break;
     }
+    case ecWidgetType::TextField:
+    {
+        pWidget = dynamic_cast<SCPSTextField*>(this);
+        break;
+    }
     default:
         qDebug() << "Unknown type!";
         break;
@@ -92,7 +109,7 @@ WidgetBase* WidgetBase::toWidgetBaseInterface(QWidget * _widget, const ecWidgetT
     }
     case ecWidgetType::Frame:
     {
-        qDebug() << "Frame type is not support yet!";
+        pRef = dynamic_cast<SCPSFrame*>(_widget);
         break;
     }
     case ecWidgetType::Button:
@@ -108,6 +125,11 @@ WidgetBase* WidgetBase::toWidgetBaseInterface(QWidget * _widget, const ecWidgetT
     case ecWidgetType::List:
     {
         qDebug() << "List type is not support yet!";
+        break;
+    }
+    case ecWidgetType::TextField:
+    {
+        pRef = dynamic_cast<SCPSTextField*>(_widget);
         break;
     }
     default:
@@ -164,7 +186,7 @@ bool WidgetBase::makeChildList(const CSS_MAP& _cssMap)
         }
         else if (sCheckType.compare("type: Te") == 0)
         {
-            qDebug() << "TextField widget is not supported yet!";
+            child = g_pCreator->createComponent(ecWidgetType::TextField, pair.first.substr(1), this->toWidgetInterface(), this);
         }
         else
         {
@@ -260,6 +282,7 @@ void WidgetBase::setMainFormat()
 {
     if (m_type == ecWidgetType::Scene)
     {
+        this->toWidgetInterface()->setStyleSheet("background-color: #FAFAFA;");
         return;
     }
 
@@ -290,6 +313,14 @@ void WidgetBase::setMainFormat()
             {
                 m_mainFormat.mTextAlign = Qt::AlignHCenter;
             }
+            else if (vTemp.at(1).compare("left") == 0)
+            {
+                m_mainFormat.mTextAlign = Qt::AlignLeft;
+            }
+            else if (vTemp.at(1).compare("right") == 0)
+            {
+                m_mainFormat.mTextAlign = Qt::AlignRight;
+            }
             else
             {
                 qDebug() << "Alignment " << vTemp.at(1).c_str() << " does not support yet!";
@@ -311,6 +342,69 @@ void WidgetBase::setMainFormat()
         {
             m_mainFormat.mContent = vTemp.at(1);
         }
+        else if (vTemp.at(0).compare("place-content") == 0)
+        {
+            m_mainFormat.mPlaceContent = vTemp.at(1);
+        }
+        else if (vTemp.at(0).compare("z-oder") == 0)
+        {
+            m_mainFormat.mZ_Oder = vTemp.at(1);
+        }
+        else if (vTemp.at(0).compare("figma-size") == 0)
+        {
+            std::vector<std::string> tokens = CommonFunc::splitString(vTemp.at(1), ' ');
+            m_mainFormat.mFigmaWidth = std::stod(tokens.at(0));
+            m_mainFormat.mFigmaHeigh = std::stod(tokens.at(1));
+        }
+        else if (vTemp.at(0).compare("type-textField") == 0)
+        {
+            if(vTemp.at(1) == "password")
+            {
+                m_mainFormat.mTypeTextField = QLineEdit::Password;
+            }
+        }
+        else if (vTemp.at(0).compare("visibility") == 0)
+        {
+            if (vTemp.at(1) == "true")
+            {
+                m_mainFormat.mVisible = true;
+            }
+            else
+            {
+                m_mainFormat.mVisible = false;
+            }
+        }
+        else if (vTemp.at(0).compare("visible") == 0)
+        {
+            if (vTemp.at(1) == "true")
+            {
+                m_mainFormat.mLVisible = true;
+            }
+            else
+            {
+                m_mainFormat.mLVisible = false;
+            }
+        }
+        else if (vTemp.at(0).compare("content-text") == 0)
+        {
+            m_mainFormat.mContentButton = vTemp.at(1);
+        }
+        else if (vTemp.at(0).compare("readOnly") == 0)
+        {
+            m_mainFormat.mContentButton = vTemp.at(1);
+            if (vTemp.at(1) == "true")
+            {
+                m_mainFormat.mReadOnly = true;
+            }
+            else
+            {
+                m_mainFormat.mReadOnly = false;
+            }
+        }
+        // else if (vTemp.at(0).compare("line-height") == 0)
+        // {
+        //     m_mainFormat.mLineHeight = std::stod(vTemp.at(1));
+        // }
         else
         {
             qDebug() << "Invalid propety!" << vTemp.at(0).c_str();

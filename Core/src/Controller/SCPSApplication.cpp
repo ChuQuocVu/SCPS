@@ -19,13 +19,16 @@ int SCPSApplication::runSCPSApplication()
     g_pCreator = createSCPSCreator();
     QTimer& timer = SCPSTimer::getInstance()->m_timer;
 
-    pAppController = new SCPSAppController();
+    SCPSAppController* pAppController = SCPSAppController::getInstance();
+    /*pAppController = new SCPSAppController();*/
     if (!pAppController->onInitialize())
     {
         return EXIT_FAILURE;
     }
 
     QObject::connect(&timer, &QTimer::timeout, pAppController, &SCPSAppController::mainLoop);
+    QApplication::setAttribute(Qt::AA_EnableHighDpiScaling);
+    QApplication::setAttribute(Qt::AA_UseHighDpiPixmaps);
     pAppController->run();
 
     nRtn = exec();

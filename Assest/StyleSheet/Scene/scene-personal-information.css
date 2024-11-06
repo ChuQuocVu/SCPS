@@ -1,0 +1,98 @@
+.main {
+	type: Scene;
+}
+
+.button-arrow-left
+{
+        .main
+        {
+                type: Button;
+                padding: 55 16 733 335;
+        }
+}
+
+.label-top-near-arrow-button
+{
+    .main
+    {
+        type: Label;
+        padding: 55 53 733 154;
+        color: #333333;
+		text-align: left;
+                font-type: Regular;
+                font-family: Roboto/Roboto-Bold.ttf;
+		content: Personal Information;
+    }
+}
+
+.label-name-personal-information
+{
+	.main
+	{
+		type: Label;
+		padding: 119 16 669 220;
+		color: #989898;
+		text-align: left;
+                font-type: Regular;
+                font-family: Roboto/Roboto-Regular.ttf;
+		content: Name;
+	}
+}
+
+.textField-edit-name-information
+{
+        .main
+        {
+            type: TextField;
+            padding: 151 16 613 16;
+			figma-size: 343 48;
+            font-type: Regular;
+            font-family: Roboto/Roboto-Regular.ttf;
+            readOnly: true;
+        }
+        .icon-edit-text-field-name
+        {
+            .main
+            {
+                type: Frame;
+                padding: 12 303 12 16;
+            }
+
+        }
+}
+
+.label-phone-number-personal-information
+{
+	.main
+	{
+		type: Label;
+		padding: 215 16 573 200;
+		color: #989898;
+		text-align: left;
+                font-type: Regular;
+                font-family: Roboto/Roboto-Regular.ttf;
+		content: Phone Number;
+	}
+}
+
+.textField-edit-phone-number-information
+{
+        .main
+        {
+            type: TextField;
+            padding: 247 16 517 16;
+			figma-size: 343 48;
+            font-type: Regular;
+            font-family: Roboto/Roboto-Regular.ttf;
+            readOnly: true;
+        }
+        .icon-edit-text-field-name
+        {
+            .main
+            {
+                type: Frame;
+                padding: 12 303 12 16;
+            }
+
+        }
+}

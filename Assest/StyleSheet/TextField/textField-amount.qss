@@ -1,0 +1,8 @@
+QLineEdit {
+        padding: 10px 15px 10px 15px;
+        border-radius: 5px;
+        border: 1px solid #E2E1E5;
+        background-color: #FFFFFF;
+        color: #E2E1E5;
+        spacing: 10px;
+}

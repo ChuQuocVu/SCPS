@@ -33,13 +33,28 @@ enum class ecWidgetType
     Button,
     Label,
     List,
+    TextField,
     MAX
 };
 
-enum class SCPSSceneList {
+enum class ecSCPSScene {
     None = 0,
     SCPSStartup,
+    SCPSSignIn,
     SCPSSignUp,
+    SCPSForgotPassWord,
+    SCPSResetPassWord,
+    SCPSHome,
+    SCPSAddNewCar,
+    SCPSMyCar,
+    SCPSBooking,
+    SCPSProfile,
+    SCPSAccountOptions,
+    SCPSPersonalInformation,
+    SCPSEditName,
+    SCPSEditPhoneNumber,
+    SCPSEditPassWord,
+    SCPSSupportAndHelp
 };
 
 enum ePaddingIndex
@@ -78,6 +93,18 @@ struct stFormat
     std::string mFontFamily {""};
     double mFontSize {0};
     std::string mContent {""};
+    double mLineHeight{0};
+    bool mLVisible{ true };
+
+    //Atribute for TextField
+    std::string mPlaceContent{""};
+    std::string mZ_Oder {""};
+    QLineEdit::EchoMode mTypeTextField {QLineEdit::Normal};
+    bool mVisible{ true };
+    bool mReadOnly {false};
+
+    //Atribute for Button
+    std::string mContentButton{ "" };
 
     stFormat():
         mTopPadding(0),
@@ -95,10 +122,24 @@ struct stFormat
     }
 };
 
-const std::vector<std::pair<SCPSSceneList, std::string>> mSCPSSceneList = 
+const std::vector<std::pair<ecSCPSScene, std::string>> g_vecSCPSScene =
 {
-       {SCPSSceneList::SCPSStartup, "scene-startup"},
-       {SCPSSceneList::SCPSSignUp, "scene-signup"}
+       {ecSCPSScene::SCPSStartup, "scene-startup"},
+       {ecSCPSScene::SCPSSignIn, "scene-signin"},
+       {ecSCPSScene::SCPSSignUp, "scene-signup"},
+       {ecSCPSScene::SCPSForgotPassWord, "scene-forgot-password"},
+       {ecSCPSScene::SCPSResetPassWord, "scene-reset-password"},
+       {ecSCPSScene::SCPSHome, "scene-home"},
+       {ecSCPSScene::SCPSAddNewCar, "scene-add-new-car"},
+       {ecSCPSScene::SCPSMyCar, "scene-my-car"},
+       {ecSCPSScene::SCPSBooking, "scene-booking"},
+       {ecSCPSScene::SCPSProfile, "scene-profile"},
+       {ecSCPSScene::SCPSAccountOptions, "scene-account-options"},
+       {ecSCPSScene::SCPSPersonalInformation, "scene-personal-information"},
+       {ecSCPSScene::SCPSEditName, "scene-edit-name"},
+       {ecSCPSScene::SCPSEditPhoneNumber, "scene-edit-phone-number"},
+       {ecSCPSScene::SCPSEditPassWord, "scene-edit-password"},
+       {ecSCPSScene::SCPSSupportAndHelp, "scene-support-and-help"}
 };
 
 /* ---------------- Core Definition ---------------- */
@@ -109,6 +150,12 @@ enum class ecMethodId
     None = 0,
     Scene_Global_Next_Button_Pressed,
     Scene_SignIn_Button_Pressed,
+	Scene_Show_PassWord,
+    Scene_Hide_PassWord,
+    Scene_Arrow_Left_Button,
+    Scene_Button_Account_Profile,
+    Scene_Button_Support_Help_Profile,
+    Scene_Button_Log_Out_Profile,
 
     MAX
 

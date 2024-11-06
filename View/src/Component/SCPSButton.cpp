@@ -30,6 +30,8 @@ bool SCPSButton::onInitialize(const std::string& _inputStr)
 
     // Activate StyleSheet
     this->activateStyleSheet();
+    
+    this->setText(QString(m_mainFormat.mContentButton.c_str()));
 
     if (!this->makeChildList(m_cssMap))
     {
@@ -63,5 +65,5 @@ void SCPSButton::onFinalize()
 void SCPSButton::mousePressEvent(QMouseEvent *e)
 {
     ecMethodId methodId = SCPSEnumDeclare::getInstance()->convertToMethodId(m_id);
-    SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new MethodEvent(methodId));
+    SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new MethodEvent(methodId,this));
 }

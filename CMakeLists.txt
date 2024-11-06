@@ -9,9 +9,6 @@ set(CMAKE_AUTORCC ON)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-#set(Definiation_flag
-#    -g
-#)
 find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Widgets)
 find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets)
 
@@ -41,6 +38,10 @@ set(PROJECT_SOURCES
         ${VIEW_SOURCES}
 )
 
+set(WINDOW_FLAG 
+    WINDOW_RUNNING
+)
+
 if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
     qt_add_executable(${PROJECT_NAME}
         MANUAL_FINALIZATION
@@ -65,6 +66,10 @@ else()
     endif()
 endif()
 
+if(${CMAKE_CXX_COMPILER_ID} STREQUAL MSVC)
+    message("Compiler: ${CMAKE_CXX_COMPILER_ID}")
+    target_compile_definitions(${PROJECT_NAME} PUBLIC ${WINDOW_FLAG})
+endif()
 
 target_link_libraries(${PROJECT_NAME} PRIVATE Qt${QT_VERSION_MAJOR}::Widgets Core View)
 #target_compile_options(${PROJECT_NAME} PUBLIC ${Definiation_flag})

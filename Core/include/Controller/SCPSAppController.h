@@ -9,12 +9,12 @@ class SCPS_API SCPSAppController : public QObject
 {
     Q_OBJECT
 public:
-    SCPSAppController() = default;
+    static SCPSAppController* getInstance();
     ~SCPSAppController() = default;
     bool onInitialize();
     void run();
     void onFinalize();
-    void switchToScene(const SCPSSceneList &);
+    void switchToScene(const ecSCPSScene &);
     void mainLoop();
 
 public slots:
@@ -25,9 +25,10 @@ protected:
     void onRendering();
 
 private:
+    SCPSAppController();
+    static SCPSAppController* m_pInstance;
     QStackedWidget *pListSceneSCPS;
-    WidgetBase *pStartUpScene;
-    std::unordered_map<SCPSSceneList, WidgetBase *> m_scenesMap;
-    std::unordered_map<SCPSSceneList, std::function<WidgetBase *()>> SCPSSceneFactory;
+    std::unordered_map<ecSCPSScene, WidgetBase *> m_scenesMap;
+    std::unordered_map<ecSCPSScene, std::function<WidgetBase *()>> SCPSSceneFactory;
     void createScenes();
 };

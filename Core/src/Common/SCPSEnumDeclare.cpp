@@ -58,6 +58,30 @@ bool SCPSEnumDeclare::initializeMethodId()
             m_mapMethodId.emplace("button-signin", methodId);
             m_mapMethodString.emplace(methodId, "button-signin");
             break;
+        case ecMethodId::Scene_Show_PassWord:
+            m_mapMethodId.emplace("show-password", methodId);
+            m_mapMethodString.emplace(methodId, "show-password");
+            break;
+        case ecMethodId::Scene_Hide_PassWord:
+            m_mapMethodId.emplace("hide-password", methodId);
+            m_mapMethodString.emplace(methodId, "hide-password");
+            break;
+        case ecMethodId::Scene_Arrow_Left_Button:
+            m_mapMethodId.emplace("button-arrow-left", methodId);
+            m_mapMethodString.emplace(methodId, "button-arrow-left");
+            break;
+        case ecMethodId::Scene_Button_Account_Profile:
+            m_mapMethodId.emplace("button-account-profile", methodId);
+            m_mapMethodString.emplace(methodId, "button-account-profile");
+            break;
+        case ecMethodId::Scene_Button_Support_Help_Profile:
+            m_mapMethodId.emplace("button-support-help-profile", methodId);
+            m_mapMethodString.emplace(methodId, "button-support-help-profile");
+            break;
+        case ecMethodId::Scene_Button_Log_Out_Profile:
+            m_mapMethodId.emplace("button-log-out-profile", methodId);
+            m_mapMethodString.emplace(methodId, "button-log-out-profile");
+            break;
         default:
             m_mapMethodId.emplace("ecMethodId_MAX", methodId);
             m_mapMethodString.emplace(methodId, "ecMethodId_MAX");
@@ -119,10 +143,10 @@ bool SCPSEnumDeclare::initializeWidgetType()
             m_mapWidgetTypeString.emplace(type, "Label");
             m_mapWidgetType.emplace("Label", type);
             break;
-//        case ecWidgetType::TextField:
-//            m_mapWidgetTypeString.emplace(type, "TextField");
-//            m_mapWidgetType.emplace("TextField", type);
-//            break;
+        case ecWidgetType::TextField:
+           m_mapWidgetTypeString.emplace(type, "TextField");
+           m_mapWidgetType.emplace("TextField", type);
+           break;
         case ecWidgetType::Frame:
             m_mapWidgetTypeString.emplace(type, "Frame");
             m_mapWidgetType.emplace("Frame", type);

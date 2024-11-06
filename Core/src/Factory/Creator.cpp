@@ -3,6 +3,7 @@
 #include<Component/SCPSFrame.h>
 #include<Component/SCPSLabel.h>
 #include<Component/SCPSButton.h>
+#include<Component/SCPSTextField.h>
 #include<Service/CoreService.h>
 
 SCPSCreator *g_pCreator = nullptr;
@@ -44,6 +45,9 @@ WidgetBase* SCPSCreator::createComponent(const ecWidgetType & _type, const std::
         break;
     case ecWidgetType::Scene:
         component = new SCPSScene(_parent, _ref, _id);
+        break;
+    case ecWidgetType::TextField:
+        component = new SCPSTextField(_parent, _ref, _id);
         break;
     case ecWidgetType::List:
         // Implement create ListView here...

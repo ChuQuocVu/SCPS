@@ -1,0 +1,170 @@
+.main {
+	type: Scene;
+}
+
+.frame-logo-signin-up
+{
+	.main
+	{
+		type: Frame;
+		padding: 71 154 663.46 142;
+	}
+}
+
+.frame-logo-name-signin-up
+{
+	.main
+	{
+		type: Frame;
+		padding: 152 177 643 159;
+	}
+}
+
+.label-create-your-account 
+{
+	.main
+	{
+		type: Label;
+		padding: 175 16 601 125;
+		color: #333333;
+		text-align: left;
+                font-type: Regular;
+                font-family: Roboto/Roboto-Bold.ttf;
+		content: Create your account;
+	}
+}
+
+.button-signup
+{
+        .main
+        {
+            type: Button;
+            padding: 550 16 214 16;
+        }
+}
+
+.textField-enter-your-phone-number
+{
+        .main
+        {
+            type: TextField;
+            padding: 239 16 525 16;
+			figma-size: 343 48;
+            place-content: Enter your phone number;
+            font-type: Regular;
+            font-family: Roboto/Roboto-Regular.ttf;
+
+        }
+}
+
+.textField-enter-your-password
+{
+        .main
+        {
+            type: TextField;
+            padding: 307 16 457 16;
+            place-content: Enter your password;
+			figma-size: 343 48;
+            font-type: Regular;
+            font-family: Roboto/Roboto-Regular.ttf;
+			type-textField: password;
+
+        }
+        .show-password
+        {
+            .main
+            {
+                type: Frame;
+                padding: 12 303 12 16;
+            }
+
+        }
+		.hide-password
+        {
+            .main
+            {
+                type: Frame;
+                padding: 12 303 12 16;
+				visibility: false;
+            }
+
+        }
+}
+
+.textField-confirm-your-password
+{
+        .main
+        {
+            type: TextField;
+            padding: 375 16 389 16;
+            place-content: Confirm your password;
+			figma-size: 343 48;
+            font-type: Regular;
+            font-family: Roboto/Roboto-Regular.ttf;
+			type-textField: password;
+
+        }
+        .show-password
+        {
+            .main
+            {
+                type: Frame;
+                padding: 12 303 12 16;
+            }
+
+        }
+		.hide-password
+        {
+            .main
+            {
+                type: Frame;
+                padding: 12 303 12 16;
+				visibility: false;
+            }
+
+        }
+}
+
+.textField-enter-full-name
+{
+        .main
+        {
+            type: TextField;
+            padding: 443 16 321 16;
+			figma-size: 343 48;
+            place-content: Full Name;
+            font-type: Regular;
+            font-family: Roboto/Roboto-Regular.ttf;
+
+        }
+}
+
+.label-not-have-acc
+{
+	.main
+	{
+		type: Label;
+		padding: 660 86 132 130;
+		color: #333;
+		text-align: right;
+                font-type: Regular;
+                font-family: Roboto/Roboto-Regular.ttf;
+		content: Already have an account?;
+	}
+}
+
+.label-sign-in
+{
+	.main
+	{
+		type: Label;
+		padding: 660 253 132 80;
+		color: #6467DC;
+		text-align: left;
+                font-type: Regular;
+                font-family: Roboto/Roboto-Regular.ttf;
+		content: Sign in;
+	}
+}
+
+
