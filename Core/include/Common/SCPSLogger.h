@@ -9,6 +9,7 @@ class SCPSLogger {
 		static SCPSLogger* getInstance();
 		static bool onInitialize();
 		static std::shared_ptr<spdlog::logger> GetSCPSLogger() { return pSCPSLogger; }
+		static void logEvent(const std::string& message);
 	private:
 		SCPSLogger();
 		static std::shared_ptr<spdlog::logger> pSCPSLogger;

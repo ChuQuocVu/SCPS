@@ -27,3 +27,8 @@ bool SCPSLogger::onInitialize()
     pSCPSLogger->set_level(spdlog::level::trace);
     return true;
 }
+
+void SCPSLogger::logEvent(const std::string& message)
+{
+    std::cout << message << std::endl;
+}

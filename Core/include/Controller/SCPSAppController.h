@@ -19,6 +19,7 @@ public:
 
 public slots:
     void onStartUpSceneFinished();
+    void handleLogoClick();
 
 protected:
     void onUpdate();

@@ -118,8 +118,8 @@ void SCPSAppController::run()
     /*switchToScene(SCPSSceneList::SCPSSignIn);*/
     /*switchToScene(SCPSSceneList::SCPSSignUp);*/
     //switchToScene(SCPSSceneList::SCPSForgotPassWord);
-    // switchToScene(SCPSSceneList::SCPSResetPassWord);
-    switchToScene(SCPSSceneList::SCPSHome);
+    /*switchToScene(SCPSSceneList::SCPSResetPassWord);*/
+    /*switchToScene(SCPSSceneList::SCPSHome); */
 }
 
 void SCPSAppController::switchToScene(const SCPSSceneList &_typeScene)
@@ -159,4 +159,9 @@ void SCPSAppController::onUpdate()
 void SCPSAppController::onRendering()
 {
     // Will be implementd later...
+}
+
+void SCPSAppController::handleLogoClick() 
+{
+    SCPSLogger::logEvent("clicked logo");
 }
