@@ -1,13 +1,13 @@
 #pragma once
-#include<pch.h>
+#include <pch.h>
 
-#define BYTE_MAX	0xFF
-#define WORD_MAX	0xFFFF
-#define DWORD_MAX	0xFFFFFFFF
-#define QWORD_MAX	0xFFFFFFFFFFFFFFFF
+#define BYTE_MAX 0xFF
+#define WORD_MAX 0xFFFF
+#define DWORD_MAX 0xFFFFFFFF
+#define QWORD_MAX 0xFFFFFFFFFFFFFFFF
 
 #define SCPS_FPS 85
-#define SCPS_MAIN_DELAYTIME 1/SCPS_FPS
+#define SCPS_MAIN_DELAYTIME 1 / SCPS_FPS
 
 /* Figma size Definition */
 #define WINDOW_WIDTH 375
@@ -15,7 +15,7 @@
 
 /* ---------------- UI Definition ---------------- */
 
-#define CSS_REGEX_RULE R"((\.[\w-]+)\s*\{((?:[^{}]|\{(?:[^{}]*|\{[^{}]*\})*\})*)\})" 
+#define CSS_REGEX_RULE R"((\.[\w-]+)\s*\{((?:[^{}]|\{(?:[^{}]*|\{[^{}]*\})*\})*)\})"
 #define CSS_MAP std::unordered_map<std::string, std::string>
 #define RESOURCE_PREFIX ":/Resource/Assest/"
 
@@ -37,7 +37,8 @@ enum class ecWidgetType
     MAX
 };
 
-enum class ecSCPSScene {
+enum class ecSCPSScene
+{
     None = 0,
     SCPSStartup,
     SCPSSignIn,
@@ -55,7 +56,8 @@ enum class ecSCPSScene {
     SCPSEditPhoneNumber,
     SCPSEditPassWord,
     SCPSSupportAndHelp,
-    SCPSVerify
+    SCPSVerify,
+    MAX
 };
 
 enum ePaddingIndex
@@ -81,39 +83,38 @@ struct stFormat
     double mLeftPadding;
     double mBottomPadding;
     double mRightPadding;
-    double mFigmaWidth {0};
-    double mFigmaHeigh {0};
+    double mFigmaWidth{0};
+    double mFigmaHeigh{0};
     QString mStyle;
     std::string mBackgroundUrl;
     std::string mQSSUrl;
 
     // Attribute for QLabel only
-    std::string mTextColor {""};
-    Qt::AlignmentFlag mTextAlign {Qt::AlignCenter};
-    std::string mFontType {""};
-    std::string mFontFamily {""};
-    double mFontSize {0};
-    std::string mContent {""};
+    std::string mTextColor{""};
+    Qt::AlignmentFlag mTextAlign{Qt::AlignCenter};
+    std::string mFontType{""};
+    std::string mFontFamily{""};
+    double mFontSize{0};
+    std::string mContent{""};
     double mLineHeight{0};
 
-    //Atribute for TextField
+    // Atribute for TextField
     std::string mPlaceContent{""};
-    std::string mZ_Oder {""};
-    QLineEdit::EchoMode mTypeTextField {QLineEdit::Normal};
-    bool mVisible{ true };
-    bool mReadOnly {false};
+    std::string mZ_Oder{""};
+    QLineEdit::EchoMode mTypeTextField{QLineEdit::Normal};
+    bool mVisible{true};
+    bool mReadOnly{false};
 
-    //Atribute for Button
-    std::string mContentButton{ "" };
+    // Atribute for Button
+    std::string mContentButton{""};
 
-    stFormat():
-        mTopPadding(0),
-        mLeftPadding(0),
-        mBottomPadding(0),
-        mRightPadding(0),
-        mStyle(QString()),
-        mBackgroundUrl(""),
-        mQSSUrl("")
+    stFormat() : mTopPadding(0),
+                 mLeftPadding(0),
+                 mBottomPadding(0),
+                 mRightPadding(0),
+                 mStyle(QString()),
+                 mBackgroundUrl(""),
+                 mQSSUrl("")
     {
     }
 
@@ -123,25 +124,24 @@ struct stFormat
 };
 
 const std::vector<std::pair<ecSCPSScene, std::string>> g_vSCPSSceneList =
-{
-       {ecSCPSScene::SCPSStartup, "scene-startup"},
-       {ecSCPSScene::SCPSSignIn, "scene-signin"},
-       {ecSCPSScene::SCPSSignUp, "scene-signup"},
-       {ecSCPSScene::SCPSForgotPassWord, "scene-forgot-password"},
-       {ecSCPSScene::SCPSResetPassWord, "scene-reset-password"},
-       {ecSCPSScene::SCPSHome, "scene-home"},
-       {ecSCPSScene::SCPSAddNewCar, "scene-add-new-car"},
-       {ecSCPSScene::SCPSMyCar, "scene-my-car"},
-       {ecSCPSScene::SCPSBooking, "scene-booking"},
-       {ecSCPSScene::SCPSProfile, "scene-profile"},
-       {ecSCPSScene::SCPSAccountOptions, "scene-account-options"},
-       {ecSCPSScene::SCPSPersonalInformation, "scene-personal-information"},
-       {ecSCPSScene::SCPSEditName, "scene-edit-name"},
-       {ecSCPSScene::SCPSEditPhoneNumber, "scene-edit-phone-number"},
-       {ecSCPSScene::SCPSEditPassWord, "scene-edit-password"},
-       {ecSCPSScene::SCPSSupportAndHelp, "scene-support-and-help"},
-       {ecSCPSScene::SCPSVerify, "scene-verify"}  
-};
+    {
+        {ecSCPSScene::SCPSStartup, "scene-startup"},
+        {ecSCPSScene::SCPSSignIn, "scene-signin"},
+        {ecSCPSScene::SCPSSignUp, "scene-signup"},
+        {ecSCPSScene::SCPSForgotPassWord, "scene-forgot-password"},
+        {ecSCPSScene::SCPSResetPassWord, "scene-reset-password"},
+        {ecSCPSScene::SCPSHome, "scene-home"},
+        {ecSCPSScene::SCPSAddNewCar, "scene-add-new-car"},
+        {ecSCPSScene::SCPSMyCar, "scene-my-car"},
+        {ecSCPSScene::SCPSBooking, "scene-booking"},
+        {ecSCPSScene::SCPSProfile, "scene-profile"},
+        {ecSCPSScene::SCPSAccountOptions, "scene-account-options"},
+        {ecSCPSScene::SCPSPersonalInformation, "scene-personal-information"},
+        {ecSCPSScene::SCPSEditName, "scene-edit-name"},
+        {ecSCPSScene::SCPSEditPhoneNumber, "scene-edit-phone-number"},
+        {ecSCPSScene::SCPSEditPassWord, "scene-edit-password"},
+        {ecSCPSScene::SCPSSupportAndHelp, "scene-support-and-help"},
+        {ecSCPSScene::SCPSVerify, "scene-verify"}};
 
 /* ---------------- Core Definition ---------------- */
 
@@ -151,7 +151,7 @@ enum class ecMethodId
     None = 0,
     Scene_Global_Next_Button_Pressed,
     Scene_SignIn_Button_Pressed,
-	Scene_Show_PassWord,
+    Scene_Show_PassWord,
     Scene_Hide_PassWord,
     Scene_Arrow_Left_Button,
     Scene_Button_Account_Profile,
@@ -166,7 +166,8 @@ enum class ecMethodId
 enum class ecReceiverId
 {
     None = -1,
-    Core
+    Core,
+    Service
 };
 
 enum class ecEventRun
@@ -181,7 +182,7 @@ enum class ecEventRun
 enum class ecServiceId
 {
     None = -1,
-    Core,
+    Scene,
 
     MAX
 };
@@ -201,9 +202,10 @@ enum class ecServiceId
 #define LOG_ERROR(content) qDebug() << content
 #define LOG_FATAL(content) qDebug() << content
 
-namespace CommonFunc {
-std::vector<std::string> splitString(const std::string& _originStr, const char& _delimiter);
-void replaceSubString(std::string& _originString, const std::string& _oldString, const std::string& _newString);
+namespace CommonFunc
+{
+    std::vector<std::string> splitString(const std::string &_originStr, const char &_delimiter);
+    void replaceSubString(std::string &_originString, const std::string &_oldString, const std::string &_newString);
 }
 
-extern std::string convertReceiverIdToString(const ecReceiverId& _receiverId);
+extern std::string convertReceiverIdToString(const ecReceiverId &_receiverId);

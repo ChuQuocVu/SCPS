@@ -9,7 +9,7 @@ class SCPS_API SCPSAppController : public QObject
 {
     Q_OBJECT
 public:
-    static SCPSAppController* getInstance();
+    static SCPSAppController *getInstance();
     ~SCPSAppController() = default;
     bool onInitialize();
     void run();
@@ -26,8 +26,10 @@ protected:
 
 private:
     SCPSAppController();
-    static SCPSAppController* m_pInstance;
+    static SCPSAppController *m_pInstance;
     QStackedWidget *pListSceneSCPS;
+    WidgetBase *pStartUpScene;
+    ecSCPSScene m_currentScene{ecSCPSScene::None};
     std::unordered_map<ecSCPSScene, WidgetBase *> m_scenesMap;
     std::unordered_map<ecSCPSScene, std::function<WidgetBase *()>> SCPSSceneFactory;
     void createScenes();

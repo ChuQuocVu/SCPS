@@ -1,0 +1,8 @@
+#pragma once
+#include<pch.h>
+
+enum class ecSceneActionID
+{
+    None = -1,
+    Scene_SignIn_Button_Pressed
+};

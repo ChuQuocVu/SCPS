@@ -18,11 +18,11 @@ SCPSEnumDeclare* SCPSEnumDeclare::getInstance()
 
 bool SCPSEnumDeclare::onInitialize()
 {
-//    if(!initializeSceneId())
-//    {
-//        LOG_ERROR("Failed to init SceneId's map!");
-//        return false;
-//    }
+    if(!initializeSceneId())
+    {
+        LOG_ERROR("Failed to init SceneId's map!");
+        return false;
+    }
 
     if(!initializeMethodId())
     {
@@ -92,37 +92,37 @@ bool SCPSEnumDeclare::initializeMethodId()
     return true;
 }
 
-//bool SCPSEnumDeclare::initializeSceneId()
-//{
-//    for(int i =(int)ecSceneId::None; i <(int)ecSceneId::MAX; i++)
-//    {
-//        ecSceneId sceneId = static_cast<ecSceneId>(i);
-//        switch(sceneId)
-//        {
-//        case ecSceneId::None:
-//            m_mapSceneId.emplace("SceneId_None", sceneId);
-//            m_mapSceneString.emplace(sceneId, "SceneId_None");
-//            break;
-//        case ecSceneId::Window_Main:
-//            m_mapSceneId.emplace("SceneId_Window_Main", sceneId);
-//            m_mapSceneString.emplace(sceneId, "SceneId_Window_Main");
-//            break;
-//        case ecSceneId::Window_TCP:
-//            m_mapSceneId.emplace("SceneId_Window_TCP", sceneId);
-//            m_mapSceneString.emplace(sceneId, "SceneId_Window_TCP");
-//            break;
-//        case ecSceneId::Window_Serial:
-//            m_mapSceneId.emplace("SceneId_Window_Serial", sceneId);
-//            m_mapSceneString.emplace(sceneId, "SceneId_Window_Serial");
-//            break;
-//        default:
-//            m_mapSceneId.emplace("SceneId_MAX", sceneId);
-//            m_mapSceneString.emplace(sceneId, "SceneId_MAX");
-//            break;
-//        }
-//    }
-//    return true;
-//}
+bool SCPSEnumDeclare::initializeSceneId()
+{
+    for(int i =(int)ecSCPSScene::None; i <(int)ecSCPSScene::MAX; i++)
+    {
+        ecSCPSScene sceneId = static_cast<ecSCPSScene>(i);
+        switch(sceneId)
+        {
+        case ecSCPSScene::None:
+            m_mapSceneId.emplace("SceneId_None", sceneId);
+            m_mapSceneString.emplace(sceneId, "SceneId_None");
+            break;
+        case ecSCPSScene::SCPSStartup:
+            m_mapSceneId.emplace("SceneId_SCPSStartup", sceneId);
+            m_mapSceneString.emplace(sceneId, "SceneId_SCPSStartup");
+            break;
+        case ecSCPSScene::SCPSSignUp:
+            m_mapSceneId.emplace("SceneId_SCPSSignUp", sceneId);
+            m_mapSceneString.emplace(sceneId, "SceneId_SCPSSignUp");
+            break;
+        case ecSCPSScene::SCPSVerify:
+            m_mapSceneId.emplace("SceneId_SCPSVerify", sceneId);
+            m_mapSceneString.emplace(sceneId, "SceneId_SCPSVerify");
+            break;
+        default:
+            m_mapSceneId.emplace("SceneId_MAX", sceneId);
+            m_mapSceneString.emplace(sceneId, "SceneId_MAX");
+            break;
+        }
+    }
+    return true;
+}
 
 bool SCPSEnumDeclare::initializeWidgetType()
 {
@@ -170,32 +170,32 @@ bool SCPSEnumDeclare::initializeWidgetType()
     return true;
 }
 
-//std::string SCPSEnumDeclare::convertToSceneString(const ecSceneId& _sceneId)
-//{
-//    auto iter = m_mapSceneString.find(_sceneId);
+std::string SCPSEnumDeclare::convertToSceneString(const ecSCPSScene& _sceneId)
+{
+    auto iter = m_mapSceneString.find(_sceneId);
 
-//    if(m_mapSceneString.end() != iter)
-//    {
-//        return(*iter).second;
-//    }
+    if(m_mapSceneString.end() != iter)
+    {
+        return(*iter).second;
+    }
 
-//    LOG_ERROR("SceneId is invalid!");
-//    return "";
-//}
+    LOG_ERROR("SceneId is invalid!");
+    return "";
+}
 
-//ecSceneId SCPSEnumDeclare::convertToSceneId(std::string _sceneString)
-//{
-//    auto iter = m_mapSceneId.find(_sceneString);
+ecSCPSScene SCPSEnumDeclare::convertToSceneId(std::string _sceneString)
+{
+    auto iter = m_mapSceneId.find(_sceneString);
 
-//    if(m_mapSceneId.end() != iter)
-//    {
-//        return(*iter).second;
-//    }
+    if(m_mapSceneId.end() != iter)
+    {
+        return(*iter).second;
+    }
 
-//    LOG_ERROR("SceneString is invalid!");
-//    return ecSceneId::None;
+    LOG_ERROR("SceneString is invalid!");
+    return ecSCPSScene::None;
 
-//}
+}
 
 std::string SCPSEnumDeclare::convertToMethodString(const ecMethodId& _methodId)
 {

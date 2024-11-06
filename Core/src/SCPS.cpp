@@ -1,0 +1,23 @@
+#include<SCPS.h>
+
+namespace SCPS
+{
+    namespace Scene
+    {
+        bool action(const int& _actionID, const int& _arg1)
+        {
+            bool bRtn = false;
+            ServiceBase* pServicePtr = g_pCreator->getServicePtr(ecServiceId::Scene);
+            if (pServicePtr)
+            {
+                bRtn = pServicePtr->action(_actionID, _arg1);
+            }
+            else
+            {
+                LOG_ERROR("Service pointer is NULL or invalid!");
+            }
+
+            return bRtn;
+        }
+    }
+}

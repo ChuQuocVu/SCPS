@@ -1,12 +1,13 @@
 #include <Controller/SCPSAppController.h>
 #include <Component/SCPSScene.h>
+#include <Common/SCPSEnumDeclare.h>
 #include <Common/SCPSResource.h>
+#include <Common/SCPSShareData.h>
 #include <Factory/Creator.h>
 #include <Interface/WidgetBase.h>
-#include <Common/SCPSEnumDeclare.h>
 #include <Event/SCPSEventHandler.h>
 #include <Timer/SCPSTimer.h>
-#include <Common/SCPSLogger.h>
+#include <Controller/SCPSCore.h>
 
 extern SCPSCreator *createSCPSCreator();
 extern void destroySCPSCreator();
@@ -63,6 +64,22 @@ bool SCPSAppController::onInitialize()
 
     g_pCreator = createSCPSCreator();
 
+    g_pCreator->createCore();
+
+    if (g_pCore)
+    {
+        if (!g_pCore->onInitialize())
+        {
+            LOG_ERROR("Failed to init Core");
+            return false;
+        }
+    }
+    else
+    {
+        LOG_ERROR("Failed to create Core");
+        return false;
+    }
+
     if (!g_pCreator->createService())
     {
         LOG_ERROR("Failed to create Service!");
@@ -111,22 +128,26 @@ void SCPSAppController::run()
     // Start timer for main Loop
     SCPSTimer::getInstance()->m_timer.start(SCPS_MAIN_DELAYTIME);
     // Show List Scene on the Screen
-    pListSceneSCPS->show();
-    // Set startup scene
-    /*switchToScene(ecSCPSScene::SCPSStartup);*/
+
     switchToScene(ecSCPSScene::SCPSSignUp);
+    SharedData::getInstance()->setCurrentScene(ecSCPSScene::SCPSSignUp);
+    pListSceneSCPS->show();
 }
 
 void SCPSAppController::switchToScene(const ecSCPSScene &_typeScene)
 {
-    auto it = m_scenesMap.find(_typeScene);
-    if (it != m_scenesMap.end())
+    if (_typeScene != m_currentScene)
     {
-        pListSceneSCPS->setCurrentWidget(it->second->toWidgetInterface());
-    }
-    else
-    {
-        qDebug() << "Screen does not exist for SceneType:" << static_cast<int>(_typeScene);
+        auto it = m_scenesMap.find(_typeScene);
+        if (it != m_scenesMap.end())
+        {
+            m_currentScene = _typeScene;
+            pListSceneSCPS->setCurrentWidget(it->second->toWidgetInterface());
+        }
+        else
+        {
+            qDebug() << "Screen does not exist for SceneType:" << static_cast<int>(_typeScene);
+        }
     }
 }
 
@@ -148,6 +169,8 @@ void SCPSAppController::onFinalize()
 void SCPSAppController::onUpdate()
 {
     SCPSEventHandler::getInstance()->dispatchEvent();
+    ecSCPSScene currentScene = SharedData::getInstance()->getCurrentScene();
+    this->switchToScene(currentScene);
 }
 
 void SCPSAppController::onRendering()
