@@ -57,7 +57,7 @@ bool SCPSLabel::onInitialize(const std::string & _inputStr)
         qDebug() << "Failed to init child list of Frame: " << m_id.c_str();
         return false;
     }
-    this->setVisible(m_mainFormat.mLVisible);
+    this->setVisible(m_mainFormat.mVisible);
 
     return true;
 }

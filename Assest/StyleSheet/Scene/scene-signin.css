@@ -116,7 +116,7 @@
                 font-type: Regular;
                 font-family: Roboto/Roboto-Regular.ttf;
 		content: Forgot password;
-		visible: false;
+		visibility: false;
 	}
 }
 
@@ -131,7 +131,7 @@
                 font-type: Regular;
                 font-family: Roboto/Roboto-Regular.ttf;
                 content: Oh no ! Your account or password is incorrect, please check again.;
-				visible: false;
+				visibility: false;
         }
 }
 

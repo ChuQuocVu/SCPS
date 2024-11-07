@@ -42,14 +42,6 @@ void SCPSAppController::createScenes()
 
 bool SCPSAppController::onInitialize()
 {
-    if (!SCPSLogger::getInstance()->onInitialize())
-    {
-        SCPSLOG_ERROR("Failded to init logger");
-        return false;
-    }
-
-    SCPSLOG_INFO("Runapp");
-
     bool bRtn = true;
     if (!SCPSEnumDeclare::getInstance()->onInitialize())
     {
@@ -129,8 +121,8 @@ void SCPSAppController::run()
     SCPSTimer::getInstance()->m_timer.start(SCPS_MAIN_DELAYTIME);
     // Show List Scene on the Screen
 
-    switchToScene(ecSCPSScene::SCPSSignUp);
-    SharedData::getInstance()->setCurrentScene(ecSCPSScene::SCPSSignUp);
+    switchToScene(ecSCPSScene::SCPSSignIn);
+    SharedData::getInstance()->setCurrentScene(ecSCPSScene::SCPSSignIn);
     pListSceneSCPS->show();
 }
 
@@ -169,11 +161,10 @@ void SCPSAppController::onFinalize()
 void SCPSAppController::onUpdate()
 {
     SCPSEventHandler::getInstance()->dispatchEvent();
-    ecSCPSScene currentScene = SharedData::getInstance()->getCurrentScene();
-    this->switchToScene(currentScene);
 }
 
 void SCPSAppController::onRendering()
 {
-    // Will be implementd later...
+    ecSCPSScene currentScene = SharedData::getInstance()->getCurrentScene();
+    this->switchToScene(currentScene);
 }
