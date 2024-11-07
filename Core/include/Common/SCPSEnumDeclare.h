@@ -10,12 +10,12 @@ public:
 
 public:
     bool onInitialize();
-//    bool initializeSceneId();
+    bool initializeSceneId();
     bool initializeMethodId();
     bool initializeWidgetType();
 
-//    std::string convertToSceneString(const ecSceneId& _sceneId);
-//    ecSceneId convertToSceneId(std::string _sceneString);
+    std::string convertToSceneString(const ecSCPSScene& _sceneId);
+    ecSCPSScene convertToSceneId(std::string _sceneString);
 
     std::string convertToMethodString(const ecMethodId& _methodId);
     ecMethodId convertToMethodId(const std::string& _methodString);
@@ -24,8 +24,8 @@ public:
     ecWidgetType convertToWidgetType(const std::string& _widgetTypeStr);
 
 protected:
-//    std::unordered_map<ecSceneId, std::string> m_mapSceneString;
-//    std::unordered_map<std::string, ecSceneId> m_mapSceneId;
+    std::unordered_map<ecSCPSScene, std::string> m_mapSceneString;
+    std::unordered_map<std::string, ecSCPSScene> m_mapSceneId;
 
     std::unordered_map<ecMethodId, std::string> m_mapMethodString;
     std::unordered_map<std::string, ecMethodId> m_mapMethodId;

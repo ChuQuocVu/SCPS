@@ -1,23 +1,22 @@
-#include<Service/CoreService.h>
+#include<Controller/SCPSCore.h>
 #include<Event/SCPSEventHandler.h>
 #include<Event/MethodEvent.h>
 #include<Factory/Creator.h>
-#include<Service/SCPSMethod.h>
+#include<Controller/SCPSMethod.h>
 
-SCPSCoreService::SCPSCoreService() : ServiceBase()
-{   
-    m_receiverId = ecReceiverId::Core;
-    m_serviceId = ecServiceId::Core;
+SCPSCore::SCPSCore() : SCPSEventReceiver(ecReceiverId::Core)
+{
+
 }
 
-bool SCPSCoreService::onInitialize()
+bool SCPSCore::onInitialize()
 {
     if(!SCPSEventHandler::getInstance()->addReceiver(this))
     {
         LOG_ERROR("Failed to register Screen to receiver list");
         return false;
     }
-    
+
     m_pMethod = new SCPSMethod();
     if (m_pMethod)
     {
@@ -36,20 +35,26 @@ bool SCPSCoreService::onInitialize()
     return true;
 }
 
-void SCPSCoreService::onFinalize()
+void SCPSCore::onFinalize()
 {
     if(!SCPSEventHandler::getInstance()->removeReceiver(this))
     {
         LOG_ERROR("Failed to unregister Screen from receiver list!");
     }
+
+    if(m_pMethod)
+    {
+        m_pMethod->onFinalize();
+        SCPS_FREE_MEMORY(m_pMethod)
+    }
 }
 
-void SCPSCoreService::onUpdate()
+void SCPSCore::onUpdate()
 {
     // Nothing to do at this moment
 }
 
-void SCPSCoreService::dispatchEvent(EventBase* _event)
+void SCPSCore::dispatchEvent(EventBase* _event)
 {
     if(!_event || ecEventType::None == _event->getType())
     {
@@ -74,7 +79,7 @@ void SCPSCoreService::dispatchEvent(EventBase* _event)
     }
 }
 
-void SCPSCoreService::dispatchMethodEvent(MethodEvent* _methodEvent)
+void SCPSCore::dispatchMethodEvent(MethodEvent* _methodEvent)
 {
     if(_methodEvent)
     {

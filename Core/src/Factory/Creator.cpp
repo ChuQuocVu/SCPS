@@ -4,9 +4,11 @@
 #include<Component/SCPSLabel.h>
 #include<Component/SCPSButton.h>
 #include<Component/SCPSTextField.h>
-#include<Service/CoreService.h>
+#include<SceneService.h>
+#include<Controller/SCPSCore.h>
 
 SCPSCreator *g_pCreator = nullptr;
+SCPSCore* g_pCore = nullptr;
 std::unordered_map<ecServiceId, ServiceBase*> g_servicePtrList = {};
 
 SCPSCreator *createSCPSCreator()
@@ -99,8 +101,8 @@ bool SCPSCreator::createService()
         ecServiceId servicePtr = static_cast<ecServiceId>(i);
         switch (servicePtr)
         {
-        case ecServiceId::Core:
-            if (!addServicePtr(new SCPSCoreService()))
+        case ecServiceId::Scene:
+            if (!addServicePtr(new SceneService()))
             {
                 LOG_ERROR("Failed to add SystemService");
                 bRtn = false;
@@ -113,27 +115,7 @@ bool SCPSCreator::createService()
     return bRtn;
 }
 
-bool initService()
-{
-    for (auto servicePtr : g_servicePtrList)
-    {
-        if (servicePtr.second)
-        {
-            if (!servicePtr.second->onInitialize())
-            {
-                return false;
-            }
-        }
-        else
-        {
-            LOG_FATAL("There are one or some Services is NULL!");
-            return false;
-        }
-    }
-    return true;
-}
-
-void destroyService()
+void SCPSCreator::destroyService()
 {
     for (auto servicePtr : g_servicePtrList)
     {
@@ -167,4 +149,17 @@ bool SCPSCreator::initService()
         }
     }
     return true;
+}
+
+void SCPSCreator::createCore()
+{
+    if (!g_pCore)
+    {
+        g_pCore = new SCPSCore();
+    }
+}
+
+void SCPSCreator::destroyCore()
+{
+    SCPS_FREE_MEMORY(g_pCore)
 }

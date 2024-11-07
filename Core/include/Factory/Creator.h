@@ -2,8 +2,9 @@
 #include<pch.h>
 #include<Interface/WidgetBase.h>
 #include<Common/SCPSDef.h>
-#include<Service/Interface/ServiceBase.h>
+#include<Interface/ServiceBase.h>
 
+class SCPSCore;
 class SCPSCreator
 {
 public:
@@ -17,9 +18,14 @@ public:
     virtual bool addServicePtr(ServiceBase* _service);
     virtual ServiceBase* getServicePtr(const ecServiceId& _serviceType);
     virtual bool initService();
+    virtual void destroyService();
+
+    virtual void createCore();
+    virtual void destroyCore();
 };
 
 extern std::unordered_map<ecServiceId, ServiceBase*> g_servicePtrList;
 extern SCPSCreator* g_pCreator;
 extern SCPSCreator* createSCPSCreator();
 extern void destroySCPSCreator();
+extern SCPSCore* g_pCore;

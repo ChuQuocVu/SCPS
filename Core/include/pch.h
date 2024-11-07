@@ -15,6 +15,7 @@
 #include<limits>
 #include<fstream>
 #include<math.h>
+#include<condition_variable>
 #include<regex>
 
 // CXX container

@@ -15,6 +15,7 @@ find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets)
 
 include_directories(
     ${CMAKE_SOURCE_DIR}/Core/include
+    ${CMAKE_SOURCE_DIR}/Service/include
     ${CMAKE_SOURCE_DIR}/View/include
     ${CMAKE_SOURCE_DIR}/Vendors/include
 )
@@ -29,13 +30,20 @@ file(GLOB_RECURSE VIEW_SOURCES
     ${CMAKE_SOURCE_DIR}/View/src/*.cpp
 )
 
+file(GLOB_RECURSE SERVICE_SOURCES
+    ${CMAKE_SOURCE_DIR}/Service/include/*.h
+    ${CMAKE_SOURCE_DIR}/Service/src/*.cpp
+)
+
 add_subdirectory(Core)
+add_subdirectory(Service)
 add_subdirectory(View)
 
 set(PROJECT_SOURCES
         main.cpp
         ${CORE_SOURCES}
         ${VIEW_SOURCES}
+        ${SERVICE_SOURCES}
 )
 
 set(WINDOW_FLAG 
@@ -71,7 +79,7 @@ if(${CMAKE_CXX_COMPILER_ID} STREQUAL MSVC)
     target_compile_definitions(${PROJECT_NAME} PUBLIC ${WINDOW_FLAG})
 endif()
 
-target_link_libraries(${PROJECT_NAME} PRIVATE Qt${QT_VERSION_MAJOR}::Widgets Core View)
+target_link_libraries(${PROJECT_NAME} PRIVATE Qt${QT_VERSION_MAJOR}::Widgets Core Service View)
 #target_compile_options(${PROJECT_NAME} PUBLIC ${Definiation_flag})
 target_precompile_headers(${PROJECT_NAME} PUBLIC ${CMAKE_SOURCE_DIR}/Core/include/pch.h)
 

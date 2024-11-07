@@ -1,4 +1,4 @@
-#include<Service/SCPSMethod.h>
+#include<Controller/SCPSMethod.h>
 
 bool SCPSMethod::onInitialize()
 {

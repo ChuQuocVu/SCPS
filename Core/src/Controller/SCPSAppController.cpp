@@ -1,23 +1,23 @@
 #include <Controller/SCPSAppController.h>
 #include <Component/SCPSScene.h>
+#include <Common/SCPSEnumDeclare.h>
 #include <Common/SCPSResource.h>
+#include <Common/SCPSShareData.h>
 #include <Factory/Creator.h>
 #include <Interface/WidgetBase.h>
-#include <Common/SCPSEnumDeclare.h>
 #include <Event/SCPSEventHandler.h>
 #include <Timer/SCPSTimer.h>
-#include <Common/SCPSLogger.h>
+#include <Controller/SCPSCore.h>
 
 extern SCPSCreator *createSCPSCreator();
 extern void destroySCPSCreator();
-SCPSAppController* SCPSAppController::m_pInstance = nullptr;
+SCPSAppController *SCPSAppController::m_pInstance = nullptr;
 
 SCPSAppController::SCPSAppController()
 {
-
 }
 
-SCPSAppController* SCPSAppController::getInstance()
+SCPSAppController *SCPSAppController::getInstance()
 {
     if (!m_pInstance)
     {
@@ -30,7 +30,7 @@ void SCPSAppController::createScenes()
 {
     g_pCreator = createSCPSCreator();
 
-    for (const auto pair : g_vecSCPSScene)
+    for (const auto pair : g_vSCPSSceneList)
     {
         std::string id = pair.second;
         SCPSSceneFactory[pair.first] = [id]()
@@ -42,14 +42,6 @@ void SCPSAppController::createScenes()
 
 bool SCPSAppController::onInitialize()
 {
-    if (!SCPSLogger::getInstance()->onInitialize())
-    {
-        SCPSLOG_ERROR("Failded to init logger");
-        return false;
-    }
-
-    SCPSLOG_INFO("Runapp");
-
     bool bRtn = true;
     if (!SCPSEnumDeclare::getInstance()->onInitialize())
     {
@@ -64,15 +56,31 @@ bool SCPSAppController::onInitialize()
 
     g_pCreator = createSCPSCreator();
 
+    g_pCreator->createCore();
+
+    if (g_pCore)
+    {
+        if (!g_pCore->onInitialize())
+        {
+            LOG_ERROR("Failed to init Core");
+            return false;
+        }
+    }
+    else
+    {
+        LOG_ERROR("Failed to create Core");
+        return false;
+    }
+
     if (!g_pCreator->createService())
     {
-        LOG_ERROR ("Failed to create Service!");
+        LOG_ERROR("Failed to create Service!");
         return false;
     }
 
     if (!g_pCreator->initService())
     {
-        LOG_ERROR ("Failed to init Service!");
+        LOG_ERROR("Failed to init Service!");
         return false;
     }
 
@@ -112,36 +120,26 @@ void SCPSAppController::run()
     // Start timer for main Loop
     SCPSTimer::getInstance()->m_timer.start(SCPS_MAIN_DELAYTIME);
     // Show List Scene on the Screen
+
+    switchToScene(ecSCPSScene::SCPSSignIn);
+    SharedData::getInstance()->setCurrentScene(ecSCPSScene::SCPSSignIn);
     pListSceneSCPS->show();
-    // Set startup scene
-    // switchToScene(ecSCPSScene::SCPSStartup);
-    // switchToScene(ecSCPSScene::SCPSSignIn);
-    /*switchToScene(ecSCPSScene::SCPSSignUp);*/
-    //switchToScene(ecSCPSScene::SCPSForgotPassWord);
-    // switchToScene(ecSCPSScene::SCPSResetPassWord);
-     switchToScene(ecSCPSScene::SCPSHome);
-    // switchToScene(ecSCPSScene::SCPSAddNewCar);
-    //switchToScene(ecSCPSScene::SCPSMyCar);
-    // switchToScene(ecSCPSScene::SCPSBooking);
-    //switchToScene(ecSCPSScene::SCPSProfile);
-    //switchToScene(ecSCPSScene::SCPSAccountOptions);
-    //switchToScene(ecSCPSScene::SCPSPersonalInformation);
-    //switchToScene(ecSCPSScene::SCPSEditName);
-    //switchToScene(ecSCPSScene::SCPSEditPhoneNumber);
-    //switchToScene(ecSCPSScene::SCPSEditPassWord);
-    //switchToScene(ecSCPSScene::SCPSSupportAndHelp);
 }
 
 void SCPSAppController::switchToScene(const ecSCPSScene &_typeScene)
 {
-    auto it = m_scenesMap.find(_typeScene);
-    if (it != m_scenesMap.end())
+    if (_typeScene != m_currentScene)
     {
-        pListSceneSCPS->setCurrentWidget(it->second->toWidgetInterface());
-    }
-    else
-    {
-        qDebug() << "Screen does not exist for SceneType:" << static_cast<int>(_typeScene);
+        auto it = m_scenesMap.find(_typeScene);
+        if (it != m_scenesMap.end())
+        {
+            m_currentScene = _typeScene;
+            pListSceneSCPS->setCurrentWidget(it->second->toWidgetInterface());
+        }
+        else
+        {
+            qDebug() << "Screen does not exist for SceneType:" << static_cast<int>(_typeScene);
+        }
     }
 }
 
@@ -153,7 +151,6 @@ void SCPSAppController::mainLoop()
 
 void SCPSAppController::onStartUpSceneFinished()
 {
-
 }
 
 void SCPSAppController::onFinalize()
@@ -168,5 +165,6 @@ void SCPSAppController::onUpdate()
 
 void SCPSAppController::onRendering()
 {
-    // Will be implementd later...
+    ecSCPSScene currentScene = SharedData::getInstance()->getCurrentScene();
+    this->switchToScene(currentScene);
 }
