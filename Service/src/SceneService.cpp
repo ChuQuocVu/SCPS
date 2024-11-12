@@ -6,15 +6,32 @@
 #include<SCPSSceneType.h>
 #include<Common/SCPSDef.h>
 #include<Common/SCPSEnumDeclare.h>
+#include<SCPSControl/SceneControl.h>
 
 SceneService::SceneService() : ServiceBase()
 {
+    m_pSceneControl = nullptr;
     m_serviceId = ecServiceId::Scene;
 }
 
 bool SceneService::onInitialize()
 {
     // Init Control
+    if (!m_pSceneControl)
+    {
+        m_pSceneControl = new SceneControl();
+        if (!m_pSceneControl)
+        {
+            LOG_INFO("Failed to create SceneControl!");
+            return false;
+        }
+    }
+
+    if (!m_pSceneControl->onInitialize())
+    {
+            LOG_INFO("Failed to init SceneControl!");
+            return false;
+    }
 
     return true;
 }
@@ -24,6 +41,11 @@ void SceneService::onFinalize()
     if(!SCPSEventHandler::getInstance()->removeReceiver(this))
     {
         LOG_ERROR("Failed to unregister Screen from receiver list!");
+    }
+
+    if (m_pSceneControl)
+    {
+        SCPS_FREE_MEMORY(m_pSceneControl);
     }
 }
 
@@ -40,7 +62,7 @@ bool SceneService::action(const int &_actionID, const int &_arg1)
     case ecSceneActionID::Scene_SignIn_Button_Pressed:
     {
         // Call to SceneControl
-        LOG_INFO("Clicked on button: Sign-In");
+        m_pSceneControl->testlog();
         break;
     }
     default:

@@ -29,7 +29,7 @@ public:
     virtual int getCurrentRow();
 
 protected:
-    virtual bool makeChildList(CSS_MAP&) override;
+    virtual bool makeChildList(CSS_MAP) override;
     void currentChanged(const QModelIndex &current, const QModelIndex &previous) override;
 
 private:

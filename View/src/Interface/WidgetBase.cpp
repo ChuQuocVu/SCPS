@@ -141,7 +141,7 @@ WidgetBase *WidgetBase::toWidgetBaseInterface(QWidget *_widget, const ecWidgetTy
     return pRef;
 }
 
-bool WidgetBase::makeChildList(const CSS_MAP &_cssMap)
+bool WidgetBase::makeChildList(CSS_MAP _cssMap)
 {
     if (_cssMap.empty())
     {
