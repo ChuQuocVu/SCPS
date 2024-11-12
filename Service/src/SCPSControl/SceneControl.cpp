@@ -1,10 +1,10 @@
-#include<SCPSControl/SceneControl.h>
-#include<Common/SCPSDef.h>
-#include<Common/SCPSShareData.h>
-#include<Component/SCPSTextField.h>
-#include<Event/SCPSEventHandler.h>
-#include<Event/NotifyEvent.h>
-#include<Event/TransitionEvent.h>
+#include <SCPSControl/SceneControl.h>
+#include <Common/SCPSDef.h>
+#include <Common/SCPSShareData.h>
+#include <Component/SCPSTextField.h>
+#include <Event/SCPSEventHandler.h>
+#include <Event/NotifyEvent.h>
+#include <Event/TransitionEvent.h>
 
 bool SceneControl::onInitialize()
 {
@@ -13,7 +13,6 @@ bool SceneControl::onInitialize()
 
 void SceneControl::onFinalize()
 {
-
 }
 
 void SceneControl::testlog()
@@ -24,7 +23,7 @@ void SceneControl::testlog()
 bool SceneControl::signUp()
 {
 	bool bRtn = true;
-	SharedData* pSharedData = SharedData::getInstance();
+	SharedData *pSharedData = SharedData::getInstance();
 
 	// Get SignUp information from ShareData
 	stSignUpInfo signUpInfo = pSharedData->getSignUpInfomation();
@@ -35,13 +34,13 @@ bool SceneControl::signUp()
 	{
 		invalidBitMask |= BIT(TEXTFILED_SIGNUP_PHONE_NUMBER);
 	}
-	
+
 	if (signUpInfo.mPassWord.compare("") == 0)
 	{
 		invalidBitMask |= BIT(TEXTFILED_SIGNUP_PASSWORD);
 	}
 
-	if (signUpInfo.mConfirmPassWord.compare("") == 0  || signUpInfo.mConfirmPassWord.compare(signUpInfo.mPassWord) != 0)
+	if (signUpInfo.mConfirmPassWord.compare("") == 0)
 	{
 		invalidBitMask |= BIT(TEXTFILED_SIGNUP_CONFIRM_PASSWORD);
 	}

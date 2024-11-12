@@ -19,11 +19,14 @@ SceneService::SceneService() : ServiceBase()
 bool SceneService::onInitialize()
 {
     // Init Control
-    m_pSceneControl = new SceneControl();
     if (!m_pSceneControl)
     {
-        LOG_INFO("Failed to create SceneControl!");
-        return false;
+        m_pSceneControl = new SceneControl();
+        if (!m_pSceneControl)
+        {
+            LOG_INFO("Failed to create SceneControl!");
+            return false;
+        }
     }
 
     if (!m_pSceneControl->onInitialize())
