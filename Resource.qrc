@@ -135,5 +135,19 @@
         <file>Assest/StyleSheet/Button/button-email-support.qss</file>
         <file>Assest/StyleSheet/Label/label-top-near-arrow-button.qss</file>
         <file>Assest/Images/Button/button-navigation-home-press.png</file>
+        <file>Assest/StyleSheet/Scene/scene-verify.css</file>
+        <file>Assest/StyleSheet/Button/button-exit-otp.qss</file>
+        <file>Assest/StyleSheet/Button/button-resend.qss</file>
+        <file>Assest/StyleSheet/Button/button-submit-otp.qss</file>
+        <file>Assest/StyleSheet/Label/label-count-down.qss</file>
+        <file>Assest/StyleSheet/Label/label-notice-enter-code.qss</file>
+        <file>Assest/StyleSheet/Label/label-notice-resend-code.qss</file>
+        <file>Assest/StyleSheet/Label/label-otp-code-sent.qss</file>
+        <file>Assest/StyleSheet/Label/label-otp-expired.qss</file>
+        <file>Assest/StyleSheet/Label/label-otp-invalid.qss</file>
+        <file>Assest/StyleSheet/Label/label-resend.qss</file>
+        <file>Assest/Images/Button/button-resend.png</file>
+        <file>Assest/Images/Button/button-submit-otp.png</file>
+        <file>Assest/StyleSheet/TextField/textField-otp.qss</file>
     </qresource>
 </RCC>

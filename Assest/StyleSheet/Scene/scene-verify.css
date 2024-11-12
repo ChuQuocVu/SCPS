@@ -7,7 +7,7 @@
 	.main
 	{
 		type: Frame;
-		padding: 65 148 663.46 141;
+		padding: 65 148 669.46 148;
 	}
 }
 
@@ -16,7 +16,7 @@
 	.main
 	{
 		type: Frame;
-		padding: 152 178 643 158;
+		padding: 145.54 171 649.46 165;
 	}
 }
 
@@ -39,12 +39,12 @@
 	.main
 	{
 		type: Label;
-		padding: ;
+		padding: 240 17 500 15;
 		color: #333;
-		text-align: right;
+		text-align: center;
                 font-type: Regular;
                 font-family: Roboto/Roboto-Regular.ttf;
-		content: Enter the OTP code sent via SMS to the registered phone number:;
+		content: Enter the OTP code sent via SMS to the registered phone number: PHONE_NUM_PLACEHOLDER;
 	}
 }
 
@@ -52,23 +52,22 @@
 {
 	.main
 	{
-		type: InputList;
+		type: OTPList;
 		padding: 319 47 443.85 47;
-		expanded: row;
+		expand-direction: horizontal;
 		delegate: 4;
 	}
 	
-	.delegate
+	.textField-otp
 	{
 			.main
 			{
 				type: TextField;
 				color: rgba(0, 0, 0, 51);
-				padding: 288 12 476 20;
+				padding: 319 47 443.85 278.85;
 				text-align: center;
 				font-type: Regular;
 				font-family: Roboto/Roboto-Regular.ttf;	
-
 			}
 	}
 }
@@ -79,7 +78,7 @@
 	{
 		type: Label;
 		padding: 387 33 401 148;
-		color: #333;
+		color: #555;
 		text-align: right;
                 font-type: Regular;
                 font-family: Roboto/Roboto-Regular.ttf;
@@ -94,7 +93,7 @@
 		type: Label;
 		padding: 387 232 401 80;
 		color: #9098E9;
-		text-align: right;
+		text-align: center;
                 font-type: Regular;
                 font-family: Roboto/Roboto-Regular.ttf;
 		content: Resend;
@@ -107,16 +106,16 @@
 	.main
 	{
 		type: Label;
-		padding: ;
+		padding: 386 297 402 36;
 		color: #555;
 		text-align: right;
                 font-type: Regular;
                 font-family: Roboto/Roboto-Regular.ttf;
-		content: (29);
+		content: (29s);
 	}
 }
 
-.button-submit
+.button-submit-otp
 {
         .main
         {
@@ -142,7 +141,7 @@
 		type: Label;
 		padding: 322 20 466 20;
 		color: #E94242;
-		text-align: right;
+		text-align: center;
                 font-type: Regular;
                 font-family: Roboto/Roboto-Regular.ttf;
 		content: OTP code has expired. Please click resend OTP;
@@ -150,17 +149,32 @@
 	}
 }
 
-.label-exit
+.label-otp-invalid
 {
 	.main
 	{
 		type: Label;
-		padding: 678 253 114 75;
-		color: #6467DC;
-		text-align: left;
+		padding: 322 57 466 58;
+		color: #E94242;
+		text-align: center;
                 font-type: Regular;
                 font-family: Roboto/Roboto-Regular.ttf;
-		content: Exit;
+		content: Invalid OTP code. Please enter again;
+		visibility: false;
+	}
+}
+
+.button-exit-otp
+{
+	.main
+	{
+		type: Button;
+		padding: 444 43 343 281;
+		color: #6467DC;
+		text-align: center;
+                font-type: Regular;
+                font-family: Roboto/Roboto-Regular.ttf;
+		content-text: Exit;
 		visibility: false;
 	}
 }

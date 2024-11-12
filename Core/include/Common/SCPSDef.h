@@ -19,10 +19,13 @@
 #define CSS_MAP std::unordered_map<std::string, std::string>
 #define RESOURCE_PREFIX ":/Resource/Assest/"
 
+
+// Definitions for place holder string
 #define DEFAULT_STATE_STR "DEFAULT"
 #define PRESSED_STATE_STR "PRESSED"
 #define LOADING_STATE_STR "LOADING"
 #define DISABLE_STATE_STR "DISABLE"
+#define PHONE_NUMBER_STR "PHONE_NUM_PLACEHOLDER" // For OTP Scene
 
 // Type of all widget in SPCS
 enum class ecWidgetType

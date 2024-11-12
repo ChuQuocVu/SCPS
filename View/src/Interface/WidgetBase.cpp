@@ -381,7 +381,6 @@ void WidgetBase::setMainFormat()
         }
         else if (vTemp.at(0).compare("readOnly") == 0)
         {
-            m_mainFormat.mContentButton = vTemp.at(1);
             if (vTemp.at(1) == "true")
             {
                 m_mainFormat.mReadOnly = true;
