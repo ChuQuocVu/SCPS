@@ -2,7 +2,7 @@
 	type: Scene;
 }
 
-.frame-logo-signup
+.frame-logo-signin-up
 {
 	.main
 	{
@@ -11,7 +11,7 @@
 	}
 }
 
-.frame-logo-name-signup 
+.frame-logo-name-signin-up
 {
 	.main
 	{
@@ -45,30 +45,6 @@
                 font-type: Regular;
                 font-family: Roboto/Roboto-Regular.ttf;
 		content: Enter the OTP code sent via SMS to the registered phone number: PHONE_NUM_PLACEHOLDER;
-	}
-}
-
-.list-otp-field
-{
-	.main
-	{
-		type: OTPList;
-		padding: 319 47 443.85 47;
-		expand-direction: horizontal;
-		delegate: 4;
-	}
-	
-	.textField-otp
-	{
-			.main
-			{
-				type: TextField;
-				color: rgba(0, 0, 0, 51);
-				padding: 319 47 443.85 278.85;
-				text-align: center;
-				font-type: Regular;
-				font-family: Roboto/Roboto-Regular.ttf;	
-			}
 	}
 }
 

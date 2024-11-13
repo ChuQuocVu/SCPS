@@ -81,7 +81,7 @@ int SCPSListView::getCurrentRow()
     return m_currentRow;
 }
 
-bool SCPSListView::makeChildList(CSS_MAP& _cssStyle)
+bool SCPSListView::makeChildList(CSS_MAP _cssStyle)
 {
     bool bRtn = true;
 

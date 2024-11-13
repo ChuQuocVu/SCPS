@@ -34,7 +34,7 @@ public:
     virtual void fitToScreen();
 
 protected:
-    virtual bool makeChildList(const CSS_MAP&);
+    virtual bool makeChildList(CSS_MAP);
     virtual void loadCSSMap(const std::string&);
     virtual QString readContentFromFile(const std::string&);
     virtual bool initChilds();
