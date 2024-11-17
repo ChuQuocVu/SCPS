@@ -215,9 +215,13 @@ bool SCPSEnumDeclare::initializeWidgetType()
             m_mapWidgetTypeString.emplace(type, "Scene");
             m_mapWidgetType.emplace("Scene", type);
             break;
-        case ecWidgetType::List:
-            m_mapWidgetTypeString.emplace(type, "List");
-            m_mapWidgetType.emplace("List", type);
+        case ecWidgetType::ListView:
+            m_mapWidgetTypeString.emplace(type, "ListView");
+            m_mapWidgetType.emplace("ListView", type);
+            break;
+        case ecWidgetType::ListItem:
+            m_mapWidgetTypeString.emplace(type, "ListItem");
+            m_mapWidgetType.emplace("ListItem", type);
             break;
         case ecWidgetType::MAX:
             m_mapWidgetTypeString.emplace(type, "MAX");

@@ -1,0 +1,6 @@
+QListView {
+    background-color: #F9F9F9; /* Màu nền của QListView */
+    border: 1px solid #CCCCCC; /* Đường viền của QListView */
+    font-size: 14px; /* Kích thước font */
+    font-family: Arial, sans-serif; /* Font chữ */
+}

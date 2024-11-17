@@ -151,5 +151,7 @@
         <file>Assest/StyleSheet/TextField/textField-otp.qss</file>
         <file>Assest/StyleSheet/Label/label-missing-information.qss</file>
         <file>Assest/StyleSheet/Label/label-password-not-match.qss</file>
+        <file>Assest/StyleSheet/ListView/listview-my-list-car.qss</file>
+        <file>Assest/StyleSheet/ListItem/list-item-car.qss</file>
     </qresource>
 </RCC>

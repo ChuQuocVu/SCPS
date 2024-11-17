@@ -12,7 +12,7 @@ SCPSListView::SCPSListView(QWidget *_parent, WidgetBase *_ref, const std::string
     QListView(_parent),
     WidgetBase(_ref, _id)
 {
-
+    m_type = ecWidgetType::ListView;
 }
 
 bool SCPSListView::onInitialize(const std::string& _cssStyle)
@@ -89,7 +89,7 @@ bool SCPSListView::makeChildList(CSS_MAP _cssStyle)
     {
         // Register all list items in order
         std::string sIndexing = _cssStyle[".indexing"];
-        std::string sDelegate = _cssStyle[".delegate"];
+        std::string sDelegate = _cssStyle[".list-item-car"];
         if (sIndexing.compare("") == 0 || sDelegate.compare("") == 0)
         {
             std::string msg = "-- makeChildList -- StyleSheet of list: " + std::string(m_id.c_str()) + " missing indexing property: .indexing or .delegate";

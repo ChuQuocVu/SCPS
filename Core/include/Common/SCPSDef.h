@@ -77,7 +77,7 @@ enum class ecWidgetType
     Frame,
     Button,
     Label,
-    List,
+    ListView,
     TextField,
     ListItem,
     MAX

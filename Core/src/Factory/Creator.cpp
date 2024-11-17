@@ -6,6 +6,8 @@
 #include<Component/SCPSTextField.h>
 #include<SceneService.h>
 #include<Controller/SCPSCore.h>
+#include<ListView/View/SCPSListView.h>
+#include<ListView/Delegate/SCPSListItem.h>
 
 SCPSCreator *g_pCreator = nullptr;
 SCPSCore* g_pCore = nullptr;
@@ -52,8 +54,13 @@ WidgetBase* SCPSCreator::createComponent(const ecWidgetType & _type, const std::
     case ecWidgetType::TextField:
         component = new SCPSTextField(_parent, _ref, _id);
         break;
-    case ecWidgetType::List:
+    case ecWidgetType::ListView:
         // Implement create ListView here...
+        component = new SCPSListView(_parent, _ref, _id);
+        break;
+    case ecWidgetType::ListItem:
+        // Implement create ListView here...
+        component = new SCPSListItem(_parent, _ref, _id);
         break;
     default:
         qDebug() << "Invalid component type!";
