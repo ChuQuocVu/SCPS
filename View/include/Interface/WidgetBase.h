@@ -19,6 +19,7 @@ public:
     virtual QList<WidgetBase*> getChildLists() {return m_childs;}
     virtual CSS_MAP getCSSMap() {return m_cssMap;}
     virtual void setMainFormat();
+    virtual stFormat* getMainFormat();
     virtual bool makeStyleSheet();
     virtual void activateStyleSheet();
     virtual void setZOder(const std::string&);

@@ -121,12 +121,9 @@ void SCPSAppController::run()
     SCPSTimer::getInstance()->m_timer.start(SCPS_MAIN_DELAYTIME);
     // Show List Scene on the Screen
 
-    //switchToScene(ecSCPSScene::SCPSSignIn);
-    //SharedData::getInstance()->setCurrentScene(ecSCPSScene::SCPSSignIn);
+    switchToScene(ecSCPSScene::SCPSSignUp);
+    SharedData::getInstance()->setCurrentScene(ecSCPSScene::SCPSSignUp);
 
-    switchToScene(ecSCPSScene::SCPSVerify);
-    SharedData::getInstance()->setCurrentScene(ecSCPSScene::SCPSVerify);
-    
     pListSceneSCPS->show();
 }
 

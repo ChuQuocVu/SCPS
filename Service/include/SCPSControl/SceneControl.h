@@ -1,6 +1,7 @@
 #pragma once
 #include<pch.h>
 
+class WidgetBase;
 class SceneControl
 {
 public:
@@ -10,4 +11,5 @@ public:
 	virtual bool onInitialize();
 	virtual void onFinalize();
 	void testlog();
+	bool signUp();
 };

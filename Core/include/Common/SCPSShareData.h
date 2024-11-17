@@ -2,6 +2,17 @@
 #include<pch.h>
 #include<Common/SCPSDef.h>
 
+struct stSignUpInfo
+{
+    stSignUpInfo() = default;
+    ~stSignUpInfo() = default;
+
+    std::string mPhoneNumber{ "" };
+    std::string mPassWord{ "" };
+    std::string mConfirmPassWord{ "" };
+    std::string mFullName{ "" };
+};
+
 class WidgetBase;
 class SCPS_API SharedData
 {
@@ -12,10 +23,19 @@ public:
     ecSCPSScene getCurrentScene();
     void setCurrentScene(const ecSCPSScene&);
 
+    void setSignUpInformation(const stSignUpInfo&);
+    stSignUpInfo getSignUpInfomation();
+    int getInvalidBitMask(const ecSCPSScene&);
+    void setSignUpInvalidBitMask(const int&);
+
 private:
     SharedData() = default;
 	static SharedData* m_Instance;
 
-    // Scene Control
+    // Scene Monitoring
     ecSCPSScene m_currentScene {ecSCPSScene::None};
+
+private:
+    stSignUpInfo m_signUpInfo;
+    int m_signUpInvalidBitMask;
 };

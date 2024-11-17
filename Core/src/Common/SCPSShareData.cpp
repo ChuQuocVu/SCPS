@@ -1,5 +1,7 @@
 #include<Common/SCPSShareData.h>
 #include<Common/SCPSEnumDeclare.h>
+#include<Interface/WidgetBase.h>
+#include<Component/SCPSTextField.h>
 
 SharedData* SharedData::m_Instance = nullptr;
 
@@ -26,4 +28,34 @@ void SharedData::setCurrentScene(const ecSCPSScene & _currentScene)
         LOG_INFO(msg);
         m_currentScene = _currentScene;
     }
+}
+
+void SharedData::setSignUpInformation(const stSignUpInfo& _signUpInfo)
+{
+    m_signUpInfo = _signUpInfo;
+}
+
+stSignUpInfo SharedData::getSignUpInfomation()
+{
+    return m_signUpInfo;
+}
+
+int SharedData::getInvalidBitMask(const ecSCPSScene& _sceneId)
+{
+    int bitMask = 0;
+    switch (_sceneId)
+    {
+    case ecSCPSScene::SCPSSignUp:
+        bitMask = m_signUpInvalidBitMask;
+        break;
+    default:
+        break;
+    }
+
+    return bitMask;
+}
+
+void SharedData::setSignUpInvalidBitMask(const int& _bitMask)
+{
+    m_signUpInvalidBitMask = _bitMask;
 }

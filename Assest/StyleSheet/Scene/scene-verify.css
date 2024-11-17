@@ -28,7 +28,7 @@
 		padding: 187 15 589 189;
 		color: #333333;
 		text-align: left;
-                font-type: Regular;
+                font-type: Bold;
                 font-family: Roboto/Roboto-Bold.ttf;
 		content: OTP code sent;
 	}
@@ -44,7 +44,7 @@
 		text-align: center;
                 font-type: Regular;
                 font-family: Roboto/Roboto-Regular.ttf;
-		content: Enter the OTP code sent via SMS to the registered phone number: PHONE_NUM_PLACEHOLDER;
+		content: Enter the OTP code sent via SMS to the registered phone number PHONE_NUM_PLACEHOLDER;
 	}
 }
 
@@ -55,10 +55,10 @@
 		type: Label;
 		padding: 387 33 401 148;
 		color: #555;
-		text-align: right;
+		text-align: center;
                 font-type: Regular;
                 font-family: Roboto/Roboto-Regular.ttf;
-		content: Didn''t receive OTP code!;
+		content: Didn't receive OTP code!;
 	}
 }
 
@@ -84,7 +84,7 @@
 		type: Label;
 		padding: 386 297 402 36;
 		color: #555;
-		text-align: right;
+		text-align: center;
                 font-type: Regular;
                 font-family: Roboto/Roboto-Regular.ttf;
 		content: (29s);

@@ -1,7 +1,9 @@
 #pragma once
 #include<Interface/WidgetBase.h>
+#include<Event/SCPSEventReceiver.h>
 
-class SCPSScene : public QWidget, public WidgetBase
+enum class ecNotifyType;
+class SCPSScene : public QWidget, WidgetBase, SCPSEventReceiver 
 {
 public:
     SCPSScene(QWidget* _parent=nullptr, WidgetBase* _ref=nullptr, const std::string& _id="");
@@ -10,4 +12,8 @@ public:
     virtual bool onInitialize(const std::string &) override;
     virtual void onUpdate() override;
     virtual void onFinalize() override;
+
+public:
+    virtual void dispatchEvent(EventBase*) override;
+    virtual bool processNotifyEvent(const ecNotifyType&, const ecSCPSScene&);
 };

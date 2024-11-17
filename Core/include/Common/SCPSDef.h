@@ -19,6 +19,19 @@
 #define CSS_MAP std::unordered_map<std::string, std::string>
 #define RESOURCE_PREFIX ":/Resource/Assest/"
 
+/* Definitions for all component Ids
+    + Format:
+        ID_<Scene_Name>_<Component_Type>_<Component_Name>
+    + Ex:
+        ID_SIGNUP_TEXTFIELD_ENTER_PHONE_NUMBER 
+        -> Present for textfield that is child of Scene SignUp and has Id "textfield-enter-your-phone-number"
+*/
+#define ID_SIGNUP_TEXTFIELD_ENTER_PHONE_NUMBER "textField-enter-your-phone-number"
+#define ID_SIGNUP_TEXTFIELD_ENTER_YOUR_PASSWORD "textField-enter-your-password"
+#define ID_SIGNUP_TEXTFIELD_CONFIRM_YOUR_PASSWORD "textField-confirm-your-password"
+#define ID_SIGNUP_TEXTFIELD_ENTER_FULL_NAME "textField-enter-full-name"
+
+/*------------------ End definition for component Id ------------------*/
 
 // Definitions for place holder string
 #define DEFAULT_STATE_STR "DEFAULT"
@@ -155,6 +168,7 @@ enum class ecMethodId
     None = 0,
     Scene_Global_Next_Button_Pressed,
     Scene_SignIn_Button_Pressed,
+    Scene_SignUp_Button_Pressed,
     Scene_Show_PassWord,
     Scene_Hide_PassWord,
     Scene_Arrow_Left_Button,
@@ -171,7 +185,8 @@ enum class ecReceiverId
 {
     None = -1,
     Core,
-    Service
+    Service,
+    Scene
 };
 
 enum class ecEventRun

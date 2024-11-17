@@ -58,6 +58,10 @@ bool SCPSEnumDeclare::initializeMethodId()
             m_mapMethodId.emplace("button-signin", methodId);
             m_mapMethodString.emplace(methodId, "button-signin");
             break;
+        case ecMethodId::Scene_SignUp_Button_Pressed:
+            m_mapMethodId.emplace("button-signup", methodId);
+            m_mapMethodString.emplace(methodId, "button-signup");
+            break;
         case ecMethodId::Scene_Show_PassWord:
             m_mapMethodId.emplace("show-password", methodId);
             m_mapMethodString.emplace(methodId, "show-password");

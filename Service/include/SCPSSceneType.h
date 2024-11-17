@@ -4,5 +4,6 @@
 enum class ecSceneActionID
 {
     None = -1,
-    Scene_SignIn_Button_Pressed
+    Scene_SignIn_Button_Pressed,
+    Scene_SignUp_Button_Pressed
 };

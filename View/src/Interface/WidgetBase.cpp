@@ -401,6 +401,11 @@ void WidgetBase::setMainFormat()
     }
 }
 
+stFormat* WidgetBase::getMainFormat()
+{
+    return &m_mainFormat;
+}
+
 bool WidgetBase::makeStyleSheet()
 {
     std::string qssFullPath = SCPSResource::getInstance()->getQSSPath(m_type, m_id);
