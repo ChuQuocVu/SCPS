@@ -135,5 +135,7 @@
         <file>Assest/StyleSheet/Button/button-email-support.qss</file>
         <file>Assest/StyleSheet/Label/label-top-near-arrow-button.qss</file>
         <file>Assest/Images/Button/button-navigation-home-press.png</file>
+        <file>Assest/StyleSheet/ListView/listview-my-list-car.qss</file>
+        <file>Assest/StyleSheet/ListItem/list-item-car.qss</file>
     </qresource>
 </RCC>

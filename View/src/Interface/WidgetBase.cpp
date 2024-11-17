@@ -7,6 +7,8 @@
 #include <Factory/Creator.h>
 #include <Common/SCPSResource.h>
 #include <Common/SCPSEnumDeclare.h>
+#include <ListView/View/SCPSListView.h>
+#include <ListView/Delegate/SCPSListItem.h>
 
 WidgetBase::~WidgetBase()
 {
@@ -79,9 +81,14 @@ QWidget *WidgetBase::toWidgetInterface()
         pWidget = dynamic_cast<SCPSLabel *>(this);
         break;
     }
-    case ecWidgetType::List:
+    case ecWidgetType::ListView:
     {
-        qDebug() << "List type is not support yet!";
+        pWidget = dynamic_cast<SCPSListView*>(this);
+        break;
+    }
+    case ecWidgetType::ListItem:
+    {
+        pWidget = dynamic_cast<SCPSListItem*>(this);
         break;
     }
     case ecWidgetType::TextField:
@@ -123,9 +130,14 @@ WidgetBase *WidgetBase::toWidgetBaseInterface(QWidget *_widget, const ecWidgetTy
         pRef = dynamic_cast<SCPSLabel *>(_widget);
         break;
     }
-    case ecWidgetType::List:
+    case ecWidgetType::ListView:
     {
-        qDebug() << "List type is not support yet!";
+        pRef = dynamic_cast<SCPSListView*>(_widget);
+        break;
+    }
+    case ecWidgetType::ListItem:
+    {
+        pRef = dynamic_cast<SCPSListItem*>(_widget);
         break;
     }
     case ecWidgetType::TextField:
@@ -188,6 +200,14 @@ bool WidgetBase::makeChildList(CSS_MAP _cssMap)
         else if (sCheckType.compare("type: Te") == 0)
         {
             child = g_pCreator->createComponent(ecWidgetType::TextField, pair.first.substr(1), this->toWidgetInterface(), this);
+        }
+        else if (sCheckType.compare("type: Li") == 0)
+        {
+            child = g_pCreator->createComponent(ecWidgetType::ListView, pair.first.substr(1), this->toWidgetInterface(), this);
+        }
+        else if (sCheckType.compare("type: It") == 0)
+        {
+            child = g_pCreator->createComponent(ecWidgetType::ListItem, pair.first.substr(1), this->toWidgetInterface(), this);
         }
         else
         {
