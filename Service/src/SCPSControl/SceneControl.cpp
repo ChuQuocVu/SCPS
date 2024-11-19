@@ -2,6 +2,8 @@
 #include<Common/SCPSDef.h>
 #include<Common/SCPSShareData.h>
 #include<Component/SCPSTextField.h>
+#include<Event/SCPSEventHandler.h>
+#include<Event/NotifyEvent.h>
 
 bool SceneControl::onInitialize()
 {
@@ -27,9 +29,40 @@ bool SceneControl::signUp()
 	stSignUpInfo signUpInfo = pSharedData->getSignUpInfomation();
 
 	// Check invalid status of signup info
+	int invalidBitMask = 0;
+	if (signUpInfo.mPhoneNumber.compare("") == 0)
+	{
+		invalidBitMask |= BIT(TEXTFILED_SIGNUP_PHONE_NUMBER);
+	}
 	
-	// Sync Label in Scene Verify with SignUp information
+	if (signUpInfo.mPassWord.compare("") == 0)
+	{
+		invalidBitMask |= BIT(TEXTFILED_SIGNUP_PASSWORD);
+	}
 
-	// Notify change scene to Scene Verify
+	if (signUpInfo.mConfirmPassWord.compare("") == 0)
+	{
+		invalidBitMask |= BIT(TEXTFILED_SIGNUP_CONFIRM_PASSWORD);
+	}
+
+	if (signUpInfo.mFullName.compare("") == 0)
+	{
+		invalidBitMask |= BIT(TEXTFILED_SIGNUP_FULL_NAME);
+	}
+
+	// If is there any invalid textfield existed
+	if (invalidBitMask)
+	{
+		SharedData::getInstance()->setSignUpInvalidBitMask(invalidBitMask);
+		SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSSignUp, ecNotifyType::Notify_Invalid_Information), ecEventRun::RunNow);
+	}
+	else
+	{
+		LOG_INFO("All information is valid! Move to verified Scene!");
+		SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSSignUp, ecNotifyType::Notify_Valid_Information), ecEventRun::RunNow);
+		// Sync Label in Scene Verify with SignUp information
+		// Notify change scene to Scene Verify
+	}
+
 	return true;
 }

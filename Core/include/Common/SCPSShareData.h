@@ -13,6 +13,15 @@ struct stSignUpInfo
     std::string mFullName{ "" };
 };
 
+struct stSignInInfo
+{
+    stSignInInfo() = default;
+    ~stSignInInfo() = default;
+
+    std::string mUserName{ "" };
+    std::string mPassword{ "" };
+};
+
 class WidgetBase;
 class SCPS_API SharedData
 {

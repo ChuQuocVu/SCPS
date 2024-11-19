@@ -6,15 +6,8 @@ enum class ecNotifyType
 {
 	None,
 	Notify_Invalid_Information,
+	Notify_Valid_Information,
 	MAX
-};
-
-enum eSignUpInvalid
-{
-	TEXTFILED_SIGNUP_PHONE_NUMBER = 0,
-	TEXTFILED_SIGNUP_PASSWORD,
-	TEXTFILED_SIGNUP_CONFIRM_PASSWORD,
-	TEXTFILED_SIGNUP_FULL_NAME
 };
 
 class WidgetBase;

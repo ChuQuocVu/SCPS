@@ -13,7 +13,14 @@
 #define WINDOW_WIDTH 375
 #define WINDOW_HEIGHT 812
 
-/* ---------------- UI Definition ---------------- */
+#pragma region UI Definition
+/* -------------------------------------------------------------------------------------------------------------- */
+/*
+
+                                                  UI Definition
+
+*/
+/* -------------------------------------------------------------------------------------------------------------- */
 
 #define CSS_REGEX_RULE R"((\.[\w-]+)\s*\{((?:[^{}]|\{(?:[^{}]*|\{[^{}]*\})*\})*)\})"
 #define CSS_MAP std::unordered_map<std::string, std::string>
@@ -26,19 +33,28 @@
         ID_SIGNUP_TEXTFIELD_ENTER_PHONE_NUMBER 
         -> Present for textfield that is child of Scene SignUp and has Id "textfield-enter-your-phone-number"
 */
+// SignUp Scene
 #define ID_SIGNUP_TEXTFIELD_ENTER_PHONE_NUMBER "textField-enter-your-phone-number"
 #define ID_SIGNUP_TEXTFIELD_ENTER_YOUR_PASSWORD "textField-enter-your-password"
 #define ID_SIGNUP_TEXTFIELD_CONFIRM_YOUR_PASSWORD "textField-confirm-your-password"
 #define ID_SIGNUP_TEXTFIELD_ENTER_FULL_NAME "textField-enter-full-name"
+#define ID_SIGNUP_LABEL_MISSING_INFORMATION "label-missing-information"
+#define ID_SIGNUP_LABEL_PASSWORD_NOT_MATCH "label-password-not-match"
 
-/*------------------ End definition for component Id ------------------*/
-
-// Definitions for place holder string
+/*------------------ Definitions for place holder string ------------------*/
 #define DEFAULT_STATE_STR "DEFAULT"
 #define PRESSED_STATE_STR "PRESSED"
 #define LOADING_STATE_STR "LOADING"
 #define DISABLE_STATE_STR "DISABLE"
 #define PHONE_NUMBER_STR "PHONE_NUM_PLACEHOLDER" // For OTP Scene
+
+/*------------------ Definitions for colors ------------------*/
+// TextField color
+#define COLOR_TEXTFILED_DEFAULT "DCDCDC"
+#define COLOR_TEXTFILED_FOCUS "DCDCDC"
+
+// Common Color
+#define COLOR_INVALID "E94242"
 
 // Type of all widget in SPCS
 enum class ecWidgetType
@@ -51,6 +67,15 @@ enum class ecWidgetType
     List,
     TextField,
     ListItem,
+    MAX
+};
+
+enum eSignUpInvalid
+{
+    TEXTFILED_SIGNUP_PHONE_NUMBER = 0,
+    TEXTFILED_SIGNUP_PASSWORD,
+    TEXTFILED_SIGNUP_CONFIRM_PASSWORD,
+    TEXTFILED_SIGNUP_FULL_NAME,
     MAX
 };
 
@@ -140,7 +165,7 @@ struct stFormat
     }
 };
 
-const std::vector<std::pair<ecSCPSScene, std::string>> g_vSCPSSceneList =
+const std::unordered_map<ecSCPSScene, std::string> g_vSCPSSceneList =
     {
         {ecSCPSScene::SCPSStartup, "scene-startup"},
         {ecSCPSScene::SCPSSignIn, "scene-signin"},
@@ -160,7 +185,16 @@ const std::vector<std::pair<ecSCPSScene, std::string>> g_vSCPSSceneList =
         {ecSCPSScene::SCPSSupportAndHelp, "scene-support-and-help"},
         {ecSCPSScene::SCPSVerify, "scene-verify"}};
 
-/* ---------------- Core Definition ---------------- */
+#pragma endregion
+
+#pragma region Core Definition
+/* -------------------------------------------------------------------------------------------------------------- */
+/*
+
+                                                  Core Definition
+
+*/
+/* -------------------------------------------------------------------------------------------------------------- */
 
 // MethodId definition
 enum class ecMethodId
@@ -205,8 +239,17 @@ enum class ecServiceId
 
     MAX
 };
+#pragma endregion
 
-/* ---------------- Thread Definition ---------------- */
+#pragma region Thread Definition
+/* -------------------------------------------------------------------------------------------------------------- */
+/*
+
+                                                  Thread Definition
+
+*/
+/* -------------------------------------------------------------------------------------------------------------- */
+
 
 // Define all threadIds that will be run in program here!
 #define THREAD_ID_OTA "Thread_OTA"
@@ -214,7 +257,17 @@ enum class ecServiceId
 // Define all timerIds that will be run in program here!
 #define TIMER_ID_OTA "Timer_OTA"
 
-/* ---------------- Common Definition ---------------- */
+#pragma endregion
+
+#pragma region Common Definition
+/* -------------------------------------------------------------------------------------------------------------- */
+/*
+
+                                                  Common Definition
+
+*/
+/* -------------------------------------------------------------------------------------------------------------- */
+
 #define LOG_INFO(content) qDebug() << content
 #define LOG_WARNING(content) qDebug() << content
 #define LOG_DEBUG(content) qDebug() << content
@@ -228,3 +281,5 @@ namespace CommonFunc
 }
 
 extern std::string convertReceiverIdToString(const ecReceiverId &_receiverId);
+
+#pragma endregion

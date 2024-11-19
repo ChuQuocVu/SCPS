@@ -3,7 +3,7 @@
 #include<Event/SCPSEventReceiver.h>
 
 enum class ecNotifyType;
-class SCPSScene : public QWidget, WidgetBase, SCPSEventReceiver 
+class SCPSScene : public QWidget, public WidgetBase, public SCPSEventReceiver 
 {
 public:
     SCPSScene(QWidget* _parent=nullptr, WidgetBase* _ref=nullptr, const std::string& _id="");
@@ -16,4 +16,7 @@ public:
 public:
     virtual void dispatchEvent(EventBase*) override;
     virtual bool processNotifyEvent(const ecNotifyType&, const ecSCPSScene&);
+
+private:
+    std::string getChildIdByBitMaskIndex(const ecSCPSScene&, const int&);
 };

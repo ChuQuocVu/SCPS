@@ -164,6 +164,37 @@
                 font-type: Regular;
                 font-family: Roboto/Roboto-Regular.ttf;
 		content: Sign in;
+		clickable: true;
+	}
+}
+
+.label-missing-information
+{
+	.main
+	{
+		type: Label;
+		padding: 500 89 288 89;
+		color: #E94242;
+		text-align: center;
+                font-type: Regular;
+                font-family: Roboto/Roboto-Regular.ttf;
+		content: Please fill in all information;
+		visibility: false;
+	}
+}
+
+.label-password-not-match
+{
+	.main
+	{
+		type: Label;
+		padding: 500 96 288 96;
+		color: #E94242;
+		text-align: center;
+                font-type: Regular;
+                font-family: Roboto/Roboto-Regular.ttf;
+		content: Password do not match!;
+		visibility: false;
 	}
 }
 

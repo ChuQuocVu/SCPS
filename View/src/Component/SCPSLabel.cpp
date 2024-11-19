@@ -14,7 +14,7 @@ bool SCPSLabel::onInitialize(const std::string & _inputStr)
     this->loadCSSMap(_inputStr);
 
     // Set main format from CSS Style
-    this->setMainFormat();
+    this->initMainFormat();
 
     //Set content label
     this->setText(QString(m_mainFormat.mContent.c_str()));

@@ -279,7 +279,7 @@ void WidgetBase::loadCSSMap(const std::string &_filePath)
     }
 }
 
-void WidgetBase::setMainFormat()
+void WidgetBase::initMainFormat()
 {
     if (m_type == ecWidgetType::Scene)
     {
@@ -401,9 +401,14 @@ void WidgetBase::setMainFormat()
     }
 }
 
-stFormat* WidgetBase::getMainFormat()
+stFormat WidgetBase::getMainFormat()
 {
-    return &m_mainFormat;
+    return m_mainFormat;
+}
+
+void WidgetBase::setMainFormat(const stFormat& _format)
+{
+    m_mainFormat = _format;
 }
 
 bool WidgetBase::makeStyleSheet()
@@ -473,6 +478,11 @@ bool WidgetBase::makeStyleSheet()
 void WidgetBase::activateStyleSheet()
 {
     toWidgetInterface()->setStyleSheet(m_mainFormat.mStyle);
+}
+
+void WidgetBase::activateStyleSheet(const std::string& _styleSheet)
+{
+    toWidgetInterface()->setStyleSheet(_styleSheet.c_str());
 }
 
 WidgetBase *WidgetBase::getChild(const std::string &_id)

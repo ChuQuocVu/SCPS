@@ -17,7 +17,7 @@ bool SCPSFrame::onInitialize(const std::string & _inputStr)
     this->loadCSSMap(_inputStr);
 
     // Set main format from CSS Style
-    this->setMainFormat();
+    this->initMainFormat();
 
     // Move widget to correct location
     this->setPosition(m_mainFormat.mTopPadding, m_mainFormat.mLeftPadding, m_mainFormat.mBottomPadding, m_mainFormat.mRightPadding);

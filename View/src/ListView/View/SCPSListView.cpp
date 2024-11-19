@@ -23,7 +23,7 @@ bool SCPSListView::onInitialize(const std::string& _cssStyle)
     this->loadCSSMap(_cssStyle);
 
     // Set main format from CSS Style
-    this->setMainFormat();
+    this->initMainFormat();
 
     // Move widget to correct location
     this->setPosition(m_mainFormat.mTopPadding, m_mainFormat.mLeftPadding, m_mainFormat.mBottomPadding, m_mainFormat.mRightPadding);

@@ -149,5 +149,7 @@
         <file>Assest/Images/Button/button-resend.png</file>
         <file>Assest/Images/Button/button-submit-otp.png</file>
         <file>Assest/StyleSheet/TextField/textField-otp.qss</file>
+        <file>Assest/StyleSheet/Label/label-missing-information.qss</file>
+        <file>Assest/StyleSheet/Label/label-password-not-match.qss</file>
     </qresource>
 </RCC>

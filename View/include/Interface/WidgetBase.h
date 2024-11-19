@@ -18,10 +18,12 @@ public:
     virtual WidgetBase* getParent(){return m_parent;}
     virtual QList<WidgetBase*> getChildLists() {return m_childs;}
     virtual CSS_MAP getCSSMap() {return m_cssMap;}
-    virtual void setMainFormat();
-    virtual stFormat* getMainFormat();
+    virtual void initMainFormat();
+    virtual stFormat getMainFormat();
+    virtual void setMainFormat(const stFormat&);
     virtual bool makeStyleSheet();
-    virtual void activateStyleSheet();
+    virtual void activateStyleSheet(); // Set Widget's StyleSheet with style in MainFormat
+    virtual void activateStyleSheet(const std::string&); // Set Widget's StyleSheet with specific style 
     virtual void setZOder(const std::string&);
 
     QWidget* toWidgetInterface();

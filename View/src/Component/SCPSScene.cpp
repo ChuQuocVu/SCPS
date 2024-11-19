@@ -1,4 +1,5 @@
 #include<Component/SCPSScene.h>
+#include<Component/SCPSTextField.h>
 #include<Event/SCPSEventHandler.h>
 #include<Event/NotifyEvent.h>
 #include<Common/SCPSShareData.h>
@@ -20,7 +21,7 @@ bool SCPSScene::onInitialize(const std::string & _inputStr)
     this->loadCSSMap(readContentFromFile(_inputStr).toStdString());
 
     // Set main format from CSS Style
-    this->setMainFormat();
+    this->initMainFormat();
     m_mainFormat.mFigmaHeigh = WINDOW_HEIGHT;
     m_mainFormat.mFigmaWidth = WINDOW_WIDTH;
 
@@ -73,8 +74,15 @@ void SCPSScene::dispatchEvent(EventBase* _event)
     case ecEventType::Notify:
     {
         NotifyEvent* pEvent = dynamic_cast<NotifyEvent*>(_event);
+
         if (pEvent)
         {
+            auto iter = g_vSCPSSceneList.find(pEvent->m_sceneId);
+            if (m_id.compare((*iter).second) != 0)
+            {
+                return;
+            }
+            this->processNotifyEvent(pEvent->m_notifyType, pEvent->m_sceneId);
         }
         break;
     }
@@ -97,34 +105,129 @@ bool SCPSScene::processNotifyEvent(const ecNotifyType& _notifyType, const ecSCPS
         return false;
     }
 
+    bool bRtn = true;
     switch (_notifyType)
     {
     case ecNotifyType::Notify_Invalid_Information:
     {
         int invalidBitMask = SharedData::getInstance()->getInvalidBitMask(_sceneId);
+        // If signup invalid bitmask was set -> Check what fied is invalid
+        if (invalidBitMask)
+        {
+            switch (_sceneId)
+            {
+            case ecSCPSScene::SCPSSignUp:
+            {
+                // Create WidgetBase pointer that handle all child widgets get from SignUp Scene
+                WidgetBase* pWidget = nullptr;
+                bool bWrongPass = false;
+                bool bMissingInfo = false;
+                for (int i = eSignUpInvalid::TEXTFILED_SIGNUP_PHONE_NUMBER; i < eSignUpInvalid::MAX; i++)
+                {
+                    if (invalidBitMask & BIT(i))
+                    {
+                        bWrongPass = (i == eSignUpInvalid::TEXTFILED_SIGNUP_CONFIRM_PASSWORD);
+                        bMissingInfo = (i != eSignUpInvalid::TEXTFILED_SIGNUP_CONFIRM_PASSWORD); 
+                        std::string sWidgetId = getChildIdByBitMaskIndex(_sceneId, i);
+                        if (sWidgetId.compare("") != 0)
+                        {
+                            // Get Child by sWidgetId
+                            pWidget = this->getChild(sWidgetId);
+                            // If child widget is exist
+                            if (pWidget)
+                            {
+                                // Update style for invalid textfield, but do not modify origin style in m_mainFormat.mStyle
+                                stFormat mainFormat = pWidget->getMainFormat();
+                                std::string qssStyle = mainFormat.mStyle.toStdString();
+                                CommonFunc::replaceSubString(qssStyle, COLOR_TEXTFILED_DEFAULT, COLOR_INVALID);
+                                pWidget->activateStyleSheet(qssStyle);
+                            }
+                            else
+                            {
+                                LOG_ERROR("Pointer handle SignUp PhoneNumber TextField is NULL or Invalid!");
+                                bRtn = false;
+                            }
+                        }
+                        else
+                        {
+                            LOG_ERROR("WidgetId is Empty or Invalid!");
+                            bRtn = false;
+                        }
+                    }
+                }
+
+                pWidget = nullptr;
+                if (bMissingInfo)
+                {
+                    pWidget = getChild(ID_SIGNUP_LABEL_MISSING_INFORMATION);
+                }
+                else if (bWrongPass)
+                {
+                    pWidget = getChild(ID_SIGNUP_LABEL_PASSWORD_NOT_MATCH);
+                }
+                else
+                {
+                    // No action
+                }
+
+                if (pWidget)
+                {
+                    pWidget->toWidgetInterface()->setVisible(true);
+                }
+                break;
+            }
+            default:
+                break;
+            }
+        }
+        else
+        {
+            LOG_WARNING("Invalid BitMask is not set!");
+            bRtn = false;
+        }
+        break;
+    }
+    case ecNotifyType::Notify_Valid_Information:
+    {
         switch (_sceneId)
         {
         case ecSCPSScene::SCPSSignUp:
         {
-            if (invalidBitMask & BIT(TEXTFILED_SIGNUP_PHONE_NUMBER))
+            WidgetBase* pWidget = nullptr;
+            // Set all textfield border to normal if all information is valid
+            for (int i = eSignUpInvalid::TEXTFILED_SIGNUP_PHONE_NUMBER; i < eSignUpInvalid::MAX; i++)
             {
-                // Process for invalid SignUp PhoneNumber 
-            }
-            else if (invalidBitMask & BIT(TEXTFILED_SIGNUP_PASSWORD))
-            {
-                // Process for invalid SignUp Password 
-            }
-            else if (invalidBitMask & BIT(TEXTFILED_SIGNUP_CONFIRM_PASSWORD))
-            {
-                // Process for invalid SignUp Confirm Password 
-            }
-            else if (invalidBitMask & BIT(TEXTFILED_SIGNUP_FULL_NAME))
-            {
-                // Process for invalid SignUp Full Name 
-            }
-            else
-            {
-                // No action
+                std::string sWidgetId = getChildIdByBitMaskIndex(_sceneId, i);
+                if (sWidgetId.compare("") != 0)
+                {
+                    // Get Child by sWidgetId
+                    pWidget = this->getChild(sWidgetId);
+                    // If child widget is exist
+                    if (pWidget)
+                    {
+                        // Update style for invalid textfield, but do not modify origin style in m_mainFormat.mStyle
+                        stFormat mainFormat = pWidget->getMainFormat();
+                        std::string qssStyle = mainFormat.mStyle.toStdString();
+                        CommonFunc::replaceSubString(qssStyle, COLOR_INVALID, COLOR_TEXTFILED_DEFAULT);
+                        pWidget->activateStyleSheet(qssStyle);
+                    }
+                    else
+                    {
+                        LOG_ERROR("Pointer handle SignUp PhoneNumber TextField is NULL or Invalid!");
+                        bRtn = false;
+                    }
+                }
+                else
+                {
+                    LOG_ERROR("WidgetId is Empty or Invalid!");
+                    bRtn = false;
+                }
+
+                // Hide all warning lable if all textfield is valid
+                pWidget = getChild(ID_SIGNUP_LABEL_MISSING_INFORMATION);
+                pWidget->toWidgetInterface()->setVisible(false);
+                pWidget = getChild(ID_SIGNUP_LABEL_PASSWORD_NOT_MATCH);
+                pWidget->toWidgetInterface()->setVisible(false);
             }
             break;
         }
@@ -136,4 +239,39 @@ bool SCPSScene::processNotifyEvent(const ecNotifyType& _notifyType, const ecSCPS
     default:
         break;
     }
+
+    return bRtn;
+}
+
+std::string SCPSScene::getChildIdByBitMaskIndex(const ecSCPSScene& _sceneId, const int& _bitMaskIdx)
+{
+    std::string sWidgetId = "";
+    switch (_sceneId)
+    {
+    case ecSCPSScene::SCPSSignUp:
+        switch (_bitMaskIdx)
+        {
+        case eSignUpInvalid::TEXTFILED_SIGNUP_PHONE_NUMBER:
+            sWidgetId = ID_SIGNUP_TEXTFIELD_ENTER_PHONE_NUMBER;
+            break;
+        case eSignUpInvalid::TEXTFILED_SIGNUP_PASSWORD:
+            sWidgetId = ID_SIGNUP_TEXTFIELD_ENTER_YOUR_PASSWORD;
+            break;
+        case eSignUpInvalid::TEXTFILED_SIGNUP_CONFIRM_PASSWORD:
+            sWidgetId = ID_SIGNUP_TEXTFIELD_CONFIRM_YOUR_PASSWORD;
+            break;
+        case eSignUpInvalid::TEXTFILED_SIGNUP_FULL_NAME:
+            sWidgetId = ID_SIGNUP_TEXTFIELD_ENTER_FULL_NAME;
+            break;
+        default:
+            LOG_WARNING("-- SCPSScene::getChildIdByBitMaskIndex -- Invalid BitMask index!");
+            break;
+        }
+        break;
+    default:
+        LOG_WARNING("-- SCPSScene::getChildIdByBitMaskIndex -- Invalid Scene Id!");
+        break;
+    }
+
+    return sWidgetId;
 }

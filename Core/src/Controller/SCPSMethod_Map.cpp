@@ -11,7 +11,7 @@ bool SCPSMethod::scene_method(const ecMethodId &_methodId, WidgetBase *_object, 
     // All methodIds related to Scene will be implemented here!
     std::string methodMsg = "-- scene_method -- Trigger MethodId: " + SCPSEnumDeclare::getInstance()->convertToMethodString(_methodId);
 
-    bool bRtn = false;
+    bool bRtn = true;
     switch (_methodId)
     {
     case ecMethodId::Scene_Global_Next_Button_Pressed:
