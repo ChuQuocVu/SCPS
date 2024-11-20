@@ -66,6 +66,11 @@ public:
     bool isResetOTP();
     std::string getOTPGene();
     void setOTPGene(const std::string &);
+    // sign in
+    void setSignInInformation(const stSignInInfo&);
+    stSignInInfo getSignInInfomation();
+    int getInvalidBitMask(const ecSCPSScene&);
+    void setSignInInvalidBitMask(const int&);
 
 private:
     SharedData() = default;
@@ -89,4 +94,6 @@ private:
 
 private:
     std::mutex m_shareDataLock;
+    stSignInInfo m_signInInfo;
+    int m_signInInvalidBitMask;
 };

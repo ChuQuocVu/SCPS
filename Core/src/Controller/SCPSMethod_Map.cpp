@@ -18,7 +18,50 @@ bool SCPSMethod::scene_method(const ecMethodId &_methodId, WidgetBase *_object, 
     {
     case ecMethodId::Scene_SignIn_Button_Pressed:
     {
-        SCPS::Scene::action((int)ecSceneActionID::Scene_SignIn_Button_Pressed);
+        stSignInInfo signInInfo = stSignInInfo();
+        // Get Scence SignIn
+        WidgetBase* pSignInScence = _object->getParent();
+        if (pSignInScence)
+        {
+            // Get phone number user signin
+            WidgetBase* pPhoneNumberTextfield = pSignInScence->getChild(ID_SIGNIN_TEXTFIELD_ENTER_PHONE_NUMBER);
+            if (pPhoneNumberTextfield)
+            {
+                std::string signInPhoneNumber = dynamic_cast<SCPSTextField*>(pPhoneNumberTextfield)->text().toStdString();
+                signInInfo.mUserName = signInPhoneNumber;
+            }
+            else
+            {
+                LOG_ERROR("Pointer Phone Number TextField is NULL or Invalid!");
+                bRtn = false;
+            }
+
+            // Get password user signup
+            WidgetBase* pPasswordTextField = pSignInScence->getChild(ID_SIGNIN_TEXTFIELD_ENTER_YOUR_PASSWORD);
+            if (pPasswordTextField)
+            {
+                std::string signInPassWord = dynamic_cast<SCPSTextField*>(pPasswordTextField)->text().toStdString();
+                signInInfo.mPassword = signInPassWord;
+            }
+            else
+            {
+                LOG_ERROR("Pointer PassWord TextField is NULL or Invalid!");
+                bRtn = false;
+            }
+
+        }
+        else
+        {
+            LOG_ERROR("Pointer SignIn Scene is NULL or Invalid!");
+            bRtn = false;
+        }
+
+        if (bRtn)
+        {
+            SharedData::getInstance()->setSignInInformation(signInInfo);
+            bRtn = SCPS::Scene::action((int)ecSceneActionID::Scene_SignIn_Button_Pressed);
+        }
+
         break;
     }
     case ecMethodId::Scene_SignUp_Button_Pressed:
@@ -261,4 +304,5 @@ bool SCPSMethod::scene_method(const ecMethodId &_methodId, WidgetBase *_object, 
     }
 
     return bRtn;
+
 }

@@ -21,4 +21,5 @@ public:
 	bool PressedHomeNavigation();
 	bool PressedProfileNavigation();
 	bool EditPersonalInformation();
+	bool signIn();
 };

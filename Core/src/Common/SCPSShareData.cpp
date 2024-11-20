@@ -40,7 +40,17 @@ stSignUpInfo SharedData::getSignUpInfomation()
     return m_signUpInfo;
 }
 
-int SharedData::getInvalidBitMask(const ecSCPSScene &_sceneId)
+void SharedData::setSignInInformation(const stSignInInfo& _signInInfo)
+{
+    m_signInInfo = _signInInfo;
+}
+
+stSignInInfo SharedData::getSignInInfomation()
+{
+    return m_signInInfo;
+}
+
+int SharedData::getInvalidBitMask(const ecSCPSScene& _sceneId)
 {
     int bitMask = 0;
     switch (_sceneId)
@@ -125,4 +135,8 @@ void SharedData::setOTPGene(const std::string& _otpVal)
 std::string SharedData::getOTPGene()
 {
     return m_otpValueGene;
+}
+void SharedData::setSignInInvalidBitMask(const int& _bitMask)
+{
+    m_signInInvalidBitMask = _bitMask;
 }

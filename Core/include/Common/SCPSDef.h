@@ -86,6 +86,12 @@
 #define ID_ICON_HIDE_PASSWORD "hide-password"
 
 /*------------------ Definitions for place holder string ------------------*/
+// Sign In Scene
+#define ID_SIGNIN_TEXTFIELD_ENTER_PHONE_NUMBER "textField-enter-your-phone-number"
+#define ID_SIGNIN_TEXTFIELD_ENTER_YOUR_PASSWORD "textField-enter-your-password"
+#define ID_SIGNIN_TEXTFIELD_INVALID_PHONE_NUMBER "textField-enter-your-phone-number-again"
+#define ID_SIGNIN_TEXTFIELD_INVALID_YOUR_PASSWORD "textField-enter-your-password-again"
+
 #define DEFAULT_STATE_STR "DEFAULT"
 #define PRESSED_STATE_STR "PRESSED"
 #define LOADING_STATE_STR "LOADING"
@@ -136,6 +142,15 @@ enum eResetPassWord
     TEXTFIELD_ENTER_NEW_PASSWORD = 0,
     TEXTFIELD_CONFIRM_PASSWORD,
     RESETPW_MAX
+};
+
+enum eSigInpInvalid
+{
+    TEXTFILED_SIGNIN_PHONE_NUMBER = 0,
+    TEXTFILED_SIGNIN_PASSWORD,
+    TEXTFILED_SIGNIN_INVALID_PHONE_NUMBER,
+    TEXTFILED_SIGNIN_INVALID_PASSWORD,
+    MAX
 };
 
 enum class ecSCPSScene

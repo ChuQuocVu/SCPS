@@ -183,3 +183,41 @@ bool SceneControl::EditPersonalInformation()
 	SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(ecSCPSScene::SCPSPersonalInformation, ecTransitionType::Transition), ecEventRun::RunNow);
 	return bRtn;
 }
+
+bool SceneControl::signIn()
+{
+	bool bRtn = true;
+	SharedData* pSharedData = SharedData::getInstance();
+
+	// Get SignUp information from ShareData
+	stSignUpInfo signUpInfo = pSharedData->getSignUpInfomation();
+
+	// Check invalid status of signup info
+	int invalidBitMask = 0;
+	if (signInInfo.mPhoneNumber.compare("") == 0)
+	{
+		invalidBitMask |= BIT(TEXTFILED_SIGNIN_PHONE_NUMBER);
+	}
+
+	if (signInInfo.mPassword.compare("") == 0)
+	{
+		invalidBitMask |= BIT(TEXTFILED_SIGNIN_PASSWORD);
+	}
+
+	// If is there any invalid textfield existed
+	if (invalidBitMask)
+	{
+		SharedData::getInstance()->setSignInInvalidBitMask(invalidBitMask);
+		SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSSignUp, ecNotifyType::Notify_Invalid_Information), ecEventRun::RunNow);
+	}
+	else
+	{
+		LOG_INFO("All information is valid! Move to Home Scene!");
+		SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSSignUp, ecNotifyType::Notify_All_Valid_Information), ecEventRun::RunNow);
+
+		// Notify change scene to Scene Home
+		SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(ecSCPSScene::SCPSHome, ecTransitionType::Transition), ecEventRun::RunNow);
+	}
+
+	return true;
+}
