@@ -6,7 +6,7 @@ enum class ecNotifyType
 {
 	None,
 	Notify_Invalid_Information,
-	Notify_Valid_Information,
+	Notify_All_Valid_Information,
 	MAX
 };
 

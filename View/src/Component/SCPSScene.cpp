@@ -116,18 +116,22 @@ bool SCPSScene::processNotifyEvent(const ecNotifyType& _notifyType, const ecSCPS
         {
             switch (_sceneId)
             {
+            // Case Scene SignUp has invalid information
             case ecSCPSScene::SCPSSignUp:
             {
                 // Create WidgetBase pointer that handle all child widgets get from SignUp Scene
                 WidgetBase* pWidget = nullptr;
                 bool bWrongPass = false;
-                bool bMissingInfo = false;
                 for (int i = eSignUpInvalid::TEXTFILED_SIGNUP_PHONE_NUMBER; i < eSignUpInvalid::MAX; i++)
                 {
                     if (invalidBitMask & BIT(i))
                     {
-                        bWrongPass = (i == eSignUpInvalid::TEXTFILED_SIGNUP_CONFIRM_PASSWORD);
-                        bMissingInfo = (i != eSignUpInvalid::TEXTFILED_SIGNUP_CONFIRM_PASSWORD); 
+                        // Only set flag bWrongPass if TextField Confim Password is invalid
+                        if (i == eSignUpInvalid::TEXTFILED_SIGNUP_CONFIRM_PASSWORD)
+                        {
+                            bWrongPass = true;
+                        }
+
                         std::string sWidgetId = getChildIdByBitMaskIndex(_sceneId, i);
                         if (sWidgetId.compare("") != 0)
                         {
@@ -136,11 +140,8 @@ bool SCPSScene::processNotifyEvent(const ecNotifyType& _notifyType, const ecSCPS
                             // If child widget is exist
                             if (pWidget)
                             {
-                                // Update style for invalid textfield, but do not modify origin style in m_mainFormat.mStyle
-                                stFormat mainFormat = pWidget->getMainFormat();
-                                std::string qssStyle = mainFormat.mStyle.toStdString();
-                                CommonFunc::replaceSubString(qssStyle, COLOR_TEXTFILED_DEFAULT, COLOR_INVALID);
-                                pWidget->activateStyleSheet(qssStyle);
+                                SCPSTextField* pTextField = dynamic_cast<SCPSTextField*>(pWidget);
+                                pTextField->setValid(false);
                             }
                             else
                             {
@@ -157,21 +158,20 @@ bool SCPSScene::processNotifyEvent(const ecNotifyType& _notifyType, const ecSCPS
                 }
 
                 pWidget = nullptr;
-                if (bMissingInfo)
-                {
-                    pWidget = getChild(ID_SIGNUP_LABEL_MISSING_INFORMATION);
-                }
-                else if (bWrongPass)
+                // If Confirm Password TextField is invalid -> Display label Password not match
+                if (bWrongPass)
                 {
                     pWidget = getChild(ID_SIGNUP_LABEL_PASSWORD_NOT_MATCH);
+                    pWidget->toWidgetInterface()->setVisible(true);
+                    pWidget = getChild(ID_SIGNUP_LABEL_MISSING_INFORMATION);
+                    pWidget->toWidgetInterface()->setVisible(false);
                 }
+                // If Confirm Password TextField is valid and another TextField is invalid -> Display label missing information
                 else
                 {
-                    // No action
-                }
-
-                if (pWidget)
-                {
+                    pWidget = getChild(ID_SIGNUP_LABEL_PASSWORD_NOT_MATCH);
+                    pWidget->toWidgetInterface()->setVisible(false);
+                    pWidget = getChild(ID_SIGNUP_LABEL_MISSING_INFORMATION);
                     pWidget->toWidgetInterface()->setVisible(true);
                 }
                 break;
@@ -187,7 +187,7 @@ bool SCPSScene::processNotifyEvent(const ecNotifyType& _notifyType, const ecSCPS
         }
         break;
     }
-    case ecNotifyType::Notify_Valid_Information:
+    case ecNotifyType::Notify_All_Valid_Information:
     {
         switch (_sceneId)
         {
@@ -205,11 +205,8 @@ bool SCPSScene::processNotifyEvent(const ecNotifyType& _notifyType, const ecSCPS
                     // If child widget is exist
                     if (pWidget)
                     {
-                        // Update style for invalid textfield, but do not modify origin style in m_mainFormat.mStyle
-                        stFormat mainFormat = pWidget->getMainFormat();
-                        std::string qssStyle = mainFormat.mStyle.toStdString();
-                        CommonFunc::replaceSubString(qssStyle, COLOR_INVALID, COLOR_TEXTFILED_DEFAULT);
-                        pWidget->activateStyleSheet(qssStyle);
+                        SCPSTextField* pTextField = dynamic_cast<SCPSTextField*>(pWidget);
+                        pTextField->setValid(true);
                     }
                     else
                     {

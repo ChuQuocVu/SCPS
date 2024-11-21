@@ -40,7 +40,7 @@ bool SceneControl::signUp()
 		invalidBitMask |= BIT(TEXTFILED_SIGNUP_PASSWORD);
 	}
 
-	if (signUpInfo.mConfirmPassWord.compare("") == 0)
+	if (signUpInfo.mConfirmPassWord.compare("") == 0  || signUpInfo.mConfirmPassWord.compare(signUpInfo.mPassWord) != 0)
 	{
 		invalidBitMask |= BIT(TEXTFILED_SIGNUP_CONFIRM_PASSWORD);
 	}
@@ -59,7 +59,7 @@ bool SceneControl::signUp()
 	else
 	{
 		LOG_INFO("All information is valid! Move to verified Scene!");
-		SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSSignUp, ecNotifyType::Notify_Valid_Information), ecEventRun::RunNow);
+		SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSSignUp, ecNotifyType::Notify_All_Valid_Information), ecEventRun::RunNow);
 		// Sync Label in Scene Verify with SignUp information
 		// Notify change scene to Scene Verify
 	}
