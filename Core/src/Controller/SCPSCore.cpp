@@ -1,6 +1,7 @@
 #include<Controller/SCPSCore.h>
 #include<Event/SCPSEventHandler.h>
 #include<Event/MethodEvent.h>
+#include<Event/TransitionEvent.h>
 #include<Factory/Creator.h>
 #include<Controller/SCPSMethod.h>
 
@@ -76,6 +77,20 @@ void SCPSCore::dispatchEvent(EventBase* _event)
             return;
         }
         break;
+    case ecEventType::Transition:
+        TransitionEvent* pTransitionEvent = dynamic_cast<TransitionEvent*>(_event);
+        if(pTransitionEvent)
+        {
+            dispatchTransitionEvent(pTransitionEvent);
+        }
+        else
+        {
+            LOG_ERROR("Failed to get TransitionEvent!");
+            return;
+        }
+        break;
+    default:
+        break;
     }
 }
 
@@ -89,4 +104,9 @@ void SCPSCore::dispatchMethodEvent(MethodEvent* _methodEvent)
     {
         LOG_ERROR("MethodEvent is invalid!");
     }
+}
+
+void SCPSCore::dispatchTransitionEvent(TransitionEvent* _transitionEvent)
+{
+
 }
