@@ -41,6 +41,10 @@
 #define ID_SIGNUP_LABEL_MISSING_INFORMATION "label-missing-information"
 #define ID_SIGNUP_LABEL_PASSWORD_NOT_MATCH "label-password-not-match"
 
+// Common component
+#define ID_ICON_SHOW_PASSWORD "show-password"
+#define ID_ICON_HIDE_PASSWORD "hide-password"
+
 /*------------------ Definitions for place holder string ------------------*/
 #define DEFAULT_STATE_STR "DEFAULT"
 #define PRESSED_STATE_STR "PRESSED"

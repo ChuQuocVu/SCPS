@@ -14,12 +14,6 @@ bool SCPSMethod::scene_method(const ecMethodId &_methodId, WidgetBase *_object, 
     bool bRtn = true;
     switch (_methodId)
     {
-    case ecMethodId::Scene_Global_Next_Button_Pressed:
-    {
-        // Implement logic here...
-
-        break;
-    }
     case ecMethodId::Scene_SignIn_Button_Pressed:
     {
         SCPS::Scene::action((int)ecSceneActionID::Scene_SignIn_Button_Pressed);

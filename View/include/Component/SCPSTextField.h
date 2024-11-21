@@ -4,6 +4,7 @@
 
 class SCPSTextField : public QLineEdit, public WidgetBase
 {
+    Q_OBJECT 
 public:
     SCPSTextField(QWidget* _parent = nullptr, WidgetBase* _ref = nullptr, const std::string& _id = "");
     virtual ~SCPSTextField() = default;
@@ -12,4 +13,18 @@ public:
     virtual void onUpdate() override;
     virtual void onFinalize() override;
     void setType();
+    void setValid(const bool&);
+    bool isValid(); // Get valid status
+
+signals:
+    void validChanged();
+
+public slots:
+    void onValidStatusChanged();
+    // Slot call whenever text in TextField changed
+    void onTextChanged();
+
+private:
+    // This flag used to check if content in textfield is valid or not
+    bool m_bIsValid{ true };
 };

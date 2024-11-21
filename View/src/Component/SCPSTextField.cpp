@@ -10,6 +10,10 @@ SCPSTextField::SCPSTextField(QWidget* _parent, WidgetBase* _ref, const std::stri
 
 bool SCPSTextField::onInitialize(const std::string& _inputStr)
 {
+    // Register all signals and specific slots
+    QObject::connect(this, &SCPSTextField::validChanged, this, &SCPSTextField::onValidStatusChanged);
+    QObject::connect(this, &SCPSTextField::textChanged, this, &SCPSTextField::onTextChanged);
+
     // Load CSS Map from CSS File
     this->loadCSSMap(_inputStr);
 
@@ -83,4 +87,44 @@ void SCPSTextField::setType()
 {
     QLineEdit::EchoMode mode = this->echoMode() == QLineEdit::Normal ? QLineEdit::Password : QLineEdit::Normal;
     this->setEchoMode(mode);
+}
+
+void SCPSTextField::setValid(const bool& _bValid)
+{
+    // If valid is not changed -> Skip
+    if (m_bIsValid != _bValid)
+    {
+        m_bIsValid = _bValid;
+        // Notify valid status was changed
+        emit validChanged();
+    }
+}
+
+void SCPSTextField::onValidStatusChanged()
+{
+    // Get current border color base on m_bIsValid flag
+    std::string sBorderColor = m_bIsValid ? COLOR_TEXTFILED_DEFAULT : COLOR_INVALID;
+    // Get previous border color base on m_bIsValid flag
+    std::string sPre_BorderColor = m_bIsValid ? COLOR_INVALID : COLOR_TEXTFILED_DEFAULT;
+
+    std::string qssStyle = m_mainFormat.mStyle.toStdString();
+    // Replace previous border color by current
+    CommonFunc::replaceSubString(qssStyle, sPre_BorderColor, sBorderColor);
+
+    // Update new qss to mainformat
+    m_mainFormat.mStyle = QString(qssStyle.c_str());
+
+    // Set new border color
+    this->activateStyleSheet(qssStyle);
+}
+
+void SCPSTextField::onTextChanged()
+{
+    // Reset valid status of TextField whenever user changed text
+    this->setValid(true);
+}
+
+bool SCPSTextField::isValid()
+{
+    return m_bIsValid;
 }

@@ -53,6 +53,7 @@ bool SCPSMethod::runInternalMethod(const ecMethodId& _methodId,WidgetBase*_objec
 
     // Run all methodId  in SCPS
     bRtn |= scene_method(_methodId, _object, _objectName, _keyword, _arg1, _arg2);
+    bRtn |= common_method(_methodId, _object, _objectName, _keyword, _arg1, _arg2);
 
     return bRtn;
 }
