@@ -19,4 +19,5 @@ public:
 
 private:
     std::string getChildIdByBitMaskIndex(const ecSCPSScene&, const int&);
+    ecSCPSScene m_sceneId;
 };

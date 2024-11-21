@@ -3,6 +3,7 @@
 #include<Event/SCPSEventHandler.h>
 #include<Event/NotifyEvent.h>
 #include<Common/SCPSShareData.h>
+#include<Common/SCPSEnumDeclare.h>
 
 SCPSScene::SCPSScene(QWidget *_parent, WidgetBase *_ref, const std::string &_id) :
     QWidget(_parent),
@@ -44,6 +45,9 @@ bool SCPSScene::onInitialize(const std::string & _inputStr)
         return false;
     }
 
+    // Get SceneId from m_id
+    m_sceneId = SCPSEnumDeclare::getInstance()->convertToSceneId(m_id);
+
     return true;
 }
 
@@ -77,8 +81,7 @@ void SCPSScene::dispatchEvent(EventBase* _event)
 
         if (pEvent)
         {
-            auto iter = g_vSCPSSceneList.find(pEvent->m_sceneId);
-            if (m_id.compare((*iter).second) != 0)
+            if (m_sceneId != pEvent->m_sceneId)
             {
                 return;
             }

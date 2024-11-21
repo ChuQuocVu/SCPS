@@ -85,7 +85,7 @@ enum eSignUpInvalid
 
 enum class ecSCPSScene
 {
-    None = 0,
+    None = -1,
     SCPSStartup,
     SCPSSignIn,
     SCPSSignUp,

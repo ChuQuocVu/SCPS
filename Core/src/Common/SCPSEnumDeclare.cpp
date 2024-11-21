@@ -108,16 +108,72 @@ bool SCPSEnumDeclare::initializeSceneId()
             m_mapSceneString.emplace(sceneId, "SceneId_None");
             break;
         case ecSCPSScene::SCPSStartup:
-            m_mapSceneId.emplace("SceneId_SCPSStartup", sceneId);
-            m_mapSceneString.emplace(sceneId, "SceneId_SCPSStartup");
+            m_mapSceneId.emplace("scene-startup", sceneId);
+            m_mapSceneString.emplace(sceneId, "scene-startup");
             break;
         case ecSCPSScene::SCPSSignUp:
-            m_mapSceneId.emplace("SceneId_SCPSSignUp", sceneId);
-            m_mapSceneString.emplace(sceneId, "SceneId_SCPSSignUp");
+            m_mapSceneId.emplace("scene-signup", sceneId);
+            m_mapSceneString.emplace(sceneId, "scene-signup");
             break;
         case ecSCPSScene::SCPSVerify:
-            m_mapSceneId.emplace("SceneId_SCPSVerify", sceneId);
-            m_mapSceneString.emplace(sceneId, "SceneId_SCPSVerify");
+            m_mapSceneId.emplace("scene-verify", sceneId);
+            m_mapSceneString.emplace(sceneId, "scene-verify");
+            break;
+        case ecSCPSScene::SCPSSignIn:
+            m_mapSceneId.emplace("scene-signin", sceneId);
+            m_mapSceneString.emplace(sceneId, "scene-signin");
+            break;
+        case ecSCPSScene::SCPSForgotPassWord:
+            m_mapSceneId.emplace("scene-forgot-password", sceneId);
+            m_mapSceneString.emplace(sceneId, "scene-forgot-password");
+            break;
+        case ecSCPSScene::SCPSResetPassWord:
+            m_mapSceneId.emplace("scene-reset-password", sceneId);
+            m_mapSceneString.emplace(sceneId, "scene-reset-password");
+            break;
+        case ecSCPSScene::SCPSHome:
+            m_mapSceneId.emplace("scene-home", sceneId);
+            m_mapSceneString.emplace(sceneId, "scene-home");
+            break;
+        case ecSCPSScene::SCPSAddNewCar:
+            m_mapSceneId.emplace("scene-add-new-car", sceneId);
+            m_mapSceneString.emplace(sceneId, "scene-add-new-car");
+            break;
+        case ecSCPSScene::SCPSMyCar:
+            m_mapSceneId.emplace("scene-my-car", sceneId);
+            m_mapSceneString.emplace(sceneId, "scene-my-car");
+            break;
+        case ecSCPSScene::SCPSBooking:
+            m_mapSceneId.emplace("scene-booking", sceneId);
+            m_mapSceneString.emplace(sceneId, "scene-booking");
+            break;
+        case ecSCPSScene::SCPSProfile:
+            m_mapSceneId.emplace("scene-profile", sceneId);
+            m_mapSceneString.emplace(sceneId, "scene-profile");
+            break;
+        case ecSCPSScene::SCPSAccountOptions:
+            m_mapSceneId.emplace("scene-account-options", sceneId);
+            m_mapSceneString.emplace(sceneId, "scene-account-options");
+            break;
+        case ecSCPSScene::SCPSPersonalInformation:
+            m_mapSceneId.emplace("scene-personal-information", sceneId);
+            m_mapSceneString.emplace(sceneId, "scene-personal-information");
+            break;
+        case ecSCPSScene::SCPSEditName:
+            m_mapSceneId.emplace("scene-edit-name", sceneId);
+            m_mapSceneString.emplace(sceneId, "scene-edit-name");
+            break;
+        case ecSCPSScene::SCPSEditPassWord:
+            m_mapSceneId.emplace("scene-edit-password", sceneId);
+            m_mapSceneString.emplace(sceneId, "scene-edit-password");
+            break;
+        case ecSCPSScene::SCPSEditPhoneNumber:
+            m_mapSceneId.emplace("scene-edit-phone-number", sceneId);
+            m_mapSceneString.emplace(sceneId, "scene-edit-phone-number");
+            break;
+        case ecSCPSScene::SCPSSupportAndHelp:
+            m_mapSceneId.emplace("scene-support-and-help", sceneId);
+            m_mapSceneString.emplace(sceneId, "scene-support-and-help");
             break;
         default:
             m_mapSceneId.emplace("SceneId_MAX", sceneId);
