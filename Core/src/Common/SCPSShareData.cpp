@@ -48,6 +48,9 @@ int SharedData::getInvalidBitMask(const ecSCPSScene& _sceneId)
     case ecSCPSScene::SCPSSignUp:
         bitMask = m_signUpInvalidBitMask;
         break;
+    case ecSCPSScene::SCPSForgotPassWord:
+        bitMask = m_forGotPassWordBitMask;
+        break;
     default:
         break;
     }
@@ -58,4 +61,14 @@ int SharedData::getInvalidBitMask(const ecSCPSScene& _sceneId)
 void SharedData::setSignUpInvalidBitMask(const int& _bitMask)
 {
     m_signUpInvalidBitMask = _bitMask;
+}
+
+void SharedData::setPhoneNumberForgot(const stPhoneForgotInfor& _phoneNumberForgot)
+{
+    m_phoneNumberForgot = _phoneNumberForgot;
+}
+
+void SharedData::setForGotPasswordBitmask(const int& _bitMask)
+{
+    m_forGotPassWordBitMask = _bitMask;
 }

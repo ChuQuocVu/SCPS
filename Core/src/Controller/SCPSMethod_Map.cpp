@@ -91,6 +91,40 @@ bool SCPSMethod::scene_method(const ecMethodId &_methodId, WidgetBase *_object, 
 
         break;
     }
+    case ecMethodId::Scene_Button_Next_Forgot_PassWord:
+    {
+        stPhoneForgotInfor phoneForgot = stPhoneForgotInfor();
+
+        WidgetBase* pSceneForgotPassWord = _object->getParent();
+
+        if (pSceneForgotPassWord)
+        {
+            WidgetBase* pPhoneNumberForgot = pSceneForgotPassWord->getChild(ID_SIGNUP_TEXTFIELD_ENTER_FULL_NAME);
+            if (pPhoneNumberForgot)
+            {
+                std::string phoneNumberForgot = dynamic_cast<SCPSTextField*>(pPhoneNumberForgot)->text().toStdString();
+                phoneForgot.mPhoneNumber = phoneNumberForgot;
+            }
+            else
+            {
+                LOG_ERROR("Pointer Phone Number Forgot NULL or Invalid");
+                bRtn = false;
+            }
+        }
+        else
+        {
+            LOG_ERROR("Pointer Scene Forgot PassWord NULL");
+            bRtn = false;
+        }
+
+        if (bRtn)
+        {
+            SharedData::getInstance()->setPhoneNumberForgot(phoneForgot);
+            bRtn = SCPS::Scene::action((int)ecSceneActionID::Scene_Button_Next_Forgot_PassWord);
+        }
+
+        break;
+    }
     default:
         break;
     }

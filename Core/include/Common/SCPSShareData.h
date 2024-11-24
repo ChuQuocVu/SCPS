@@ -13,6 +13,13 @@ struct stSignUpInfo
     std::string mFullName{ "" };
 };
 
+struct stPhoneForgotInfor
+{
+    stPhoneForgotInfor() = default;
+    ~stPhoneForgotInfor() = default;
+    std::string mPhoneNumber{ "" };
+};
+
 struct stSignInInfo
 {
     stSignInInfo() = default;
@@ -36,6 +43,8 @@ public:
     stSignUpInfo getSignUpInfomation();
     int getInvalidBitMask(const ecSCPSScene&);
     void setSignUpInvalidBitMask(const int&);
+    void setPhoneNumberForgot(const stPhoneForgotInfor&);
+    void setForGotPasswordBitmask(const int&);
 
 private:
     SharedData() = default;
@@ -46,5 +55,7 @@ private:
 
 private:
     stSignUpInfo m_signUpInfo;
+    stPhoneForgotInfor m_phoneNumberForgot;
     int m_signUpInvalidBitMask;
+    int m_forGotPassWordBitMask;
 };

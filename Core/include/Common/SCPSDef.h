@@ -92,6 +92,11 @@ enum eSignUpInvalid
     MAX
 };
 
+enum eForgotPassWordNumber
+{
+    TEXFILE_PHONE_NUMBER_FORGOTPW
+};
+
 enum class ecSCPSScene
 {
     None = -1,
@@ -218,10 +223,11 @@ enum class ecMethodId
     Scene_SignUp_Button_Pressed,
     Scene_Show_PassWord,
     Scene_Hide_PassWord,
-    Scene_Arrow_Left_Button,
+    Scene_Global_Back_Button_Pressed,
     Scene_Button_Account_Profile,
     Scene_Button_Support_Help_Profile,
     Scene_Button_Log_Out_Profile,
+    Scene_Button_Next_Forgot_PassWord,
 
     MAX
 

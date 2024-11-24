@@ -6,6 +6,7 @@
 #include <SCPSCommonType.h>
 #include <SCPSSceneType.h>
 #include <Component/SCPSTextField.h>
+#include<Controller/SCPSSceneManager.h>
 
 bool SCPSMethod::common_method(const ecMethodId& _methodId, WidgetBase* _object, const std::string& _objectName, const std::string& _keyword, const int& _arg1, const int& _arg2)
 {
@@ -78,6 +79,20 @@ bool SCPSMethod::common_method(const ecMethodId& _methodId, WidgetBase* _object,
             bRtn = false;
         }
         break;
+    }
+    case ecMethodId::Scene_Global_Back_Button_Pressed:
+    {
+        ecSCPSScene preScene = SCPSSceneManager::getInstance()->getTopSceneStack();
+        
+        if (preScene == ecSCPSScene::None)
+        {
+            LOG_ERROR("There is no previous display of empty stack");
+            bRtn = false;
+        }
+        else
+        {
+            SCPSSceneManager::getInstance()->switchToScene(preScene);
+        }
     }
     default:
         break;

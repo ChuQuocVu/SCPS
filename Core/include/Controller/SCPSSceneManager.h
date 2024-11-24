@@ -20,6 +20,8 @@ public:
 	virtual void displayScene(const ecSCPSScene&);				// Display new Scene onto Window
 	virtual void switchToScene(const ecSCPSScene&);				// Switch to new Scene
 	virtual void show();										// Start to show SceneMonitor
+	virtual void pushCurrentSceneToStack(const ecSCPSScene&);
+	virtual ecSCPSScene getTopSceneStack();						// Get top scene in stack
 
 private:
 	SCPSSceneManager();

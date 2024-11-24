@@ -17,7 +17,7 @@ void SceneControl::onFinalize()
 
 void SceneControl::testlog()
 {
-	LOG_INFO("Clicked on button: Sign-In");
+	SCPSSceneManager::getInstance()->pushCurrentSceneToStack(ecSCPSScene::SCPSForgotPassWord);
 }
 
 bool SceneControl::signUp()
@@ -40,7 +40,7 @@ bool SceneControl::signUp()
 		invalidBitMask |= BIT(TEXTFILED_SIGNUP_PASSWORD);
 	}
 
-	if (signUpInfo.mConfirmPassWord.compare("") == 0)
+	if (signUpInfo.mConfirmPassWord.compare("") == 0 || signUpInfo.mConfirmPassWord.compare(signUpInfo.mPassWord) != 0)
 	{
 		invalidBitMask |= BIT(TEXTFILED_SIGNUP_CONFIRM_PASSWORD);
 	}
@@ -60,10 +60,40 @@ bool SceneControl::signUp()
 	{
 		LOG_INFO("All information is valid! Move to verified Scene!");
 		SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSSignUp, ecNotifyType::Notify_All_Valid_Information), ecEventRun::RunNow);
-
+		// Sync Label in Scene Verify with SignUp information
 		// Notify change scene to Scene Verify
 		SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(ecSCPSScene::SCPSVerify, ecTransitionType::Transition), ecEventRun::RunNow);
 	}
 
-	return true;
+	return bRtn;
+}
+
+bool SceneControl::NextButtonPressed()
+{
+	bool bRtn = true;
+	std::string testPhone = "0123456789";
+	stPhoneForgotInfor phoneNumber = stPhoneForgotInfor();
+	int invalidBitMask = 0;
+
+	if (phoneNumber.mPhoneNumber.compare("") == 0)
+	{
+		invalidBitMask |= BIT(TEXFILE_PHONE_NUMBER_FORGOTPW);
+	}
+
+	if (invalidBitMask)
+	{
+		SharedData::getInstance()->setSignUpInvalidBitMask(invalidBitMask);
+		LOG_INFO("Phone number is Invalid please fill it");
+	}
+
+	if (phoneNumber.mPhoneNumber.compare(testPhone) == 0)
+	{
+		SCPSSceneManager::getInstance()->pushCurrentSceneToStack(ecSCPSScene::SCPSResetPassWord);
+	}
+	else
+	{
+		LOG_INFO("Phone Number is not match");
+	}
+
+	return bRtn;
 }

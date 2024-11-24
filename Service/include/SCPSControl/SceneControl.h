@@ -11,4 +11,5 @@ public:
 	virtual void onFinalize();
 	void testlog();
 	bool signUp();
+	bool NextButtonPressed();
 };

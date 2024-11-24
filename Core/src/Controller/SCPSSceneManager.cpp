@@ -7,9 +7,9 @@
 #include <Thread/SCPSThreadMonitor.h>
 #include <Timer/SCPSTimerMonitor.h>
 
-SCPSSceneManager* SCPSSceneManager::m_pInstance = nullptr;
+SCPSSceneManager *SCPSSceneManager::m_pInstance = nullptr;
 
-SCPSSceneManager* SCPSSceneManager::getInstance()
+SCPSSceneManager *SCPSSceneManager::getInstance()
 {
 	if (!m_pInstance)
 	{
@@ -19,11 +19,9 @@ SCPSSceneManager* SCPSSceneManager::getInstance()
 	return m_pInstance;
 }
 
-SCPSSceneManager::SCPSSceneManager() :
-	m_currentScene(ecSCPSScene::None),
-	m_sceneMap(std::unordered_map<ecSCPSScene, WidgetBase *>())
+SCPSSceneManager::SCPSSceneManager() : m_currentScene(ecSCPSScene::None),
+									   m_sceneMap(std::unordered_map<ecSCPSScene, WidgetBase *>())
 {
-
 }
 
 bool SCPSSceneManager::onInitialize()
@@ -40,17 +38,16 @@ bool SCPSSceneManager::onInitialize()
 
 void SCPSSceneManager::onFinalize()
 {
-
 }
 
-std::unordered_map<ecSCPSScene, WidgetBase*> SCPSSceneManager::getSceneMap()
+std::unordered_map<ecSCPSScene, WidgetBase *> SCPSSceneManager::getSceneMap()
 {
 	return m_sceneMap;
 }
 
-WidgetBase* SCPSSceneManager::getScene(const ecSCPSScene& _sceneId)
+WidgetBase *SCPSSceneManager::getScene(const ecSCPSScene &_sceneId)
 {
-	WidgetBase* pScene = nullptr;
+	WidgetBase *pScene = nullptr;
 	if (m_sceneMap[_sceneId])
 	{
 		pScene = m_sceneMap[_sceneId];
@@ -64,17 +61,17 @@ WidgetBase* SCPSSceneManager::getScene(const ecSCPSScene& _sceneId)
 	return pScene;
 }
 
-void SCPSSceneManager::addScene(WidgetBase* _pScene)
+void SCPSSceneManager::addScene(WidgetBase *_pScene)
 {
-	SCPSScene* pScene = dynamic_cast<SCPSScene*>(_pScene);
-	
+	SCPSScene *pScene = dynamic_cast<SCPSScene *>(_pScene);
+
 	// Add new Scene into SceneMonitor
 	m_pSceneMonitor->addWidget(pScene);
 	// Add new Scene mapping into SceneMap
 	m_sceneMap.emplace(pScene->getSceneId(), pScene);
 }
 
-void SCPSSceneManager::pushSceneToStack(const ecSCPSScene& _sceneId)
+void SCPSSceneManager::pushSceneToStack(const ecSCPSScene &_sceneId)
 {
 	if (_sceneId == ecSCPSScene::None || _sceneId == ecSCPSScene::MAX)
 	{
@@ -85,7 +82,8 @@ void SCPSSceneManager::pushSceneToStack(const ecSCPSScene& _sceneId)
 	m_sceneStack.emplace(_sceneId);
 }
 
-bool SCPSSceneManager::startScene(const ecSCPSScene& _sceneId)
+bool SCPSSceneManager::startScene(const ecSCPSScene &_sceneId)
+<<<<<<< HEAD
 {
 	if (_sceneId == ecSCPSScene::None || _sceneId == ecSCPSScene::MAX)
 	{
@@ -100,11 +98,11 @@ bool SCPSSceneManager::startScene(const ecSCPSScene& _sceneId)
 		// Init vars
 		int nCountDownVal = 30;
 		std::string sCountDownStr = ID_VERIFY_COUNT_DOWN_VALUE;
-		SCPSThreadMonitor* pThreadMonitor = SCPSThreadMonitor::getInstance();
-		SCPSTimerMonitor* pTimerMonitor = SCPSTimerMonitor::getInstance();
+		SCPSThreadMonitor *pThreadMonitor = SCPSThreadMonitor::getInstance();
+		SCPSTimerMonitor *pTimerMonitor = SCPSTimerMonitor::getInstance();
 
 		// Sync infor display in Verify Scene with SignUp information
-		SCPSScene* pVerifyScene = dynamic_cast<SCPSScene*>(this->getScene(_sceneId));
+		SCPSScene *pVerifyScene = dynamic_cast<SCPSScene *>(this->getScene(_sceneId));
 		if (!pVerifyScene)
 		{
 			LOG_ERROR("Failed to get Verify Scene!");
@@ -112,7 +110,7 @@ bool SCPSSceneManager::startScene(const ecSCPSScene& _sceneId)
 		}
 
 		// SyncUp PhoneNumber content
-		SCPSLabel* pPhoneNumLable = dynamic_cast<SCPSLabel*>(pVerifyScene->getChild(ID_VERIFY_LABEL_NOTICE_ENTER_CODE));
+		SCPSLabel *pPhoneNumLable = dynamic_cast<SCPSLabel *>(pVerifyScene->getChild(ID_VERIFY_LABEL_NOTICE_ENTER_CODE));
 		std::string sText = pPhoneNumLable->text().toStdString();
 		std::string sSignUpPhoneNumber = SharedData::getInstance()->getSignUpInfomation().mPhoneNumber;
 		sSignUpPhoneNumber.replace(3, 4, "****");
@@ -120,7 +118,7 @@ bool SCPSSceneManager::startScene(const ecSCPSScene& _sceneId)
 		pPhoneNumLable->setText(sText.c_str());
 
 		// Replace countdown value
-		SCPSLabel* pCountDownLabel = dynamic_cast<SCPSLabel*>(pVerifyScene->getChild(ID_VERIFY_LABEL_COUNT_DOWN));
+		SCPSLabel *pCountDownLabel = dynamic_cast<SCPSLabel *>(pVerifyScene->getChild(ID_VERIFY_LABEL_COUNT_DOWN));
 		if (pCountDownLabel)
 		{
 			// Reduce count down value by 1 if it still greater than zero
@@ -138,7 +136,7 @@ bool SCPSSceneManager::startScene(const ecSCPSScene& _sceneId)
 			LOG_INFO("Timer timed out!");
 			static int nCountDownVal = 30;
 			static std::string sCountDownStr = ID_VERIFY_COUNT_DOWN_VALUE;
-			SCPSLabel* pCountDownLabel = dynamic_cast<SCPSLabel*>(pVerifyScene->getChild(ID_VERIFY_LABEL_COUNT_DOWN));
+			SCPSLabel *pCountDownLabel = dynamic_cast<SCPSLabel *>(pVerifyScene->getChild(ID_VERIFY_LABEL_COUNT_DOWN));
 			if (pCountDownLabel)
 			{
 				// Reduce count down value by 1 if it still greater than zero
@@ -177,25 +175,35 @@ bool SCPSSceneManager::startScene(const ecSCPSScene& _sceneId)
 
 		// Run Thread
 		pThreadMonitor->startThread(ID_VERIFY_COUNT_DOWN_THREAD);
+=======
+{
+	switch (_sceneId)
+	{
+	case ecSCPSScene::SCPSStartup:
+	{
+
+>>>>>>> 72cefa6 (Implement back button and next button in Scene Forgot Password)
 		break;
 	}
 	default:
 		break;
 	}
+<<<<<<< HEAD
 
+=======
+>>>>>>> 72cefa6 (Implement back button and next button in Scene Forgot Password)
 	return true;
 }
 
-void SCPSSceneManager::endScene(const ecSCPSScene& _sceneId)
+void SCPSSceneManager::endScene(const ecSCPSScene &_sceneId)
 {
-
 }
 
-void SCPSSceneManager::displayScene(const ecSCPSScene& _sceneId)
+void SCPSSceneManager::displayScene(const ecSCPSScene &_sceneId)
 {
 	if (m_pSceneMonitor)
 	{
-		QWidget* pScene = m_sceneMap[_sceneId]->toWidgetInterface();
+		QWidget *pScene = m_sceneMap[_sceneId]->toWidgetInterface();
 		m_pSceneMonitor->setCurrentWidget(pScene);
 	}
 	else
@@ -204,7 +212,7 @@ void SCPSSceneManager::displayScene(const ecSCPSScene& _sceneId)
 	}
 }
 
-void SCPSSceneManager::switchToScene(const ecSCPSScene& _sceneId)
+void SCPSSceneManager::switchToScene(const ecSCPSScene &_sceneId)
 {
 	if (m_currentScene != _sceneId)
 	{
@@ -217,7 +225,11 @@ void SCPSSceneManager::switchToScene(const ecSCPSScene& _sceneId)
 			// Display current Scene
 			this->displayScene(_sceneId);
 			m_currentScene = _sceneId;
+<<<<<<< HEAD
 			SharedData::getInstance()->setCurrentScene(_sceneId);
+=======
+			SharedData::getInstance()->setCurrentScene(m_currentScene);
+>>>>>>> 72cefa6 (Implement back button and next button in Scene Forgot Password)
 		}
 		else
 		{
@@ -230,4 +242,28 @@ void SCPSSceneManager::switchToScene(const ecSCPSScene& _sceneId)
 void SCPSSceneManager::show()
 {
 	m_pSceneMonitor->show();
+}
+
+void SCPSSceneManager::pushCurrentSceneToStack(const ecSCPSScene &_sceneId)
+{
+	if (m_currentScene != ecSCPSScene::None)
+	{
+		m_sceneStack.push(m_currentScene);
+	}
+
+	this->switchToScene(_sceneId);
+}
+
+ecSCPSScene SCPSSceneManager::getTopSceneStack()
+{
+	if (m_sceneStack.empty())
+	{
+		LOG_ERROR("Stack Scene empty");
+		return ecSCPSScene::None;
+	}
+
+	ecSCPSScene preScene = m_sceneStack.top();
+	m_sceneStack.pop();
+
+	return preScene;
 }
