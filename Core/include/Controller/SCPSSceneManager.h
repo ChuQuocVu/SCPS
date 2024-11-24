@@ -11,9 +11,10 @@ public:
 	virtual bool onInitialize();
 	virtual void onFinalize();
 
-	std::unordered_map<ecSCPSScene, WidgetBase*> getSceneMap();
+	std::unordered_map<ecSCPSScene, WidgetBase*> getSceneMap(); // Get SceneMap
 	WidgetBase* getScene(const ecSCPSScene&);					// Get Scene by SceneId
-	virtual void addScene(WidgetBase*);
+	virtual void addScene(WidgetBase*);							// Add Scene into SceneMap
+	virtual void pushSceneToStack(const ecSCPSScene&);			// Handle whenever move to new scene
 	virtual bool startScene(const ecSCPSScene&);				// Start init all things Scene need before display
 	virtual void endScene(const ecSCPSScene&);					// End process of previous Scene before switch to new Scene
 	virtual void displayScene(const ecSCPSScene&);				// Display new Scene onto Window

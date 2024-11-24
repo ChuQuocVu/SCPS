@@ -3,6 +3,9 @@
 #include <Common/SCPSLogger.h>
 #include <Common/SCPSShareData.h>
 #include <Component/SCPSScene.h>
+#include <Component/SCPSLabel.h>
+#include <Thread/SCPSThreadMonitor.h>
+#include <Timer/SCPSTimerMonitor.h>
 
 SCPSSceneManager* SCPSSceneManager::m_pInstance = nullptr;
 
@@ -71,8 +74,102 @@ void SCPSSceneManager::addScene(WidgetBase* _pScene)
 	m_sceneMap.emplace(pScene->getSceneId(), pScene);
 }
 
+void SCPSSceneManager::pushSceneToStack(const ecSCPSScene& _sceneId)
+{
+	if (_sceneId == ecSCPSScene::None || _sceneId == ecSCPSScene::MAX)
+	{
+		LOG_WARNING("Scene Id is Invalid!");
+		return;
+	}
+
+	m_sceneStack.emplace(_sceneId);
+}
+
 bool SCPSSceneManager::startScene(const ecSCPSScene& _sceneId)
 {
+	if (_sceneId == ecSCPSScene::None || _sceneId == ecSCPSScene::MAX)
+	{
+		LOG_ERROR("SceneId is Invalid");
+		return false;
+	}
+
+	switch (_sceneId)
+	{
+	case ecSCPSScene::SCPSVerify:
+	{
+		// Init vars
+		double nCountDownVal = 30;
+		std::string sCountDownStr = ID_VERIFY_COUNT_DOWN_VALUE;
+		SCPSThreadMonitor* pThreadMonitor = SCPSThreadMonitor::getInstance();
+		SCPSTimerMonitor* pTimerMonitor = SCPSTimerMonitor::getInstance();
+
+		// Sync infor display in Verify Scene with SignUp information
+		SCPSScene* pVerifyScene = dynamic_cast<SCPSScene*>(this->getScene(_sceneId));
+		if (!pVerifyScene)
+		{
+			LOG_ERROR("Failed to get Verify Scene!");
+			break;
+		}
+
+		// SyncUp PhoneNumber content
+		SCPSLabel* pPhoneNumLable = dynamic_cast<SCPSLabel*>(pVerifyScene->getChild(ID_VERIFY_LABEL_NOTICE_ENTER_CODE));
+		std::string sText = pPhoneNumLable->text().toStdString();
+		std::string sSignUpPhoneNumber = SharedData::getInstance()->getSignUpInfomation().mPhoneNumber;
+		sSignUpPhoneNumber.replace(3, 4, "****");
+		CommonFunc::replaceSubString(sText, ID_VERIFY_PHONE_NUM_PLACEHODLER, sSignUpPhoneNumber);
+		pPhoneNumLable->setText(sText.c_str());
+
+		// Create lambda function update count down value whenever timer timeout
+		auto pUpdateCountDownValueFunc = [&nCountDownVal, &sCountDownStr, pVerifyScene, this, _sceneId]()
+		{
+			//static int nCountDownVal = 30;
+			//static std::string sCountDownStr = ID_VERIFY_COUNT_DOWN_VALUE;
+			SCPSLabel* pCountDownLabel = dynamic_cast<SCPSLabel*>(pVerifyScene->getChild(ID_VERIFY_LABEL_COUNT_DOWN));
+			if (pCountDownLabel)
+			{
+				// Reduce count down value by 1 if it still greater than zero
+				nCountDownVal = (nCountDownVal > 0) ? nCountDownVal - 1 : nCountDownVal;
+
+				// Get Label CountDown current text
+				std::string sContent = pCountDownLabel->text().toStdString();
+				// Replace old count down val string by the new one
+				CommonFunc::replaceSubString(sContent, sCountDownStr, std::to_string(nCountDownVal));
+				pCountDownLabel->setText(sContent.c_str());
+
+				// Update CountDownValue string to the new one
+				sCountDownStr = std::to_string(nCountDownVal);
+			}
+			else
+			{
+				LOG_ERROR("Failed to get Label CountDown!");
+			}
+		};
+
+		// Create lambda function to count down expired time (about 30s)
+		auto pTimerExpiredFunc = [&nCountDownVal, this, _sceneId, pTimerMonitor]()
+		{
+			// Start timer verify
+			pTimerMonitor->startTimer(ID_VERIFY_COUNT_DOWN_TIMER);
+
+			// Keep countdown expired time until zero (start with 30s)
+			while (nCountDownVal > 0);
+
+			// If time expired -> Notify Time Expired
+			LOG_DEBUG("Time Expired!");
+		};
+
+		// Create Thread and Timer for Verify Scene
+		pTimerMonitor->createTimer(ID_VERIFY_COUNT_DOWN_TIMER, 1000, pUpdateCountDownValueFunc); // Create Timer with interval is 1sec
+		pThreadMonitor->createThread(ID_VERIFY_COUNT_DOWN_THREAD, pTimerExpiredFunc);
+
+		// Run Thread
+		pThreadMonitor->startThread(ID_VERIFY_COUNT_DOWN_THREAD);
+		break;
+	}
+	default:
+		break;
+	}
+
 	return true;
 }
 
@@ -107,6 +204,7 @@ void SCPSSceneManager::switchToScene(const ecSCPSScene& _sceneId)
 			// Display current Scene
 			this->displayScene(_sceneId);
 			m_currentScene = _sceneId;
+			SharedData::getInstance()->setCurrentScene(_sceneId);
 		}
 		else
 		{

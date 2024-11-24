@@ -236,6 +236,27 @@ bool SCPSScene::processNotifyEvent(const ecNotifyType& _notifyType, const ecSCPS
         }
         break;
     }
+    case ecNotifyType::Notify_Time_Expired:
+    {
+        ecSCPSScene curSceneId = SharedData::getInstance()->getCurrentScene();
+        if (curSceneId == ecSCPSScene::None || curSceneId == ecSCPSScene::MAX)
+        {
+            LOG_ERROR("Current Scene is Invalid!");
+            break;
+        }
+
+        switch (curSceneId)
+        {
+        case ecSCPSScene::SCPSVerify:
+        {
+
+            break;
+        }
+        default:
+            break;
+        }
+        break;
+    }
     default:
         break;
     }

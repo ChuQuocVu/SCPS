@@ -5,8 +5,14 @@
 enum class ecNotifyType
 {
 	None,
+
+	// Information Notify
 	Notify_Invalid_Information,
 	Notify_All_Valid_Information,
+
+	// Time Notify
+	Notify_Time_Expired,
+
 	MAX
 };
 

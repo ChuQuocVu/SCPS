@@ -4,7 +4,6 @@
 using WORK_FUNC = std::function<void()>;
 
 class WidgetBase;
-
 class SCPSThread
 {
 public:

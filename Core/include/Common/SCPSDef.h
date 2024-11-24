@@ -41,6 +41,14 @@
 #define ID_SIGNUP_LABEL_MISSING_INFORMATION "label-missing-information"
 #define ID_SIGNUP_LABEL_PASSWORD_NOT_MATCH "label-password-not-match"
 
+// Verify Scene
+#define ID_VERIFY_LABEL_NOTICE_ENTER_CODE "label-notice-enter-code"
+#define ID_VERIFY_LABEL_COUNT_DOWN "label-count-down"
+#define ID_VERIFY_COUNT_DOWN_VALUE "30"
+#define ID_VERIFY_COUNT_DOWN_THREAD "COUNT_DOWN_THREAD"
+#define ID_VERIFY_COUNT_DOWN_TIMER "COUNT_DOWN_TIMER"
+#define ID_VERIFY_PHONE_NUM_PLACEHODLER "PHONE_NUM_PLACEHOLDER"
+
 // Common component
 #define ID_ICON_SHOW_PASSWORD "show-password"
 #define ID_ICON_HIDE_PASSWORD "hide-password"
@@ -55,7 +63,7 @@
 /*------------------ Definitions for colors ------------------*/
 // TextField color
 #define COLOR_TEXTFILED_DEFAULT "DCDCDC"
-#define COLOR_TEXTFILED_FOCUS "DCDCDC"
+#define COLOR_TEXTFILED_FOCUS "6467DC"
 
 // Common Color
 #define COLOR_INVALID "E94242"

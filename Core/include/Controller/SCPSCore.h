@@ -21,8 +21,6 @@ public:
 protected:
     virtual void dispatchMethodEvent(MethodEvent* _methodEvent);
     virtual void dispatchTransitionEvent(TransitionEvent* _transitionEvent);
-    std::stack<ecSCPSScene> m_sceneStack;
-    std::queue<ecSCPSScene> m_queueScene;
     SCPSMethod* m_pMethod;
     std::mutex m_lock;
 };

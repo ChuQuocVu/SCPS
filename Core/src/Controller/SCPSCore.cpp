@@ -4,6 +4,8 @@
 #include<Event/TransitionEvent.h>
 #include<Factory/Creator.h>
 #include<Controller/SCPSMethod.h>
+#include<Controller/SCPSSceneManager.h>
+#include<Common/SCPSShareData.h>
 
 SCPSCore::SCPSCore() : SCPSEventReceiver(ecReceiverId::Core)
 {
@@ -113,6 +115,7 @@ void SCPSCore::dispatchMethodEvent(MethodEvent* _methodEvent)
 void SCPSCore::dispatchTransitionEvent(TransitionEvent* _transitionEvent)
 {
     SCPS_ASSERT(_transitionEvent && "Transition event is NULL or Invalid");
+    SCPSSceneManager* pSceneMgr = SCPSSceneManager::getInstance();
 
     if (_transitionEvent->m_transitionType == ecTransitionType::None || _transitionEvent->m_transitionType == ecTransitionType::MAX)
     {
@@ -125,7 +128,15 @@ void SCPSCore::dispatchTransitionEvent(TransitionEvent* _transitionEvent)
     // Handle for normal transition
     case ecTransitionType::Transition:
     {
-        
+        ecSCPSScene currentSceneId = SharedData::getInstance()->getCurrentScene();
+        if (currentSceneId != ecSCPSScene::SCPSStartup)
+        {
+            std::lock_guard<std::mutex> lock(m_lock);
+            pSceneMgr->pushSceneToStack(currentSceneId);
+        }
+
+        pSceneMgr->switchToScene(_transitionEvent->m_currentSceneId);
+
         break;
     }
     // Handle for transition back

@@ -4,6 +4,7 @@
 #include<Component/SCPSTextField.h>
 #include<Event/SCPSEventHandler.h>
 #include<Event/NotifyEvent.h>
+#include<Event/TransitionEvent.h>
 
 bool SceneControl::onInitialize()
 {
@@ -60,8 +61,9 @@ bool SceneControl::signUp()
 	{
 		LOG_INFO("All information is valid! Move to verified Scene!");
 		SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSSignUp, ecNotifyType::Notify_All_Valid_Information), ecEventRun::RunNow);
-		// Sync Label in Scene Verify with SignUp information
+
 		// Notify change scene to Scene Verify
+		SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(ecSCPSScene::SCPSVerify, ecTransitionType::Transition), ecEventRun::RunNow);
 	}
 
 	return true;
