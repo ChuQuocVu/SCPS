@@ -66,8 +66,9 @@ void SCPSCore::dispatchEvent(EventBase* _event)
     switch(_event->getType())
     {
     case ecEventType::Method:
+    {
         MethodEvent* pMethodEvent = dynamic_cast<MethodEvent*>(_event);
-        if(pMethodEvent)
+        if (pMethodEvent)
         {
             dispatchMethodEvent(pMethodEvent);
         }
@@ -77,9 +78,11 @@ void SCPSCore::dispatchEvent(EventBase* _event)
             return;
         }
         break;
+    }
     case ecEventType::Transition:
+    {
         TransitionEvent* pTransitionEvent = dynamic_cast<TransitionEvent*>(_event);
-        if(pTransitionEvent)
+        if (pTransitionEvent)
         {
             dispatchTransitionEvent(pTransitionEvent);
         }
@@ -89,6 +92,7 @@ void SCPSCore::dispatchEvent(EventBase* _event)
             return;
         }
         break;
+    }
     default:
         break;
     }
@@ -108,5 +112,28 @@ void SCPSCore::dispatchMethodEvent(MethodEvent* _methodEvent)
 
 void SCPSCore::dispatchTransitionEvent(TransitionEvent* _transitionEvent)
 {
+    SCPS_ASSERT(_transitionEvent && "Transition event is NULL or Invalid");
 
+    if (_transitionEvent->m_transitionType == ecTransitionType::None || _transitionEvent->m_transitionType == ecTransitionType::MAX)
+    {
+        LOG_WARNING("Transition event type is not valid!");
+        return;
+    }
+
+    switch (_transitionEvent->m_transitionType)
+    {
+    // Handle for normal transition
+    case ecTransitionType::Transition:
+    {
+        
+        break;
+    }
+    // Handle for transition back
+    case ecTransitionType::Transition_Back:
+    {
+        break;
+    }
+    default:
+        break;
+    }
 }

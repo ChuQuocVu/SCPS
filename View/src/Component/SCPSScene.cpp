@@ -275,3 +275,8 @@ std::string SCPSScene::getChildIdByBitMaskIndex(const ecSCPSScene& _sceneId, con
 
     return sWidgetId;
 }
+
+ecSCPSScene SCPSScene::getSceneId()
+{
+    return m_sceneId;
+}

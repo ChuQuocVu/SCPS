@@ -1,9 +1,9 @@
 #include <Event/TransitionEvent.h>
 
-TransitionEvent::TransitionEvent(const ecSCPSScene& _preSceneId, const ecSCPSScene& _currentSceneId) :
+TransitionEvent::TransitionEvent(const ecSCPSScene& _currentSceneId, const ecTransitionType& _transitionType) :
 	EventBase("", ecEventType::Transition),
-	m_preSceneId(_preSceneId),
-	m_currentSceneId(_currentSceneId)
+	m_currentSceneId(_currentSceneId),
+	m_transitionType(_transitionType)
 {
 
 }

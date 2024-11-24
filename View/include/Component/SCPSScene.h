@@ -14,6 +14,7 @@ public:
     virtual void onFinalize() override;
 
 public:
+    virtual ecSCPSScene getSceneId();
     virtual void dispatchEvent(EventBase*) override;
     virtual bool processNotifyEvent(const ecNotifyType&, const ecSCPSScene&);
 

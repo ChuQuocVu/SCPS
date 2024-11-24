@@ -10,6 +10,7 @@
 SCPSCreator *g_pCreator = nullptr;
 SCPSCore* g_pCore = nullptr;
 std::unordered_map<ecServiceId, ServiceBase*> g_servicePtrList = {};
+std::unordered_map<ecSCPSScene, std::function<WidgetBase* ()>> g_sceneFactory = {};
 
 SCPSCreator *createSCPSCreator()
 {
@@ -162,4 +163,16 @@ void SCPSCreator::createCore()
 void SCPSCreator::destroyCore()
 {
     SCPS_FREE_MEMORY(g_pCore)
+}
+
+void SCPSCreator::createScenesFactory()
+{
+    for (const auto pair : g_vSCPSSceneList)
+    {
+        std::string id = pair.second;
+        g_sceneFactory[pair.first] = [id, this]()
+        {
+            return createComponent(ecWidgetType::Scene, id, nullptr, nullptr);
+        };
+    }
 }

@@ -14,7 +14,6 @@ public:
     bool onInitialize();
     void run();
     void onFinalize();
-    void switchToScene(const ecSCPSScene &);
     void mainLoop();
 
 public slots:
@@ -27,10 +26,4 @@ protected:
 private:
     SCPSAppController();
     static SCPSAppController *m_pInstance;
-    QStackedWidget *pListSceneSCPS;
-    WidgetBase *pStartUpScene;
-    ecSCPSScene m_currentScene{ecSCPSScene::None};
-    std::unordered_map<ecSCPSScene, WidgetBase *> m_scenesMap;
-    std::unordered_map<ecSCPSScene, std::function<WidgetBase *()>> SCPSSceneFactory;
-    void createScenes();
 };

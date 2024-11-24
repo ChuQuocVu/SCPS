@@ -22,8 +22,11 @@ public:
 
     virtual void createCore();
     virtual void destroyCore();
+
+    virtual void createScenesFactory();
 };
 
+extern std::unordered_map<ecSCPSScene, std::function<WidgetBase *()>> g_sceneFactory;
 extern std::unordered_map<ecServiceId, ServiceBase*> g_servicePtrList;
 extern SCPSCreator* g_pCreator;
 extern SCPSCreator* createSCPSCreator();
