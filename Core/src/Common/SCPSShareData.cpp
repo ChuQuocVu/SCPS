@@ -72,3 +72,8 @@ void SharedData::setForGotPasswordBitmask(const int& _bitMask)
 {
     m_forGotPassWordBitMask = _bitMask;
 }
+
+stPhoneForgotInfor SharedData::getPhoneNumberForgot()
+{
+    return m_phoneNumberForgot;
+}

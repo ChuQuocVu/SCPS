@@ -30,7 +30,7 @@
     + Format:
         ID_<Scene_Name>_<Component_Type>_<Component_Name>
     + Ex:
-        ID_SIGNUP_TEXTFIELD_ENTER_PHONE_NUMBER 
+        ID_SIGNUP_TEXTFIELD_ENTER_PHONE_NUMBER
         -> Present for textfield that is child of Scene SignUp and has Id "textfield-enter-your-phone-number"
 */
 // SignUp Scene
@@ -49,6 +49,10 @@
 #define ID_VERIFY_COUNT_DOWN_TIMER "COUNT_DOWN_TIMER"
 #define ID_VERIFY_PHONE_NUM_PLACEHODLER "PHONE_NUM_PLACEHOLDER"
 #define ID_VERIFY_COUNT_DOWN_VAL_PLACEHODLER "COUNT_DOWN_VAL"
+// Forgot pass word Scene
+#define ID_FORGOT_PASSWORD_TEXTFIELD_ENTER_PHONE_NUMBER "textField-enter-your-phone-number"
+#define ID_FORGOT_PASSWORD_LABEL_PHONE_NOT_MATCH "label-phone-number-not-match"
+#define ID_FORGOT_PASSWORD_LABEL_MISSING_INFORMATION "label-missing-information"
 
 // Common component
 #define ID_ICON_SHOW_PASSWORD "show-password"
@@ -94,7 +98,9 @@ enum eSignUpInvalid
 
 enum eForgotPassWordNumber
 {
-    TEXFILE_PHONE_NUMBER_FORGOTPW
+    TEXFIELD_PHONE_NUMBER_FORGOTPW = 0,
+    FORGOTPW_MAX
+
 };
 
 enum class ecSCPSScene
@@ -268,7 +274,6 @@ enum class ecServiceId
 
 */
 /* -------------------------------------------------------------------------------------------------------------- */
-
 
 // Define all threadIds that will be run in program here!
 #define THREAD_ID_OTA "Thread_OTA"

@@ -99,7 +99,7 @@ bool SCPSMethod::scene_method(const ecMethodId &_methodId, WidgetBase *_object, 
 
         if (pSceneForgotPassWord)
         {
-            WidgetBase* pPhoneNumberForgot = pSceneForgotPassWord->getChild(ID_SIGNUP_TEXTFIELD_ENTER_FULL_NAME);
+            WidgetBase* pPhoneNumberForgot = pSceneForgotPassWord->getChild(ID_SIGNUP_TEXTFIELD_ENTER_PHONE_NUMBER);
             if (pPhoneNumberForgot)
             {
                 std::string phoneNumberForgot = dynamic_cast<SCPSTextField*>(pPhoneNumberForgot)->text().toStdString();

@@ -161,7 +161,7 @@ bool SCPSScene::processNotifyEvent(const ecNotifyType& _notifyType, const ecSCPS
                 }
 
                 pWidget = nullptr;
-                // If Confirm Password TextField is invalid -> Display label Password not match
+                // If Phone TextField is invalid -> Display label Password not match
                 if (bWrongPass)
                 {
                     pWidget = getChild(ID_SIGNUP_LABEL_PASSWORD_NOT_MATCH);
@@ -175,6 +175,64 @@ bool SCPSScene::processNotifyEvent(const ecNotifyType& _notifyType, const ecSCPS
                     pWidget = getChild(ID_SIGNUP_LABEL_PASSWORD_NOT_MATCH);
                     pWidget->toWidgetInterface()->setVisible(false);
                     pWidget = getChild(ID_SIGNUP_LABEL_MISSING_INFORMATION);
+                    pWidget->toWidgetInterface()->setVisible(true);
+                }
+                break;
+            }
+            case ecSCPSScene::SCPSForgotPassWord:
+            {
+                WidgetBase* pWidget = nullptr;
+                bool bWrongPhone = false;
+                for (int i = eForgotPassWordNumber::TEXFIELD_PHONE_NUMBER_FORGOTPW; i < eForgotPassWordNumber::FORGOTPW_MAX; i++)
+                {
+                    if (invalidBitMask & BIT(i))
+                    {
+                        // Only set flag phone if TextField phone nummber is invalid
+                        if (i == eForgotPassWordNumber::TEXFIELD_PHONE_NUMBER_FORGOTPW)
+                        {
+                            bWrongPhone = true;
+                        }
+
+                        std::string sWidgetId = getChildIdByBitMaskIndex(_sceneId, i);
+                        if (sWidgetId.compare("") != 0)
+                        {
+                            // Get Child by sWidgetId
+                            pWidget = this->getChild(sWidgetId);
+                            // If child widget is exist
+                            if (pWidget)
+                            {
+                                SCPSTextField* pTextField = dynamic_cast<SCPSTextField*>(pWidget);
+                                pTextField->setValid(false);
+                            }
+                            else
+                            {
+                                LOG_ERROR("Pointer handle SignUp PhoneNumber TextField is NULL or Invalid!");
+                                bRtn = false;
+                            }
+                        }
+                        else
+                        {
+                            LOG_ERROR("WidgetId is Empty or Invalid!");
+                            bRtn = false;
+                        }
+                    }
+                }
+
+                pWidget = nullptr;
+                // If Confirm Password TextField is invalid -> Display label Password not match
+                if (bWrongPhone)
+                {
+                    pWidget = getChild(ID_FORGOT_PASSWORD_LABEL_PHONE_NOT_MATCH);
+                    pWidget->toWidgetInterface()->setVisible(true);
+                    pWidget = getChild(ID_FORGOT_PASSWORD_LABEL_MISSING_INFORMATION);
+                    pWidget->toWidgetInterface()->setVisible(false);
+                }
+                // If Confirm Password TextField is valid and another TextField is invalid -> Display label missing information
+                else
+                {
+                    pWidget = getChild(ID_FORGOT_PASSWORD_LABEL_PHONE_NOT_MATCH);
+                    pWidget->toWidgetInterface()->setVisible(false);
+                    pWidget = getChild(ID_FORGOT_PASSWORD_LABEL_MISSING_INFORMATION);
                     pWidget->toWidgetInterface()->setVisible(true);
                 }
                 break;
@@ -289,6 +347,19 @@ std::string SCPSScene::getChildIdByBitMaskIndex(const ecSCPSScene& _sceneId, con
             break;
         }
         break;
+    case ecSCPSScene::SCPSForgotPassWord:
+    {
+        switch (_bitMaskIdx)
+        {
+        case eForgotPassWordNumber::TEXFIELD_PHONE_NUMBER_FORGOTPW:
+            sWidgetId = ID_FORGOT_PASSWORD_TEXTFIELD_ENTER_PHONE_NUMBER;
+            break;
+        default:
+            LOG_WARNING("-- SCPSScene::getChildIdByBitMaskIndex -- Invalid BitMask index!");
+            break;
+        }
+        break;
+    }
     default:
         LOG_WARNING("-- SCPSScene::getChildIdByBitMaskIndex -- Invalid Scene Id!");
         break;

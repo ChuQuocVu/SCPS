@@ -44,6 +44,7 @@ public:
     int getInvalidBitMask(const ecSCPSScene&);
     void setSignUpInvalidBitMask(const int&);
     void setPhoneNumberForgot(const stPhoneForgotInfor&);
+    stPhoneForgotInfor getPhoneNumberForgot();
     void setForGotPasswordBitmask(const int&);
 
 private:
