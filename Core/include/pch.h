@@ -17,6 +17,7 @@
 #include<math.h>
 #include<condition_variable>
 #include<regex>
+#include<future>
 
 // CXX container
 #include<vector>
@@ -38,7 +39,6 @@
 #include<QMatrix4x4>
 #include<QDebug>
 #include<QMainWindow>
-#include<QThread>
 #include<QDir>
 #include<QTimer>
 #include<QPainter>
@@ -73,6 +73,12 @@
 #include<QEventLoop>
 #include<QKeyEvent>
 #include<QMouseEvent>
+
+// Qt MultiThreading
+#include<QThread>
+#include<QMutex>
+#include<QMutexLocker>
+#include<QSemaphore>
 
 //Function libraries
 // #include<stdio.h>
