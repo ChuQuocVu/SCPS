@@ -5,6 +5,7 @@
 #include <Event/SCPSEventHandler.h>
 #include <Event/NotifyEvent.h>
 #include <Event/TransitionEvent.h>
+#include <Controller/SCPSSceneManager.h>
 
 bool SceneControl::onInitialize()
 {
@@ -83,13 +84,8 @@ bool SceneControl::NextButtonPressed()
 	if (invalidBitMask)
 	{
 		SharedData::getInstance()->setForGotPasswordBitmask(invalidBitMask);
-		LOG_INFO("Phone number is Invalid please fill it");
-	}
-
-	if (phoneNumber.mPhoneNumber.compare(testPhone) == 0)
-	{
-		SCPSSceneManager::getInstance()->pushCurrentSceneToStack(ecSCPSScene::SCPSResetPassWord);
 		SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSForgotPassWord, ecNotifyType::Notify_Invalid_Information), ecEventRun::RunNow);
+		LOG_INFO("Phone number is Invalid please fill it");
 	}
 	else
 	{
