@@ -142,6 +142,15 @@ void SCPSCore::dispatchTransitionEvent(TransitionEvent* _transitionEvent)
     // Handle for transition back
     case ecTransitionType::Transition_Back:
     {
+        if (_transitionEvent->m_currentSceneId == ecSCPSScene::None)
+        {
+            LOG_ERROR("There is no previous display of empty stack");
+            return;
+        }
+        else
+        {
+            pSceneMgr->switchToScene(_transitionEvent->m_currentSceneId);
+        }
         break;
     }
     default:

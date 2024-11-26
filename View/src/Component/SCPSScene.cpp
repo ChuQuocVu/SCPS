@@ -182,17 +182,19 @@ bool SCPSScene::processNotifyEvent(const ecNotifyType& _notifyType, const ecSCPS
             case ecSCPSScene::SCPSForgotPassWord:
             {
                 WidgetBase* pWidget = nullptr;
-                bool bWrongPhone = false;
+                bool bWrongPhone = true;
                 for (int i = eForgotPassWordNumber::TEXFIELD_PHONE_NUMBER_FORGOTPW; i < eForgotPassWordNumber::FORGOTPW_MAX; i++)
                 {
                     if (invalidBitMask & BIT(i))
                     {
                         // Only set flag phone if TextField phone nummber is invalid
-                        if (i == eForgotPassWordNumber::TEXFIELD_PHONE_NUMBER_FORGOTPW)
-                        {
-                            bWrongPhone = true;
-                        }
+                        stPhoneForgotInfor phoneNumber = SharedData::getInstance()->getPhoneNumberForgot();
 
+                        if (phoneNumber.mPhoneNumber.compare("") == 0)
+                        {
+                            bWrongPhone = false;
+                        }
+                       
                         std::string sWidgetId = getChildIdByBitMaskIndex(_sceneId, i);
                         if (sWidgetId.compare("") != 0)
                         {

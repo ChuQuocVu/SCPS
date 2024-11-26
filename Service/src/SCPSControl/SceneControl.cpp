@@ -89,7 +89,7 @@ bool SceneControl::NextButtonPressed()
 	}
 	else
 	{
-		SCPSSceneManager::getInstance()->pushCurrentSceneToStack(ecSCPSScene::SCPSResetPassWord);
+		SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(ecSCPSScene::SCPSResetPassWord, ecTransitionType::Transition), ecEventRun::RunNow);
 	}
 
 	return bRtn;

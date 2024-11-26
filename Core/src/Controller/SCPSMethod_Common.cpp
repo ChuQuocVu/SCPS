@@ -7,6 +7,7 @@
 #include <SCPSSceneType.h>
 #include <Component/SCPSTextField.h>
 #include<Controller/SCPSSceneManager.h>
+#include<Event/TransitionEvent.h>
 
 bool SCPSMethod::common_method(const ecMethodId& _methodId, WidgetBase* _object, const std::string& _objectName, const std::string& _keyword, const int& _arg1, const int& _arg2)
 {
@@ -83,16 +84,9 @@ bool SCPSMethod::common_method(const ecMethodId& _methodId, WidgetBase* _object,
     case ecMethodId::Scene_Global_Back_Button_Pressed:
     {
         ecSCPSScene preScene = SCPSSceneManager::getInstance()->getTopSceneStack();
+        SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(preScene, ecTransitionType::Transition_Back), ecEventRun::RunNow);
         
-        if (preScene == ecSCPSScene::None)
-        {
-            LOG_ERROR("There is no previous display of empty stack");
-            bRtn = false;
-        }
-        else
-        {
-            SCPSSceneManager::getInstance()->switchToScene(preScene);
-        }
+        break;
     }
     default:
         break;
