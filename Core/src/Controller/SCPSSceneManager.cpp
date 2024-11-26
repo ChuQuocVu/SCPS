@@ -83,7 +83,6 @@ void SCPSSceneManager::pushSceneToStack(const ecSCPSScene &_sceneId)
 }
 
 bool SCPSSceneManager::startScene(const ecSCPSScene &_sceneId)
-<<<<<<< HEAD
 {
 	if (_sceneId == ecSCPSScene::None || _sceneId == ecSCPSScene::MAX)
 	{
@@ -175,23 +174,11 @@ bool SCPSSceneManager::startScene(const ecSCPSScene &_sceneId)
 
 		// Run Thread
 		pThreadMonitor->startThread(ID_VERIFY_COUNT_DOWN_THREAD);
-=======
-{
-	switch (_sceneId)
-	{
-	case ecSCPSScene::SCPSStartup:
-	{
-
->>>>>>> 72cefa6 (Implement back button and next button in Scene Forgot Password)
 		break;
 	}
 	default:
 		break;
 	}
-<<<<<<< HEAD
-
-=======
->>>>>>> 72cefa6 (Implement back button and next button in Scene Forgot Password)
 	return true;
 }
 
@@ -225,11 +212,7 @@ void SCPSSceneManager::switchToScene(const ecSCPSScene &_sceneId)
 			// Display current Scene
 			this->displayScene(_sceneId);
 			m_currentScene = _sceneId;
-<<<<<<< HEAD
-			SharedData::getInstance()->setCurrentScene(_sceneId);
-=======
 			SharedData::getInstance()->setCurrentScene(m_currentScene);
->>>>>>> 72cefa6 (Implement back button and next button in Scene Forgot Password)
 		}
 		else
 		{
