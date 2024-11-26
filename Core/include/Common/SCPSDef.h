@@ -91,6 +91,8 @@
 #define ID_SIGNIN_TEXTFIELD_ENTER_YOUR_PASSWORD "textField-enter-your-password"
 #define ID_SIGNIN_TEXTFIELD_INVALID_PHONE_NUMBER "textField-enter-your-phone-number-again"
 #define ID_SIGNIN_TEXTFIELD_INVALID_YOUR_PASSWORD "textField-enter-your-password-again"
+#define ID_SIGNIN_ADMIN_PHONE_NUMBER "0123456789"
+#define ID_SIGNIN_ADMIN_PASSWORD "1"
 
 #define DEFAULT_STATE_STR "DEFAULT"
 #define PRESSED_STATE_STR "PRESSED"

@@ -208,7 +208,7 @@ bool SceneControl::signIn()
 	if (invalidBitMask)
 	{
 		SharedData::getInstance()->setSignInInvalidBitMask(invalidBitMask);
-		SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSSignUp, ecNotifyType::Notify_Invalid_Information), ecEventRun::RunNow);
+		SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSSignIn, ecNotifyType::Notify_Invalid_Phone_Number_Or_Password), ecEventRun::RunNow);
 	}
 	else
 	{

@@ -28,7 +28,7 @@ bool SCPSMethod::scene_method(const ecMethodId &_methodId, WidgetBase *_object, 
             if (pPhoneNumberTextfield)
             {
                 std::string signInPhoneNumber = dynamic_cast<SCPSTextField*>(pPhoneNumberTextfield)->text().toStdString();
-                signInInfo.mUserName = signInPhoneNumber;
+                signInInfo.mPhoneNumber = signInPhoneNumber;
             }
             else
             {
