@@ -69,7 +69,6 @@ public:
     // sign in
     void setSignInInformation(const stSignInInfo&);
     stSignInInfo getSignInInfomation();
-    int getInvalidBitMask(const ecSCPSScene&);
     void setSignInInvalidBitMask(const int&);
 
 private:

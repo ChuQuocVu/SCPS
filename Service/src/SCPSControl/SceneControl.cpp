@@ -190,7 +190,7 @@ bool SceneControl::signIn()
 	SharedData* pSharedData = SharedData::getInstance();
 
 	// Get SignUp information from ShareData
-	stSignUpInfo signUpInfo = pSharedData->getSignUpInfomation();
+	stSignInInfo signInInfo = pSharedData->getSignInInfomation();
 
 	// Check invalid status of signup info
 	int invalidBitMask = 0;
@@ -208,7 +208,7 @@ bool SceneControl::signIn()
 	if (invalidBitMask)
 	{
 		SharedData::getInstance()->setSignInInvalidBitMask(invalidBitMask);
-		SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSSignIn, ecNotifyType::Notify_Invalid_Phone_Number_Or_Password), ecEventRun::RunNow);
+		SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSSignIn, ecNotifyType::Notify_All_Valid_Information), ecEventRun::RunNow);
 	}
 	else
 	{
