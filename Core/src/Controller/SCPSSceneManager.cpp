@@ -6,6 +6,7 @@
 #include <Component/SCPSLabel.h>
 #include <Thread/SCPSThreadMonitor.h>
 #include <Timer/SCPSTimerMonitor.h>
+#include <Component/SCPSTextField.h>
 
 SCPSSceneManager *SCPSSceneManager::m_pInstance = nullptr;
 
@@ -184,6 +185,62 @@ bool SCPSSceneManager::startScene(const ecSCPSScene &_sceneId)
 
 void SCPSSceneManager::endScene(const ecSCPSScene &_sceneId)
 {
+	if (_sceneId == ecSCPSScene::None || _sceneId == ecSCPSScene::MAX)
+	{
+		LOG_ERROR("SceneId is Invalid");
+		return;
+	}
+
+	switch (_sceneId)
+	{
+	case ecSCPSScene::SCPSForgotPassWord:
+	{
+		SCPSScene* pForgotPassScene = dynamic_cast<SCPSScene*>(this->getScene(_sceneId));
+		
+		if (!pForgotPassScene)
+		{
+			LOG_ERROR("Failed to get Forgot password Scene!");
+			break;
+		}
+		SCPSLabel* pPhoneNumberNotMatch = dynamic_cast<SCPSLabel*>(pForgotPassScene->getChild(ID_FORGOT_PASSWORD_LABEL_PHONE_NOT_MATCH));
+
+		if (pPhoneNumberNotMatch)
+		{
+			pPhoneNumberNotMatch->setVisible(false);
+		}
+		else
+		{
+			LOG_ERROR("Failed to get label phone not match");
+		}
+
+		SCPSLabel* pMissInformation = dynamic_cast<SCPSLabel*>(pForgotPassScene->getChild(ID_FORGOT_PASSWORD_LABEL_MISSING_INFORMATION));
+
+		if (pMissInformation)
+		{
+			pMissInformation->setVisible(false);
+		}
+		else
+		{
+			LOG_ERROR("Failed to get label miss information");
+		}
+
+		SCPSTextField* pTextFieldPhoneNumber = dynamic_cast<SCPSTextField*>(pForgotPassScene->getChild(ID_FORGOT_PASSWORD_TEXTFIELD_ENTER_PHONE_NUMBER));
+
+		if (pTextFieldPhoneNumber)
+		{
+			pTextFieldPhoneNumber->setText("");
+			pTextFieldPhoneNumber->setValid(true);
+		}
+		else
+		{
+			LOG_ERROR("Failed to get text field phone number forgot");
+		}
+
+		break;
+	}
+	default:
+		break;
+	}
 }
 
 void SCPSSceneManager::displayScene(const ecSCPSScene &_sceneId)
