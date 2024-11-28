@@ -125,6 +125,51 @@ bool SCPSMethod::scene_method(const ecMethodId &_methodId, WidgetBase *_object, 
 
         break;
     }
+    case ecMethodId::Scene_Button_Save_Reset_PassWord:
+    {
+        stResetPassWordInfo resetPassword = stResetPassWordInfo();
+        
+        WidgetBase* pSceneResetPassword = _object->getParent();
+
+        if (pSceneResetPassword)
+        {
+            WidgetBase* pNewPassWord = pSceneResetPassword->getChild(ID_RESET_PASSWORD_TEXTFIELD_ENTER_NEWPASSWORD);
+            WidgetBase* pConfirmPassWord = pSceneResetPassword->getChild(ID_RESET_PASSWORD_TEXTFIELD_CONFIRM_YOUR_NEW_PASSWORD);
+
+            if (pNewPassWord)
+            {
+                std::string newPassWord = dynamic_cast<SCPSTextField*>(pNewPassWord)->text().toStdString();
+                resetPassword.mNewPassWord = newPassWord;
+            }
+            else
+            {
+                LOG_ERROR("Pointer Text field new pass word null");
+                bRtn = false;
+            }
+
+            if (pConfirmPassWord)
+            {
+                std::string conFirmPassWord = dynamic_cast<SCPSTextField*>(pConfirmPassWord)->text().toStdString();
+                resetPassword.mNewPassWord = conFirmPassWord;
+            }
+            else
+            {
+                LOG_ERROR("Pointer Text field confirm pass word null");
+                bRtn = false;
+            }
+        }
+        else
+        {
+            LOG_ERROR("Pointer Scene Reset Pass word Null");
+            bRtn = false;
+        }
+
+        if (bRtn)
+        {
+
+        }
+        break;
+    }
     default:
         break;
     }

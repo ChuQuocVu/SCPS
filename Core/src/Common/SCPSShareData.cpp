@@ -77,3 +77,8 @@ stPhoneForgotInfor SharedData::getPhoneNumberForgot()
 {
     return m_phoneNumberForgot;
 }
+
+void SharedData::setResetPasswordInformation(const stResetPassWordInfo& _resetPassWordInfor)
+{
+    m_ResetPassWordInfor = _resetPassWordInfor;
+}

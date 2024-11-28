@@ -49,10 +49,15 @@
 #define ID_VERIFY_COUNT_DOWN_TIMER "COUNT_DOWN_TIMER"
 #define ID_VERIFY_PHONE_NUM_PLACEHODLER "PHONE_NUM_PLACEHOLDER"
 #define ID_VERIFY_COUNT_DOWN_VAL_PLACEHODLER "COUNT_DOWN_VAL"
+
 // Forgot pass word Scene
 #define ID_FORGOT_PASSWORD_TEXTFIELD_ENTER_PHONE_NUMBER "textField-enter-your-phone-number"
 #define ID_FORGOT_PASSWORD_LABEL_PHONE_NOT_MATCH "label-phone-number-not-match"
 #define ID_FORGOT_PASSWORD_LABEL_MISSING_INFORMATION "label-missing-information"
+
+//Reset passsword Scene
+#define ID_RESET_PASSWORD_TEXTFIELD_ENTER_NEWPASSWORD "textField-enter-your-new-password"
+#define ID_RESET_PASSWORD_TEXTFIELD_CONFIRM_YOUR_NEW_PASSWORD "textField-confirm-your-new-password"
 
 // Common component
 #define ID_ICON_SHOW_PASSWORD "show-password"
@@ -234,6 +239,7 @@ enum class ecMethodId
     Scene_Button_Support_Help_Profile,
     Scene_Button_Log_Out_Profile,
     Scene_Button_Next_Forgot_PassWord,
+    Scene_Button_Save_Reset_PassWord,
 
     MAX
 
