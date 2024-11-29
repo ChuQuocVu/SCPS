@@ -20,4 +20,23 @@ namespace SCPS
             return bRtn;
         }
     }
+
+    namespace Common
+    {
+        bool action(const int& _actionID, const ecServiceId& _serviceId, const int& _arg1)
+        {
+            bool bRtn = false;
+            ServiceBase* pServicePtr = g_pCreator->getServicePtr(_serviceId);
+            if (pServicePtr)
+            {
+                bRtn = pServicePtr->action(_actionID, _arg1);
+            }
+            else
+            {
+                LOG_ERROR("Service pointer is NULL or invalid!");
+            }
+
+            return bRtn;
+        }
+    }
 }

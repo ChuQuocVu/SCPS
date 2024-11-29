@@ -7,6 +7,8 @@
 #include <Factory/Creator.h>
 #include <Common/SCPSResource.h>
 #include <Common/SCPSEnumDeclare.h>
+#include <ListView/View/SCPSListView.h>
+#include <ListView/Delegate/SCPSListItem.h>
 
 WidgetBase::~WidgetBase()
 {
@@ -79,9 +81,14 @@ QWidget *WidgetBase::toWidgetInterface()
         pWidget = dynamic_cast<SCPSLabel *>(this);
         break;
     }
-    case ecWidgetType::List:
+    case ecWidgetType::ListView:
     {
-        qDebug() << "List type is not support yet!";
+        pWidget = dynamic_cast<SCPSListView*>(this);
+        break;
+    }
+    case ecWidgetType::ListItem:
+    {
+        pWidget = dynamic_cast<SCPSListItem*>(this);
         break;
     }
     case ecWidgetType::TextField:
@@ -123,9 +130,14 @@ WidgetBase *WidgetBase::toWidgetBaseInterface(QWidget *_widget, const ecWidgetTy
         pRef = dynamic_cast<SCPSLabel *>(_widget);
         break;
     }
-    case ecWidgetType::List:
+    case ecWidgetType::ListView:
     {
-        qDebug() << "List type is not support yet!";
+        pRef = dynamic_cast<SCPSListView*>(_widget);
+        break;
+    }
+    case ecWidgetType::ListItem:
+    {
+        pRef = dynamic_cast<SCPSListItem*>(_widget);
         break;
     }
     case ecWidgetType::TextField:
@@ -141,7 +153,7 @@ WidgetBase *WidgetBase::toWidgetBaseInterface(QWidget *_widget, const ecWidgetTy
     return pRef;
 }
 
-bool WidgetBase::makeChildList(const CSS_MAP &_cssMap)
+bool WidgetBase::makeChildList(CSS_MAP _cssMap)
 {
     if (_cssMap.empty())
     {
@@ -188,6 +200,14 @@ bool WidgetBase::makeChildList(const CSS_MAP &_cssMap)
         else if (sCheckType.compare("type: Te") == 0)
         {
             child = g_pCreator->createComponent(ecWidgetType::TextField, pair.first.substr(1), this->toWidgetInterface(), this);
+        }
+        else if (sCheckType.compare("type: Li") == 0)
+        {
+            child = g_pCreator->createComponent(ecWidgetType::ListView, pair.first.substr(1), this->toWidgetInterface(), this);
+        }
+        else if (sCheckType.compare("type: It") == 0)
+        {
+            child = g_pCreator->createComponent(ecWidgetType::ListItem, pair.first.substr(1), this->toWidgetInterface(), this);
         }
         else
         {
@@ -279,7 +299,7 @@ void WidgetBase::loadCSSMap(const std::string &_filePath)
     }
 }
 
-void WidgetBase::setMainFormat()
+void WidgetBase::initMainFormat()
 {
     if (m_type == ecWidgetType::Scene)
     {
@@ -381,7 +401,6 @@ void WidgetBase::setMainFormat()
         }
         else if (vTemp.at(0).compare("readOnly") == 0)
         {
-            m_mainFormat.mContentButton = vTemp.at(1);
             if (vTemp.at(1) == "true")
             {
                 m_mainFormat.mReadOnly = true;
@@ -400,6 +419,16 @@ void WidgetBase::setMainFormat()
             qDebug() << "Invalid propety!" << vTemp.at(0).c_str();
         }
     }
+}
+
+stFormat WidgetBase::getMainFormat()
+{
+    return m_mainFormat;
+}
+
+void WidgetBase::setMainFormat(const stFormat& _format)
+{
+    m_mainFormat = _format;
 }
 
 bool WidgetBase::makeStyleSheet()
@@ -447,7 +476,7 @@ bool WidgetBase::makeStyleSheet()
 
                 // Replace all state as specific image's path
                 CommonFunc::replaceSubString(sTmp, DEFAULT_STATE_STR, sTargetImagePath[eState::DEFAULT]);
-                CommonFunc::replaceSubString(sTmp, PRESSED_STATE_STR, sTargetImagePath[eState::PRESS]);
+                CommonFunc::replaceSubString(sTmp, PRESSED_STATE_STR, sTargetImagePath[eState::PRESSED]);
                 CommonFunc::replaceSubString(sTmp, DISABLE_STATE_STR, sTargetImagePath[eState::DISABLE]);
 
                 // Covert std::string sTmp back to styleSheet as QString
@@ -469,6 +498,11 @@ bool WidgetBase::makeStyleSheet()
 void WidgetBase::activateStyleSheet()
 {
     toWidgetInterface()->setStyleSheet(m_mainFormat.mStyle);
+}
+
+void WidgetBase::activateStyleSheet(const std::string& _styleSheet)
+{
+    toWidgetInterface()->setStyleSheet(_styleSheet.c_str());
 }
 
 WidgetBase *WidgetBase::getChild(const std::string &_id)

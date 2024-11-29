@@ -4,11 +4,12 @@
 
 using TIMEOUT_FUNC = std::function<void()>;
 
-class SCPSTimer
+class Timer
 {
 public:
-    SCPSTimer(const std::string& _id, const double& _interval, TIMEOUT_FUNC);
-    ~SCPSTimer();
+    Timer(const std::string& _id, const double& _interval, TIMEOUT_FUNC);
+    ~Timer();
+    QTimer* timer();
     bool isActive();
     void setInterval(const double&);
     void start();
@@ -32,9 +33,10 @@ public:
     void resetTimer(const std::string&, const double& _newInterval=DWORD_MAX);
     void destroyTimer(const std::string&);
     void destroyAllTimers();
+    Timer* getTimer(const std::string&);
 
 private:
     SCPSTimerMonitor() = default;
     static SCPSTimerMonitor* m_Instance;
-    std::unordered_map<std::string, SCPSTimer*> m_timers;
+    std::unordered_map<std::string, Timer*> m_timers;
 };

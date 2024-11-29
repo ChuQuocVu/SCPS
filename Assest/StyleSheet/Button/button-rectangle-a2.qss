@@ -1,5 +1,5 @@
 QPushButton {
-        border-image: url(DEFAULT) 0 0 0 0 stretch stretch;
+        background-image: url(DEFAULT);
         background-position: center;
         background-color: #C80000;
         background-repeat: no-repeat;

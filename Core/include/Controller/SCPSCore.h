@@ -5,6 +5,7 @@
 class SCPSEventReceiver;
 class SCPSMethod;
 class MethodEvent;
+class TransitionEvent;
 class EventBase;
 class SCPSCore : public SCPSEventReceiver
 {
@@ -19,5 +20,7 @@ public:
 
 protected:
     virtual void dispatchMethodEvent(MethodEvent* _methodEvent);
+    virtual void dispatchTransitionEvent(TransitionEvent* _transitionEvent);
     SCPSMethod* m_pMethod;
+    std::mutex m_lock;
 };

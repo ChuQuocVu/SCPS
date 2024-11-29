@@ -1,19 +1,17 @@
 #include<Timer/SCPSTimerMonitor.h>
 
-SCPSTimer::SCPSTimer(const std::string &_id, const double& _interval, TIMEOUT_FUNC _timeoutFunc) :
+Timer::Timer(const std::string& _id, const double& _interval, TIMEOUT_FUNC _timeoutFunc) :
     m_timerId(_id),
     m_interval(_interval),
     m_timeoutFunc(_timeoutFunc)
 {
     m_timer = new QTimer();
     m_timer->setInterval(_interval);
-    QObject::connect(m_timer, &QTimer::timeout, [=]()
-    {
-        m_timeoutFunc();
-    });
+    //QObject::connect(m_timer, &QTimer::timeout, [this]() {m_timeoutFunc();});
+    QObject::connect(m_timer, &QTimer::timeout, [this]() {m_timeoutFunc(); });
 }
 
-SCPSTimer::~SCPSTimer()
+Timer::~Timer()
 {
     if (m_timer->isActive())
     {
@@ -23,7 +21,7 @@ SCPSTimer::~SCPSTimer()
     SCPS_FREE_MEMORY(m_timer)
 }
 
-bool SCPSTimer::isActive()
+bool Timer::isActive()
 {
     if (m_timer)
     {
@@ -37,7 +35,7 @@ bool SCPSTimer::isActive()
     }
 }
 
-void SCPSTimer::start()
+void Timer::start()
 {
     if (m_timer)
     {
@@ -52,7 +50,7 @@ void SCPSTimer::start()
     }
 }
 
-void SCPSTimer::stop()
+void Timer::stop()
 {
     if (m_timer)
     {
@@ -67,7 +65,7 @@ void SCPSTimer::stop()
     }
 }
 
-void SCPSTimer::setInterval(const double & _interval)
+void Timer::setInterval(const double & _interval)
 {
     if (m_timer)
     {
@@ -88,6 +86,11 @@ void SCPSTimer::setInterval(const double & _interval)
     }
 }
 
+QTimer* Timer::timer()
+{
+    return m_timer;
+}
+
 SCPSTimerMonitor* SCPSTimerMonitor::m_Instance = nullptr;
 SCPSTimerMonitor* SCPSTimerMonitor::getInstance()
 {
@@ -104,7 +107,7 @@ SCPSTimerMonitor::~SCPSTimerMonitor()
     // Destroy and clean all timers in m_timers
     destroyAllTimers();
     m_timers.clear();
-    std::unordered_map<std::string, SCPSTimer*>().swap(m_timers);
+    std::unordered_map<std::string, Timer*>().swap(m_timers);
 }
 
 void SCPSTimerMonitor::createTimer(const std::string & _timerId, const double & _interval, TIMEOUT_FUNC _timeoutFunc)
@@ -113,9 +116,10 @@ void SCPSTimerMonitor::createTimer(const std::string & _timerId, const double & 
     {
         std::string msg = "Timer " + _timerId + " already exist!";
         LOG_ERROR(msg);
+        return;
     }
 
-    SCPSTimer* pTimer = new SCPSTimer(_timerId, _interval, _timeoutFunc);
+    Timer* pTimer = new Timer(_timerId, _interval, _timeoutFunc);
     if (pTimer)
     {
         m_timers.emplace(_timerId, pTimer);
@@ -207,4 +211,20 @@ void SCPSTimerMonitor::destroyAllTimers()
     {
         this->destroyTimer(timer.first);
     }
+}
+
+Timer* SCPSTimerMonitor::getTimer(const std::string& _timerId)
+{
+    Timer* pTimer = nullptr;
+    if (m_timers.find(_timerId) != m_timers.end())
+    {
+        pTimer = m_timers[_timerId];
+    }
+    else
+    {
+        std::string msg = "Timer with Id: " + _timerId + " is not existed!";
+        LOG_WARNING(msg);
+    }
+
+    return pTimer;
 }

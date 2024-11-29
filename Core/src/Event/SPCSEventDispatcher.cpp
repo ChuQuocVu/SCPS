@@ -39,19 +39,15 @@ void SCPSEventDispatcher::addEvent(const ecReceiverId& _receiverId, EventBase* _
         m_eventCommands.emplace_front(EventCommand(_receiverId, _event));
         m_lock.unlock();
     }
-    else if(ecEventRun::RunNow == _eventRun)
+    else if(ecEventRun::SingleShot == _eventRun)
     {
         m_lock.lock();
         m_eventCommands.emplace_back(EventCommand(_receiverId, _event));
         m_lock.unlock();
         this->dispatchEvent();
     }
-    else if(ecEventRun::SingleShot == _eventRun)
+    else if(ecEventRun::RunNow == _eventRun)
     {
-        m_lock.lock();
-        m_eventCommands.emplace_back(EventCommand(_receiverId, _event));
-        m_lock.unlock();
-
         std::list<SCPSEventReceiver*> receivers;
         SCPSEventHandler::getInstance()->getReceivers(_receiverId, receivers);
 

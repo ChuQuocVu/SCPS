@@ -4,24 +4,22 @@
 using WORK_FUNC = std::function<void()>;
 
 class WidgetBase;
-
-class SCPSThread
+class SCPSThreadMonitor;
+class SCPSThread : public QThread
 {
+    friend class SCPSThreadMonitor;
 public:
     SCPSThread(WORK_FUNC, const std::string& _threadId = "UNKNOWN");
-    ~SCPSThread();
+    virtual ~SCPSThread() = default;
 
     std::string getThreadId();
-    void run();
-    void pause();
-    void resume();
-    void stop();
-    bool isActive();
+    
+protected:
+    virtual void run() override;
 
 private:
     std::string m_threadId;
     WORK_FUNC m_job;
-    std::thread* m_thread {nullptr};
     std::mutex m_lock;
     std::atomic<bool> m_bPauseFlag {false};
     std::atomic<bool> m_bStopFlag {false};
@@ -39,6 +37,12 @@ public:
     void destroyThread(const std::string&);
     void destroyAllThreads();
     SCPSThread* getThread(const std::string&);
+
+public:
+    void pause(const std::string&);
+    void resume(const std::string&);
+    void stop(const std::string&);
+    bool isActive(const std::string&);
 
 private:
     SCPSThreadMonitor() = default;

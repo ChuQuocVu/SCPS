@@ -4,7 +4,11 @@
 enum class ecEventType
 {
     None = -1,
-    Method
+    Method,
+    Notify,
+    Transition,
+
+    MAX
 };
 
 class EventBase

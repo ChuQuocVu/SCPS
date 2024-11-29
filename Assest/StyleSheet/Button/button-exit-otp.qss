@@ -1,0 +1,8 @@
+QPushButton {
+        background-color: #FAFAFA;
+        background-repeat: no-repeat;
+        text-align: center;
+        color: #6467DC;
+        font-size: 14px;
+        border: none;
+}

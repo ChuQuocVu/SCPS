@@ -1,0 +1,16 @@
+#pragma once
+#include<pch.h>
+
+class SceneControl
+{
+public:
+	SceneControl() = default;
+	virtual ~SceneControl() = default;
+
+	virtual bool onInitialize();
+	virtual void onFinalize();
+	void testlog();
+	bool signUp();
+	bool NextButtonPressed();
+	bool SaveButtonPressed();
+};

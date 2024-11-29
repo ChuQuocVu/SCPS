@@ -6,10 +6,13 @@
 #include<Component/SCPSTextField.h>
 #include<SceneService.h>
 #include<Controller/SCPSCore.h>
+#include<ListView/View/SCPSListView.h>
+#include<ListView/Delegate/SCPSListItem.h>
 
 SCPSCreator *g_pCreator = nullptr;
 SCPSCore* g_pCore = nullptr;
 std::unordered_map<ecServiceId, ServiceBase*> g_servicePtrList = {};
+std::unordered_map<ecSCPSScene, std::function<WidgetBase* ()>> g_sceneFactory = {};
 
 SCPSCreator *createSCPSCreator()
 {
@@ -51,8 +54,13 @@ WidgetBase* SCPSCreator::createComponent(const ecWidgetType & _type, const std::
     case ecWidgetType::TextField:
         component = new SCPSTextField(_parent, _ref, _id);
         break;
-    case ecWidgetType::List:
+    case ecWidgetType::ListView:
         // Implement create ListView here...
+        component = new SCPSListView(_parent, _ref, _id);
+        break;
+    case ecWidgetType::ListItem:
+        // Implement create ListView here...
+        component = new SCPSListItem(_parent, _ref, _id);
         break;
     default:
         qDebug() << "Invalid component type!";
@@ -162,4 +170,16 @@ void SCPSCreator::createCore()
 void SCPSCreator::destroyCore()
 {
     SCPS_FREE_MEMORY(g_pCore)
+}
+
+void SCPSCreator::createScenesFactory()
+{
+    for (const auto pair : g_vSCPSSceneList)
+    {
+        std::string id = pair.second;
+        g_sceneFactory[pair.first] = [id, this]()
+        {
+            return createComponent(ecWidgetType::Scene, id, nullptr, nullptr);
+        };
+    }
 }

@@ -1,25 +1,174 @@
 #include <Controller/SCPSMethod.h>
 #include <Common/SCPSEnumDeclare.h>
+#include <Common/SCPSDef.h>
+#include <Common/SCPSShareData.h>
 #include <SCPS.h>
 #include <SCPSSceneType.h>
+#include <Component/SCPSTextField.h>
 
 bool SCPSMethod::scene_method(const ecMethodId &_methodId, WidgetBase *_object, const std::string &_objectName, const std::string &_keyword, const int &_arg1, const int &_arg2)
 {
     // All methodIds related to Scene will be implemented here!
     std::string methodMsg = "-- scene_method -- Trigger MethodId: " + SCPSEnumDeclare::getInstance()->convertToMethodString(_methodId);
 
-    bool bRtn = false;
+    bool bRtn = true;
     switch (_methodId)
     {
-    case ecMethodId::Scene_Global_Next_Button_Pressed:
-    {
-        // Implement logic here...
-
-        break;
-    }
     case ecMethodId::Scene_SignIn_Button_Pressed:
     {
         SCPS::Scene::action((int)ecSceneActionID::Scene_SignIn_Button_Pressed);
+        break;
+    }
+    case ecMethodId::Scene_SignUp_Button_Pressed:
+    {
+        stSignUpInfo signUpInfo = stSignUpInfo();
+        // Get Scene SignUp
+        WidgetBase* pSignUpScene = _object->getParent();
+        if (pSignUpScene)
+        {
+            // Get phone number user signup
+            WidgetBase* pPhoneNumberTextfield = pSignUpScene->getChild(ID_SIGNUP_TEXTFIELD_ENTER_PHONE_NUMBER);
+            if (pPhoneNumberTextfield)
+            {
+                std::string signUpPhoneNumber = dynamic_cast<SCPSTextField*>(pPhoneNumberTextfield)->text().toStdString();
+                signUpInfo.mPhoneNumber = signUpPhoneNumber;
+            }
+            else
+            {
+                LOG_ERROR("Pointer Phone Number TextField is NULL or Invalid!");
+                bRtn = false;
+            }
+
+            // Get password user signup
+            WidgetBase* pPasswordTextField = pSignUpScene->getChild(ID_SIGNUP_TEXTFIELD_ENTER_YOUR_PASSWORD);
+            if (pPasswordTextField)
+            {
+                std::string signUpPassWord = dynamic_cast<SCPSTextField*>(pPasswordTextField)->text().toStdString();
+                signUpInfo.mPassWord = signUpPassWord;
+            }
+            else
+            {
+                LOG_ERROR("Pointer PassWord TextField is NULL or Invalid!");
+                bRtn = false;
+            }
+
+            WidgetBase* pConfirmPasswordTextField = pSignUpScene->getChild(ID_SIGNUP_TEXTFIELD_CONFIRM_YOUR_PASSWORD);
+            if (pPasswordTextField)
+            {
+                std::string signUpConfirmPassWord = dynamic_cast<SCPSTextField*>(pConfirmPasswordTextField)->text().toStdString();
+                signUpInfo.mConfirmPassWord = signUpConfirmPassWord;
+            }
+            else
+            {
+                LOG_ERROR("Pointer Confirm PassWord TextField is NULL or Invalid!");
+                bRtn = false;
+            }
+
+            // Get fullname user signup
+            WidgetBase* pFullNameTextField = pSignUpScene->getChild(ID_SIGNUP_TEXTFIELD_ENTER_FULL_NAME);
+            if (pFullNameTextField)
+            {
+                std::string signUpFullName = dynamic_cast<SCPSTextField*>(pFullNameTextField)->text().toStdString();
+                signUpInfo.mFullName = signUpFullName;
+            }
+            else
+            {
+                LOG_ERROR("Pointer PassWord TextField is NULL or Invalid!");
+                bRtn = false;
+            }
+        }
+        else
+        {
+            LOG_ERROR("Pointer SignUp Scene is NULL or Invalid!");
+            bRtn = false;
+        }
+
+        if (bRtn)
+        {
+            SharedData::getInstance()->setSignUpInformation(signUpInfo);
+            bRtn = SCPS::Scene::action((int)ecSceneActionID::Scene_SignUp_Button_Pressed);
+        }
+
+        break;
+    }
+    case ecMethodId::Scene_Button_Next_Forgot_PassWord:
+    {
+        stPhoneForgotInfor phoneForgot = stPhoneForgotInfor();
+
+        WidgetBase* pSceneForgotPassWord = _object->getParent();
+
+        if (pSceneForgotPassWord)
+        {
+            WidgetBase* pPhoneNumberForgot = pSceneForgotPassWord->getChild(ID_SIGNUP_TEXTFIELD_ENTER_PHONE_NUMBER);
+            if (pPhoneNumberForgot)
+            {
+                std::string phoneNumberForgot = dynamic_cast<SCPSTextField*>(pPhoneNumberForgot)->text().toStdString();
+                phoneForgot.mPhoneNumber = phoneNumberForgot;
+            }
+            else
+            {
+                LOG_ERROR("Pointer Phone Number Forgot NULL or Invalid");
+                bRtn = false;
+            }
+        }
+        else
+        {
+            LOG_ERROR("Pointer Scene Forgot PassWord NULL");
+            bRtn = false;
+        }
+
+        if (bRtn)
+        {
+            SharedData::getInstance()->setPhoneNumberForgot(phoneForgot);
+            bRtn = SCPS::Scene::action((int)ecSceneActionID::Scene_Button_Next_Forgot_PassWord);
+        }
+
+        break;
+    }
+    case ecMethodId::Scene_Button_Save_Reset_PassWord:
+    {
+        stResetPassWordInfo resetPassword = stResetPassWordInfo();
+        
+        WidgetBase* pSceneResetPassword = _object->getParent();
+
+        if (pSceneResetPassword)
+        {
+            WidgetBase* pNewPassWord = pSceneResetPassword->getChild(ID_RESET_PASSWORD_TEXTFIELD_ENTER_NEWPASSWORD);
+            WidgetBase* pConfirmPassWord = pSceneResetPassword->getChild(ID_RESET_PASSWORD_TEXTFIELD_CONFIRM_YOUR_NEW_PASSWORD);
+
+            if (pNewPassWord)
+            {
+                std::string newPassWord = dynamic_cast<SCPSTextField*>(pNewPassWord)->text().toStdString();
+                resetPassword.mNewPassWord = newPassWord;
+            }
+            else
+            {
+                LOG_ERROR("Pointer Text field new pass word null");
+                bRtn = false;
+            }
+
+            if (pConfirmPassWord)
+            {
+                std::string conFirmPassWord = dynamic_cast<SCPSTextField*>(pConfirmPassWord)->text().toStdString();
+                resetPassword.mComfirmNewPassWord = conFirmPassWord;
+            }
+            else
+            {
+                LOG_ERROR("Pointer Text field confirm pass word null");
+                bRtn = false;
+            }
+        }
+        else
+        {
+            LOG_ERROR("Pointer Scene Reset Pass word Null");
+            bRtn = false;
+        }
+
+        if (bRtn)
+        {
+            SharedData::getInstance()->setResetPasswordInformation(resetPassword);
+            bRtn = SCPS::Scene::action((int)ecSceneActionID::Scene_Button_Save_Reset_PassWord);
+        }
         break;
     }
     default:

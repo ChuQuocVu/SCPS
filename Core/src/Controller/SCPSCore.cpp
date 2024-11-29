@@ -1,8 +1,11 @@
 #include<Controller/SCPSCore.h>
 #include<Event/SCPSEventHandler.h>
 #include<Event/MethodEvent.h>
+#include<Event/TransitionEvent.h>
 #include<Factory/Creator.h>
 #include<Controller/SCPSMethod.h>
+#include<Controller/SCPSSceneManager.h>
+#include<Common/SCPSShareData.h>
 
 SCPSCore::SCPSCore() : SCPSEventReceiver(ecReceiverId::Core)
 {
@@ -65,8 +68,9 @@ void SCPSCore::dispatchEvent(EventBase* _event)
     switch(_event->getType())
     {
     case ecEventType::Method:
+    {
         MethodEvent* pMethodEvent = dynamic_cast<MethodEvent*>(_event);
-        if(pMethodEvent)
+        if (pMethodEvent)
         {
             dispatchMethodEvent(pMethodEvent);
         }
@@ -75,6 +79,23 @@ void SCPSCore::dispatchEvent(EventBase* _event)
             LOG_ERROR("Failed to get MethodEvent!");
             return;
         }
+        break;
+    }
+    case ecEventType::Transition:
+    {
+        TransitionEvent* pTransitionEvent = dynamic_cast<TransitionEvent*>(_event);
+        if (pTransitionEvent)
+        {
+            dispatchTransitionEvent(pTransitionEvent);
+        }
+        else
+        {
+            LOG_ERROR("Failed to get TransitionEvent!");
+            return;
+        }
+        break;
+    }
+    default:
         break;
     }
 }
@@ -88,5 +109,51 @@ void SCPSCore::dispatchMethodEvent(MethodEvent* _methodEvent)
     else
     {
         LOG_ERROR("MethodEvent is invalid!");
+    }
+}
+
+void SCPSCore::dispatchTransitionEvent(TransitionEvent* _transitionEvent)
+{
+    SCPS_ASSERT(_transitionEvent && "Transition event is NULL or Invalid");
+    SCPSSceneManager* pSceneMgr = SCPSSceneManager::getInstance();
+
+    if (_transitionEvent->m_transitionType == ecTransitionType::None || _transitionEvent->m_transitionType == ecTransitionType::MAX)
+    {
+        LOG_WARNING("Transition event type is not valid!");
+        return;
+    }
+
+    switch (_transitionEvent->m_transitionType)
+    {
+    // Handle for normal transition
+    case ecTransitionType::Transition:
+    {
+        ecSCPSScene currentSceneId = SharedData::getInstance()->getCurrentScene();
+        if (currentSceneId != ecSCPSScene::SCPSStartup)
+        {
+            std::lock_guard<std::mutex> lock(m_lock);
+            pSceneMgr->pushSceneToStack(currentSceneId);
+        }
+
+        pSceneMgr->switchToScene(_transitionEvent->m_currentSceneId);
+
+        break;
+    }
+    // Handle for transition back
+    case ecTransitionType::Transition_Back:
+    {
+        if (_transitionEvent->m_currentSceneId == ecSCPSScene::None)
+        {
+            LOG_ERROR("There is no previous display of empty stack");
+            return;
+        }
+        else
+        {
+            pSceneMgr->switchToScene(_transitionEvent->m_currentSceneId);
+        }
+        break;
+    }
+    default:
+        break;
     }
 }

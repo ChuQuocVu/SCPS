@@ -13,16 +13,74 @@
 #define WINDOW_WIDTH 375
 #define WINDOW_HEIGHT 812
 
-/* ---------------- UI Definition ---------------- */
+#pragma region UI Definition
+/* -------------------------------------------------------------------------------------------------------------- */
+/*
+
+                                                  UI Definition
+
+*/
+/* -------------------------------------------------------------------------------------------------------------- */
 
 #define CSS_REGEX_RULE R"((\.[\w-]+)\s*\{((?:[^{}]|\{(?:[^{}]*|\{[^{}]*\})*\})*)\})"
 #define CSS_MAP std::unordered_map<std::string, std::string>
 #define RESOURCE_PREFIX ":/Resource/Assest/"
 
+/* Definitions for all component Ids
+    + Format:
+        ID_<Scene_Name>_<Component_Type>_<Component_Name>
+    + Ex:
+        ID_SIGNUP_TEXTFIELD_ENTER_PHONE_NUMBER
+        -> Present for textfield that is child of Scene SignUp and has Id "textfield-enter-your-phone-number"
+*/
+// SignUp Scene
+#define ID_SIGNUP_TEXTFIELD_ENTER_PHONE_NUMBER "textField-enter-your-phone-number"
+#define ID_SIGNUP_TEXTFIELD_ENTER_YOUR_PASSWORD "textField-enter-your-password"
+#define ID_SIGNUP_TEXTFIELD_CONFIRM_YOUR_PASSWORD "textField-confirm-your-password"
+#define ID_SIGNUP_TEXTFIELD_ENTER_FULL_NAME "textField-enter-full-name"
+#define ID_SIGNUP_LABEL_MISSING_INFORMATION "label-missing-information"
+#define ID_SIGNUP_LABEL_PASSWORD_NOT_MATCH "label-password-not-match"
+
+// Verify Scene
+#define ID_VERIFY_LABEL_NOTICE_ENTER_CODE "label-notice-enter-code"
+#define ID_VERIFY_LABEL_COUNT_DOWN "label-count-down"
+#define ID_VERIFY_COUNT_DOWN_VALUE "30"
+#define ID_VERIFY_COUNT_DOWN_THREAD "COUNT_DOWN_THREAD"
+#define ID_VERIFY_COUNT_DOWN_TIMER "COUNT_DOWN_TIMER"
+#define ID_VERIFY_PHONE_NUM_PLACEHODLER "PHONE_NUM_PLACEHOLDER"
+#define ID_VERIFY_COUNT_DOWN_VAL_PLACEHODLER "COUNT_DOWN_VAL"
+
+// Forgot pass word Scene
+#define ID_FORGOT_PASSWORD_TEXTFIELD_ENTER_PHONE_NUMBER "textField-enter-your-phone-number"
+#define ID_FORGOT_PASSWORD_LABEL_PHONE_NOT_MATCH "label-phone-number-not-match"
+#define ID_FORGOT_PASSWORD_LABEL_MISSING_INFORMATION "label-missing-information"
+
+//Reset passsword Scene
+#define ID_RESET_PASSWORD_TEXTFIELD_ENTER_NEWPASSWORD "textField-enter-your-new-password"
+#define ID_RESET_PASSWORD_TEXTFIELD_CONFIRM_YOUR_NEW_PASSWORD "textField-confirm-your-new-password"
+#define ID_RESET_PASSWORD_LABEL_NEW_PASSWORD_NOT_MATCH "label-password-new-not-match"
+#define ID_RESET_PASSWORD_LABEL_PASSWORD_CHANGED_SUCCESSFULLY "label-password-changed-successfully"
+#define ID_RESET_PASSWORD_BUTTON_BACK_TO_LOGIN "button-back-to-login"
+#define ID_RESET_PASSWORD_BUTTON_SAVE "button-save"
+
+// Common component
+#define ID_ICON_SHOW_PASSWORD "show-password"
+#define ID_ICON_HIDE_PASSWORD "hide-password"
+
+/*------------------ Definitions for place holder string ------------------*/
 #define DEFAULT_STATE_STR "DEFAULT"
 #define PRESSED_STATE_STR "PRESSED"
 #define LOADING_STATE_STR "LOADING"
 #define DISABLE_STATE_STR "DISABLE"
+#define PHONE_NUMBER_STR "PHONE_NUM_PLACEHOLDER" // For OTP Scene
+
+/*------------------ Definitions for colors ------------------*/
+// TextField color
+#define COLOR_TEXTFILED_DEFAULT "DCDCDC"
+#define COLOR_TEXTFILED_FOCUS "6467DC"
+
+// Common Color
+#define COLOR_INVALID "E94242"
 
 // Type of all widget in SPCS
 enum class ecWidgetType
@@ -32,14 +90,38 @@ enum class ecWidgetType
     Frame,
     Button,
     Label,
-    List,
+    ListView,
     TextField,
+    ListItem,
     MAX
+};
+
+enum eSignUpInvalid
+{
+    TEXTFILED_SIGNUP_PHONE_NUMBER = 0,
+    TEXTFILED_SIGNUP_PASSWORD,
+    TEXTFILED_SIGNUP_CONFIRM_PASSWORD,
+    TEXTFILED_SIGNUP_FULL_NAME,
+    MAX
+};
+
+enum eForgotPassWordNumber
+{
+    TEXFIELD_PHONE_NUMBER_FORGOTPW = 0,
+    FORGOTPW_MAX
+
+};
+
+enum eResetPassWord
+{
+    TEXTFIELD_ENTER_NEW_PASSWORD = 0,
+    TEXTFIELD_CONFIRM_PASSWORD,
+    RESETPW_MAX
 };
 
 enum class ecSCPSScene
 {
-    None = 0,
+    None = -1,
     SCPSStartup,
     SCPSSignIn,
     SCPSSignUp,
@@ -71,7 +153,7 @@ enum ePaddingIndex
 enum eState
 {
     DEFAULT = 0,
-    PRESS,
+    PRESSED,
     DISABLE
 };
 
@@ -123,7 +205,7 @@ struct stFormat
     }
 };
 
-const std::vector<std::pair<ecSCPSScene, std::string>> g_vSCPSSceneList =
+const std::unordered_map<ecSCPSScene, std::string> g_vSCPSSceneList =
     {
         {ecSCPSScene::SCPSStartup, "scene-startup"},
         {ecSCPSScene::SCPSSignIn, "scene-signin"},
@@ -143,7 +225,16 @@ const std::vector<std::pair<ecSCPSScene, std::string>> g_vSCPSSceneList =
         {ecSCPSScene::SCPSSupportAndHelp, "scene-support-and-help"},
         {ecSCPSScene::SCPSVerify, "scene-verify"}};
 
-/* ---------------- Core Definition ---------------- */
+#pragma endregion
+
+#pragma region Core Definition
+/* -------------------------------------------------------------------------------------------------------------- */
+/*
+
+                                                  Core Definition
+
+*/
+/* -------------------------------------------------------------------------------------------------------------- */
 
 // MethodId definition
 enum class ecMethodId
@@ -151,12 +242,16 @@ enum class ecMethodId
     None = 0,
     Scene_Global_Next_Button_Pressed,
     Scene_SignIn_Button_Pressed,
+    Scene_SignUp_Button_Pressed,
     Scene_Show_PassWord,
     Scene_Hide_PassWord,
-    Scene_Arrow_Left_Button,
+    Scene_Global_Back_Button_Pressed,
     Scene_Button_Account_Profile,
     Scene_Button_Support_Help_Profile,
     Scene_Button_Log_Out_Profile,
+    Scene_Button_Next_Forgot_PassWord,
+    Scene_Button_Save_Reset_PassWord,
+    Scene_Button_Back_To_Login,
 
     MAX
 
@@ -167,7 +262,8 @@ enum class ecReceiverId
 {
     None = -1,
     Core,
-    Service
+    Service,
+    Scene
 };
 
 enum class ecEventRun
@@ -186,8 +282,16 @@ enum class ecServiceId
 
     MAX
 };
+#pragma endregion
 
-/* ---------------- Thread Definition ---------------- */
+#pragma region Thread Definition
+/* -------------------------------------------------------------------------------------------------------------- */
+/*
+
+                                                  Thread Definition
+
+*/
+/* -------------------------------------------------------------------------------------------------------------- */
 
 // Define all threadIds that will be run in program here!
 #define THREAD_ID_OTA "Thread_OTA"
@@ -195,7 +299,17 @@ enum class ecServiceId
 // Define all timerIds that will be run in program here!
 #define TIMER_ID_OTA "Timer_OTA"
 
-/* ---------------- Common Definition ---------------- */
+#pragma endregion
+
+#pragma region Common Definition
+/* -------------------------------------------------------------------------------------------------------------- */
+/*
+
+                                                  Common Definition
+
+*/
+/* -------------------------------------------------------------------------------------------------------------- */
+
 #define LOG_INFO(content) qDebug() << content
 #define LOG_WARNING(content) qDebug() << content
 #define LOG_DEBUG(content) qDebug() << content
@@ -209,3 +323,5 @@ namespace CommonFunc
 }
 
 extern std::string convertReceiverIdToString(const ecReceiverId &_receiverId);
+
+#pragma endregion

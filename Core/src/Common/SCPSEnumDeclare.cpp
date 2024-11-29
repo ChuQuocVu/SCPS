@@ -58,6 +58,10 @@ bool SCPSEnumDeclare::initializeMethodId()
             m_mapMethodId.emplace("button-signin", methodId);
             m_mapMethodString.emplace(methodId, "button-signin");
             break;
+        case ecMethodId::Scene_SignUp_Button_Pressed:
+            m_mapMethodId.emplace("button-signup", methodId);
+            m_mapMethodString.emplace(methodId, "button-signup");
+            break;
         case ecMethodId::Scene_Show_PassWord:
             m_mapMethodId.emplace("show-password", methodId);
             m_mapMethodString.emplace(methodId, "show-password");
@@ -66,7 +70,7 @@ bool SCPSEnumDeclare::initializeMethodId()
             m_mapMethodId.emplace("hide-password", methodId);
             m_mapMethodString.emplace(methodId, "hide-password");
             break;
-        case ecMethodId::Scene_Arrow_Left_Button:
+        case ecMethodId::Scene_Global_Back_Button_Pressed:
             m_mapMethodId.emplace("button-arrow-left", methodId);
             m_mapMethodString.emplace(methodId, "button-arrow-left");
             break;
@@ -81,6 +85,18 @@ bool SCPSEnumDeclare::initializeMethodId()
         case ecMethodId::Scene_Button_Log_Out_Profile:
             m_mapMethodId.emplace("button-log-out-profile", methodId);
             m_mapMethodString.emplace(methodId, "button-log-out-profile");
+            break;
+        case ecMethodId::Scene_Button_Next_Forgot_PassWord:
+            m_mapMethodId.emplace("button-next", methodId);
+            m_mapMethodString.emplace(methodId, "button-next");
+            break;
+        case ecMethodId::Scene_Button_Save_Reset_PassWord:
+            m_mapMethodId.emplace("button-save", methodId);
+            m_mapMethodString.emplace(methodId, "button-save");
+            break;
+        case ecMethodId::Scene_Button_Back_To_Login:
+            m_mapMethodId.emplace("button-back-to-login", methodId);
+            m_mapMethodString.emplace(methodId, "button-back-to-login");
             break;
         default:
             m_mapMethodId.emplace("ecMethodId_MAX", methodId);
@@ -104,16 +120,72 @@ bool SCPSEnumDeclare::initializeSceneId()
             m_mapSceneString.emplace(sceneId, "SceneId_None");
             break;
         case ecSCPSScene::SCPSStartup:
-            m_mapSceneId.emplace("SceneId_SCPSStartup", sceneId);
-            m_mapSceneString.emplace(sceneId, "SceneId_SCPSStartup");
+            m_mapSceneId.emplace("scene-startup", sceneId);
+            m_mapSceneString.emplace(sceneId, "scene-startup");
             break;
         case ecSCPSScene::SCPSSignUp:
-            m_mapSceneId.emplace("SceneId_SCPSSignUp", sceneId);
-            m_mapSceneString.emplace(sceneId, "SceneId_SCPSSignUp");
+            m_mapSceneId.emplace("scene-signup", sceneId);
+            m_mapSceneString.emplace(sceneId, "scene-signup");
             break;
         case ecSCPSScene::SCPSVerify:
-            m_mapSceneId.emplace("SceneId_SCPSVerify", sceneId);
-            m_mapSceneString.emplace(sceneId, "SceneId_SCPSVerify");
+            m_mapSceneId.emplace("scene-verify", sceneId);
+            m_mapSceneString.emplace(sceneId, "scene-verify");
+            break;
+        case ecSCPSScene::SCPSSignIn:
+            m_mapSceneId.emplace("scene-signin", sceneId);
+            m_mapSceneString.emplace(sceneId, "scene-signin");
+            break;
+        case ecSCPSScene::SCPSForgotPassWord:
+            m_mapSceneId.emplace("scene-forgot-password", sceneId);
+            m_mapSceneString.emplace(sceneId, "scene-forgot-password");
+            break;
+        case ecSCPSScene::SCPSResetPassWord:
+            m_mapSceneId.emplace("scene-reset-password", sceneId);
+            m_mapSceneString.emplace(sceneId, "scene-reset-password");
+            break;
+        case ecSCPSScene::SCPSHome:
+            m_mapSceneId.emplace("scene-home", sceneId);
+            m_mapSceneString.emplace(sceneId, "scene-home");
+            break;
+        case ecSCPSScene::SCPSAddNewCar:
+            m_mapSceneId.emplace("scene-add-new-car", sceneId);
+            m_mapSceneString.emplace(sceneId, "scene-add-new-car");
+            break;
+        case ecSCPSScene::SCPSMyCar:
+            m_mapSceneId.emplace("scene-my-car", sceneId);
+            m_mapSceneString.emplace(sceneId, "scene-my-car");
+            break;
+        case ecSCPSScene::SCPSBooking:
+            m_mapSceneId.emplace("scene-booking", sceneId);
+            m_mapSceneString.emplace(sceneId, "scene-booking");
+            break;
+        case ecSCPSScene::SCPSProfile:
+            m_mapSceneId.emplace("scene-profile", sceneId);
+            m_mapSceneString.emplace(sceneId, "scene-profile");
+            break;
+        case ecSCPSScene::SCPSAccountOptions:
+            m_mapSceneId.emplace("scene-account-options", sceneId);
+            m_mapSceneString.emplace(sceneId, "scene-account-options");
+            break;
+        case ecSCPSScene::SCPSPersonalInformation:
+            m_mapSceneId.emplace("scene-personal-information", sceneId);
+            m_mapSceneString.emplace(sceneId, "scene-personal-information");
+            break;
+        case ecSCPSScene::SCPSEditName:
+            m_mapSceneId.emplace("scene-edit-name", sceneId);
+            m_mapSceneString.emplace(sceneId, "scene-edit-name");
+            break;
+        case ecSCPSScene::SCPSEditPassWord:
+            m_mapSceneId.emplace("scene-edit-password", sceneId);
+            m_mapSceneString.emplace(sceneId, "scene-edit-password");
+            break;
+        case ecSCPSScene::SCPSEditPhoneNumber:
+            m_mapSceneId.emplace("scene-edit-phone-number", sceneId);
+            m_mapSceneString.emplace(sceneId, "scene-edit-phone-number");
+            break;
+        case ecSCPSScene::SCPSSupportAndHelp:
+            m_mapSceneId.emplace("scene-support-and-help", sceneId);
+            m_mapSceneString.emplace(sceneId, "scene-support-and-help");
             break;
         default:
             m_mapSceneId.emplace("SceneId_MAX", sceneId);
@@ -155,9 +227,13 @@ bool SCPSEnumDeclare::initializeWidgetType()
             m_mapWidgetTypeString.emplace(type, "Scene");
             m_mapWidgetType.emplace("Scene", type);
             break;
-        case ecWidgetType::List:
-            m_mapWidgetTypeString.emplace(type, "List");
-            m_mapWidgetType.emplace("List", type);
+        case ecWidgetType::ListView:
+            m_mapWidgetTypeString.emplace(type, "ListView");
+            m_mapWidgetType.emplace("ListView", type);
+            break;
+        case ecWidgetType::ListItem:
+            m_mapWidgetTypeString.emplace(type, "ListItem");
+            m_mapWidgetType.emplace("ListItem", type);
             break;
         case ecWidgetType::MAX:
             m_mapWidgetTypeString.emplace(type, "MAX");

@@ -8,6 +8,7 @@
 #include <Event/SCPSEventHandler.h>
 #include <Timer/SCPSTimer.h>
 #include <Controller/SCPSCore.h>
+#include <Controller/SCPSSceneManager.h>
 
 extern SCPSCreator *createSCPSCreator();
 extern void destroySCPSCreator();
@@ -24,20 +25,6 @@ SCPSAppController *SCPSAppController::getInstance()
         m_pInstance = new SCPSAppController();
     }
     return m_pInstance;
-}
-
-void SCPSAppController::createScenes()
-{
-    g_pCreator = createSCPSCreator();
-
-    for (const auto pair : g_vSCPSSceneList)
-    {
-        std::string id = pair.second;
-        SCPSSceneFactory[pair.first] = [id]()
-        {
-            return g_pCreator->createComponent(ecWidgetType::Scene, id, nullptr, nullptr);
-        };
-    }
 }
 
 bool SCPSAppController::onInitialize()
@@ -84,31 +71,43 @@ bool SCPSAppController::onInitialize()
         return false;
     }
 
-    if (!(pListSceneSCPS = new QStackedWidget()))
+    if (!SCPSSceneManager::getInstance()->onInitialize())
     {
-        LOG_ERROR("Failed to create List Stack Scene! Exit!");
+        LOG_ERROR("Failed to create & Init SceneManager! Exit!");
         return false;
     }
 
-    createScenes();
+    // Create and mapping SceneId with Function to create it in g_sceneFactory
+    g_pCreator->createScenesFactory();
 
-    for (const auto &entry : SCPSSceneFactory)
+    // Create and init all scene was mapped in g_sceneFactory
+    for (const auto &entry : g_sceneFactory)
     {
         ecSCPSScene _type = entry.first;
+        // Create scene
         WidgetBase *_scene = entry.second();
 
+        // Init Scene
         if (_scene)
         {
             if (_scene->onInitialize(SCPSResource::getInstance()->getCSSPath(_scene->getType(), _scene->getId())))
             {
-                pListSceneSCPS->addWidget(_scene->toWidgetInterface());
-                m_scenesMap[_type] = _scene;
+                // Add new Scene into SceneManager
+                SCPSSceneManager::getInstance()->addScene(_scene);
             }
             else
             {
                 qDebug() << "Cannot initialize screen with SceneType:" << static_cast<int>(_type);
                 SCPS_FREE_MEMORY(_scene)
+                bRtn = false;
+                break;
             }
+        }
+        else
+        {
+            std::string msg = "Failed to create scene: " + SCPSEnumDeclare::getInstance()->convertToSceneString(_type);
+            LOG_ERROR(msg);
+            bRtn = false;
         }
     }
 
@@ -121,26 +120,11 @@ void SCPSAppController::run()
     SCPSTimer::getInstance()->m_timer.start(SCPS_MAIN_DELAYTIME);
     // Show List Scene on the Screen
 
-    switchToScene(ecSCPSScene::SCPSSignIn);
-    SharedData::getInstance()->setCurrentScene(ecSCPSScene::SCPSSignIn);
-    pListSceneSCPS->show();
-}
+    ecSCPSScene startUpSceneId = ecSCPSScene::SCPSSignIn;
+    SCPSSceneManager::getInstance()->switchToScene(startUpSceneId);
+    SharedData::getInstance()->setCurrentScene(startUpSceneId);
 
-void SCPSAppController::switchToScene(const ecSCPSScene &_typeScene)
-{
-    if (_typeScene != m_currentScene)
-    {
-        auto it = m_scenesMap.find(_typeScene);
-        if (it != m_scenesMap.end())
-        {
-            m_currentScene = _typeScene;
-            pListSceneSCPS->setCurrentWidget(it->second->toWidgetInterface());
-        }
-        else
-        {
-            qDebug() << "Screen does not exist for SceneType:" << static_cast<int>(_typeScene);
-        }
-    }
+    SCPSSceneManager::getInstance()->show();
 }
 
 void SCPSAppController::mainLoop()
@@ -155,7 +139,7 @@ void SCPSAppController::onStartUpSceneFinished()
 
 void SCPSAppController::onFinalize()
 {
-    SCPS_FREE_MEMORY(pListSceneSCPS)
+
 }
 
 void SCPSAppController::onUpdate()
@@ -166,5 +150,5 @@ void SCPSAppController::onUpdate()
 void SCPSAppController::onRendering()
 {
     ecSCPSScene currentScene = SharedData::getInstance()->getCurrentScene();
-    this->switchToScene(currentScene);
+    SCPSSceneManager::getInstance()->switchToScene(currentScene);
 }

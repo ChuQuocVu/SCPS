@@ -17,7 +17,7 @@ bool SCPSButton::onInitialize(const std::string& _inputStr)
     this->loadCSSMap(_inputStr);
 
     // Set main format from CSS Style
-    this->setMainFormat();
+    this->initMainFormat();
 
     // Move widget to correct location
     this->setPosition(m_mainFormat.mTopPadding, m_mainFormat.mLeftPadding, m_mainFormat.mBottomPadding, m_mainFormat.mRightPadding);
@@ -45,6 +45,8 @@ bool SCPSButton::onInitialize(const std::string& _inputStr)
         return false;
     }
 
+    this->setVisible(m_mainFormat.mVisible);
+
     return true;
 }
 
@@ -66,4 +68,5 @@ void SCPSButton::mousePressEvent(QMouseEvent *e)
 {
     ecMethodId methodId = SCPSEnumDeclare::getInstance()->convertToMethodId(m_id);
     SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new MethodEvent(methodId,this));
+    QPushButton::mousePressEvent(e);
 }

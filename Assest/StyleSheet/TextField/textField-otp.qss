@@ -1,0 +1,6 @@
+QLineEdit {
+        border-radius: 6.554px;
+        border: 0.819px solid #6467DC;
+        background-color: #FAFAFA;
+        color: rgba(0, 0, 0, 51);
+}

@@ -1,0 +1,128 @@
+#include <SCPSControl/SceneControl.h>
+#include <Common/SCPSDef.h>
+#include <Common/SCPSShareData.h>
+#include <Component/SCPSTextField.h>
+#include <Event/SCPSEventHandler.h>
+#include <Event/NotifyEvent.h>
+#include <Event/TransitionEvent.h>
+#include <Controller/SCPSSceneManager.h>
+
+bool SceneControl::onInitialize()
+{
+	return true;
+}
+
+void SceneControl::onFinalize()
+{
+}
+
+void SceneControl::testlog()
+{
+	SCPSSceneManager::getInstance()->pushCurrentSceneToStack(ecSCPSScene::SCPSForgotPassWord);
+}
+
+bool SceneControl::signUp()
+{
+	bool bRtn = true;
+	SharedData *pSharedData = SharedData::getInstance();
+
+	// Get SignUp information from ShareData
+	stSignUpInfo signUpInfo = pSharedData->getSignUpInfomation();
+
+	// Check invalid status of signup info
+	int invalidBitMask = 0;
+	if (signUpInfo.mPhoneNumber.compare("") == 0)
+	{
+		invalidBitMask |= BIT(TEXTFILED_SIGNUP_PHONE_NUMBER);
+	}
+
+	if (signUpInfo.mPassWord.compare("") == 0)
+	{
+		invalidBitMask |= BIT(TEXTFILED_SIGNUP_PASSWORD);
+	}
+
+	if (signUpInfo.mConfirmPassWord.compare("") == 0 || signUpInfo.mConfirmPassWord.compare(signUpInfo.mPassWord) != 0)
+	{
+		invalidBitMask |= BIT(TEXTFILED_SIGNUP_CONFIRM_PASSWORD);
+	}
+
+	if (signUpInfo.mFullName.compare("") == 0)
+	{
+		invalidBitMask |= BIT(TEXTFILED_SIGNUP_FULL_NAME);
+	}
+
+	// If is there any invalid textfield existed
+	if (invalidBitMask)
+	{
+		SharedData::getInstance()->setSignUpInvalidBitMask(invalidBitMask);
+		SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSSignUp, ecNotifyType::Notify_Invalid_Information), ecEventRun::RunNow);
+	}
+	else
+	{
+		LOG_INFO("All information is valid! Move to verified Scene!");
+		SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSSignUp, ecNotifyType::Notify_All_Valid_Information), ecEventRun::RunNow);
+		// Sync Label in Scene Verify with SignUp information
+		// Notify change scene to Scene Verify
+		SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(ecSCPSScene::SCPSVerify, ecTransitionType::Transition), ecEventRun::RunNow);
+	}
+
+	return bRtn;
+}
+
+bool SceneControl::NextButtonPressed()
+{
+	bool bRtn = true;
+	std::string testPhone = "0123456789";
+	stPhoneForgotInfor phoneNumber = SharedData::getInstance()->getPhoneNumberForgot();
+	int invalidBitMask = 0;
+
+	if (phoneNumber.mPhoneNumber.compare("") == 0 || phoneNumber.mPhoneNumber.compare(testPhone) != 0)
+	{
+		invalidBitMask |= BIT(TEXFIELD_PHONE_NUMBER_FORGOTPW);
+	}
+
+	if (invalidBitMask)
+	{
+		SharedData::getInstance()->setForGotPasswordBitmask(invalidBitMask);
+		SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSForgotPassWord, ecNotifyType::Notify_Invalid_Information), ecEventRun::RunNow);
+		LOG_INFO("Phone number is Invalid please fill it");
+	}
+	else
+	{
+		SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(ecSCPSScene::SCPSResetPassWord, ecTransitionType::Transition), ecEventRun::RunNow);
+	}
+
+	return bRtn;
+}
+
+bool SceneControl::SaveButtonPressed()
+{
+	bool bRtn = true;
+	std::string newPassWord = "";
+	stResetPassWordInfo resetPassInfor = SharedData::getInstance()->getResetPasswordInfor();
+	int invalidBitMask = 0;
+
+	if (resetPassInfor.mNewPassWord.compare("") == 0)
+	{
+		invalidBitMask |= BIT(TEXTFIELD_ENTER_NEW_PASSWORD);
+	}
+
+	if (resetPassInfor.mComfirmNewPassWord.compare("") == 0 || resetPassInfor.mComfirmNewPassWord.compare(resetPassInfor.mNewPassWord) != 0)
+	{
+		invalidBitMask |= BIT(TEXTFIELD_ENTER_NEW_PASSWORD);
+		invalidBitMask |= BIT(TEXTFIELD_CONFIRM_PASSWORD);
+	}
+
+	if (invalidBitMask)
+	{
+		SharedData::getInstance()->setResetPassWordBitMask(invalidBitMask);
+		SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSResetPassWord, ecNotifyType::Notify_Invalid_Information), ecEventRun::RunNow);
+	}
+	else
+	{
+		SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSResetPassWord, ecNotifyType::Notify_All_Valid_Information), ecEventRun::RunNow);
+		newPassWord = resetPassInfor.mNewPassWord;
+	}
+
+	return bRtn;
+}
