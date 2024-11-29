@@ -155,5 +155,8 @@
         <file>Assest/StyleSheet/ListItem/list-item-car.qss</file>
         <file>Assest/StyleSheet/Label/label-phone-number-not-match.qss</file>
         <file>Assest/StyleSheet/Label/label-password-new-not-match.qss</file>
+        <file>Assest/StyleSheet/Label/label-password-changed-successfully.qss</file>
+        <file>Assest/StyleSheet/Button/button-back-to-login.qss</file>
+        <file>Assest/Images/Button/button-back-to-login.png</file>
     </qresource>
 </RCC>

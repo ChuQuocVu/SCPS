@@ -88,6 +88,12 @@ bool SCPSMethod::common_method(const ecMethodId& _methodId, WidgetBase* _object,
         
         break;
     }
+    case ecMethodId::Scene_Button_Back_To_Login:
+    {
+        SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(ecSCPSScene::SCPSSignIn, ecTransitionType::Transition), ecEventRun::RunNow);
+        break;
+    }
+
     default:
         break;
     }

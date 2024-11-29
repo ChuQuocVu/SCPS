@@ -94,6 +94,10 @@ bool SCPSEnumDeclare::initializeMethodId()
             m_mapMethodId.emplace("button-save", methodId);
             m_mapMethodString.emplace(methodId, "button-save");
             break;
+        case ecMethodId::Scene_Button_Back_To_Login:
+            m_mapMethodId.emplace("button-back-to-login", methodId);
+            m_mapMethodString.emplace(methodId, "button-back-to-login");
+            break;
         default:
             m_mapMethodId.emplace("ecMethodId_MAX", methodId);
             m_mapMethodString.emplace(methodId, "ecMethodId_MAX");

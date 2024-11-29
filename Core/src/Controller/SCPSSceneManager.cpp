@@ -238,6 +238,29 @@ void SCPSSceneManager::endScene(const ecSCPSScene &_sceneId)
 
 		break;
 	}
+	case ecSCPSScene::SCPSResetPassWord:
+	{
+		SCPSScene* pResetPassScene = dynamic_cast<SCPSScene*>(this->getScene(_sceneId));
+
+		if (!pResetPassScene)
+		{
+			LOG_ERROR("Failed to get Reset password scene");
+			break;
+		}
+
+		SCPSLabel* pChangedPassSuccess = dynamic_cast<SCPSLabel*>(pResetPassScene->getChild(ID_RESET_PASSWORD_LABEL_PASSWORD_CHANGED_SUCCESSFULLY));
+
+		if (pChangedPassSuccess)
+		{
+			pChangedPassSuccess->setVisible(false);
+		}
+		else
+		{
+			LOG_ERROR("Faied to get label changed password successfully");
+		}
+
+		break;
+	}
 	default:
 		break;
 	}

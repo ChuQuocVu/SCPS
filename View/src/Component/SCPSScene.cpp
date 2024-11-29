@@ -339,6 +339,58 @@ bool SCPSScene::processNotifyEvent(const ecNotifyType& _notifyType, const ecSCPS
             }
             break;
         }
+        case ecSCPSScene::SCPSResetPassWord:
+        {
+            WidgetBase* pWidget = nullptr;
+            // Set all textfield border to normal if all information is valid
+            for (int i = eResetPassWord::TEXTFIELD_ENTER_NEW_PASSWORD; i < eResetPassWord::RESETPW_MAX; i++)
+            {
+                std::string sWidgetId = getChildIdByBitMaskIndex(_sceneId, i);
+                if (sWidgetId.compare("") != 0)
+                {
+                    // Get Child by sWidgetId
+                    pWidget = this->getChild(sWidgetId);
+                    // If child widget is exist
+                    if (pWidget)
+                    {
+                        SCPSTextField* pTextField = dynamic_cast<SCPSTextField*>(pWidget);
+                        pTextField->setValid(true);
+                    }
+                    else
+                    {
+                        LOG_ERROR("Pointer handle Reset password TextField is NULL or Invalid!");
+                        bRtn = false;
+                    }
+                }
+                else
+                {
+                    LOG_ERROR("WidgetId is Empty or Invalid!");
+                    bRtn = false;
+                }
+
+                // Hide all warning lable if all textfield is valid
+                pWidget = getChild(ID_RESET_PASSWORD_LABEL_NEW_PASSWORD_NOT_MATCH);
+                pWidget->toWidgetInterface()->setVisible(false);
+
+                pWidget = getChild(ID_RESET_PASSWORD_LABEL_PASSWORD_CHANGED_SUCCESSFULLY);
+                pWidget->toWidgetInterface()->setVisible(true);
+
+                pWidget = getChild(ID_RESET_PASSWORD_BUTTON_BACK_TO_LOGIN);
+                pWidget->toWidgetInterface()->setVisible(true);
+
+                pWidget = getChild(ID_RESET_PASSWORD_BUTTON_SAVE);
+                pWidget->toWidgetInterface()->setVisible(false);
+
+                pWidget = getChild(ID_RESET_PASSWORD_TEXTFIELD_ENTER_NEWPASSWORD);
+                SCPSTextField* pEnterNewpass = dynamic_cast<SCPSTextField*>(pWidget);
+                pEnterNewpass->setText("");
+
+                pWidget = getChild(ID_RESET_PASSWORD_TEXTFIELD_CONFIRM_YOUR_NEW_PASSWORD);
+                SCPSTextField* pConFirmPasss = dynamic_cast<SCPSTextField*>(pWidget);
+                pConFirmPasss->setText("");
+            }
+            break;
+        }
         default:
             break;
         }

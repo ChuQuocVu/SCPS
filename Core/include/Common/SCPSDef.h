@@ -59,6 +59,9 @@
 #define ID_RESET_PASSWORD_TEXTFIELD_ENTER_NEWPASSWORD "textField-enter-your-new-password"
 #define ID_RESET_PASSWORD_TEXTFIELD_CONFIRM_YOUR_NEW_PASSWORD "textField-confirm-your-new-password"
 #define ID_RESET_PASSWORD_LABEL_NEW_PASSWORD_NOT_MATCH "label-password-new-not-match"
+#define ID_RESET_PASSWORD_LABEL_PASSWORD_CHANGED_SUCCESSFULLY "label-password-changed-successfully"
+#define ID_RESET_PASSWORD_BUTTON_BACK_TO_LOGIN "button-back-to-login"
+#define ID_RESET_PASSWORD_BUTTON_SAVE "button-save"
 
 // Common component
 #define ID_ICON_SHOW_PASSWORD "show-password"
@@ -248,6 +251,7 @@ enum class ecMethodId
     Scene_Button_Log_Out_Profile,
     Scene_Button_Next_Forgot_PassWord,
     Scene_Button_Save_Reset_PassWord,
+    Scene_Button_Back_To_Login,
 
     MAX
 

@@ -107,8 +107,9 @@ bool SceneControl::SaveButtonPressed()
 		invalidBitMask |= BIT(TEXTFIELD_ENTER_NEW_PASSWORD);
 	}
 
-	if (resetPassInfor.mComfirmNewPassWord.compare("") || resetPassInfor.mComfirmNewPassWord.compare(resetPassInfor.mNewPassWord) != 0)
+	if (resetPassInfor.mComfirmNewPassWord.compare("") == 0 || resetPassInfor.mComfirmNewPassWord.compare(resetPassInfor.mNewPassWord) != 0)
 	{
+		invalidBitMask |= BIT(TEXTFIELD_ENTER_NEW_PASSWORD);
 		invalidBitMask |= BIT(TEXTFIELD_CONFIRM_PASSWORD);
 	}
 
@@ -116,6 +117,11 @@ bool SceneControl::SaveButtonPressed()
 	{
 		SharedData::getInstance()->setResetPassWordBitMask(invalidBitMask);
 		SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSResetPassWord, ecNotifyType::Notify_Invalid_Information), ecEventRun::RunNow);
+	}
+	else
+	{
+		SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSResetPassWord, ecNotifyType::Notify_All_Valid_Information), ecEventRun::RunNow);
+		newPassWord = resetPassInfor.mNewPassWord;
 	}
 
 	return bRtn;
