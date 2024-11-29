@@ -239,6 +239,54 @@ bool SCPSScene::processNotifyEvent(const ecNotifyType& _notifyType, const ecSCPS
                 }
                 break;
             }
+            case ecSCPSScene::SCPSResetPassWord:
+            {
+                WidgetBase* pWidget = nullptr;
+                bool bWrongPass = false;
+
+                for (int i = eResetPassWord::TEXTFIELD_ENTER_NEW_PASSWORD; i < eResetPassWord::RESETPW_MAX; i++)
+                {
+                    if (invalidBitMask & BIT(i))
+                    {
+                        // Only set flag bWrongPass if TextField Confim Password is invalid
+                        if (i == eResetPassWord::TEXTFIELD_CONFIRM_PASSWORD)
+                        {
+                            bWrongPass = true;
+                        }
+
+                        std::string sWidgetId = getChildIdByBitMaskIndex(_sceneId, i);
+                        if (sWidgetId.compare("") != 0)
+                        {
+                            // Get Child by sWidgetId
+                            pWidget = this->getChild(sWidgetId);
+                            // If child widget is exist
+                            if (pWidget)
+                            {
+                                SCPSTextField* pTextField = dynamic_cast<SCPSTextField*>(pWidget);
+                                pTextField->setValid(false);
+                            }
+                            else
+                            {
+                                LOG_ERROR("Pointer handle SignUp PhoneNumber TextField is NULL or Invalid!");
+                                bRtn = false;
+                            }
+                        }
+                        else
+                        {
+                            LOG_ERROR("WidgetId is Empty or Invalid!");
+                            bRtn = false;
+                        }
+                    }
+                }
+
+                pWidget = nullptr;
+                if (bWrongPass)
+                {
+                    pWidget = getChild(ID_RESET_PASSWORD_LABEL_NEW_PASSWORD_NOT_MATCH);
+                    pWidget->toWidgetInterface()->setVisible(true);
+                }
+                break;
+            }
             default:
                 break;
             }
@@ -362,6 +410,18 @@ std::string SCPSScene::getChildIdByBitMaskIndex(const ecSCPSScene& _sceneId, con
         }
         break;
     }
+    case ecSCPSScene::SCPSResetPassWord:
+        switch (_bitMaskIdx)
+        {
+        case eResetPassWord::TEXTFIELD_ENTER_NEW_PASSWORD:
+            sWidgetId = ID_RESET_PASSWORD_TEXTFIELD_ENTER_NEWPASSWORD;
+            break;
+        case eResetPassWord::TEXTFIELD_CONFIRM_PASSWORD:
+            sWidgetId = ID_RESET_PASSWORD_TEXTFIELD_CONFIRM_YOUR_NEW_PASSWORD;
+            break;
+        default:
+            break;
+        }
     default:
         LOG_WARNING("-- SCPSScene::getChildIdByBitMaskIndex -- Invalid Scene Id!");
         break;

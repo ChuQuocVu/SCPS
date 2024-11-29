@@ -55,6 +55,8 @@ public:
     stPhoneForgotInfor getPhoneNumberForgot();
     void setForGotPasswordBitmask(const int&);
     void setResetPasswordInformation(const stResetPassWordInfo&);
+    stResetPassWordInfo getResetPasswordInfor();
+    void setResetPassWordBitMask(const int&);
 
 private:
     SharedData() = default;
@@ -69,4 +71,5 @@ private:
     stResetPassWordInfo m_ResetPassWordInfor;
     int m_signUpInvalidBitMask;
     int m_forGotPassWordBitMask;
+    int m_resetPasswordBitMask;
 };

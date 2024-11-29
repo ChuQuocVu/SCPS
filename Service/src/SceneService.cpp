@@ -77,6 +77,11 @@ bool SceneService::action(const int &_actionID, const int &_arg1)
         m_pSceneControl->NextButtonPressed();
         break;
     }
+    case ecSceneActionID::Scene_Button_Save_Reset_PassWord:
+    {
+        m_pSceneControl->SaveButtonPressed();
+        break;
+    }
     default:
         break;
     }

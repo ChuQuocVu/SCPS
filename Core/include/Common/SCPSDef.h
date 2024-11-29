@@ -58,6 +58,7 @@
 //Reset passsword Scene
 #define ID_RESET_PASSWORD_TEXTFIELD_ENTER_NEWPASSWORD "textField-enter-your-new-password"
 #define ID_RESET_PASSWORD_TEXTFIELD_CONFIRM_YOUR_NEW_PASSWORD "textField-confirm-your-new-password"
+#define ID_RESET_PASSWORD_LABEL_NEW_PASSWORD_NOT_MATCH "label-password-new-not-match"
 
 // Common component
 #define ID_ICON_SHOW_PASSWORD "show-password"
@@ -106,6 +107,13 @@ enum eForgotPassWordNumber
     TEXFIELD_PHONE_NUMBER_FORGOTPW = 0,
     FORGOTPW_MAX
 
+};
+
+enum eResetPassWord
+{
+    TEXTFIELD_ENTER_NEW_PASSWORD = 0,
+    TEXTFIELD_CONFIRM_PASSWORD,
+    RESETPW_MAX
 };
 
 enum class ecSCPSScene

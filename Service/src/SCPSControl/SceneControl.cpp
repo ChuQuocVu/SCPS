@@ -94,3 +94,29 @@ bool SceneControl::NextButtonPressed()
 
 	return bRtn;
 }
+
+bool SceneControl::SaveButtonPressed()
+{
+	bool bRtn = true;
+	std::string newPassWord = "";
+	stResetPassWordInfo resetPassInfor = SharedData::getInstance()->getResetPasswordInfor();
+	int invalidBitMask = 0;
+
+	if (resetPassInfor.mNewPassWord.compare("") == 0)
+	{
+		invalidBitMask |= BIT(TEXTFIELD_ENTER_NEW_PASSWORD);
+	}
+
+	if (resetPassInfor.mComfirmNewPassWord.compare("") || resetPassInfor.mComfirmNewPassWord.compare(resetPassInfor.mNewPassWord) != 0)
+	{
+		invalidBitMask |= BIT(TEXTFIELD_CONFIRM_PASSWORD);
+	}
+
+	if (invalidBitMask)
+	{
+		SharedData::getInstance()->setResetPassWordBitMask(invalidBitMask);
+		SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSResetPassWord, ecNotifyType::Notify_Invalid_Information), ecEventRun::RunNow);
+	}
+
+	return bRtn;
+}

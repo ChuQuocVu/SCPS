@@ -12,4 +12,5 @@ public:
 	void testlog();
 	bool signUp();
 	bool NextButtonPressed();
+	bool SaveButtonPressed();
 };

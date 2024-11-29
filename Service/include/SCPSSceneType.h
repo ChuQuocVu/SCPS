@@ -6,5 +6,6 @@ enum class ecSceneActionID
     None = -1,
     Scene_SignIn_Button_Pressed,
     Scene_SignUp_Button_Pressed,
-    Scene_Button_Next_Forgot_PassWord
+    Scene_Button_Next_Forgot_PassWord,
+    Scene_Button_Save_Reset_PassWord
 };

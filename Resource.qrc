@@ -154,5 +154,6 @@
         <file>Assest/StyleSheet/ListView/listview-my-list-car.qss</file>
         <file>Assest/StyleSheet/ListItem/list-item-car.qss</file>
         <file>Assest/StyleSheet/Label/label-phone-number-not-match.qss</file>
+        <file>Assest/StyleSheet/Label/label-password-new-not-match.qss</file>
     </qresource>
 </RCC>

@@ -150,7 +150,7 @@ bool SCPSMethod::scene_method(const ecMethodId &_methodId, WidgetBase *_object, 
             if (pConfirmPassWord)
             {
                 std::string conFirmPassWord = dynamic_cast<SCPSTextField*>(pConfirmPassWord)->text().toStdString();
-                resetPassword.mNewPassWord = conFirmPassWord;
+                resetPassword.mComfirmNewPassWord = conFirmPassWord;
             }
             else
             {
@@ -166,7 +166,8 @@ bool SCPSMethod::scene_method(const ecMethodId &_methodId, WidgetBase *_object, 
 
         if (bRtn)
         {
-
+            SharedData::getInstance()->setResetPasswordInformation(resetPassword);
+            bRtn = SCPS::Scene::action((int)ecSceneActionID::Scene_Button_Save_Reset_PassWord);
         }
         break;
     }

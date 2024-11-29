@@ -51,6 +51,9 @@ int SharedData::getInvalidBitMask(const ecSCPSScene& _sceneId)
     case ecSCPSScene::SCPSForgotPassWord:
         bitMask = m_forGotPassWordBitMask;
         break;
+    case ecSCPSScene::SCPSResetPassWord:
+        bitMask = m_resetPasswordBitMask;
+        break;
     default:
         break;
     }
@@ -81,4 +84,14 @@ stPhoneForgotInfor SharedData::getPhoneNumberForgot()
 void SharedData::setResetPasswordInformation(const stResetPassWordInfo& _resetPassWordInfor)
 {
     m_ResetPassWordInfor = _resetPassWordInfor;
+}
+
+stResetPassWordInfo SharedData::getResetPasswordInfor()
+{
+    return m_ResetPassWordInfor;
+}
+
+void SharedData::setResetPassWordBitMask(const int& _bitMask)
+{
+    m_resetPasswordBitMask = _bitMask;
 }
