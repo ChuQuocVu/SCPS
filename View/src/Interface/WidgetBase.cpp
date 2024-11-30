@@ -4,6 +4,7 @@
 #include <Component/SCPSLabel.h>
 #include <Component/SCPSButton.h>
 #include <Component/SCPSTextField.h>
+#include <ListView/View/SCPSListOTP.h>
 #include <Factory/Creator.h>
 #include <Common/SCPSResource.h>
 #include <Common/SCPSEnumDeclare.h>
@@ -81,14 +82,19 @@ QWidget *WidgetBase::toWidgetInterface()
         pWidget = dynamic_cast<SCPSLabel *>(this);
         break;
     }
+    case ecWidgetType::ListOTP:
+    {
+        pWidget = dynamic_cast<SCPSListOTP *>(this);
+        break;
+    }
     case ecWidgetType::ListView:
     {
-        pWidget = dynamic_cast<SCPSListView*>(this);
+        pWidget = dynamic_cast<SCPSListView *>(this);
         break;
     }
     case ecWidgetType::ListItem:
     {
-        pWidget = dynamic_cast<SCPSListItem*>(this);
+        pWidget = dynamic_cast<SCPSListItem *>(this);
         break;
     }
     case ecWidgetType::TextField:
@@ -132,12 +138,12 @@ WidgetBase *WidgetBase::toWidgetBaseInterface(QWidget *_widget, const ecWidgetTy
     }
     case ecWidgetType::ListView:
     {
-        pRef = dynamic_cast<SCPSListView*>(_widget);
+        pRef = dynamic_cast<SCPSListView *>(_widget);
         break;
     }
     case ecWidgetType::ListItem:
     {
-        pRef = dynamic_cast<SCPSListItem*>(_widget);
+        pRef = dynamic_cast<SCPSListItem *>(_widget);
         break;
     }
     case ecWidgetType::TextField:
@@ -202,14 +208,10 @@ bool WidgetBase::makeChildList(CSS_MAP _cssMap)
         {
             child = g_pCreator->createComponent(ecWidgetType::TextField, pair.first.substr(1), this->toWidgetInterface(), this);
         }
-        //else if (sCheckType.compare("type: Li") == 0)
-        //{
-        //    child = g_pCreator->createComponent(ecWidgetType::ListView, pair.first.substr(1), this->toWidgetInterface(), this);
-        //}
-        //else if (sCheckType.compare("type: It") == 0)
-        //{
-        //    child = g_pCreator->createComponent(ecWidgetType::ListItem, pair.first.substr(1), this->toWidgetInterface(), this);
-        //}
+        else if (sCheckType.compare("ListOTP") == 0)
+        {
+            child = g_pCreator->createComponent(ecWidgetType::ListOTP, pair.first.substr(1), this->toWidgetInterface(), this);
+        }
         else
         {
             qDebug() << "Style is missing type property!";
@@ -236,7 +238,7 @@ bool WidgetBase::initChilds()
     {
         for (int i = 0; i < m_childs.size(); i++)
         {
-            WidgetBase* pChild = m_childs.at(i);
+            WidgetBase *pChild = m_childs.at(i);
             std::string sCSSStyle = m_cssMap[std::string(".").append(pChild->m_id)];
             if (!pChild->onInitialize(sCSSStyle))
             {
@@ -414,10 +416,22 @@ void WidgetBase::initMainFormat()
                 m_mainFormat.mReadOnly = false;
             }
         }
-        // else if (vTemp.at(0).compare("line-height") == 0)
-        // {
-        //     m_mainFormat.mLineHeight = std::stod(vTemp.at(1));
-        // }
+        else if (vTemp.at(0).compare("validator") == 0)
+        {
+            m_mainFormat.mValidator = vTemp.at(1);
+        }
+        else if (vTemp.at(0).compare("max-length") == 0)
+        {
+            m_mainFormat.mMaxLength = std::stoi(vTemp.at(1));
+        }
+        else if (vTemp.at(0).compare("spacing") == 0)
+        {
+            m_mainFormat.mSpacing = std::stod(vTemp.at(1));
+        }
+        else if (vTemp.at(0).compare("delegate-num") == 0)
+        {
+            m_mainFormat.mDelegateNum = std::stoi(vTemp.at(1));
+        }
         else
         {
             qDebug() << "Invalid propety!" << vTemp.at(0).c_str();
@@ -430,7 +444,7 @@ stFormat WidgetBase::getMainFormat()
     return m_mainFormat;
 }
 
-void WidgetBase::setMainFormat(const stFormat& _format)
+void WidgetBase::setMainFormat(const stFormat &_format)
 {
     m_mainFormat = _format;
 }
@@ -504,7 +518,7 @@ void WidgetBase::activateStyleSheet()
     toWidgetInterface()->setStyleSheet(m_mainFormat.mStyle);
 }
 
-void WidgetBase::activateStyleSheet(const std::string& _styleSheet)
+void WidgetBase::activateStyleSheet(const std::string &_styleSheet)
 {
     toWidgetInterface()->setStyleSheet(_styleSheet.c_str());
 }

@@ -1,23 +1,23 @@
 #pragma once
-#include<pch.h>
-#include<Common/SCPSDef.h>
+#include <pch.h>
+#include <Common/SCPSDef.h>
 
 struct stSignUpInfo
 {
     stSignUpInfo() = default;
     ~stSignUpInfo() = default;
 
-    std::string mPhoneNumber{ "" };
-    std::string mPassWord{ "" };
-    std::string mConfirmPassWord{ "" };
-    std::string mFullName{ "" };
+    std::string mPhoneNumber{""};
+    std::string mPassWord{""};
+    std::string mConfirmPassWord{""};
+    std::string mFullName{""};
 };
 
 struct stPhoneForgotInfor
 {
     stPhoneForgotInfor() = default;
     ~stPhoneForgotInfor() = default;
-    std::string mPhoneNumber{ "" };
+    std::string mPhoneNumber{""};
 };
 
 struct stSignInInfo
@@ -25,45 +25,50 @@ struct stSignInInfo
     stSignInInfo() = default;
     ~stSignInInfo() = default;
 
-    std::string mUserName{ "" };
-    std::string mPassword{ "" };
+    std::string mUserName{""};
+    std::string mPassword{""};
 };
 
 struct stResetPassWordInfo
 {
     stResetPassWordInfo() = default;
     ~stResetPassWordInfo() = default;
-    std::string mNewPassWord{ "" };
-    std::string mComfirmNewPassWord{ "" };
+    std::string mNewPassWord{""};
+    std::string mComfirmNewPassWord{""};
 };
 
 class WidgetBase;
 class SCPS_API SharedData
 {
 public:
-	~SharedData() = default;
-	static SharedData* getInstance();
+    ~SharedData() = default;
+    static SharedData *getInstance();
 
     ecSCPSScene getCurrentScene();
-    void setCurrentScene(const ecSCPSScene&);
+    void setCurrentScene(const ecSCPSScene &);
 
-    void setSignUpInformation(const stSignUpInfo&);
+    // Sign Up
+    void setSignUpInformation(const stSignUpInfo &);
     stSignUpInfo getSignUpInfomation();
-    int getInvalidBitMask(const ecSCPSScene&);
-    void setSignUpInvalidBitMask(const int&);
-    void setPhoneNumberForgot(const stPhoneForgotInfor&);
+    int getInvalidBitMask(const ecSCPSScene &);
+    void setSignUpInvalidBitMask(const int &);
+    void setPhoneNumberForgot(const stPhoneForgotInfor &);
     stPhoneForgotInfor getPhoneNumberForgot();
-    void setForGotPasswordBitmask(const int&);
-    void setResetPasswordInformation(const stResetPassWordInfo&);
+    void setForGotPasswordBitmask(const int &);
+    void setResetPasswordInformation(const stResetPassWordInfo &);
     stResetPassWordInfo getResetPasswordInfor();
-    void setResetPassWordBitMask(const int&);
+    void setResetPassWordBitMask(const int &);
+
+    // OTP
+    void setOTPValue(const std::string &);
+    std::string getOTPValue();
 
 private:
     SharedData() = default;
-	static SharedData* m_Instance;
+    static SharedData *m_Instance;
 
     // Scene Monitoring
-    ecSCPSScene m_currentScene {ecSCPSScene::None};
+    ecSCPSScene m_currentScene{ecSCPSScene::None};
 
 private:
     stSignUpInfo m_signUpInfo;
@@ -72,4 +77,7 @@ private:
     int m_signUpInvalidBitMask;
     int m_forGotPassWordBitMask;
     int m_resetPasswordBitMask;
+
+    // Array stored otp key user inputed -> X is unknown key
+    std::string m_otpValue{"XXXX"};
 };

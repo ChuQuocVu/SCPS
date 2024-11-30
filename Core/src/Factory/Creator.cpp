@@ -1,18 +1,19 @@
-#include<Factory/Creator.h>
-#include<Component/SCPSScene.h>
-#include<Component/SCPSFrame.h>
-#include<Component/SCPSLabel.h>
-#include<Component/SCPSButton.h>
-#include<Component/SCPSTextField.h>
-#include<SceneService.h>
-#include<Controller/SCPSCore.h>
-#include<ListView/View/SCPSListView.h>
-#include<ListView/Delegate/SCPSListItem.h>
+#include <Factory/Creator.h>
+#include <Component/SCPSScene.h>
+#include <Component/SCPSFrame.h>
+#include <Component/SCPSLabel.h>
+#include <Component/SCPSButton.h>
+#include <Component/SCPSTextField.h>
+#include <ListView/View/SCPSListOTP.h>
+#include <SceneService.h>
+#include <Controller/SCPSCore.h>
+#include <ListView/View/SCPSListView.h>
+#include <ListView/Delegate/SCPSListItem.h>
 
 SCPSCreator *g_pCreator = nullptr;
-SCPSCore* g_pCore = nullptr;
-std::unordered_map<ecServiceId, ServiceBase*> g_servicePtrList = {};
-std::unordered_map<ecSCPSScene, std::function<WidgetBase* ()>> g_sceneFactory = {};
+SCPSCore *g_pCore = nullptr;
+std::unordered_map<ecServiceId, ServiceBase *> g_servicePtrList = {};
+std::unordered_map<ecSCPSScene, std::function<WidgetBase *()>> g_sceneFactory = {};
 
 SCPSCreator *createSCPSCreator()
 {
@@ -23,12 +24,10 @@ SCPSCreator *createSCPSCreator()
     return g_pCreator;
 }
 
-void destroySCPSCreator()
-{
-    SCPS_FREE_MEMORY(g_pCreator)
-}
+void destroySCPSCreator(){
+    SCPS_FREE_MEMORY(g_pCreator)}
 
-WidgetBase* SCPSCreator::createComponent(const ecWidgetType & _type, const std::string & _id, QWidget * _parent, WidgetBase * _ref)
+WidgetBase *SCPSCreator::createComponent(const ecWidgetType &_type, const std::string &_id, QWidget *_parent, WidgetBase *_ref)
 {
     WidgetBase *component = nullptr;
     if ((!_parent && _type != ecWidgetType::Scene) || ecWidgetType::None == _type)
@@ -54,6 +53,9 @@ WidgetBase* SCPSCreator::createComponent(const ecWidgetType & _type, const std::
     case ecWidgetType::TextField:
         component = new SCPSTextField(_parent, _ref, _id);
         break;
+    case ecWidgetType::ListOTP:
+        component = new SCPSListOTP(_parent, _ref, _id);
+        break;
     case ecWidgetType::ListView:
         // Implement create ListView here...
         component = new SCPSListView(_parent, _ref, _id);
@@ -70,12 +72,10 @@ WidgetBase* SCPSCreator::createComponent(const ecWidgetType & _type, const std::
     return component;
 }
 
-void SCPSCreator::destroyComponent(WidgetBase * _widget)
-{
-    SCPS_FREE_MEMORY(_widget)
-}
+void SCPSCreator::destroyComponent(WidgetBase *_widget){
+    SCPS_FREE_MEMORY(_widget)}
 
-ServiceBase* SCPSCreator::getServicePtr(const ecServiceId& _serviceType)
+ServiceBase *SCPSCreator::getServicePtr(const ecServiceId &_serviceType)
 {
     auto iter = g_servicePtrList.find(_serviceType);
     if (g_servicePtrList.end() != iter)
@@ -87,7 +87,7 @@ ServiceBase* SCPSCreator::getServicePtr(const ecServiceId& _serviceType)
     return nullptr;
 }
 
-bool SCPSCreator::addServicePtr(ServiceBase* _service)
+bool SCPSCreator::addServicePtr(ServiceBase *_service)
 {
     for (auto servicePtr : g_servicePtrList)
     {
@@ -136,7 +136,7 @@ void SCPSCreator::destroyService()
 
     // Clear service map
     g_servicePtrList.clear();
-    std::unordered_map<ecServiceId, ServiceBase*>().swap(g_servicePtrList);
+    std::unordered_map<ecServiceId, ServiceBase *>().swap(g_servicePtrList);
 }
 
 bool SCPSCreator::initService()

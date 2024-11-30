@@ -26,5 +26,6 @@ public slots:
 
 private:
     // This flag used to check if content in textfield is valid or not
+    void setValidate(const std::string&);
     bool m_bIsValid{ true };
 };

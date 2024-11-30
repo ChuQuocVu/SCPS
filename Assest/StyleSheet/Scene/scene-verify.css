@@ -48,20 +48,6 @@
 	}
 }
 
-.label-notice-resend-code
-{
-	.main
-	{
-		type: Label;
-		padding: 387 33 401 148;
-		color: #555;
-		text-align: center;
-                font-type: Regular;
-                font-family: Roboto/Roboto-Regular.ttf;
-		content: Didn't receive OTP code!;
-	}
-}
-
 .label-resend
 {
 	.main
@@ -155,4 +141,42 @@
 	}
 }
 
+.list-otp
+{
+	.main
+	{
+		type: ListOTP;
+		padding: 319 47 443.85 47;
+		spacing: 28.125;
+		delegate-num: 4;
+	}
+	
+	.textField-otp
+	{
+		.main
+		{
+			type: TextField;
+			padding: 0 0 0 231.85;
+			figma-size: 49.155 49.155;
+			font-type: Bold;
+			font-family: Roboto/Roboto-Bold.ttf;
+			validator: digit-only;
+			text-align: center;
+			max-length: 1;
+		}
+	}
+}	
 
+.label-notice-resend-code
+{
+	.main
+	{
+		type: Label;
+		padding: 387 33 401 148;
+		color: #555;
+		text-align: center;
+                font-type: Regular;
+                font-family: Roboto/Roboto-Regular.ttf;
+		content: Didn't receive OTP code!;
+	}
+}

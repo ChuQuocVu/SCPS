@@ -93,6 +93,7 @@ enum class ecWidgetType
     ListView,
     TextField,
     ListItem,
+    ListOTP,
     MAX
 };
 
@@ -173,7 +174,7 @@ struct stFormat
 
     // Attribute for QLabel only
     std::string mTextColor{""};
-    Qt::AlignmentFlag mTextAlign{Qt::AlignCenter};
+    Qt::AlignmentFlag mTextAlign{Qt::AlignLeft};
     std::string mFontType{""};
     std::string mFontFamily{""};
     double mFontSize{0};
@@ -186,6 +187,12 @@ struct stFormat
     QLineEdit::EchoMode mTypeTextField{QLineEdit::Normal};
     bool mVisible{true};
     bool mReadOnly{false};
+    int mMaxLength{ 0 };
+    std::string mValidator{ "" };
+    
+    // Attribute for List
+    int mDelegateNum{ 0 };
+    double mSpacing{ 0 };
 
     // Atribute for Button
     std::string mContentButton{""};
@@ -310,11 +317,11 @@ enum class ecServiceId
 */
 /* -------------------------------------------------------------------------------------------------------------- */
 
-#define LOG_INFO(content) qDebug() << content
-#define LOG_WARNING(content) qDebug() << content
-#define LOG_DEBUG(content) qDebug() << content
-#define LOG_ERROR(content) qDebug() << content
-#define LOG_FATAL(content) qDebug() << content
+#define LOG_INFO(content) qDebug() << "[INFO] " << content
+#define LOG_WARNING(content) qDebug() << "[WARNING] " << content
+#define LOG_DEBUG(content) qDebug() << "[DEBUG] " << content
+#define LOG_ERROR(content) qDebug() << "[ERROR] " << content
+#define LOG_FATAL(content) qDebug() << "[FATAL] " << content
 
 namespace CommonFunc
 {
