@@ -176,28 +176,29 @@ bool WidgetBase::makeChildList(CSS_MAP _cssMap)
             return false;
         }
 
-        // Get 2 more characters behind "type: "
-        std::string sCheckType = pair.second.substr(nFirstTypeIdx, sPivotStr.length() + 2);
+        int nFirstSemiColIdx = pair.second.find(";");
+        // Get type of Component as string
+        std::string sCheckType = pair.second.substr(nFirstTypeIdx + sPivotStr.length(), nFirstSemiColIdx - nFirstTypeIdx - sPivotStr.length());
 
         // Create child widget base on it's specified type
-        if (sCheckType.compare("type: Fr") == 0)
+        if (sCheckType.compare("Frame") == 0)
         {
             child = g_pCreator->createComponent(ecWidgetType::Frame, pair.first.substr(1), this->toWidgetInterface(), this);
         }
-        else if (sCheckType.compare("type: Sc") == 0)
+        else if (sCheckType.compare("Scene") == 0)
         {
             child = g_pCreator->createComponent(ecWidgetType::Scene, pair.first.substr(1), this->toWidgetInterface(), this);
         }
-        else if (sCheckType.compare("type: Bu") == 0)
+        else if (sCheckType.compare("Button") == 0)
         {
             child = g_pCreator->createComponent(ecWidgetType::Button, pair.first.substr(1), this->toWidgetInterface(), this);
         }
         // vuchu: Currently, Image and Label widget are cheated as the same
-        else if (sCheckType.compare("type: La") == 0)
+        else if (sCheckType.compare("Label") == 0)
         {
             child = g_pCreator->createComponent(ecWidgetType::Label, pair.first.substr(1), this->toWidgetInterface(), this);
         }
-        else if (sCheckType.compare("type: Te") == 0)
+        else if (sCheckType.compare("TextField") == 0)
         {
             child = g_pCreator->createComponent(ecWidgetType::TextField, pair.first.substr(1), this->toWidgetInterface(), this);
         }
@@ -233,14 +234,17 @@ bool WidgetBase::initChilds()
     }
     else
     {
-        for (auto pChild : m_childs)
+        for (int i = 0; i < m_childs.size(); i++)
         {
+            WidgetBase* pChild = m_childs.at(i);
             std::string sCSSStyle = m_cssMap[std::string(".").append(pChild->m_id)];
             if (!pChild->onInitialize(sCSSStyle))
             {
                 qDebug() << "Failed to init component " << pChild->m_id.c_str();
+                pChild->onFinalize();
+                SCPS_FREE_MEMORY(pChild)
+                m_childs.removeAt(i);
                 bRtn = false;
-                break;
             }
         }
     }
