@@ -158,5 +158,7 @@
         <file>Assest/StyleSheet/Label/label-password-changed-successfully.qss</file>
         <file>Assest/StyleSheet/Button/button-back-to-login.qss</file>
         <file>Assest/Images/Button/button-back-to-login.png</file>
+        <file>Assest/Images/Button/button-navigation-notifications-press.png</file>
+        <file>Assest/Images/Button/button-navigation-profile-press.png</file>
     </qresource>
 </RCC>
