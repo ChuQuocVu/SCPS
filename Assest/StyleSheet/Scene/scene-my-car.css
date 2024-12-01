@@ -25,31 +25,6 @@
         }
 }
 
-.listview-my-list-car
-{
-        .main
-        {
-            type: ListView;
-            padding: 144 19 107 17;
-        }
-        .list-item-car
-        {
-            .main
-            {
-                type: ItemList;
-                padding: 0 0 437 0;
-    
-            }
-        }
-        .indexing
-        {
-            0:list-item-car;
-            1:list-item-car;
-        }
- 
-
-}
-
 .button-navigation-home
 {
 		.main
