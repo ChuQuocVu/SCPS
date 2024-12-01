@@ -202,14 +202,14 @@ bool WidgetBase::makeChildList(CSS_MAP _cssMap)
         {
             child = g_pCreator->createComponent(ecWidgetType::TextField, pair.first.substr(1), this->toWidgetInterface(), this);
         }
-        else if (sCheckType.compare("type: Li") == 0)
-        {
-            child = g_pCreator->createComponent(ecWidgetType::ListView, pair.first.substr(1), this->toWidgetInterface(), this);
-        }
-        else if (sCheckType.compare("type: It") == 0)
-        {
-            child = g_pCreator->createComponent(ecWidgetType::ListItem, pair.first.substr(1), this->toWidgetInterface(), this);
-        }
+        //else if (sCheckType.compare("type: Li") == 0)
+        //{
+        //    child = g_pCreator->createComponent(ecWidgetType::ListView, pair.first.substr(1), this->toWidgetInterface(), this);
+        //}
+        //else if (sCheckType.compare("type: It") == 0)
+        //{
+        //    child = g_pCreator->createComponent(ecWidgetType::ListItem, pair.first.substr(1), this->toWidgetInterface(), this);
+        //}
         else
         {
             qDebug() << "Style is missing type property!";
