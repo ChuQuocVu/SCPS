@@ -432,6 +432,10 @@ void WidgetBase::initMainFormat()
         {
             m_mainFormat.mDelegateNum = std::stoi(vTemp.at(1));
         }
+        else if (vTemp.at(0).compare("clickable") == 0)
+        {
+            m_mainFormat.mClickable = (vTemp.at(1).compare("true") == 0) ? true : false;
+        }
         else
         {
             qDebug() << "Invalid propety!" << vTemp.at(0).c_str();

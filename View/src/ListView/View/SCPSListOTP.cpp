@@ -102,42 +102,57 @@ bool SCPSListOTP::initChilds()
         for (int i = 0; i < m_fields.size(); i++)
         {
             SCPSTextField* pChild = dynamic_cast<SCPSTextField*>(m_fields.at(i));
-            std::string sCSSStyle = m_cssMap[std::string(".").append(pChild->getId())];
-            if (!pChild->onInitialize(sCSSStyle))
+            if (pChild)
             {
-                qDebug() << "Failed to init component " << pChild->getId().c_str();
+                std::string sCSSStyle = m_cssMap[std::string(".").append(pChild->getId())];
+                if (!pChild->onInitialize(sCSSStyle))
+                {
+                    qDebug() << "Failed to init component " << pChild->getId().c_str();
+                    pChild->onFinalize();
+                    SCPS_FREE_MEMORY(pChild)
+                    m_fields.removeAt(i);
+                    bRtn = false;
+                }
+
+                // Calculate move factor (Move by x) of each field in OTP List (List expand horizontal)
+                /*
+                    w: Field's width
+                    s: Spacing
+                        w
+                    |<---->|
+                     ______       ______        ______
+                    |      |  s  |      |      |      |
+                    |   9  |<--->|   6  |      |   7  |
+                    |______|     |______|      |______|
+                */
+                double moveFactorX = (double)i * (pChild->width() + m_mainFormat.mSpacing);
+                pChild->move(moveFactorX, 0);
+
+                //Connect signal to handle auto update focus whenever textChanged
+                QObject::connect(pChild, &QLineEdit::textEdited, this, [=]()
+                    {
+                        autoFocus(pChild);
+                    });
+
+                // Disbale focusIn by Mouse Press or Tapping
+                pChild->setFocusPolicy(Qt::TabFocus);
+            }
+            else
+            {
+                LOG_ERROR("SCPSListOTP::initChilds -- Failed to get SCPSTextField* from WidgetBase*");
+                // Clean child's memory
                 pChild->onFinalize();
                 SCPS_FREE_MEMORY(pChild)
                 m_fields.removeAt(i);
                 bRtn = false;
             }
-
-            // Calculate move factor (Move by x) of each field in OTP List (List expand horizontal)
-            /*
-                w: Field's width
-                s: Spacing
-                    w
-                |<---->|
-                 ______       ______        ______
-                |      |  s  |      |      |      |
-                |   9  |<--->|   6  |      |   7  |
-                |______|     |______|      |______|
-            */
-            double moveFactorX = (double)i * (pChild->width() + m_mainFormat.mSpacing);
-            pChild->move(moveFactorX, 0);
-
-            // Connect signal to handle auto update focus whenever textChanged
-            QObject::connect(pChild, &QLineEdit::textChanged, this, [=]()
-                {
-                    autoFocus(pChild, i);
-                });
         }
     }
 
     return bRtn;
 }
 
-void SCPSListOTP::autoFocus(WidgetBase* _pWidget, const int& _index)
+void SCPSListOTP::autoFocus(WidgetBase* _pWidget)
 {
     int size = m_fields.size();
     SCPSTextField* pField = dynamic_cast<SCPSTextField*>(_pWidget);
@@ -146,25 +161,28 @@ void SCPSListOTP::autoFocus(WidgetBase* _pWidget, const int& _index)
     {
         std::string sFieldValue = pField->text().toStdString();
         // If field was input by user and field is not the last field
-        if (sFieldValue.compare("") != 0 && _index < (size - 1))
+        if (sFieldValue.compare("") != 0 && m_currentFocusIdx < size)
         {
-            // Set focus to the next field in list
-            m_fields.at((long)(_index + 1))->toWidgetInterface()->setFocus();
+            if (++m_currentFocusIdx < size)
+            {
+                SCPSTextField* pNextField = dynamic_cast<SCPSTextField*>(m_fields.at((long long)m_currentFocusIdx)->toWidgetInterface());
+                // Set focus to the next field in list
+                pNextField->setFocus();
 
-            // Update Otp value
-            std::string sOtpVal = SharedData::getInstance()->getOTPValue();
-            sOtpVal[_index] = '0' + std::stoi(sFieldValue);
-            SharedData::getInstance()->setOTPValue(sOtpVal);
-        }
-        else if (sFieldValue.compare("") == 0 && _index > 0)
-        {
-            // Set focus to the previous field in list if user press backspace
-            m_fields.at((long)(_index - 1))->toWidgetInterface()->setFocus();
-
-            // Update Otp value
-            std::string sOtpVal = SharedData::getInstance()->getOTPValue();
-            sOtpVal[_index] = 'X'; // Set Otp char at _index to Unknown
-            SharedData::getInstance()->setOTPValue(sOtpVal);
+                // Update Otp value
+                std::string sOtpVal = SharedData::getInstance()->getOTPValue();
+                sOtpVal[m_currentFocusIdx-1] = '0' + std::stoi(sFieldValue);
+                SharedData::getInstance()->setOTPValue(sOtpVal);
+            }
+            // This case handle for the last field
+            else
+            {
+                pField->clearFocus();
+                // Update Otp value
+                std::string sOtpVal = SharedData::getInstance()->getOTPValue();
+                sOtpVal[m_currentFocusIdx-1] = '0' + std::stoi(sFieldValue);
+                SharedData::getInstance()->setOTPValue(sOtpVal);
+            }
         }
         else
         {
@@ -174,5 +192,53 @@ void SCPSListOTP::autoFocus(WidgetBase* _pWidget, const int& _index)
     else
     {
         LOG_ERROR("Cannot convert WidgetBase* to SCPSTextField*!");
+    }
+}
+
+WidgetBase* SCPSListOTP::getFieldAt(const int& _index)
+{
+    WidgetBase* pField = nullptr;
+
+    if (_index < m_fieldNum && _index >= 0)
+    {
+        pField = m_fields.at(_index);
+        if (!pField)
+        {
+            std::string msg = "SCPSListOTP::getFieldAt -- Field at index: " + std::to_string(_index) + " is NULL or Invalid!";
+            LOG_ERROR(msg);
+        }
+    }
+    else
+    {
+        LOG_ERROR("SCPSListOTP::getFieldAt -- Index is invalid");
+    }
+
+    return pField;
+}
+
+void SCPSListOTP::keyPressEvent(QKeyEvent* event)
+{
+    int nKey = event->key();
+    switch (nKey)
+    {
+    case Qt::Key_Backspace:
+    {
+        if (m_currentFocusIdx > 0)
+        {
+            m_currentFocusIdx--;
+            // Set focus to the previous field in list if user press backspace
+            SCPSTextField* pPrevField = dynamic_cast<SCPSTextField*>(m_fields.at(m_currentFocusIdx)->toWidgetInterface());
+            pPrevField->setFocus();
+            pPrevField->setText("");
+            // Update Otp value
+            std::string sOtpVal = SharedData::getInstance()->getOTPValue();
+            sOtpVal[m_currentFocusIdx] = 'X'; // Set Otp char at _index to Unknown
+            SharedData::getInstance()->setOTPValue(sOtpVal);
+        }
+        break;
+    }
+    default:
+        QWidget::keyPressEvent(event);
+        break;
     }
 }

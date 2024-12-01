@@ -157,3 +157,20 @@ void SCPSTextField::setValidate(const std::string& _sValidator)
         LOG_WARNING(msg);
     }
 }
+
+//void SCPSTextField::focusInEvent(QFocusEvent* event)
+//{
+//    if (!m_mainFormat.mClickable)
+//    {
+//        if (event->reason() == Qt::MouseFocusReason)
+//        {
+//             If widget clickable property is disabled -> Ignored all mouse/tabbing click event
+//            event->ignore();
+//        }
+//    }
+//    else
+//    {
+//         Otherwise, perforn normal mousePressEvent of QLineEdit
+//        QLineEdit::focusInEvent(event);
+//    }
+//}

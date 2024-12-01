@@ -44,6 +44,7 @@
 // Verify Scene
 #define ID_VERIFY_LABEL_NOTICE_ENTER_CODE "label-notice-enter-code"
 #define ID_VERIFY_LABEL_COUNT_DOWN "label-count-down"
+#define ID_VERIFY_LIST_OTP "list-otp"
 #define ID_VERIFY_COUNT_DOWN_VALUE "30"
 #define ID_VERIFY_COUNT_DOWN_THREAD "COUNT_DOWN_THREAD"
 #define ID_VERIFY_COUNT_DOWN_TIMER "COUNT_DOWN_TIMER"
@@ -180,6 +181,7 @@ struct stFormat
     double mFontSize{0};
     std::string mContent{""};
     double mLineHeight{0};
+    bool mClickable{ true };
 
     // Atribute for TextField
     std::string mPlaceContent{""};

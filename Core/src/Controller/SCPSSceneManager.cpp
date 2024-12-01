@@ -4,6 +4,8 @@
 #include <Common/SCPSShareData.h>
 #include <Component/SCPSScene.h>
 #include <Component/SCPSLabel.h>
+#include <Component/SCPSTextField.h>
+#include <ListView/View/SCPSListOTP.h>
 #include <Thread/SCPSThreadMonitor.h>
 #include <Timer/SCPSTimerMonitor.h>
 #include <Component/SCPSTextField.h>
@@ -109,6 +111,11 @@ bool SCPSSceneManager::startScene(const ecSCPSScene &_sceneId)
 			break;
 		}
 
+		// Set focus for first field in list OTP
+		SCPSListOTP* pListOtp = dynamic_cast<SCPSListOTP*>(pVerifyScene->getChild(ID_VERIFY_LIST_OTP)->toWidgetInterface());
+		SCPSTextField* pFirstField = dynamic_cast<SCPSTextField*>(pListOtp->getFieldAt(0));
+		pFirstField->setFocus();
+		
 		// SyncUp PhoneNumber content
 		SCPSLabel *pPhoneNumLable = dynamic_cast<SCPSLabel *>(pVerifyScene->getChild(ID_VERIFY_LABEL_NOTICE_ENTER_CODE));
 		std::string sText = pPhoneNumLable->text().toStdString();

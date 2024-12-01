@@ -53,7 +53,7 @@
 	.main
 	{
 		type: Label;
-		padding: 387 232 401 80;
+		padding: 395 231 393 80;
 		color: #9098E9;
 		text-align: center;
                 font-type: Regular;
@@ -68,7 +68,7 @@
 	.main
 	{
 		type: Label;
-		padding: 386 297 402 36;
+		padding: 394 296 394 37;
 		color: #555;
 		text-align: center;
                 font-type: Regular;
@@ -82,7 +82,7 @@
         .main
         {
             type: Button;
-            padding: 433 17 331 15;
+            padding: 445 21 319 11;
         }
 }
 
@@ -162,6 +162,7 @@
 			font-family: Roboto/Roboto-Bold.ttf;
 			validator: digit-only;
 			text-align: center;
+			clickable: false;
 			max-length: 1;
 		}
 	}
@@ -172,7 +173,7 @@
 	.main
 	{
 		type: Label;
-		padding: 387 33 401 148;
+		padding: 395 32 393 149;
 		color: #555;
 		text-align: center;
                 font-type: Regular;
