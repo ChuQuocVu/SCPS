@@ -6,6 +6,7 @@
 class WidgetBase;
 class SCPS_API SCPSListOTP : public QWidget, public WidgetBase
 {
+	Q_OBJECT
 public:
 	SCPSListOTP(QWidget* _parent = nullptr, WidgetBase* _ref = nullptr, const std::string& _id = "");
 	virtual ~SCPSListOTP() = default;
@@ -20,9 +21,7 @@ protected:
 	virtual bool makeChildList(CSS_MAP) override;
 	virtual bool initChilds() override;
 
-protected:
 	void autoFocus(WidgetBase*);
-	virtual void keyPressEvent(QKeyEvent* event) override;
 
 private:
 	int m_fieldNum; // Number of input field

@@ -158,19 +158,25 @@ void SCPSTextField::setValidate(const std::string& _sValidator)
     }
 }
 
-//void SCPSTextField::focusInEvent(QFocusEvent* event)
-//{
-//    if (!m_mainFormat.mClickable)
-//    {
-//        if (event->reason() == Qt::MouseFocusReason)
-//        {
-//             If widget clickable property is disabled -> Ignored all mouse/tabbing click event
-//            event->ignore();
-//        }
-//    }
-//    else
-//    {
-//         Otherwise, perforn normal mousePressEvent of QLineEdit
-//        QLineEdit::focusInEvent(event);
-//    }
-//}
+void SCPSTextField::keyPressEvent(QKeyEvent* event)
+{
+    // Handle for OTP textfield only
+    if (m_id.compare("textField-otp") == 0)
+    {
+        if (event->key() == Qt::Key::Key_Backspace)
+        {
+            // Trigger TextEdit even when textfield is blank
+            emit textEdited(this->text());
+        }
+        else
+        {
+            // Handle normal behavior for normal key pressed
+            QLineEdit::keyPressEvent(event);
+        }
+    }
+    else
+    {
+        // Normal TextField
+        QLineEdit::keyPressEvent(event);
+    }
+}

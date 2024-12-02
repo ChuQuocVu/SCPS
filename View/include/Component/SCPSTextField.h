@@ -24,11 +24,11 @@ public slots:
     // Slot call whenever text in TextField changed
     void onTextChanged();
 
-//protected:
-//    void focusInEvent(QFocusEvent* event) override;
+protected:
+    void keyPressEvent(QKeyEvent* event) override;
 
 private:
     // This flag used to check if content in textfield is valid or not
-    void setValidate(const std::string&);
     bool m_bIsValid{ true };
+    void setValidate(const std::string&);
 };
