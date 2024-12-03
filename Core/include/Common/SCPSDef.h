@@ -262,6 +262,9 @@ enum class ecMethodId
     Scene_Button_Save_Reset_PassWord,
     Scene_Button_Back_To_Login,
 
+    // Label
+    Scene_Verify_Label_Resend_Pressed,
+
     MAX
 
     // Clicked Widget method...

@@ -132,7 +132,12 @@ bool SCPSListOTP::initChilds()
                 //Connect signal to handle auto update focus whenever textChanged
                 QObject::connect(pChild, &QLineEdit::textEdited, this, [=]()
                     {
-                        autoFocus(pChild);
+                        autoFocusNext(pChild);
+                    });
+
+                QObject::connect(pChild, &SCPSTextField::backSpacePressed, this, [=]()
+                    {
+                        autoFocusPrev(pChild);
                     });
 
                 // Disbale focusIn by Mouse Press or Tapping
@@ -156,7 +161,7 @@ bool SCPSListOTP::initChilds()
     return bRtn;
 }
 
-void SCPSListOTP::autoFocus(WidgetBase* _pWidget)
+void SCPSListOTP::autoFocusNext(WidgetBase* _pWidget)
 {
     int size = m_fields.size();
     SCPSTextField* pField = dynamic_cast<SCPSTextField*>(_pWidget);
@@ -177,8 +182,22 @@ void SCPSListOTP::autoFocus(WidgetBase* _pWidget)
             sOtpVal[m_currentFocusIdx - 1] = '0' + std::stoi(sFieldValue);
             SharedData::getInstance()->setOTPValue(sOtpVal);
         }
+    }
+    else
+    {
+        LOG_ERROR("Cannot convert WidgetBase* to SCPSTextField*!");
+    }
+}
+
+void SCPSListOTP::autoFocusPrev(WidgetBase* _pWidget)
+{
+    int size = m_fields.size();
+    SCPSTextField* pField = dynamic_cast<SCPSTextField*>(_pWidget);
+
+    if (pField)
+    {
         // Handle for BackSpace key pressed
-        else if (m_currentFocusIdx > 0)
+        if (m_currentFocusIdx > 0)
         {
             m_currentFocusIdx--;
             // Set focus to the previous field in list if user press backspace
@@ -201,6 +220,7 @@ void SCPSListOTP::autoFocus(WidgetBase* _pWidget)
     }
 }
 
+
 WidgetBase* SCPSListOTP::getFieldAt(const int& _index)
 {
     WidgetBase* pField = nullptr;
@@ -220,4 +240,28 @@ WidgetBase* SCPSListOTP::getFieldAt(const int& _index)
     }
 
     return pField;
+}
+
+void SCPSListOTP::clearOTP()
+{
+    for (auto field : m_fields)
+    {
+        SCPSTextField* pField = dynamic_cast<SCPSTextField*>(field);
+        if (pField)
+        {
+            // Clear text in OTP fields
+            pField->setText("");
+        }
+        else
+        {
+            LOG_ERROR("Failed to get pointer SCPSTextField from OTP Field!");
+        }
+    }
+
+    // Set value OTP in SharedData to default
+    SharedData::getInstance()->setOTPValue("XXXX");
+
+    // Set focus to first field
+    m_currentFocusIdx = 0;
+    m_fields.at(m_currentFocusIdx)->toWidgetInterface()->setFocus();
 }

@@ -1,5 +1,5 @@
 #pragma once
-#include<pch.h>
+#include <pch.h>
 
 class SceneControl
 {
@@ -13,4 +13,7 @@ public:
 	bool signUp();
 	bool NextButtonPressed();
 	bool SaveButtonPressed();
+
+	// OTP
+	bool resendOTP();
 };

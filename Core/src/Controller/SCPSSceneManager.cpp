@@ -111,10 +111,9 @@ bool SCPSSceneManager::startScene(const ecSCPSScene &_sceneId)
 			break;
 		}
 
-		// Set focus for first field in list OTP
+		// Clear TextField's content and Set focus for first field in list OTP
 		SCPSListOTP* pListOtp = dynamic_cast<SCPSListOTP*>(pVerifyScene->getChild(ID_VERIFY_LIST_OTP)->toWidgetInterface());
-		SCPSTextField* pFirstField = dynamic_cast<SCPSTextField*>(pListOtp->getFieldAt(0));
-		pFirstField->setFocus();
+		pListOtp->clearOTP();
 		
 		// SyncUp PhoneNumber content
 		SCPSLabel *pPhoneNumLable = dynamic_cast<SCPSLabel *>(pVerifyScene->getChild(ID_VERIFY_LABEL_NOTICE_ENTER_CODE));
@@ -142,6 +141,14 @@ bool SCPSSceneManager::startScene(const ecSCPSScene &_sceneId)
 		{
 			LOG_INFO("Timer timed out!");
 			static int nCountDownVal = 30;
+
+			// Reset countDown value when resetFlag is set
+			if (SharedData::getInstance()->isResetOTP())
+			{
+				nCountDownVal = 30;
+				SharedData::getInstance()->setResetOTPFlag(false);
+			}
+
 			static std::string sCountDownStr = ID_VERIFY_COUNT_DOWN_VALUE;
 			SCPSLabel *pCountDownLabel = dynamic_cast<SCPSLabel *>(pVerifyScene->getChild(ID_VERIFY_LABEL_COUNT_DOWN));
 			if (pCountDownLabel)

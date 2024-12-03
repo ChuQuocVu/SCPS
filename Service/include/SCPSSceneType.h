@@ -1,5 +1,5 @@
 #pragma once
-#include<pch.h>
+#include <pch.h>
 
 enum class ecSceneActionID
 {
@@ -7,5 +7,6 @@ enum class ecSceneActionID
     Scene_SignIn_Button_Pressed,
     Scene_SignUp_Button_Pressed,
     Scene_Button_Next_Forgot_PassWord,
-    Scene_Button_Save_Reset_PassWord
+    Scene_Button_Save_Reset_PassWord,
+    Scene_Verify_Label_Resend_Pressed
 };

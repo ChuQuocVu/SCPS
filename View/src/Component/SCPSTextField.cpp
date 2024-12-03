@@ -166,7 +166,7 @@ void SCPSTextField::keyPressEvent(QKeyEvent* event)
         if (event->key() == Qt::Key::Key_Backspace)
         {
             // Trigger TextEdit even when textfield is blank
-            emit textEdited(this->text());
+            emit backSpacePressed();
         }
         else
         {

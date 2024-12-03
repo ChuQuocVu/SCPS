@@ -16,12 +16,14 @@ public:
     virtual void onFinalize() override;
 
 	virtual WidgetBase* getFieldAt(const int&);
+	void clearOTP();
 
 protected:
 	virtual bool makeChildList(CSS_MAP) override;
 	virtual bool initChilds() override;
 
-	void autoFocus(WidgetBase*);
+	void autoFocusNext(WidgetBase*);
+	void autoFocusPrev(WidgetBase*);
 
 private:
 	int m_fieldNum; // Number of input field

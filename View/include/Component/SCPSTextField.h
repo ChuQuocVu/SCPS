@@ -18,6 +18,7 @@ public:
 
 signals:
     void validChanged();
+    void backSpacePressed();
 
 public slots:
     void onValidStatusChanged();

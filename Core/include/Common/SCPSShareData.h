@@ -62,6 +62,8 @@ public:
     // OTP
     void setOTPValue(const std::string &);
     std::string getOTPValue();
+    void setResetOTPFlag(const bool &);
+    bool isResetOTP();
 
 private:
     SharedData() = default;
@@ -80,4 +82,8 @@ private:
 
     // Array stored otp key user inputed -> X is unknown key
     std::string m_otpValue{"XXXX"};
+    bool m_resetOTP{true}; // This flag used to renew OTP Scene (Ex: counter)
+
+private:
+    std::mutex m_shareDataLock;
 };

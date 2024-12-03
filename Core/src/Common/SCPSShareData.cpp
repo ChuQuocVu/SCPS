@@ -104,3 +104,15 @@ void SharedData::setOTPValue(const std::string &_val)
 {
     m_otpValue = _val;
 }
+
+void SharedData::setResetOTPFlag(const bool& _resetFlag)
+{
+    std::lock_guard<std::mutex> lock(m_shareDataLock);
+    m_resetOTP = _resetFlag;
+}
+
+bool SharedData::isResetOTP()
+{
+    std::lock_guard<std::mutex> lock(m_shareDataLock);
+    return m_resetOTP;
+}

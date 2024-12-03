@@ -126,3 +126,8 @@ bool SceneControl::SaveButtonPressed()
 
 	return bRtn;
 }
+bool SceneControl::resendOTP()
+{
+	LOG_INFO("OTP was resend!");
+	return true;
+}
