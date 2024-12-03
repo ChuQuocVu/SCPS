@@ -12,6 +12,8 @@ enum class ecSceneActionID
     Scene_Verify_Button_Exit_Pressed,
     Scene_Verify_Button_Resend_Pressed,
     Scene_Verify_Button_Submit_Pressed,
-
+    Scene_Button_Navigation_Home,
+    Scene_Button_Navigation_Profile,
+    Scene_Button_Personal_Information,
     MAX
 };

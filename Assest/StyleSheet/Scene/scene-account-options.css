@@ -11,6 +11,20 @@
         }
 }
 
+.label-top-near-arrow-button
+{
+    .main
+    {
+        type: Label;
+        padding: 55 52 733 256;
+        color: #333333;
+		text-align: left;
+                font-type: Regular;
+                font-family: Roboto/Roboto-Bold.ttf;
+		content: Account;
+    }
+}
+
 .button-personal-information-account-options
 {
     .main

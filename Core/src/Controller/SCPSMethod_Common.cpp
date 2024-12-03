@@ -100,6 +100,16 @@ bool SCPSMethod::common_method(const ecMethodId &_methodId, WidgetBase *_object,
         SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(ecSCPSScene::SCPSSignIn, ecTransitionType::Transition, ecTransitionSubType::Transition_Forward_Force), ecEventRun::RunNow);
         break;
     }
+    case ecMethodId::Scene_Button_Account_Profile:
+    {
+        SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(ecSCPSScene::SCPSAccountOptions, ecTransitionType::Transition), ecEventRun::RunNow);
+        break;
+    }
+    case ecMethodId::Scene_Button_Support_Help_Profile:
+    {
+        SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(ecSCPSScene::SCPSSupportAndHelp, ecTransitionType::Transition), ecEventRun::RunNow);
+        break;
+    }
     default:
         break;
     }
