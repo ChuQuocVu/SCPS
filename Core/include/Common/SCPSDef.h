@@ -89,10 +89,11 @@
 // Sign In Scene
 #define ID_SIGNIN_TEXTFIELD_ENTER_PHONE_NUMBER "textField-enter-your-phone-number"
 #define ID_SIGNIN_TEXTFIELD_ENTER_YOUR_PASSWORD "textField-enter-your-password"
-#define ID_SIGNIN_TEXTFIELD_INVALID_PHONE_NUMBER "textField-enter-your-phone-number-again"
-#define ID_SIGNIN_TEXTFIELD_INVALID_YOUR_PASSWORD "textField-enter-your-password-again"
+#define ID_SIGNIN_LABEL_INVALID_INFORMATION "label-noti-incorrect"
+#define ID_SIGNIN_LABEL_FORGOT_PASSWORD "label-forgot-password"
+#define ID_SIGNIN_LABEL_FORGOT_PASSWORD_MOVE "label-forgot-password-true"
 #define ID_SIGNIN_ADMIN_PHONE_NUMBER "0123456789"
-#define ID_SIGNIN_ADMIN_PASSWORD "1"
+#define ID_SIGNIN_ADMIN_PASSWORD "abc"
 
 #define DEFAULT_STATE_STR "DEFAULT"
 #define PRESSED_STATE_STR "PRESSED"
@@ -150,8 +151,6 @@ enum eSigInpInvalid
 {
     TEXTFILED_SIGNIN_PHONE_NUMBER = 0,
     TEXTFILED_SIGNIN_PASSWORD,
-    TEXTFILED_SIGNIN_INVALID_PHONE_NUMBER,
-    TEXTFILED_SIGNIN_INVALID_PASSWORD,
     MAX_SIGNIN
 };
 
@@ -309,6 +308,14 @@ enum class ecMethodId
     Scene_Button_Edit_Phone,
     Scene_Button_Save_EditName,
 
+    Scene_Forgot_PassWord,
+    Scene_Arrow_Left_Button,
+    Scene_Button_Account_Profile,
+    Scene_Button_Support_Help_Profile,
+    Scene_Button_Log_Out_Profile,
+    Scene_Home_MyCar_Pressed,
+    Scene_Home_MyBooking_Pressed,
+    Scene_Home_Invoice_Pressed,
     MAX
 
     // Clicked Widget method...

@@ -45,7 +45,7 @@ bool SceneControl::signUp()
 	{
 		invalidBitMask |= BIT(TEXTFILED_SIGNUP_CONFIRM_PASSWORD);
 	}
-
+	
 	if (signUpInfo.mFullName.compare("") == 0)
 	{
 		invalidBitMask |= BIT(TEXTFILED_SIGNUP_FULL_NAME);
@@ -198,26 +198,58 @@ bool SceneControl::signIn()
 	{
 		invalidBitMask |= BIT(TEXTFILED_SIGNIN_PHONE_NUMBER);
 	}
-
 	if (signInInfo.mPassword.compare("") == 0)
 	{
 		invalidBitMask |= BIT(TEXTFILED_SIGNIN_PASSWORD);
 	}
+	if (signInInfo.mPhoneNumber.compare("") != 0)
+	{
+		if (signInInfo.mPhoneNumber.compare(ID_SIGNIN_ADMIN_PHONE_NUMBER) != 0)
+		{
+			invalidBitMask |= BIT(TEXTFILED_SIGNIN_PHONE_NUMBER);
+		}
+	}
+	if (signInInfo.mPassword.compare("") != 0)
+	{
+		if (signInInfo.mPassword.compare(ID_SIGNIN_ADMIN_PASSWORD) != 0)
+		{
+			invalidBitMask |= BIT(TEXTFILED_SIGNIN_PASSWORD);
+		}
+	}
+	if ((signInInfo.mPhoneNumber.compare(ID_SIGNIN_ADMIN_PHONE_NUMBER) == 0 && signInInfo.mPassword.compare(ID_SIGNIN_ADMIN_PASSWORD) != 0)
+		|| (signInInfo.mPhoneNumber.compare(ID_SIGNIN_ADMIN_PHONE_NUMBER) != 0 && signInInfo.mPassword.compare(ID_SIGNIN_ADMIN_PASSWORD) == 0))
+	{
+		invalidBitMask |= BIT(TEXTFILED_SIGNIN_PHONE_NUMBER);
+		invalidBitMask |= BIT(TEXTFILED_SIGNIN_PASSWORD);
+	}
 
 	// If is there any invalid textfield existed
-	if (invalidBitMask)
+	if (invalidBitMask) 
 	{
 		SharedData::getInstance()->setSignInInvalidBitMask(invalidBitMask);
+		SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSSignIn, ecNotifyType::Notify_All_Valid_Information), ecEventRun::RunNow);
 		SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSSignIn, ecNotifyType::Notify_All_Valid_Information), ecEventRun::RunNow);
 	}
 	else
 	{
 		LOG_INFO("All information is valid! Move to Home Scene!");
-		SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSSignUp, ecNotifyType::Notify_All_Valid_Information), ecEventRun::RunNow);
+		SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSSignIn, ecNotifyType::Notify_All_Valid_Information), ecEventRun::RunNow);
 
 		// Notify change scene to Scene Home
 		SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(ecSCPSScene::SCPSHome, ecTransitionType::Transition), ecEventRun::RunNow);
 	}
+
+	return true;
+}
+
+bool SceneControl::forgotPassword()
+{
+	SharedData* pSharedData = SharedData::getInstance();
+
+	//  Forgot Password
+	SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(ecSCPSScene::SCPSForgotPassWord, ecTransitionType::Transition), ecEventRun::RunNow);
+
+	LOG_INFO("Transition to Forgot Password Scene initiated.");
 
 	return true;
 }

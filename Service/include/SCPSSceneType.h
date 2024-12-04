@@ -15,5 +15,9 @@ enum class ecSceneActionID
     Scene_Button_Navigation_Home,
     Scene_Button_Navigation_Profile,
     Scene_Button_Personal_Information,
+    Scene_Home_MyCar_Pressed,
+    Scene_Home_MyBooking_Pressed,
+    Scene_Home_Invoice_Pressed,
+    Scene_Forgot_PassWord,
     MAX
 };

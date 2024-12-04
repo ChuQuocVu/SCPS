@@ -118,6 +118,11 @@ bool SceneService::action(const int &_actionID, const int &_arg1)
         m_pSceneControl->EditPersonalInformation();
         break;
     }
+    case ecSceneActionID::Scene_Forgot_PassWord:
+    {
+        m_pSceneControl->forgotPassword();
+        break;
+    }
     default:
         break;
     }

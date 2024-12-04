@@ -22,4 +22,5 @@ public:
 	bool PressedProfileNavigation();
 	bool EditPersonalInformation();
 	bool signIn();
+	bool forgotPassword();
 };

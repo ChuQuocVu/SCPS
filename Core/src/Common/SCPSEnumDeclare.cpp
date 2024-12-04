@@ -69,6 +69,10 @@ bool SCPSEnumDeclare::initializeMethodId()
             m_mapMethodId.emplace("hide-password", methodId);
             m_mapMethodString.emplace(methodId, "hide-password");
             break;
+        case ecMethodId::Scene_Forgot_PassWord:
+            m_mapMethodId.emplace("forgot-password", methodId);
+            m_mapMethodString.emplace(methodId, "forgot-password");
+            break;
         case ecMethodId::Scene_Global_Back_Button_Pressed:
             m_mapMethodId.emplace("button-arrow-left", methodId);
             m_mapMethodString.emplace(methodId, "button-arrow-left");
@@ -140,6 +144,18 @@ bool SCPSEnumDeclare::initializeMethodId()
         case ecMethodId::Scene_Button_Save_EditName:
             m_mapMethodId.emplace("button-save-edit-name", methodId);
             m_mapMethodString.emplace(methodId, "button-save-edit-name");
+            break;
+        case ecMethodId::Scene_Home_MyCar_Pressed:
+            m_mapMethodId.emplace("frame-home-mycar-function", methodId);
+            m_mapMethodString.emplace(methodId, "frame-home-mycar-function");
+            break;
+        case ecMethodId::Scene_Home_MyBooking_Pressed:
+            m_mapMethodId.emplace("frame-home-mybooking-function", methodId);
+            m_mapMethodString.emplace(methodId, "frame-home-mybooking-function");
+            break;
+        case ecMethodId::Scene_Home_Invoice_Pressed:
+            m_mapMethodId.emplace("frame-home-invoice-function", methodId);
+            m_mapMethodString.emplace(methodId, "frame-home-invoice-function");
             break;
         default:
             m_mapMethodId.emplace("ecMethodId_MAX", methodId);
