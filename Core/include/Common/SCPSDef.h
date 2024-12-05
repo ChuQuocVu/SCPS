@@ -44,18 +44,26 @@
 // Verify Scene
 #define ID_VERIFY_LABEL_NOTICE_ENTER_CODE "label-notice-enter-code"
 #define ID_VERIFY_LABEL_COUNT_DOWN "label-count-down"
+#define ID_VERIFY_LABEL_OTP_EXPIRED "label-otp-expired"
+#define ID_VERIFY_LABEL_OTP_INVALID "label-otp-invalid"
+#define ID_VERIFY_LABEL_RESEND "label-resend"
+#define ID_VERIFY_LABEL_NOTICE_RESEND_CODE "label-notice-resend-code"
+#define ID_VERIFY_LIST_OTP "list-otp"
 #define ID_VERIFY_COUNT_DOWN_VALUE "30"
 #define ID_VERIFY_COUNT_DOWN_THREAD "COUNT_DOWN_THREAD"
 #define ID_VERIFY_COUNT_DOWN_TIMER "COUNT_DOWN_TIMER"
 #define ID_VERIFY_PHONE_NUM_PLACEHODLER "PHONE_NUM_PLACEHOLDER"
 #define ID_VERIFY_COUNT_DOWN_VAL_PLACEHODLER "COUNT_DOWN_VAL"
+#define ID_VERIFY_BUTTON_RESEND "button-resend"
+#define ID_VERIFY_BUTTON_EXIT "button-exit-otp"
+#define ID_VERIFY_BUTTON_SUBMIT "button-submit-otp"
 
 // Forgot pass word Scene
 #define ID_FORGOT_PASSWORD_TEXTFIELD_ENTER_PHONE_NUMBER "textField-enter-your-phone-number"
 #define ID_FORGOT_PASSWORD_LABEL_PHONE_NOT_MATCH "label-phone-number-not-match"
 #define ID_FORGOT_PASSWORD_LABEL_MISSING_INFORMATION "label-missing-information"
 
-//Reset passsword Scene
+// Reset passsword Scene
 #define ID_RESET_PASSWORD_TEXTFIELD_ENTER_NEWPASSWORD "textField-enter-your-new-password"
 #define ID_RESET_PASSWORD_TEXTFIELD_CONFIRM_YOUR_NEW_PASSWORD "textField-confirm-your-new-password"
 #define ID_RESET_PASSWORD_LABEL_NEW_PASSWORD_NOT_MATCH "label-password-new-not-match"
@@ -93,6 +101,7 @@ enum class ecWidgetType
     ListView,
     TextField,
     ListItem,
+    ListOTP,
     MAX
 };
 
@@ -173,12 +182,13 @@ struct stFormat
 
     // Attribute for QLabel only
     std::string mTextColor{""};
-    Qt::AlignmentFlag mTextAlign{Qt::AlignCenter};
+    Qt::AlignmentFlag mTextAlign{Qt::AlignLeft};
     std::string mFontType{""};
     std::string mFontFamily{""};
     double mFontSize{0};
     std::string mContent{""};
     double mLineHeight{0};
+    bool mClickable{false};
 
     // Atribute for TextField
     std::string mPlaceContent{""};
@@ -186,6 +196,12 @@ struct stFormat
     QLineEdit::EchoMode mTypeTextField{QLineEdit::Normal};
     bool mVisible{true};
     bool mReadOnly{false};
+    int mMaxLength{0};
+    std::string mValidator{""};
+
+    // Attribute for List
+    int mDelegateNum{0};
+    double mSpacing{0};
 
     // Atribute for Button
     std::string mContentButton{""};
@@ -252,6 +268,13 @@ enum class ecMethodId
     Scene_Button_Next_Forgot_PassWord,
     Scene_Button_Save_Reset_PassWord,
     Scene_Button_Back_To_Login,
+    Scene_Verify_Button_Submit,
+    Scene_Verify_Button_Resend,
+    Scene_Verify_Button_Exit,
+
+    // Label
+    Scene_Verify_Label_Resend_Pressed,
+    Scene_SignUp_Label_SignIn,
 
     MAX
 
@@ -310,16 +333,17 @@ enum class ecServiceId
 */
 /* -------------------------------------------------------------------------------------------------------------- */
 
-#define LOG_INFO(content) qDebug() << content
-#define LOG_WARNING(content) qDebug() << content
-#define LOG_DEBUG(content) qDebug() << content
-#define LOG_ERROR(content) qDebug() << content
-#define LOG_FATAL(content) qDebug() << content
+#define LOG_INFO(content) qDebug() << "[INFO] " << content
+#define LOG_WARNING(content) qDebug() << "[WARNING] " << content
+#define LOG_DEBUG(content) qDebug() << "[DEBUG] " << content
+#define LOG_ERROR(content) qDebug() << "[ERROR] " << content
+#define LOG_FATAL(content) qDebug() << "[FATAL] " << content
 
 namespace CommonFunc
 {
     std::vector<std::string> splitString(const std::string &_originStr, const char &_delimiter);
     void replaceSubString(std::string &_originString, const std::string &_oldString, const std::string &_newString);
+    std::string generateOTP(const int &);
 }
 
 extern std::string convertReceiverIdToString(const ecReceiverId &_receiverId);

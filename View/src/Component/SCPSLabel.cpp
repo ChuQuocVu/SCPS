@@ -1,5 +1,9 @@
 #include<Component/SCPSLabel.h>
 #include<Interface/WidgetBase.h>
+#include<Common/SCPSEnumDeclare.h>
+#include<Common/SCPSLogger.h>
+#include<Event/SCPSEventHandler.h>
+#include<Event/MethodEvent.h>
 
 SCPSLabel::SCPSLabel(QWidget *_parent, WidgetBase *_ref, const std::string &_id) :
     QLabel(_parent),
@@ -73,5 +77,24 @@ void SCPSLabel::onFinalize()
     {
         child->onFinalize();
         SCPS_FREE_MEMORY(child)
+    }
+}
+
+void SCPSLabel::mousePressEvent(QMouseEvent* event)
+{
+    // Only handle mouse click at SCPSLabel when it is clickable
+    if (m_mainFormat.mClickable)
+    {
+        ecMethodId methodId = SCPSEnumDeclare::getInstance()->convertToMethodId(m_id);
+
+        if (methodId != ecMethodId::None && methodId != ecMethodId::MAX)
+        {
+            // Sent event to EventHandler
+            SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new MethodEvent(methodId, this));
+        }
+        else
+        {
+            LOG_WARNING("This label does not support MethodId yet!");
+        }
     }
 }

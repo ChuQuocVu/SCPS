@@ -1,11 +1,11 @@
-#include<Common/SCPSShareData.h>
-#include<Common/SCPSEnumDeclare.h>
-#include<Interface/WidgetBase.h>
-#include<Component/SCPSTextField.h>
+#include <Common/SCPSShareData.h>
+#include <Common/SCPSEnumDeclare.h>
+#include <Interface/WidgetBase.h>
+#include <Component/SCPSTextField.h>
 
-SharedData* SharedData::m_Instance = nullptr;
+SharedData *SharedData::m_Instance = nullptr;
 
-SharedData* SharedData::getInstance()
+SharedData *SharedData::getInstance()
 {
     if (!m_Instance)
     {
@@ -20,7 +20,7 @@ ecSCPSScene SharedData::getCurrentScene()
     return m_currentScene;
 }
 
-void SharedData::setCurrentScene(const ecSCPSScene & _currentScene)
+void SharedData::setCurrentScene(const ecSCPSScene &_currentScene)
 {
     if (_currentScene != m_currentScene)
     {
@@ -30,7 +30,7 @@ void SharedData::setCurrentScene(const ecSCPSScene & _currentScene)
     }
 }
 
-void SharedData::setSignUpInformation(const stSignUpInfo& _signUpInfo)
+void SharedData::setSignUpInformation(const stSignUpInfo &_signUpInfo)
 {
     m_signUpInfo = _signUpInfo;
 }
@@ -40,7 +40,7 @@ stSignUpInfo SharedData::getSignUpInfomation()
     return m_signUpInfo;
 }
 
-int SharedData::getInvalidBitMask(const ecSCPSScene& _sceneId)
+int SharedData::getInvalidBitMask(const ecSCPSScene &_sceneId)
 {
     int bitMask = 0;
     switch (_sceneId)
@@ -61,17 +61,17 @@ int SharedData::getInvalidBitMask(const ecSCPSScene& _sceneId)
     return bitMask;
 }
 
-void SharedData::setSignUpInvalidBitMask(const int& _bitMask)
+void SharedData::setSignUpInvalidBitMask(const int &_bitMask)
 {
     m_signUpInvalidBitMask = _bitMask;
 }
 
-void SharedData::setPhoneNumberForgot(const stPhoneForgotInfor& _phoneNumberForgot)
+void SharedData::setPhoneNumberForgot(const stPhoneForgotInfor &_phoneNumberForgot)
 {
     m_phoneNumberForgot = _phoneNumberForgot;
 }
 
-void SharedData::setForGotPasswordBitmask(const int& _bitMask)
+void SharedData::setForGotPasswordBitmask(const int &_bitMask)
 {
     m_forGotPassWordBitMask = _bitMask;
 }
@@ -81,7 +81,7 @@ stPhoneForgotInfor SharedData::getPhoneNumberForgot()
     return m_phoneNumberForgot;
 }
 
-void SharedData::setResetPasswordInformation(const stResetPassWordInfo& _resetPassWordInfor)
+void SharedData::setResetPasswordInformation(const stResetPassWordInfo &_resetPassWordInfor)
 {
     m_ResetPassWordInfor = _resetPassWordInfor;
 }
@@ -91,7 +91,38 @@ stResetPassWordInfo SharedData::getResetPasswordInfor()
     return m_ResetPassWordInfor;
 }
 
-void SharedData::setResetPassWordBitMask(const int& _bitMask)
+void SharedData::setResetPassWordBitMask(const int &_bitMask)
 {
     m_resetPasswordBitMask = _bitMask;
+}
+std::string SharedData::getOTPValue()
+{
+    return m_otpValue;
+}
+
+void SharedData::setOTPValue(const std::string &_val)
+{
+    m_otpValue = _val;
+}
+
+void SharedData::setResetOTPFlag(const bool& _resetFlag)
+{
+    std::lock_guard<std::mutex> lock(m_shareDataLock);
+    m_resetOTP = _resetFlag;
+}
+
+bool SharedData::isResetOTP()
+{
+    std::lock_guard<std::mutex> lock(m_shareDataLock);
+    return m_resetOTP;
+}
+
+void SharedData::setOTPGene(const std::string& _otpVal)
+{
+    m_otpValueGene = _otpVal;
+}
+
+std::string SharedData::getOTPGene()
+{
+    return m_otpValueGene;
 }

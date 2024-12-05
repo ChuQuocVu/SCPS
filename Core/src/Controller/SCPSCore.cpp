@@ -131,8 +131,12 @@ void SCPSCore::dispatchTransitionEvent(TransitionEvent* _transitionEvent)
         ecSCPSScene currentSceneId = SharedData::getInstance()->getCurrentScene();
         if (currentSceneId != ecSCPSScene::SCPSStartup)
         {
-            std::lock_guard<std::mutex> lock(m_lock);
-            pSceneMgr->pushSceneToStack(currentSceneId);
+            // Only push Scene to Scene Stack in case normal click
+            if (_transitionEvent->m_transitionSubType == ecTransitionSubType::Transition_Forward)
+            {
+                std::lock_guard<std::mutex> lock(m_lock);
+                pSceneMgr->pushSceneToStack(currentSceneId);
+            }
         }
 
         pSceneMgr->switchToScene(_transitionEvent->m_currentSceneId);

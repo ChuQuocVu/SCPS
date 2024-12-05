@@ -54,6 +54,18 @@ bool SCPSTextField::onInitialize(const std::string& _inputStr)
     // Activate StyleSheet
     this->activateStyleSheet();
 
+    // Set Main Text Alignment --> Default is center
+    this->setAlignment(m_mainFormat.mTextAlign);
+
+    // Set validator
+    this->setValidate(m_mainFormat.mValidator);
+
+    // Set text's max length
+    if (m_mainFormat.mMaxLength)
+    {
+        this->setMaxLength(m_mainFormat.mMaxLength);
+    }
+
     if (!this->makeChildList(m_cssMap))
     {
         qDebug() << "Failed to create child list of Frame: " << m_id.c_str();
@@ -127,4 +139,44 @@ void SCPSTextField::onTextChanged()
 bool SCPSTextField::isValid()
 {
     return m_bIsValid;
+}
+
+void SCPSTextField::setValidate(const std::string& _sValidator)
+{
+    // Dont perform any action if validate property is empy string
+    if (_sValidator.compare("") == 0) return;
+
+    if (_sValidator.compare("digit-only") == 0)
+    {
+        // Only digit is allowed in this texfield
+        this->setValidator(new QIntValidator(0, 9, this));
+    }
+    else
+    {
+        std::string msg = "Could not recognize validate property: " + _sValidator;
+        LOG_WARNING(msg);
+    }
+}
+
+void SCPSTextField::keyPressEvent(QKeyEvent* event)
+{
+    // Handle for OTP textfield only
+    if (m_id.compare("textField-otp") == 0)
+    {
+        if (event->key() == Qt::Key::Key_Backspace)
+        {
+            // Trigger TextEdit even when textfield is blank
+            emit backSpacePressed();
+        }
+        else
+        {
+            // Handle normal behavior for normal key pressed
+            QLineEdit::keyPressEvent(event);
+        }
+    }
+    else
+    {
+        // Normal TextField
+        QLineEdit::keyPressEvent(event);
+    }
 }

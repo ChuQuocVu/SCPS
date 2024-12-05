@@ -5,6 +5,8 @@
 #include <SCPS.h>
 #include <SCPSSceneType.h>
 #include <Component/SCPSTextField.h>
+#include <Component/SCPSScene.h>
+#include <ListView/View/SCPSListOTP.h>
 
 bool SCPSMethod::scene_method(const ecMethodId &_methodId, WidgetBase *_object, const std::string &_objectName, const std::string &_keyword, const int &_arg1, const int &_arg2)
 {
@@ -23,14 +25,14 @@ bool SCPSMethod::scene_method(const ecMethodId &_methodId, WidgetBase *_object, 
     {
         stSignUpInfo signUpInfo = stSignUpInfo();
         // Get Scene SignUp
-        WidgetBase* pSignUpScene = _object->getParent();
+        WidgetBase *pSignUpScene = _object->getParent();
         if (pSignUpScene)
         {
             // Get phone number user signup
-            WidgetBase* pPhoneNumberTextfield = pSignUpScene->getChild(ID_SIGNUP_TEXTFIELD_ENTER_PHONE_NUMBER);
+            WidgetBase *pPhoneNumberTextfield = pSignUpScene->getChild(ID_SIGNUP_TEXTFIELD_ENTER_PHONE_NUMBER);
             if (pPhoneNumberTextfield)
             {
-                std::string signUpPhoneNumber = dynamic_cast<SCPSTextField*>(pPhoneNumberTextfield)->text().toStdString();
+                std::string signUpPhoneNumber = dynamic_cast<SCPSTextField *>(pPhoneNumberTextfield)->text().toStdString();
                 signUpInfo.mPhoneNumber = signUpPhoneNumber;
             }
             else
@@ -40,10 +42,10 @@ bool SCPSMethod::scene_method(const ecMethodId &_methodId, WidgetBase *_object, 
             }
 
             // Get password user signup
-            WidgetBase* pPasswordTextField = pSignUpScene->getChild(ID_SIGNUP_TEXTFIELD_ENTER_YOUR_PASSWORD);
+            WidgetBase *pPasswordTextField = pSignUpScene->getChild(ID_SIGNUP_TEXTFIELD_ENTER_YOUR_PASSWORD);
             if (pPasswordTextField)
             {
-                std::string signUpPassWord = dynamic_cast<SCPSTextField*>(pPasswordTextField)->text().toStdString();
+                std::string signUpPassWord = dynamic_cast<SCPSTextField *>(pPasswordTextField)->text().toStdString();
                 signUpInfo.mPassWord = signUpPassWord;
             }
             else
@@ -52,10 +54,10 @@ bool SCPSMethod::scene_method(const ecMethodId &_methodId, WidgetBase *_object, 
                 bRtn = false;
             }
 
-            WidgetBase* pConfirmPasswordTextField = pSignUpScene->getChild(ID_SIGNUP_TEXTFIELD_CONFIRM_YOUR_PASSWORD);
+            WidgetBase *pConfirmPasswordTextField = pSignUpScene->getChild(ID_SIGNUP_TEXTFIELD_CONFIRM_YOUR_PASSWORD);
             if (pPasswordTextField)
             {
-                std::string signUpConfirmPassWord = dynamic_cast<SCPSTextField*>(pConfirmPasswordTextField)->text().toStdString();
+                std::string signUpConfirmPassWord = dynamic_cast<SCPSTextField *>(pConfirmPasswordTextField)->text().toStdString();
                 signUpInfo.mConfirmPassWord = signUpConfirmPassWord;
             }
             else
@@ -65,10 +67,10 @@ bool SCPSMethod::scene_method(const ecMethodId &_methodId, WidgetBase *_object, 
             }
 
             // Get fullname user signup
-            WidgetBase* pFullNameTextField = pSignUpScene->getChild(ID_SIGNUP_TEXTFIELD_ENTER_FULL_NAME);
+            WidgetBase *pFullNameTextField = pSignUpScene->getChild(ID_SIGNUP_TEXTFIELD_ENTER_FULL_NAME);
             if (pFullNameTextField)
             {
-                std::string signUpFullName = dynamic_cast<SCPSTextField*>(pFullNameTextField)->text().toStdString();
+                std::string signUpFullName = dynamic_cast<SCPSTextField *>(pFullNameTextField)->text().toStdString();
                 signUpInfo.mFullName = signUpFullName;
             }
             else
@@ -95,19 +97,20 @@ bool SCPSMethod::scene_method(const ecMethodId &_methodId, WidgetBase *_object, 
     {
         stPhoneForgotInfor phoneForgot = stPhoneForgotInfor();
 
-        WidgetBase* pSceneForgotPassWord = _object->getParent();
+        WidgetBase *pSceneForgotPassWord = _object->getParent();
 
         if (pSceneForgotPassWord)
         {
-            WidgetBase* pPhoneNumberForgot = pSceneForgotPassWord->getChild(ID_SIGNUP_TEXTFIELD_ENTER_PHONE_NUMBER);
+            WidgetBase *pPhoneNumberForgot = pSceneForgotPassWord->getChild(ID_SIGNUP_TEXTFIELD_ENTER_PHONE_NUMBER);
             if (pPhoneNumberForgot)
             {
-                std::string phoneNumberForgot = dynamic_cast<SCPSTextField*>(pPhoneNumberForgot)->text().toStdString();
+                std::string phoneNumberForgot = dynamic_cast<SCPSTextField *>(pPhoneNumberForgot)->text().toStdString();
                 phoneForgot.mPhoneNumber = phoneNumberForgot;
             }
             else
             {
                 LOG_ERROR("Pointer Phone Number Forgot NULL or Invalid");
+
                 bRtn = false;
             }
         }
@@ -128,17 +131,17 @@ bool SCPSMethod::scene_method(const ecMethodId &_methodId, WidgetBase *_object, 
     case ecMethodId::Scene_Button_Save_Reset_PassWord:
     {
         stResetPassWordInfo resetPassword = stResetPassWordInfo();
-        
-        WidgetBase* pSceneResetPassword = _object->getParent();
+
+        WidgetBase *pSceneResetPassword = _object->getParent();
 
         if (pSceneResetPassword)
         {
-            WidgetBase* pNewPassWord = pSceneResetPassword->getChild(ID_RESET_PASSWORD_TEXTFIELD_ENTER_NEWPASSWORD);
-            WidgetBase* pConfirmPassWord = pSceneResetPassword->getChild(ID_RESET_PASSWORD_TEXTFIELD_CONFIRM_YOUR_NEW_PASSWORD);
+            WidgetBase *pNewPassWord = pSceneResetPassword->getChild(ID_RESET_PASSWORD_TEXTFIELD_ENTER_NEWPASSWORD);
+            WidgetBase *pConfirmPassWord = pSceneResetPassword->getChild(ID_RESET_PASSWORD_TEXTFIELD_CONFIRM_YOUR_NEW_PASSWORD);
 
             if (pNewPassWord)
             {
-                std::string newPassWord = dynamic_cast<SCPSTextField*>(pNewPassWord)->text().toStdString();
+                std::string newPassWord = dynamic_cast<SCPSTextField *>(pNewPassWord)->text().toStdString();
                 resetPassword.mNewPassWord = newPassWord;
             }
             else
@@ -149,7 +152,7 @@ bool SCPSMethod::scene_method(const ecMethodId &_methodId, WidgetBase *_object, 
 
             if (pConfirmPassWord)
             {
-                std::string conFirmPassWord = dynamic_cast<SCPSTextField*>(pConfirmPassWord)->text().toStdString();
+                std::string conFirmPassWord = dynamic_cast<SCPSTextField *>(pConfirmPassWord)->text().toStdString();
                 resetPassword.mComfirmNewPassWord = conFirmPassWord;
             }
             else
@@ -169,6 +172,62 @@ bool SCPSMethod::scene_method(const ecMethodId &_methodId, WidgetBase *_object, 
             SharedData::getInstance()->setResetPasswordInformation(resetPassword);
             bRtn = SCPS::Scene::action((int)ecSceneActionID::Scene_Button_Save_Reset_PassWord);
         }
+        break;
+    }
+    case ecMethodId::Scene_Verify_Label_Resend_Pressed:
+    {
+        WidgetBase *pVerifyScene = _object->getParent();
+        if (pVerifyScene)
+        {
+            SCPSListOTP *pListOTP = dynamic_cast<SCPSListOTP *>(pVerifyScene->getChild(ID_VERIFY_LIST_OTP));
+            if (pListOTP)
+            {
+                // Clear all content of OTP field and set focus to the first OTP Field
+                pListOTP->clearOTP();
+
+                // Set OTP reset flag to reset countDown value
+                SharedData::getInstance()->setResetOTPFlag(true);
+
+                // Resend OTP
+                SCPS::Scene::action(static_cast<int>(ecSceneActionID::Scene_Verify_Label_Resend_Pressed));
+            }
+            else
+            {
+                LOG_ERROR("Failed to get List OTP!");
+            }
+        }
+        else
+        {
+            LOG_ERROR("Failed to get Scene Verify!");
+            bRtn = false;
+        }
+
+        break;
+    }
+    case ecMethodId::Scene_Verify_Button_Exit:
+    {
+        SCPS::Scene::action((int)ecSceneActionID::Scene_Verify_Button_Exit_Pressed);
+        break;
+    }
+    case ecMethodId::Scene_Verify_Button_Resend:
+    {
+        WidgetBase* pVerifyScene = _object->getParent();
+        if (pVerifyScene)
+        {
+            // Set Verify Scene to default state
+            dynamic_cast<SCPSScene*>(pVerifyScene)->changeToState(ecSceneState::VERIFY_DEFAULT);
+            SCPS::Scene::action((int)ecSceneActionID::Scene_Verify_Button_Resend_Pressed);
+        }
+        else
+        {
+            LOG_ERROR("Failed to get Scene Verify!");
+            bRtn = false;
+        }
+        break;
+    }
+    case ecMethodId::Scene_Verify_Button_Submit:
+    {
+        SCPS::Scene::action((int)ecSceneActionID::Scene_Verify_Button_Submit_Pressed);
         break;
     }
     default:

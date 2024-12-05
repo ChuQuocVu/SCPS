@@ -1,14 +1,14 @@
-#include<SceneService.h>
-#include<Event/SCPSEventHandler.h>
-#include<Event/MethodEvent.h>
-#include<Event/NotifyEvent.h>
-#include<Factory/Creator.h>
-#include<Controller/SCPSMethod.h>
-#include<SCPSSceneType.h>
-#include<Common/SCPSDef.h>
-#include<Common/SCPSEnumDeclare.h>
-#include<Common/SCPSShareData.h>
-#include<SCPSControl/SceneControl.h>
+#include <SceneService.h>
+#include <Event/SCPSEventHandler.h>
+#include <Event/MethodEvent.h>
+#include <Event/NotifyEvent.h>
+#include <Factory/Creator.h>
+#include <Controller/SCPSMethod.h>
+#include <SCPSSceneType.h>
+#include <Common/SCPSDef.h>
+#include <Common/SCPSEnumDeclare.h>
+#include <Common/SCPSShareData.h>
+#include <SCPSControl/SceneControl.h>
 
 SceneService::SceneService() : ServiceBase()
 {
@@ -40,7 +40,7 @@ bool SceneService::onInitialize()
 
 void SceneService::onFinalize()
 {
-    if(!SCPSEventHandler::getInstance()->removeReceiver(this))
+    if (!SCPSEventHandler::getInstance()->removeReceiver(this))
     {
         LOG_ERROR("Failed to unregister Screen from receiver list!");
     }
@@ -60,7 +60,8 @@ bool SceneService::action(const int &_actionID, const int &_arg1)
 {
     bool bRtn = true;
     ecSceneActionID actionID = static_cast<ecSceneActionID>(_actionID);
-    switch (actionID) {
+    switch (actionID)
+    {
     case ecSceneActionID::Scene_SignIn_Button_Pressed:
     {
         // Call to SceneControl
@@ -82,6 +83,26 @@ bool SceneService::action(const int &_actionID, const int &_arg1)
         m_pSceneControl->SaveButtonPressed();
         break;
     }
+    case ecSceneActionID::Scene_Verify_Label_Resend_Pressed:
+    {
+        m_pSceneControl->resendOTP();
+        break;
+    }
+    case ecSceneActionID::Scene_Verify_Button_Submit_Pressed:
+    {
+        m_pSceneControl->submitOTP();
+        break;
+    }
+    case ecSceneActionID::Scene_Verify_Button_Resend_Pressed:
+    {
+        m_pSceneControl->resendOTP();
+        break;
+    }
+    case ecSceneActionID::Scene_Verify_Button_Exit_Pressed:
+    {
+        m_pSceneControl->exitOTP();
+        break;
+    }
     default:
         break;
     }
@@ -89,9 +110,9 @@ bool SceneService::action(const int &_actionID, const int &_arg1)
     return bRtn;
 }
 
-void SceneService::dispatchEvent(EventBase* _event)
+void SceneService::dispatchEvent(EventBase *_event)
 {
-    if(!_event || ecEventType::None == _event->getType())
+    if (!_event || ecEventType::None == _event->getType())
     {
         LOG_ERROR("Event is invalid");
         return;

@@ -1,15 +1,14 @@
-#include<Common/SCPSEnumDeclare.h>
+#include <Common/SCPSEnumDeclare.h>
 
-SCPSEnumDeclare* SCPSEnumDeclare::m_pInstance = nullptr;
+SCPSEnumDeclare *SCPSEnumDeclare::m_pInstance = nullptr;
 
 SCPSEnumDeclare::SCPSEnumDeclare()
 {
-
 }
 
-SCPSEnumDeclare* SCPSEnumDeclare::getInstance()
+SCPSEnumDeclare *SCPSEnumDeclare::getInstance()
 {
-    if(!m_pInstance)
+    if (!m_pInstance)
     {
         m_pInstance = new SCPSEnumDeclare();
     }
@@ -18,19 +17,19 @@ SCPSEnumDeclare* SCPSEnumDeclare::getInstance()
 
 bool SCPSEnumDeclare::onInitialize()
 {
-    if(!initializeSceneId())
+    if (!initializeSceneId())
     {
         LOG_ERROR("Failed to init SceneId's map!");
         return false;
     }
 
-    if(!initializeMethodId())
+    if (!initializeMethodId())
     {
         LOG_ERROR("Failed to init MethodId's map!");
         return false;
     }
 
-    if(!initializeWidgetType())
+    if (!initializeWidgetType())
     {
         qDebug() << "Failed to init ComponentType's map!";
         return false;
@@ -41,10 +40,10 @@ bool SCPSEnumDeclare::onInitialize()
 
 bool SCPSEnumDeclare::initializeMethodId()
 {
-    for(int i =(int)ecMethodId::None; i <=(int)ecMethodId::MAX; i++)
+    for (int i = (int)ecMethodId::None; i <= (int)ecMethodId::MAX; i++)
     {
         ecMethodId methodId = static_cast<ecMethodId>(i);
-        switch(methodId)
+        switch (methodId)
         {
         case ecMethodId::None:
             m_mapMethodId.emplace("ecMethodId_None", methodId);
@@ -98,6 +97,26 @@ bool SCPSEnumDeclare::initializeMethodId()
             m_mapMethodId.emplace("button-back-to-login", methodId);
             m_mapMethodString.emplace(methodId, "button-back-to-login");
             break;
+        case ecMethodId::Scene_Verify_Label_Resend_Pressed:
+            m_mapMethodId.emplace("label-resend", methodId);
+            m_mapMethodString.emplace(methodId, "label-resend");
+            break;
+        case ecMethodId::Scene_Verify_Button_Exit:
+            m_mapMethodId.emplace("button-exit-otp", methodId);
+            m_mapMethodString.emplace(methodId, "button-exit-otp");
+            break;
+        case ecMethodId::Scene_Verify_Button_Resend:
+            m_mapMethodId.emplace("button-resend", methodId);
+            m_mapMethodString.emplace(methodId, "button-resend");
+            break;
+        case ecMethodId::Scene_Verify_Button_Submit:
+            m_mapMethodId.emplace("button-submit-otp", methodId);
+            m_mapMethodString.emplace(methodId, "button-submit-otp");
+            break;
+        case ecMethodId::Scene_SignUp_Label_SignIn:
+            m_mapMethodId.emplace("label-sign-in", methodId);
+            m_mapMethodString.emplace(methodId, "label-sign-in");
+            break;
         default:
             m_mapMethodId.emplace("ecMethodId_MAX", methodId);
             m_mapMethodString.emplace(methodId, "ecMethodId_MAX");
@@ -110,10 +129,10 @@ bool SCPSEnumDeclare::initializeMethodId()
 
 bool SCPSEnumDeclare::initializeSceneId()
 {
-    for(int i =(int)ecSCPSScene::None; i <(int)ecSCPSScene::MAX; i++)
+    for (int i = (int)ecSCPSScene::None; i < (int)ecSCPSScene::MAX; i++)
     {
         ecSCPSScene sceneId = static_cast<ecSCPSScene>(i);
-        switch(sceneId)
+        switch (sceneId)
         {
         case ecSCPSScene::None:
             m_mapSceneId.emplace("SceneId_None", sceneId);
@@ -198,10 +217,10 @@ bool SCPSEnumDeclare::initializeSceneId()
 
 bool SCPSEnumDeclare::initializeWidgetType()
 {
-    for(int i =(int)ecWidgetType::None; i <(int)ecWidgetType::MAX; i++)
+    for (int i = (int)ecWidgetType::None; i < (int)ecWidgetType::MAX; i++)
     {
         ecWidgetType type = static_cast<ecWidgetType>(i);
-        switch(type)
+        switch (type)
         {
         case ecWidgetType::None:
             m_mapWidgetTypeString.emplace(type, "None");
@@ -216,9 +235,9 @@ bool SCPSEnumDeclare::initializeWidgetType()
             m_mapWidgetType.emplace("Label", type);
             break;
         case ecWidgetType::TextField:
-           m_mapWidgetTypeString.emplace(type, "TextField");
-           m_mapWidgetType.emplace("TextField", type);
-           break;
+            m_mapWidgetTypeString.emplace(type, "TextField");
+            m_mapWidgetType.emplace("TextField", type);
+            break;
         case ecWidgetType::Frame:
             m_mapWidgetTypeString.emplace(type, "Frame");
             m_mapWidgetType.emplace("Frame", type);
@@ -235,6 +254,10 @@ bool SCPSEnumDeclare::initializeWidgetType()
             m_mapWidgetTypeString.emplace(type, "ListItem");
             m_mapWidgetType.emplace("ListItem", type);
             break;
+        case ecWidgetType::ListOTP:
+            m_mapWidgetTypeString.emplace(type, "ListOTP");
+            m_mapWidgetType.emplace("ListOTP", type);
+            break;
         case ecWidgetType::MAX:
             m_mapWidgetTypeString.emplace(type, "MAX");
             m_mapWidgetType.emplace("MAX", type);
@@ -246,13 +269,13 @@ bool SCPSEnumDeclare::initializeWidgetType()
     return true;
 }
 
-std::string SCPSEnumDeclare::convertToSceneString(const ecSCPSScene& _sceneId)
+std::string SCPSEnumDeclare::convertToSceneString(const ecSCPSScene &_sceneId)
 {
     auto iter = m_mapSceneString.find(_sceneId);
 
-    if(m_mapSceneString.end() != iter)
+    if (m_mapSceneString.end() != iter)
     {
-        return(*iter).second;
+        return (*iter).second;
     }
 
     LOG_ERROR("SceneId is invalid!");
@@ -263,62 +286,61 @@ ecSCPSScene SCPSEnumDeclare::convertToSceneId(std::string _sceneString)
 {
     auto iter = m_mapSceneId.find(_sceneString);
 
-    if(m_mapSceneId.end() != iter)
+    if (m_mapSceneId.end() != iter)
     {
-        return(*iter).second;
+        return (*iter).second;
     }
 
     LOG_ERROR("SceneString is invalid!");
     return ecSCPSScene::None;
-
 }
 
-std::string SCPSEnumDeclare::convertToMethodString(const ecMethodId& _methodId)
+std::string SCPSEnumDeclare::convertToMethodString(const ecMethodId &_methodId)
 {
     auto iter = m_mapMethodString.find(_methodId);
 
-    if(m_mapMethodString.end() != iter)
+    if (m_mapMethodString.end() != iter)
     {
-        return(*iter).second;
+        return (*iter).second;
     }
 
     LOG_ERROR("MethodId is invalid!");
     return "";
 }
 
-ecMethodId SCPSEnumDeclare::convertToMethodId(const std::string& _methodString)
+ecMethodId SCPSEnumDeclare::convertToMethodId(const std::string &_methodString)
 {
     auto iter = m_mapMethodId.find(_methodString);
 
-    if(m_mapMethodId.end() != iter)
+    if (m_mapMethodId.end() != iter)
     {
-        return(*iter).second;
+        return (*iter).second;
     }
 
     LOG_ERROR("MethodString is invalid!");
     return ecMethodId::None;
 }
 
-std::string SCPSEnumDeclare::convertToWidgetTypeString(const ecWidgetType& _type)
+std::string SCPSEnumDeclare::convertToWidgetTypeString(const ecWidgetType &_type)
 {
     auto iter = m_mapWidgetTypeString.find(_type);
 
-    if(m_mapWidgetTypeString.end() != iter)
+    if (m_mapWidgetTypeString.end() != iter)
     {
-        return(*iter).second;
+        return (*iter).second;
     }
 
     qDebug() << "ComponentType is invalid!";
     return "";
 }
 
-ecWidgetType SCPSEnumDeclare::convertToWidgetType(const std::string& _componentTypeStr)
+ecWidgetType SCPSEnumDeclare::convertToWidgetType(const std::string &_componentTypeStr)
 {
     auto iter = m_mapWidgetType.find(_componentTypeStr);
 
-    if(m_mapWidgetType.end() != iter)
+    if (m_mapWidgetType.end() != iter)
     {
-        return(*iter).second;
+        return (*iter).second;
     }
 
     qDebug() << "ComponentType string is invalid!";

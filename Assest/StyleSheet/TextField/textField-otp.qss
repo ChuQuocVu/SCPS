@@ -1,6 +1,13 @@
 QLineEdit {
         border-radius: 6.554px;
-        border: 0.819px solid #6467DC;
+		font-size: 27px;
+		font-weight: 700;
+		line-height: 26.216px;
+        border: 0.819px solid #DCDCDC;
         background-color: #FAFAFA;
         color: rgba(0, 0, 0, 51);
+}
+
+QLineEdit:focus {
+       border: 1px solid #6467DC;
 }

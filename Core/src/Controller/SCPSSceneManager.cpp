@@ -4,9 +4,13 @@
 #include <Common/SCPSShareData.h>
 #include <Component/SCPSScene.h>
 #include <Component/SCPSLabel.h>
+#include <Component/SCPSTextField.h>
+#include <ListView/View/SCPSListOTP.h>
 #include <Thread/SCPSThreadMonitor.h>
 #include <Timer/SCPSTimerMonitor.h>
 #include <Component/SCPSTextField.h>
+#include <Event/SCPSEventHandler.h>
+#include <Event/NotifyEvent.h>
 
 SCPSSceneManager *SCPSSceneManager::m_pInstance = nullptr;
 
@@ -91,6 +95,8 @@ bool SCPSSceneManager::startScene(const ecSCPSScene &_sceneId)
 		return false;
 	}
 
+	bool bRtn = true;
+
 	switch (_sceneId)
 	{
 	case ecSCPSScene::SCPSVerify:
@@ -108,6 +114,10 @@ bool SCPSSceneManager::startScene(const ecSCPSScene &_sceneId)
 			LOG_ERROR("Failed to get Verify Scene!");
 			break;
 		}
+
+		// Clear TextField's content and Set focus for first field in list OTP
+		SCPSListOTP *pListOtp = dynamic_cast<SCPSListOTP *>(pVerifyScene->getChild(ID_VERIFY_LIST_OTP)->toWidgetInterface());
+		pListOtp->clearOTP();
 
 		// SyncUp PhoneNumber content
 		SCPSLabel *pPhoneNumLable = dynamic_cast<SCPSLabel *>(pVerifyScene->getChild(ID_VERIFY_LABEL_NOTICE_ENTER_CODE));
@@ -136,6 +146,16 @@ bool SCPSSceneManager::startScene(const ecSCPSScene &_sceneId)
 			LOG_INFO("Timer timed out!");
 			static int nCountDownVal = 30;
 			static std::string sCountDownStr = ID_VERIFY_COUNT_DOWN_VALUE;
+			static bool bTimeExpired = false;
+
+			// Reset countDown value when resetFlag is set
+			if (SharedData::getInstance()->isResetOTP())
+			{
+				nCountDownVal = 30;
+				bTimeExpired = false;
+				SharedData::getInstance()->setResetOTPFlag(false);
+			}
+
 			SCPSLabel *pCountDownLabel = dynamic_cast<SCPSLabel *>(pVerifyScene->getChild(ID_VERIFY_LABEL_COUNT_DOWN));
 			if (pCountDownLabel)
 			{
@@ -150,6 +170,13 @@ bool SCPSSceneManager::startScene(const ecSCPSScene &_sceneId)
 
 				// Update CountDownValue string to the new one
 				sCountDownStr = std::to_string(nCountDownVal);
+
+				if (!nCountDownVal && !bTimeExpired)
+				{
+					// Mark that CountDown timer of Verify Scene was expried (30s) and notify Timer Expried event
+					bTimeExpired = true;
+					SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSVerify, ecNotifyType::Notify_Time_Expired));
+				}
 			}
 			else
 			{
@@ -177,10 +204,27 @@ bool SCPSSceneManager::startScene(const ecSCPSScene &_sceneId)
 		pThreadMonitor->startThread(ID_VERIFY_COUNT_DOWN_THREAD);
 		break;
 	}
+	case ecSCPSScene::SCPSSignUp:
+	{
+		SCPSScene *pSignUpScene = dynamic_cast<SCPSScene *>(this->getScene(_sceneId));
+		if (pSignUpScene)
+		{
+			// Reset SignUp scene to Default state
+			pSignUpScene->changeToState(ecSceneState::SignUp_DEFAULT);
+		}
+		else
+		{
+			LOG_ERROR("Failed to get SignUp Scene!");
+			bRtn = false;
+			break;
+		}
+		break;
+	}
 	default:
 		break;
 	}
-	return true;
+
+	return bRtn;
 }
 
 void SCPSSceneManager::endScene(const ecSCPSScene &_sceneId)
@@ -195,14 +239,14 @@ void SCPSSceneManager::endScene(const ecSCPSScene &_sceneId)
 	{
 	case ecSCPSScene::SCPSForgotPassWord:
 	{
-		SCPSScene* pForgotPassScene = dynamic_cast<SCPSScene*>(this->getScene(_sceneId));
-		
+		SCPSScene *pForgotPassScene = dynamic_cast<SCPSScene *>(this->getScene(_sceneId));
+
 		if (!pForgotPassScene)
 		{
 			LOG_ERROR("Failed to get Forgot password Scene!");
 			break;
 		}
-		SCPSLabel* pPhoneNumberNotMatch = dynamic_cast<SCPSLabel*>(pForgotPassScene->getChild(ID_FORGOT_PASSWORD_LABEL_PHONE_NOT_MATCH));
+		SCPSLabel *pPhoneNumberNotMatch = dynamic_cast<SCPSLabel *>(pForgotPassScene->getChild(ID_FORGOT_PASSWORD_LABEL_PHONE_NOT_MATCH));
 
 		if (pPhoneNumberNotMatch)
 		{
@@ -213,7 +257,7 @@ void SCPSSceneManager::endScene(const ecSCPSScene &_sceneId)
 			LOG_ERROR("Failed to get label phone not match");
 		}
 
-		SCPSLabel* pMissInformation = dynamic_cast<SCPSLabel*>(pForgotPassScene->getChild(ID_FORGOT_PASSWORD_LABEL_MISSING_INFORMATION));
+		SCPSLabel *pMissInformation = dynamic_cast<SCPSLabel *>(pForgotPassScene->getChild(ID_FORGOT_PASSWORD_LABEL_MISSING_INFORMATION));
 
 		if (pMissInformation)
 		{
@@ -224,7 +268,7 @@ void SCPSSceneManager::endScene(const ecSCPSScene &_sceneId)
 			LOG_ERROR("Failed to get label miss information");
 		}
 
-		SCPSTextField* pTextFieldPhoneNumber = dynamic_cast<SCPSTextField*>(pForgotPassScene->getChild(ID_FORGOT_PASSWORD_TEXTFIELD_ENTER_PHONE_NUMBER));
+		SCPSTextField *pTextFieldPhoneNumber = dynamic_cast<SCPSTextField *>(pForgotPassScene->getChild(ID_FORGOT_PASSWORD_TEXTFIELD_ENTER_PHONE_NUMBER));
 
 		if (pTextFieldPhoneNumber)
 		{
@@ -240,7 +284,7 @@ void SCPSSceneManager::endScene(const ecSCPSScene &_sceneId)
 	}
 	case ecSCPSScene::SCPSResetPassWord:
 	{
-		SCPSScene* pResetPassScene = dynamic_cast<SCPSScene*>(this->getScene(_sceneId));
+		SCPSScene *pResetPassScene = dynamic_cast<SCPSScene *>(this->getScene(_sceneId));
 
 		if (!pResetPassScene)
 		{
@@ -248,7 +292,7 @@ void SCPSSceneManager::endScene(const ecSCPSScene &_sceneId)
 			break;
 		}
 
-		SCPSLabel* pChangedPassSuccess = dynamic_cast<SCPSLabel*>(pResetPassScene->getChild(ID_RESET_PASSWORD_LABEL_PASSWORD_CHANGED_SUCCESSFULLY));
+		SCPSLabel *pChangedPassSuccess = dynamic_cast<SCPSLabel *>(pResetPassScene->getChild(ID_RESET_PASSWORD_LABEL_PASSWORD_CHANGED_SUCCESSFULLY));
 
 		if (pChangedPassSuccess)
 		{

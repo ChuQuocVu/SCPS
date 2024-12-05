@@ -1,17 +1,16 @@
-#include<Component/SCPSButton.h>
-#include<Interface/WidgetBase.h>
-#include<Event/SCPSEventHandler.h>
-#include<Common/SCPSEnumDeclare.h>
-#include<Event/MethodEvent.h>
+#include <Component/SCPSButton.h>
+#include <Interface/WidgetBase.h>
+#include <Event/SCPSEventHandler.h>
+#include <Common/SCPSEnumDeclare.h>
+#include <Event/MethodEvent.h>
 
-SCPSButton::SCPSButton(QWidget* _parent, WidgetBase* _ref, const std::string& _id) :
-    QPushButton(_parent),
-    WidgetBase(_ref, _id)
+SCPSButton::SCPSButton(QWidget *_parent, WidgetBase *_ref, const std::string &_id) : QPushButton(_parent),
+                                                                                     WidgetBase(_ref, _id)
 {
     m_type = ecWidgetType::Button;
 }
 
-bool SCPSButton::onInitialize(const std::string& _inputStr)
+bool SCPSButton::onInitialize(const std::string &_inputStr)
 {
     // Load CSS Map from CSS File
     this->loadCSSMap(_inputStr);
@@ -30,7 +29,7 @@ bool SCPSButton::onInitialize(const std::string& _inputStr)
 
     // Activate StyleSheet
     this->activateStyleSheet();
-    
+
     this->setText(QString(m_mainFormat.mContentButton.c_str()));
 
     if (!this->makeChildList(m_cssMap))
@@ -52,7 +51,6 @@ bool SCPSButton::onInitialize(const std::string& _inputStr)
 
 void SCPSButton::onUpdate()
 {
-
 }
 
 void SCPSButton::onFinalize()
@@ -67,6 +65,15 @@ void SCPSButton::onFinalize()
 void SCPSButton::mousePressEvent(QMouseEvent *e)
 {
     ecMethodId methodId = SCPSEnumDeclare::getInstance()->convertToMethodId(m_id);
-    SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new MethodEvent(methodId,this));
+
+    if (methodId != ecMethodId::None && methodId != ecMethodId::MAX)
+    {
+        // Sent event to EventHandler
+        SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new MethodEvent(methodId, this));
+    }
+    else
+    {
+        LOG_WARNING("This Button does not support MethodId yet!");
+    }
     QPushButton::mousePressEvent(e);
 }
