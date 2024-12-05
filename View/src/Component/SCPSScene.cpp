@@ -1,5 +1,6 @@
 #include<Component/SCPSScene.h>
 #include<Component/SCPSTextField.h>
+#include<ListView/View/SCPSListOTP.h>
 #include<Event/SCPSEventHandler.h>
 #include<Event/NotifyEvent.h>
 #include<Common/SCPSShareData.h>
@@ -409,7 +410,7 @@ bool SCPSScene::processNotifyEvent(const ecNotifyType& _notifyType, const ecSCPS
         {
         case ecSCPSScene::SCPSVerify:
         {
-
+            this->changeToState(ecSceneState::VERIFY_TIME_EXPIRED);
             break;
         }
         default:
@@ -485,4 +486,208 @@ std::string SCPSScene::getChildIdByBitMaskIndex(const ecSCPSScene& _sceneId, con
 ecSCPSScene SCPSScene::getSceneId()
 {
     return m_sceneId;
+}
+
+void SCPSScene::changeToState(const ecSceneState& _state)
+{
+    if (_state == ecSceneState::None || _state == ecSceneState::MAX)
+    {
+        LOG_ERROR("SCPSScene::changeToState -- Invalid new state!");
+        return;
+    }
+
+    switch (_state)
+    {
+    case ecSceneState::VERIFY_DEFAULT:
+    {
+        if (m_sceneId != ecSCPSScene::SCPSVerify) break;
+
+        WidgetBase* pWidget = nullptr;
+        
+        // Move all OTP Fields to origin position
+        pWidget = this->getChild(ID_VERIFY_LIST_OTP);
+        SCPS_ASSERT(pWidget, "pWidget Pointer is NULL or Invalid");
+        pWidget->toWidgetInterface()->move(pWidget->getMainFormat().mLeftPadding, pWidget->getMainFormat().mTopPadding);
+
+
+        // Set all widgets visibility to default
+        for (auto child : m_childs)
+        {
+            child->toWidgetInterface()->setVisible(child->getMainFormat().mVisible);
+        }
+
+        // Reset OTP val
+        dynamic_cast<SCPSListOTP*>(pWidget)->clearOTP();
+        SharedData::getInstance()->setResetOTPFlag(true);
+        
+        break;
+    }
+    case ecSceneState::VERIFY_INVALID_OTP:
+    {
+        if (m_sceneId != ecSCPSScene::SCPSVerify) break;
+
+        WidgetBase* pWidget = nullptr;
+
+        // Move all OTP Fields down by verical for 38 distance
+        pWidget = this->getChild(ID_VERIFY_LIST_OTP);
+        SCPS_ASSERT(pWidget, "pWidget Pointer is NULL or Invalid");
+        double moveYFactor = (this->height() * 38) / (double)m_mainFormat.mFigmaHeigh;
+        pWidget->toWidgetInterface()->move(pWidget->getMainFormat().mLeftPadding, pWidget->getMainFormat().mTopPadding + moveYFactor);
+
+        // Clear OTP
+        dynamic_cast<SCPSListOTP*>(pWidget)->clearOTP();
+
+        // Show label OTP invalid
+        pWidget = this->getChild(ID_VERIFY_LABEL_OTP_INVALID);
+        SCPS_ASSERT(pWidget, "Label OTP Invalid is NULL or Invalid");
+        pWidget->toWidgetInterface()->setVisible(true);
+
+        // Hide label notice enter code
+        pWidget = this->getChild(ID_VERIFY_LABEL_NOTICE_ENTER_CODE);
+        if (pWidget)
+        {
+            pWidget->toWidgetInterface()->setVisible(false);
+        }
+        else
+        {
+            LOG_ERROR("SCPSScene::processNotifyEvent -- Cannot get Label notice enter code from Verify Scene");
+            break;
+        }
+
+        // Hide label timer countDown
+        pWidget = this->getChild(ID_VERIFY_LABEL_COUNT_DOWN);
+        if (pWidget)
+        {
+            pWidget->toWidgetInterface()->setVisible(false);
+        }
+        else
+        {
+            LOG_ERROR("SCPSScene::processNotifyEvent -- Cannot get Label count down from Verify Scene");
+            break;
+        }
+
+        // Hide label resend
+        pWidget = this->getChild(ID_VERIFY_LABEL_RESEND);
+        if (pWidget)
+        {
+            pWidget->toWidgetInterface()->setVisible(false);
+        }
+        else
+        {
+            LOG_ERROR("SCPSScene::processNotifyEvent -- Cannot get Label count down from Verify Scene");
+            break;
+        }
+
+        break;
+    }
+    case ecSceneState::VERIFY_TIME_EXPIRED:
+    {
+        if (m_sceneId != ecSCPSScene::SCPSVerify) break;
+
+        WidgetBase* pWidget = nullptr;
+
+        // Move all OTP Fields down by verical for 38 distance
+        pWidget = this->getChild(ID_VERIFY_LIST_OTP);
+        SCPS_ASSERT(pWidget, "pWidget Pointer is NULL or Invalid");
+        double moveYFactor = (this->height() * 38) / (double)m_mainFormat.mFigmaHeigh;
+        pWidget->toWidgetInterface()->move(pWidget->getMainFormat().mLeftPadding, pWidget->getMainFormat().mTopPadding + moveYFactor);
+
+        // Clear OTP
+        dynamic_cast<SCPSListOTP*>(pWidget)->clearOTP();
+
+        // Hide Button Submit
+        pWidget = this->getChild(ID_VERIFY_BUTTON_SUBMIT);
+        if (pWidget)
+        {
+            pWidget->toWidgetInterface()->setVisible(false);
+        }
+        else
+        {
+            LOG_ERROR("SCPSScene::processNotifyEvent -- Cannot get Button Submit from Verify Scene");
+            break;
+        }
+
+        // Hide label notice resend code
+        pWidget = this->getChild(ID_VERIFY_LABEL_NOTICE_RESEND_CODE);
+        if (pWidget)
+        {
+            pWidget->toWidgetInterface()->setVisible(false);
+        }
+        else
+        {
+            LOG_ERROR("SCPSScene::processNotifyEvent -- Cannot get Label notice enter code from Verify Scene");
+            break;
+        }
+
+        // Hide label resend
+        pWidget = this->getChild(ID_VERIFY_LABEL_RESEND);
+        if (pWidget)
+        {
+            pWidget->toWidgetInterface()->setVisible(false);
+        }
+        else
+        {
+            LOG_ERROR("SCPSScene::processNotifyEvent -- Cannot get Label count down from Verify Scene");
+            break;
+        }
+
+        // Hide label timer countDown
+        pWidget = this->getChild(ID_VERIFY_LABEL_COUNT_DOWN);
+        if (pWidget)
+        {
+            pWidget->toWidgetInterface()->setVisible(false);
+        }
+        else
+        {
+            LOG_ERROR("SCPSScene::processNotifyEvent -- Cannot get Label count down from Verify Scene");
+            break;
+        }
+
+        // Show Button Exit 
+        pWidget = this->getChild(ID_VERIFY_BUTTON_EXIT);
+        if (pWidget)
+        {
+            pWidget->toWidgetInterface()->setVisible(true);
+        }
+        else
+        {
+            LOG_ERROR("SCPSScene::processNotifyEvent -- Cannot get Button Exit from Verify Scene");
+            break;
+        }
+
+        // Show Button Resend 
+        pWidget = this->getChild(ID_VERIFY_BUTTON_RESEND);
+        if (pWidget)
+        {
+            pWidget->toWidgetInterface()->setVisible(true);
+        }
+        else
+        {
+            LOG_ERROR("SCPSScene::processNotifyEvent -- Cannot get Button Resend from Verify Scene");
+            break;
+        }
+
+        // Show Label OTP Expired 
+        pWidget = this->getChild(ID_VERIFY_LABEL_OTP_EXPIRED);
+        if (pWidget)
+        {
+            pWidget->toWidgetInterface()->setVisible(true);
+        }
+        else
+        {
+            LOG_ERROR("SCPSScene::processNotifyEvent -- Cannot get Verify Expired from Verify Scene");
+            break;
+        }
+
+        break;
+    }
+    default:
+        LOG_WARNING("SCPSScene::changeToState -- State is not supported yet!");
+        break;
+    }
+}
+
+ecSceneState SCPSScene::getState()
+{
+    return m_state;
 }

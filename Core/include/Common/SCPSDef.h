@@ -44,12 +44,19 @@
 // Verify Scene
 #define ID_VERIFY_LABEL_NOTICE_ENTER_CODE "label-notice-enter-code"
 #define ID_VERIFY_LABEL_COUNT_DOWN "label-count-down"
+#define ID_VERIFY_LABEL_OTP_EXPIRED "label-otp-expired"
+#define ID_VERIFY_LABEL_OTP_INVALID "label-otp-invalid"
+#define ID_VERIFY_LABEL_RESEND "label-resend"
+#define ID_VERIFY_LABEL_NOTICE_RESEND_CODE "label-notice-resend-code"
 #define ID_VERIFY_LIST_OTP "list-otp"
 #define ID_VERIFY_COUNT_DOWN_VALUE "30"
 #define ID_VERIFY_COUNT_DOWN_THREAD "COUNT_DOWN_THREAD"
 #define ID_VERIFY_COUNT_DOWN_TIMER "COUNT_DOWN_TIMER"
 #define ID_VERIFY_PHONE_NUM_PLACEHODLER "PHONE_NUM_PLACEHOLDER"
 #define ID_VERIFY_COUNT_DOWN_VAL_PLACEHODLER "COUNT_DOWN_VAL"
+#define ID_VERIFY_BUTTON_RESEND "button-resend"
+#define ID_VERIFY_BUTTON_EXIT "button-exit-otp"
+#define ID_VERIFY_BUTTON_SUBMIT "button-submit-otp"
 
 // Forgot pass word Scene
 #define ID_FORGOT_PASSWORD_TEXTFIELD_ENTER_PHONE_NUMBER "textField-enter-your-phone-number"
@@ -181,7 +188,7 @@ struct stFormat
     double mFontSize{0};
     std::string mContent{""};
     double mLineHeight{0};
-    bool mClickable{ true };
+    bool mClickable{ false };
 
     // Atribute for TextField
     std::string mPlaceContent{""};
