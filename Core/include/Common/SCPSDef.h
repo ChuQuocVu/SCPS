@@ -282,6 +282,8 @@ enum class ecMethodId
     Scene_Button_Navigation_Home,
     Scene_Button_Navigation_Profile,
     Scene_Button_Personal_Information,
+    Scene_Button_Edit_Name,
+    Scene_Button_Edit_Phone,
 
     MAX
 

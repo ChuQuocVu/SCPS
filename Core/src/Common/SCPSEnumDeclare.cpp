@@ -129,6 +129,14 @@ bool SCPSEnumDeclare::initializeMethodId()
             m_mapMethodId.emplace("button-personal-information-account-options", methodId);
             m_mapMethodString.emplace(methodId, "button-personal-information-account-options");
             break;
+        case ecMethodId::Scene_Button_Edit_Name:
+            m_mapMethodId.emplace("icon-edit-text-field-name", methodId);
+            m_mapMethodString.emplace(methodId, "icon-edit-text-field-name");
+            break;
+        case ecMethodId::Scene_Button_Edit_Phone:
+            m_mapMethodId.emplace("icon-edit-text-field-phone-number", methodId);
+            m_mapMethodString.emplace(methodId, "icon-edit-text-field-phone-number");
+            break;
         default:
             m_mapMethodId.emplace("ecMethodId_MAX", methodId);
             m_mapMethodString.emplace(methodId, "ecMethodId_MAX");

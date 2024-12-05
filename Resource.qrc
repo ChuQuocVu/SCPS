@@ -160,5 +160,7 @@
         <file>Assest/Images/Button/button-back-to-login.png</file>
         <file>Assest/Images/Button/button-navigation-notifications-press.png</file>
         <file>Assest/Images/Button/button-navigation-profile-press.png</file>
+        <file>Assest/StyleSheet/Frame/icon-edit-text-field-phone-number.qss</file>
+        <file>Assest/Images/Frame/icon-edit-text-field-phone-number.png</file>
     </qresource>
 </RCC>
