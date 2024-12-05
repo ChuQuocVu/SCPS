@@ -251,6 +251,11 @@ bool SCPSMethod::scene_method(const ecMethodId &_methodId, WidgetBase *_object, 
         bRtn = SCPS::Scene::action((int)ecSceneActionID::Scene_Button_Personal_Information);
         break;
     }
+    case ecMethodId::Scene_Button_Save_EditName:
+    {
+        LOG_INFO("Save name");
+        break;
+    }
     default:
         break;
     }

@@ -256,6 +256,56 @@ bool SCPSSceneManager::startScene(const ecSCPSScene &_sceneId)
 
 		break;
 	}
+	case ecSCPSScene::SCPSEditName:
+	{
+		SCPSScene* pSceneEditName = dynamic_cast<SCPSScene*>(this->getScene(_sceneId));
+
+		if (!pSceneEditName)
+		{
+			LOG_ERROR("Failed to get scene edit name");
+			break;
+		}
+		
+		stSignUpInfo InforEditName = SharedData::getInstance()->getSignUpInfomation();
+
+		SCPSTextField* pEditName = dynamic_cast<SCPSTextField*>(pSceneEditName->getChild(ID_EDIT_NAME_TEXTFIELD_EDIT_NAME));
+
+		if (pEditName)
+		{
+			pEditName->setText(InforEditName.mFullName.c_str());
+		}
+		else
+		{
+			LOG_ERROR("Failed to get text field edit name");
+		}
+
+		break;
+	}
+	case ecSCPSScene::SCPSEditPhoneNumber:
+	{
+		SCPSScene* pSceneEditPhone = dynamic_cast<SCPSScene*>(this->getScene(_sceneId));
+
+		if (!pSceneEditPhone)
+		{
+			LOG_ERROR("Failed to get scene edit name");
+			break;
+		}
+
+		stSignUpInfo InforEditPhone = SharedData::getInstance()->getSignUpInfomation();
+
+		SCPSTextField* pEditPhone = dynamic_cast<SCPSTextField*>(pSceneEditPhone->getChild(ID_EDIT_PHONE_TEXTFIELD_EDIT_PHONE));
+
+		if (pEditPhone)
+		{
+			pEditPhone->setText(InforEditPhone.mPhoneNumber.c_str());
+		}
+		else
+		{
+			LOG_ERROR("Failed to get text field edit name");
+		}
+
+		break;
+	}
 	default:
 		break;
 	}

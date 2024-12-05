@@ -162,5 +162,9 @@
         <file>Assest/Images/Button/button-navigation-profile-press.png</file>
         <file>Assest/StyleSheet/Frame/icon-edit-text-field-phone-number.qss</file>
         <file>Assest/Images/Frame/icon-edit-text-field-phone-number.png</file>
+        <file>Assest/Images/Button/button-save-edit-name.png</file>
+        <file>Assest/StyleSheet/Button/button-save-edit-name.qss</file>
+        <file>Assest/StyleSheet/Button/button-save-edit-phone.qss</file>
+        <file>Assest/Images/Button/button-save-edit-name-phone.png</file>
     </qresource>
 </RCC>
