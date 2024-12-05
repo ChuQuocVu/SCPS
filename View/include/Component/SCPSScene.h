@@ -6,6 +6,9 @@ enum class ecSceneState
 {
     None = -1,
 
+    // SignUp Scene
+    SignUp_DEFAULT,
+
     // Verify Scene
     VERIFY_DEFAULT,
     VERIFY_TIME_EXPIRED,

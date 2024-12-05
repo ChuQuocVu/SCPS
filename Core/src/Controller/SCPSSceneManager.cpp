@@ -95,6 +95,8 @@ bool SCPSSceneManager::startScene(const ecSCPSScene &_sceneId)
 		return false;
 	}
 
+	bool bRtn = true;
+
 	switch (_sceneId)
 	{
 	case ecSCPSScene::SCPSVerify:
@@ -203,10 +205,27 @@ bool SCPSSceneManager::startScene(const ecSCPSScene &_sceneId)
 		pThreadMonitor->startThread(ID_VERIFY_COUNT_DOWN_THREAD);
 		break;
 	}
+	case ecSCPSScene::SCPSSignUp:
+	{
+		SCPSScene *pSignUpScene = dynamic_cast<SCPSScene *>(this->getScene(_sceneId));
+		if (pSignUpScene)
+		{
+			// Reset SignUp scene to Default state
+			pSignUpScene->changeToState(ecSceneState::SignUp_DEFAULT);
+		}
+		else
+		{
+			LOG_ERROR("Failed to get SignUp Scene!");
+			bRtn = false;
+			break;
+		}
+		break;
+	}
 	default:
 		break;
 	}
-	return true;
+
+	return bRtn;
 }
 
 void SCPSSceneManager::endScene(const ecSCPSScene &_sceneId)

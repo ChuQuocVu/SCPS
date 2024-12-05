@@ -59,11 +59,15 @@ bool SceneControl::signUp()
 	}
 	else
 	{
+		// Generate random OTP
+		std::string otpGen = CommonFunc::generateOTP(4);
+		SharedData::getInstance()->setOTPGene(otpGen);
+
 		LOG_INFO("All information is valid! Move to verified Scene!");
 		SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSSignUp, ecNotifyType::Notify_All_Valid_Information), ecEventRun::RunNow);
 		// Sync Label in Scene Verify with SignUp information
 		// Notify change scene to Scene Verify
-		SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(ecSCPSScene::SCPSVerify, ecTransitionType::Transition), ecEventRun::RunNow);
+		SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(ecSCPSScene::SCPSVerify, ecTransitionType::Transition, ecTransitionSubType::Transition_Forward), ecEventRun::RunNow);
 	}
 
 	return bRtn;
@@ -130,4 +134,31 @@ bool SceneControl::resendOTP()
 {
 	LOG_INFO("OTP was resend!");
 	return true;
+}
+
+void SceneControl::submitOTP()
+{
+	// This function just for testing
+	std::string sOtpGene = SharedData::getInstance()->getOTPGene();
+	std::string sOtpInputed = SharedData::getInstance()->getOTPValue();
+
+	// If Otp is valid
+	if (!sOtpGene.compare(sOtpInputed))
+	{
+		// Request register new account into databse...
+
+		// Move back to SignIn Scene
+		SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(ecSCPSScene::SCPSSignIn, ecTransitionType::Transition, ecTransitionSubType::Transition_Forward), ecEventRun::RunNow);
+	}
+	else
+	{
+		// If OTP is not valid, notify invalid information for Scene Verify
+		SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSVerify, ecNotifyType::Notify_Invalid_Information), ecEventRun::RunNow);
+	}
+}
+
+void SceneControl::exitOTP()
+{
+	// Move back to SignUp Scene
+	SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(ecSCPSScene::SCPSSignUp, ecTransitionType::Transition_Back), ecEventRun::RunNow);
 }

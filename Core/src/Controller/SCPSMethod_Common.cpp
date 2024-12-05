@@ -6,10 +6,11 @@
 #include <SCPSCommonType.h>
 #include <SCPSSceneType.h>
 #include <Component/SCPSTextField.h>
-#include<Controller/SCPSSceneManager.h>
-#include<Event/TransitionEvent.h>
+#include <Controller/SCPSSceneManager.h>
+#include <Event/SCPSEventHandler.h>
+#include <Event/TransitionEvent.h>
 
-bool SCPSMethod::common_method(const ecMethodId& _methodId, WidgetBase* _object, const std::string& _objectName, const std::string& _keyword, const int& _arg1, const int& _arg2)
+bool SCPSMethod::common_method(const ecMethodId &_methodId, WidgetBase *_object, const std::string &_objectName, const std::string &_keyword, const int &_arg1, const int &_arg2)
 {
     // All methodIds related to Scene will be implemented here!
     std::string methodMsg = "-- common_method -- Trigger MethodId: " + SCPSEnumDeclare::getInstance()->convertToMethodString(_methodId);
@@ -25,7 +26,7 @@ bool SCPSMethod::common_method(const ecMethodId& _methodId, WidgetBase* _object,
     }
     case ecMethodId::Scene_Show_PassWord:
     {
-        SCPSTextField* pTextField = dynamic_cast<SCPSTextField*>(_object->getParent());
+        SCPSTextField *pTextField = dynamic_cast<SCPSTextField *>(_object->getParent());
         if (pTextField)
         {
             // Set display mode to Normal Mode
@@ -34,7 +35,7 @@ bool SCPSMethod::common_method(const ecMethodId& _methodId, WidgetBase* _object,
             _object->toWidgetInterface()->setVisible(false);
 
             // Show "Hide password" button
-            WidgetBase* pHidePasswordButton = pTextField->getChild(ID_ICON_HIDE_PASSWORD);
+            WidgetBase *pHidePasswordButton = pTextField->getChild(ID_ICON_HIDE_PASSWORD);
             if (pHidePasswordButton)
             {
                 pHidePasswordButton->toWidgetInterface()->setVisible(true);
@@ -54,7 +55,7 @@ bool SCPSMethod::common_method(const ecMethodId& _methodId, WidgetBase* _object,
     }
     case ecMethodId::Scene_Hide_PassWord:
     {
-        SCPSTextField* pTextField = dynamic_cast<SCPSTextField*>(_object->getParent());
+        SCPSTextField *pTextField = dynamic_cast<SCPSTextField *>(_object->getParent());
         if (pTextField)
         {
             // Set display mode to Password Mode
@@ -63,7 +64,7 @@ bool SCPSMethod::common_method(const ecMethodId& _methodId, WidgetBase* _object,
             _object->toWidgetInterface()->setVisible(false);
 
             // Show "Show password" button
-            WidgetBase* pHidePasswordButton = pTextField->getChild(ID_ICON_SHOW_PASSWORD);
+            WidgetBase *pHidePasswordButton = pTextField->getChild(ID_ICON_SHOW_PASSWORD);
             if (pHidePasswordButton)
             {
                 pHidePasswordButton->toWidgetInterface()->setVisible(true);
@@ -85,7 +86,7 @@ bool SCPSMethod::common_method(const ecMethodId& _methodId, WidgetBase* _object,
     {
         ecSCPSScene preScene = SCPSSceneManager::getInstance()->getTopSceneStack();
         SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(preScene, ecTransitionType::Transition_Back), ecEventRun::RunNow);
-        
+
         break;
     }
     case ecMethodId::Scene_Button_Back_To_Login:
@@ -93,7 +94,12 @@ bool SCPSMethod::common_method(const ecMethodId& _methodId, WidgetBase* _object,
         SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(ecSCPSScene::SCPSSignIn, ecTransitionType::Transition), ecEventRun::RunNow);
         break;
     }
-
+    case ecMethodId::Scene_SignUp_Label_SignIn:
+    {
+        // Move back to SignIn scene
+        SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(ecSCPSScene::SCPSSignIn, ecTransitionType::Transition, ecTransitionSubType::Transition_Forward_Force), ecEventRun::RunNow);
+        break;
+    }
     default:
         break;
     }

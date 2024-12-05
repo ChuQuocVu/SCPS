@@ -100,6 +100,22 @@ bool SCPSEnumDeclare::initializeMethodId()
             m_mapMethodId.emplace("label-resend", methodId);
             m_mapMethodString.emplace(methodId, "label-resend");
             break;
+        case ecMethodId::Scene_Verify_Button_Exit:
+            m_mapMethodId.emplace("button-exit-otp", methodId);
+            m_mapMethodString.emplace(methodId, "button-exit-otp");
+            break;
+        case ecMethodId::Scene_Verify_Button_Resend:
+            m_mapMethodId.emplace("button-resend", methodId);
+            m_mapMethodString.emplace(methodId, "button-resend");
+            break;
+        case ecMethodId::Scene_Verify_Button_Submit:
+            m_mapMethodId.emplace("button-submit-otp", methodId);
+            m_mapMethodString.emplace(methodId, "button-submit-otp");
+            break;
+        case ecMethodId::Scene_SignUp_Label_SignIn:
+            m_mapMethodId.emplace("label-sign-in", methodId);
+            m_mapMethodString.emplace(methodId, "label-sign-in");
+            break;
         default:
             m_mapMethodId.emplace("ecMethodId_MAX", methodId);
             m_mapMethodString.emplace(methodId, "ecMethodId_MAX");

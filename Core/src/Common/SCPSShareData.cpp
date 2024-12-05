@@ -116,3 +116,13 @@ bool SharedData::isResetOTP()
     std::lock_guard<std::mutex> lock(m_shareDataLock);
     return m_resetOTP;
 }
+
+void SharedData::setOTPGene(const std::string& _otpVal)
+{
+    m_otpValueGene = _otpVal;
+}
+
+std::string SharedData::getOTPGene()
+{
+    return m_otpValueGene;
+}

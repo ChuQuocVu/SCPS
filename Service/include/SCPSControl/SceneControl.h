@@ -16,4 +16,6 @@ public:
 
 	// OTP
 	bool resendOTP();
+	void submitOTP();
+	void exitOTP();
 };

@@ -28,3 +28,9 @@ void CommonFunc::replaceSubString(std::string &_originString, const std::string 
         nPos += _oldString.length();
     }
 }
+
+std::string CommonFunc::generateOTP(const int& _digitNum)
+{
+    // Need to impl generate logic here...
+    return "1234";
+}

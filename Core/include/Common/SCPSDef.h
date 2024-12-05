@@ -63,7 +63,7 @@
 #define ID_FORGOT_PASSWORD_LABEL_PHONE_NOT_MATCH "label-phone-number-not-match"
 #define ID_FORGOT_PASSWORD_LABEL_MISSING_INFORMATION "label-missing-information"
 
-//Reset passsword Scene
+// Reset passsword Scene
 #define ID_RESET_PASSWORD_TEXTFIELD_ENTER_NEWPASSWORD "textField-enter-your-new-password"
 #define ID_RESET_PASSWORD_TEXTFIELD_CONFIRM_YOUR_NEW_PASSWORD "textField-confirm-your-new-password"
 #define ID_RESET_PASSWORD_LABEL_NEW_PASSWORD_NOT_MATCH "label-password-new-not-match"
@@ -188,7 +188,7 @@ struct stFormat
     double mFontSize{0};
     std::string mContent{""};
     double mLineHeight{0};
-    bool mClickable{ false };
+    bool mClickable{false};
 
     // Atribute for TextField
     std::string mPlaceContent{""};
@@ -196,12 +196,12 @@ struct stFormat
     QLineEdit::EchoMode mTypeTextField{QLineEdit::Normal};
     bool mVisible{true};
     bool mReadOnly{false};
-    int mMaxLength{ 0 };
-    std::string mValidator{ "" };
-    
+    int mMaxLength{0};
+    std::string mValidator{""};
+
     // Attribute for List
-    int mDelegateNum{ 0 };
-    double mSpacing{ 0 };
+    int mDelegateNum{0};
+    double mSpacing{0};
 
     // Atribute for Button
     std::string mContentButton{""};
@@ -268,9 +268,13 @@ enum class ecMethodId
     Scene_Button_Next_Forgot_PassWord,
     Scene_Button_Save_Reset_PassWord,
     Scene_Button_Back_To_Login,
+    Scene_Verify_Button_Submit,
+    Scene_Verify_Button_Resend,
+    Scene_Verify_Button_Exit,
 
     // Label
     Scene_Verify_Label_Resend_Pressed,
+    Scene_SignUp_Label_SignIn,
 
     MAX
 
@@ -339,6 +343,7 @@ namespace CommonFunc
 {
     std::vector<std::string> splitString(const std::string &_originStr, const char &_delimiter);
     void replaceSubString(std::string &_originString, const std::string &_oldString, const std::string &_newString);
+    std::string generateOTP(const int &);
 }
 
 extern std::string convertReceiverIdToString(const ecReceiverId &_receiverId);

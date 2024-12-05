@@ -8,5 +8,10 @@ enum class ecSceneActionID
     Scene_SignUp_Button_Pressed,
     Scene_Button_Next_Forgot_PassWord,
     Scene_Button_Save_Reset_PassWord,
-    Scene_Verify_Label_Resend_Pressed
+    Scene_Verify_Label_Resend_Pressed,
+    Scene_Verify_Button_Exit_Pressed,
+    Scene_Verify_Button_Resend_Pressed,
+    Scene_Verify_Button_Submit_Pressed,
+
+    MAX
 };

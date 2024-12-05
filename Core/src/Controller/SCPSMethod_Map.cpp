@@ -5,6 +5,7 @@
 #include <SCPS.h>
 #include <SCPSSceneType.h>
 #include <Component/SCPSTextField.h>
+#include <Component/SCPSScene.h>
 #include <ListView/View/SCPSListOTP.h>
 
 bool SCPSMethod::scene_method(const ecMethodId &_methodId, WidgetBase *_object, const std::string &_objectName, const std::string &_keyword, const int &_arg1, const int &_arg2)
@@ -201,6 +202,32 @@ bool SCPSMethod::scene_method(const ecMethodId &_methodId, WidgetBase *_object, 
             bRtn = false;
         }
 
+        break;
+    }
+    case ecMethodId::Scene_Verify_Button_Exit:
+    {
+        SCPS::Scene::action((int)ecSceneActionID::Scene_Verify_Button_Exit_Pressed);
+        break;
+    }
+    case ecMethodId::Scene_Verify_Button_Resend:
+    {
+        WidgetBase* pVerifyScene = _object->getParent();
+        if (pVerifyScene)
+        {
+            // Set Verify Scene to default state
+            dynamic_cast<SCPSScene*>(pVerifyScene)->changeToState(ecSceneState::VERIFY_DEFAULT);
+            SCPS::Scene::action((int)ecSceneActionID::Scene_Verify_Button_Resend_Pressed);
+        }
+        else
+        {
+            LOG_ERROR("Failed to get Scene Verify!");
+            bRtn = false;
+        }
+        break;
+    }
+    case ecMethodId::Scene_Verify_Button_Submit:
+    {
+        SCPS::Scene::action((int)ecSceneActionID::Scene_Verify_Button_Submit_Pressed);
         break;
     }
     default:
