@@ -96,6 +96,7 @@ bool SCPSEnumDeclare::initializeMethodId()
         case ecMethodId::Scene_Button_Back_To_Login:
             m_mapMethodId.emplace("button-back-to-login", methodId);
             m_mapMethodString.emplace(methodId, "button-back-to-login");
+            break;
         case ecMethodId::Scene_Verify_Label_Resend_Pressed:
             m_mapMethodId.emplace("label-resend", methodId);
             m_mapMethodString.emplace(methodId, "label-resend");

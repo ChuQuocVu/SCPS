@@ -188,6 +188,7 @@ bool SCPSScene::processNotifyEvent(const ecNotifyType &_notifyType, const ecSCPS
         {
             WidgetBase *pWidget = nullptr;
             bool bWrongPhone = true;
+            int invalidBitMask = SharedData::getInstance()->getInvalidBitMask(_sceneId);
             for (int i = eForgotPassWordNumber::TEXFIELD_PHONE_NUMBER_FORGOTPW; i < eForgotPassWordNumber::FORGOTPW_MAX; i++)
             {
                 if (invalidBitMask & BIT(i))
@@ -248,7 +249,7 @@ bool SCPSScene::processNotifyEvent(const ecNotifyType &_notifyType, const ecSCPS
         {
             WidgetBase *pWidget = nullptr;
             bool bWrongPass = false;
-
+            int invalidBitMask = SharedData::getInstance()->getInvalidBitMask(_sceneId);
             for (int i = eResetPassWord::TEXTFIELD_ENTER_NEW_PASSWORD; i < eResetPassWord::RESETPW_MAX; i++)
             {
                 if (invalidBitMask & BIT(i))

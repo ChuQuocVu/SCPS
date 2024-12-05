@@ -156,7 +156,6 @@ bool SCPSSceneManager::startScene(const ecSCPSScene &_sceneId)
 				SharedData::getInstance()->setResetOTPFlag(false);
 			}
 
-			static std::string sCountDownStr = ID_VERIFY_COUNT_DOWN_VALUE;
 			SCPSLabel *pCountDownLabel = dynamic_cast<SCPSLabel *>(pVerifyScene->getChild(ID_VERIFY_LABEL_COUNT_DOWN));
 			if (pCountDownLabel)
 			{
