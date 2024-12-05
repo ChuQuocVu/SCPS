@@ -190,6 +190,7 @@ bool SCPSScene::processNotifyEvent(const ecNotifyType &_notifyType, const ecSCPS
             WidgetBase* pWidget = nullptr;
             bool bInvalidPhoneNumber = false;
             bool bInvalidPassword = false;
+            int invalidBitMask = SharedData::getInstance()->getInvalidBitMask(_sceneId);
 
             for (int i = eSignInInvalid::TEXTFILED_SIGNIN_PHONE_NUMBER; i < eSignInInvalid::MAX_SIGNIN; i++)
             {

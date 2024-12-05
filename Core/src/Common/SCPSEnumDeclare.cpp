@@ -70,8 +70,8 @@ bool SCPSEnumDeclare::initializeMethodId()
             m_mapMethodString.emplace(methodId, "hide-password");
             break;
         case ecMethodId::Scene_Forgot_PassWord:
-            m_mapMethodId.emplace("forgot-password", methodId);
-            m_mapMethodString.emplace(methodId, "forgot-password");
+            m_mapMethodId.emplace("label-forgot-password-true", methodId);
+            m_mapMethodString.emplace(methodId, "label-forgot-password-true");
             break;
         case ecMethodId::Scene_Global_Back_Button_Pressed:
             m_mapMethodId.emplace("button-arrow-left", methodId);

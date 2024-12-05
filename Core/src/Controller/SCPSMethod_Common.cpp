@@ -120,6 +120,11 @@ bool SCPSMethod::common_method(const ecMethodId &_methodId, WidgetBase *_object,
         SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(ecSCPSScene::SCPSEditName, ecTransitionType::Transition), ecEventRun::RunNow);
         break;
     }
+    case ecMethodId::Scene_Forgot_PassWord:
+    {
+        SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(ecSCPSScene::SCPSForgotPassWord, ecTransitionType::Transition), ecEventRun::RunNow);
+        break;
+    }
     default:
         break;
     }

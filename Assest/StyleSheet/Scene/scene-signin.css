@@ -117,6 +117,7 @@
                 font-family: Roboto/Roboto-Regular.ttf;
 		content: Forgot password;
 		visibility: false;
+		clickable: true;
 	}
 }
 

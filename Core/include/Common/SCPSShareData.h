@@ -25,7 +25,7 @@ struct stSignInInfo
     stSignInInfo() = default;
     ~stSignInInfo() = default;
 
-    std::string mUserName{""};
+    std::string mPhoneNumber{""};
     std::string mPassword{""};
 };
 

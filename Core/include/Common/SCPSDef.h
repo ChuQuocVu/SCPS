@@ -147,7 +147,7 @@ enum eResetPassWord
     RESETPW_MAX
 };
 
-enum eSigInpInvalid
+enum eSignInInvalid
 {
     TEXTFILED_SIGNIN_PHONE_NUMBER = 0,
     TEXTFILED_SIGNIN_PASSWORD,
@@ -310,9 +310,6 @@ enum class ecMethodId
 
     Scene_Forgot_PassWord,
     Scene_Arrow_Left_Button,
-    Scene_Button_Account_Profile,
-    Scene_Button_Support_Help_Profile,
-    Scene_Button_Log_Out_Profile,
     Scene_Home_MyCar_Pressed,
     Scene_Home_MyBooking_Pressed,
     Scene_Home_Invoice_Pressed,
