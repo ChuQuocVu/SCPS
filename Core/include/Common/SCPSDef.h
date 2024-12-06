@@ -71,6 +71,16 @@
 #define ID_RESET_PASSWORD_BUTTON_BACK_TO_LOGIN "button-back-to-login"
 #define ID_RESET_PASSWORD_BUTTON_SAVE "button-save"
 
+//Personal Information
+#define ID_PERSONAL_INFORMATION_TEXTFIELD_NAME_EDIT "textField-edit-name-information"
+#define ID_PERSONAL_INFORMATION_TEXTFIELD_PHONE_EDIT "textField-edit-phone-number-information"
+
+//Edit Name
+#define ID_EDIT_NAME_TEXTFIELD_EDIT_NAME "textField-edit-name-edit-name"
+
+//Edit Phone
+#define ID_EDIT_PHONE_TEXTFIELD_EDIT_PHONE "textField-edit-phone-number-edit-phone-number"
+
 // Common component
 #define ID_ICON_SHOW_PASSWORD "show-password"
 #define ID_ICON_HIDE_PASSWORD "hide-password"
@@ -275,6 +285,12 @@ enum class ecMethodId
     // Label
     Scene_Verify_Label_Resend_Pressed,
     Scene_SignUp_Label_SignIn,
+    Scene_Button_Navigation_Home,
+    Scene_Button_Navigation_Profile,
+    Scene_Button_Personal_Information,
+    Scene_Button_Edit_Name,
+    Scene_Button_Edit_Phone,
+    Scene_Button_Save_EditName,
 
     MAX
 

@@ -117,6 +117,30 @@ bool SCPSEnumDeclare::initializeMethodId()
             m_mapMethodId.emplace("label-sign-in", methodId);
             m_mapMethodString.emplace(methodId, "label-sign-in");
             break;
+        case ecMethodId::Scene_Button_Navigation_Home:
+            m_mapMethodId.emplace("button-navigation-home", methodId);
+            m_mapMethodString.emplace(methodId, "button-navigation-home");
+            break;
+        case ecMethodId::Scene_Button_Navigation_Profile:
+            m_mapMethodId.emplace("button-navigation-profile", methodId);
+            m_mapMethodString.emplace(methodId, "button-navigation-profile");
+            break;
+        case ecMethodId::Scene_Button_Personal_Information:
+            m_mapMethodId.emplace("button-personal-information-account-options", methodId);
+            m_mapMethodString.emplace(methodId, "button-personal-information-account-options");
+            break;
+        case ecMethodId::Scene_Button_Edit_Name:
+            m_mapMethodId.emplace("icon-edit-text-field-name", methodId);
+            m_mapMethodString.emplace(methodId, "icon-edit-text-field-name");
+            break;
+        case ecMethodId::Scene_Button_Edit_Phone:
+            m_mapMethodId.emplace("icon-edit-text-field-phone-number", methodId);
+            m_mapMethodString.emplace(methodId, "icon-edit-text-field-phone-number");
+            break;
+        case ecMethodId::Scene_Button_Save_EditName:
+            m_mapMethodId.emplace("button-save-edit-name", methodId);
+            m_mapMethodString.emplace(methodId, "button-save-edit-name");
+            break;
         default:
             m_mapMethodId.emplace("ecMethodId_MAX", methodId);
             m_mapMethodString.emplace(methodId, "ecMethodId_MAX");

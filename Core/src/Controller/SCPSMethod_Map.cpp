@@ -230,6 +230,32 @@ bool SCPSMethod::scene_method(const ecMethodId &_methodId, WidgetBase *_object, 
         SCPS::Scene::action((int)ecSceneActionID::Scene_Verify_Button_Submit_Pressed);
         break;
     }
+    case ecMethodId::Scene_Button_Navigation_Home:
+    {
+        bRtn = SCPS::Scene::action((int)ecSceneActionID::Scene_Button_Navigation_Home);
+        break;
+    }
+    case ecMethodId::Scene_Button_Navigation_Profile:
+    {
+        bRtn = SCPS::Scene::action((int)ecSceneActionID::Scene_Button_Navigation_Profile);
+        break;
+    }
+    case ecMethodId::Scene_Button_Personal_Information:
+    {
+        stSignUpInfo inforAccount = stSignUpInfo();
+
+        inforAccount.mFullName = "Nguyen Quan";
+        inforAccount.mPhoneNumber = "0123456789";
+
+        SharedData::getInstance()->setSignUpInformation(inforAccount);
+        bRtn = SCPS::Scene::action((int)ecSceneActionID::Scene_Button_Personal_Information);
+        break;
+    }
+    case ecMethodId::Scene_Button_Save_EditName:
+    {
+        LOG_INFO("Save name");
+        break;
+    }
     default:
         break;
     }

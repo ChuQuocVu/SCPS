@@ -162,3 +162,24 @@ void SceneControl::exitOTP()
 	// Move back to SignUp Scene
 	SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(ecSCPSScene::SCPSSignUp, ecTransitionType::Transition_Back), ecEventRun::RunNow);
 }
+
+bool SceneControl::PressedHomeNavigation()
+{
+	bool bRtn = true;
+	SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(ecSCPSScene::SCPSHome, ecTransitionType::Transition), ecEventRun::RunNow);
+	return bRtn;
+}
+
+bool SceneControl::PressedProfileNavigation()
+{
+	bool bRtn = true;
+	SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(ecSCPSScene::SCPSProfile, ecTransitionType::Transition), ecEventRun::RunNow);
+	return bRtn;
+}
+
+bool SceneControl::EditPersonalInformation()
+{
+	bool bRtn = true;
+	SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(ecSCPSScene::SCPSPersonalInformation, ecTransitionType::Transition), ecEventRun::RunNow);
+	return bRtn;
+}

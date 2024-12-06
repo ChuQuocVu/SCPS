@@ -16,7 +16,7 @@
     .main
     {
         type: Label;
-        padding: 55 53 733 154;
+        padding: 55 52 733 154;
         color: #333333;
 		text-align: left;
                 font-type: Regular;
@@ -86,7 +86,7 @@
             font-family: Roboto/Roboto-Regular.ttf;
             readOnly: true;
         }
-        .icon-edit-text-field-name
+        .icon-edit-text-field-phone-number
         {
             .main
             {

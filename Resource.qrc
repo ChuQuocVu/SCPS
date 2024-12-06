@@ -158,5 +158,13 @@
         <file>Assest/StyleSheet/Label/label-password-changed-successfully.qss</file>
         <file>Assest/StyleSheet/Button/button-back-to-login.qss</file>
         <file>Assest/Images/Button/button-back-to-login.png</file>
+        <file>Assest/Images/Button/button-navigation-notifications-press.png</file>
+        <file>Assest/Images/Button/button-navigation-profile-press.png</file>
+        <file>Assest/StyleSheet/Frame/icon-edit-text-field-phone-number.qss</file>
+        <file>Assest/Images/Frame/icon-edit-text-field-phone-number.png</file>
+        <file>Assest/Images/Button/button-save-edit-name.png</file>
+        <file>Assest/StyleSheet/Button/button-save-edit-name.qss</file>
+        <file>Assest/Images/Button/button-save-edit-phone.png</file>
+        <file>Assest/StyleSheet/Button/button-save-edit-phone.qss</file>
     </qresource>
 </RCC>

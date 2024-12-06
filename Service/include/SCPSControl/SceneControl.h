@@ -18,4 +18,7 @@ public:
 	bool resendOTP();
 	void submitOTP();
 	void exitOTP();
+	bool PressedHomeNavigation();
+	bool PressedProfileNavigation();
+	bool EditPersonalInformation();
 };
