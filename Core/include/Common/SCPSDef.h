@@ -81,6 +81,9 @@
 //Edit Phone
 #define ID_EDIT_PHONE_TEXTFIELD_EDIT_PHONE "textField-edit-phone-number-edit-phone-number"
 
+// Scene profile
+#define ID_PROFILE_LABEL_NAME_PROFILE "label-name-profile"
+
 // Common component
 #define ID_ICON_SHOW_PASSWORD "show-password"
 #define ID_ICON_HIDE_PASSWORD "hide-password"
@@ -92,8 +95,9 @@
 #define ID_SIGNIN_LABEL_INVALID_INFORMATION "label-noti-incorrect"
 #define ID_SIGNIN_LABEL_FORGOT_PASSWORD "label-forgot-password"
 #define ID_SIGNIN_LABEL_FORGOT_PASSWORD_MOVE "label-forgot-password-true"
-#define ID_SIGNIN_ADMIN_PHONE_NUMBER "0123456789"
-#define ID_SIGNIN_ADMIN_PASSWORD "abc"
+#define ID_SIGNIN_ADMIN_PHONE_NUMBER "admin"
+#define ID_SIGNIN_ADMIN_PASSWORD "admin"
+#define ID_FULL_NAME_ADMIN_ACCOUNT "ADMIN"
 
 #define DEFAULT_STATE_STR "DEFAULT"
 #define PRESSED_STATE_STR "PRESSED"
@@ -301,6 +305,7 @@ enum class ecMethodId
     // Label
     Scene_Verify_Label_Resend_Pressed,
     Scene_SignUp_Label_SignIn,
+    Scene_SignIn_Label_SignUp,
     Scene_Button_Navigation_Home,
     Scene_Button_Navigation_Profile,
     Scene_Button_Personal_Information,
@@ -309,6 +314,7 @@ enum class ecMethodId
     Scene_Button_Save_EditName,
 
     Scene_Forgot_PassWord,
+    Scene_Forgot_PassWord_First,
     Scene_Arrow_Left_Button,
     Scene_Home_MyCar_Pressed,
     Scene_Home_MyBooking_Pressed,

@@ -125,6 +125,16 @@ bool SCPSMethod::common_method(const ecMethodId &_methodId, WidgetBase *_object,
         SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(ecSCPSScene::SCPSForgotPassWord, ecTransitionType::Transition), ecEventRun::RunNow);
         break;
     }
+    case ecMethodId::Scene_Forgot_PassWord_First:
+    {
+        SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(ecSCPSScene::SCPSForgotPassWord, ecTransitionType::Transition), ecEventRun::RunNow);
+        break;
+    }
+    case ecMethodId::Scene_SignIn_Label_SignUp:
+    {
+        SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(ecSCPSScene::SCPSSignUp, ecTransitionType::Transition), ecEventRun::RunNow);
+        break;
+    }
     default:
         break;
     }

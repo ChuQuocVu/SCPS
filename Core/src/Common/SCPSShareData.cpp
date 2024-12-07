@@ -58,6 +58,9 @@ int SharedData::getInvalidBitMask(const ecSCPSScene& _sceneId)
     case ecSCPSScene::SCPSSignUp:
         bitMask = m_signUpInvalidBitMask;
         break;
+    case ecSCPSScene::SCPSSignIn:
+        bitMask = m_signInInvalidBitMask;
+        break;
     case ecSCPSScene::SCPSForgotPassWord:
         bitMask = m_forGotPassWordBitMask;
         break;

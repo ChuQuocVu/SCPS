@@ -18,6 +18,5 @@ enum class ecSceneActionID
     Scene_Home_MyCar_Pressed,
     Scene_Home_MyBooking_Pressed,
     Scene_Home_Invoice_Pressed,
-    Scene_Forgot_PassWord,
     MAX
 };

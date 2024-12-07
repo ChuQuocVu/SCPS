@@ -73,6 +73,10 @@ bool SCPSEnumDeclare::initializeMethodId()
             m_mapMethodId.emplace("label-forgot-password-true", methodId);
             m_mapMethodString.emplace(methodId, "label-forgot-password-true");
             break;
+        case ecMethodId::Scene_Forgot_PassWord_First:
+            m_mapMethodId.emplace("label-forgot-password", methodId);
+            m_mapMethodString.emplace(methodId, "label-forgot-password");
+            break;
         case ecMethodId::Scene_Global_Back_Button_Pressed:
             m_mapMethodId.emplace("button-arrow-left", methodId);
             m_mapMethodString.emplace(methodId, "button-arrow-left");
@@ -156,6 +160,10 @@ bool SCPSEnumDeclare::initializeMethodId()
         case ecMethodId::Scene_Home_Invoice_Pressed:
             m_mapMethodId.emplace("frame-home-invoice-function", methodId);
             m_mapMethodString.emplace(methodId, "frame-home-invoice-function");
+            break;
+        case ecMethodId::Scene_SignIn_Label_SignUp:
+            m_mapMethodId.emplace("label-sign-up", methodId);
+            m_mapMethodString.emplace(methodId, "label-sign-up");
             break;
         default:
             m_mapMethodId.emplace("ecMethodId_MAX", methodId);

@@ -186,71 +186,59 @@ bool SCPSScene::processNotifyEvent(const ecNotifyType &_notifyType, const ecSCPS
         }
         case ecSCPSScene::SCPSSignIn:
         {
-            // Create WidgetBase pointer that handle all child widgets get from SignIn Scene
             WidgetBase* pWidget = nullptr;
-            bool bInvalidPhoneNumber = false;
-            bool bInvalidPassword = false;
+            bool bWrongPhone = false;
+            bool bWrongPass = false;
             int invalidBitMask = SharedData::getInstance()->getInvalidBitMask(_sceneId);
 
-            for (int i = eSignInInvalid::TEXTFILED_SIGNIN_PHONE_NUMBER; i < eSignInInvalid::MAX_SIGNIN; i++)
+            if (invalidBitMask)
             {
-                if (invalidBitMask & BIT(i))
+                for (int i = eSignInInvalid::TEXTFILED_SIGNIN_PHONE_NUMBER; i < eSignInInvalid::MAX_SIGNIN; i++)
                 {
-                    if (i == eSignInInvalid::TEXTFILED_SIGNIN_PHONE_NUMBER)
+                    if (i == eSignInInvalid::TEXTFILED_SIGNIN_PHONE_NUMBER || i == eSignInInvalid::TEXTFILED_SIGNIN_PASSWORD)
                     {
-                        bInvalidPhoneNumber = true;
-                    }
-                    if (i == eSignInInvalid::TEXTFILED_SIGNIN_PASSWORD)
-                    {
-                        bInvalidPassword = true;
+                        bWrongPhone = true;
+                        bWrongPass = true;
                     }
 
-                    std::string sWidgetId = getChildIdByBitMaskIndex(_sceneId, i);
-                    if (sWidgetId.compare("") != 0)
+                    if (invalidBitMask & BIT(i))
                     {
-                        // Get Child by sWidgetId
-                        pWidget = this->getChild(sWidgetId);
-                        // If child widget is exist
-                        if (pWidget)
+                        std::string sWidgetId = getChildIdByBitMaskIndex(_sceneId, i);
+                        if (sWidgetId.compare("") != 0)
                         {
-                            SCPSTextField* pTextField = dynamic_cast<SCPSTextField*>(pWidget);
-                            pTextField->setValid(false);
+                            // Get Child by sWidgetId
+                            pWidget = this->getChild(sWidgetId);
+                            // If child widget is exist
+                            if (pWidget)
+                            {
+                                SCPSTextField* pTextField = dynamic_cast<SCPSTextField*>(pWidget);
+                                pTextField->setValid(false);
+                            }
+                            else
+                            {
+                                LOG_ERROR("Pointer handle SignIn PhoneNumber TextField is NULL or Invalid!");
+                                bRtn = false;
+                            }
                         }
                         else
                         {
-                            LOG_ERROR("Pointer handle SignIn PhoneNumber TextField is NULL or Invalid!");
+                            LOG_ERROR("WidgetId is Empty or Invalid!");
                             bRtn = false;
                         }
                     }
-                    else
-                    {
-                        LOG_ERROR("WidgetId is Empty or Invalid!");
-                        bRtn = false;
-                    }
                 }
             }
+            else
+            {
+                LOG_WARNING("Invalid BitMask is not set!");
+                bRtn = false;
+            }
+
+            
 
             pWidget = nullptr;
             // If Confirm Password TextField is invalid -> Display label invalid information
-            if (bInvalidPhoneNumber)
-            {
-                pWidget = getChild(ID_SIGNIN_LABEL_INVALID_INFORMATION);
-                pWidget->toWidgetInterface()->setVisible(true);
-                pWidget = getChild(ID_SIGNIN_LABEL_FORGOT_PASSWORD);
-                pWidget->toWidgetInterface()->setVisible(false);
-                pWidget = getChild(ID_SIGNIN_LABEL_FORGOT_PASSWORD_MOVE);
-                pWidget->toWidgetInterface()->setVisible(true);
-            }
-            if (bInvalidPassword)
-            {
-                pWidget = getChild(ID_SIGNIN_LABEL_INVALID_INFORMATION);
-                pWidget->toWidgetInterface()->setVisible(true);
-                pWidget = getChild(ID_SIGNIN_LABEL_FORGOT_PASSWORD);
-                pWidget->toWidgetInterface()->setVisible(false);
-                pWidget = getChild(ID_SIGNIN_LABEL_FORGOT_PASSWORD_MOVE);
-                pWidget->toWidgetInterface()->setVisible(true);
-            }
-            else
+            if (bWrongPhone || bWrongPass)
             {
                 pWidget = getChild(ID_SIGNIN_LABEL_INVALID_INFORMATION);
                 pWidget->toWidgetInterface()->setVisible(true);
