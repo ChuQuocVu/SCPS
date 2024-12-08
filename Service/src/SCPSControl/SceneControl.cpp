@@ -28,9 +28,16 @@ bool SceneControl::signUp()
 
 	// Get SignUp information from ShareData
 	stSignUpInfo signUpInfo = pSharedData->getSignUpInfomation();
+	stSignUpInfo* informationAccount = pSharedData->GetInformationAccoutByPhone(signUpInfo.mPhoneNumber);
 
 	// Check invalid status of signup info
 	int invalidBitMask = 0;
+
+	if (informationAccount)
+	{
+		invalidBitMask |= BIT(TEXTFILED_SIGNUP_PHONE_NUMBER);
+	}
+
 	if (signUpInfo.mPhoneNumber.compare("") == 0)
 	{
 		invalidBitMask |= BIT(TEXTFILED_SIGNUP_PHONE_NUMBER);
@@ -64,6 +71,7 @@ bool SceneControl::signUp()
 		SharedData::getInstance()->setOTPGene(otpGen);
 
 		LOG_INFO("All information is valid! Move to verified Scene!");
+		SharedData::getInstance()->SetInformationAccount(signUpInfo);
 		SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSSignUp, ecNotifyType::Notify_All_Valid_Information), ecEventRun::RunNow);
 		// Sync Label in Scene Verify with SignUp information
 		// Notify change scene to Scene Verify
@@ -76,11 +84,16 @@ bool SceneControl::signUp()
 bool SceneControl::NextButtonPressed()
 {
 	bool bRtn = true;
-	std::string testPhone = "0123456789";
 	stPhoneForgotInfor phoneNumber = SharedData::getInstance()->getPhoneNumberForgot();
+	stSignUpInfo* InforAcc = SharedData::getInstance()->GetInformationAccoutByPhone(phoneNumber.mPhoneNumber);
 	int invalidBitMask = 0;
 
-	if (phoneNumber.mPhoneNumber.compare("") == 0 || phoneNumber.mPhoneNumber.compare(testPhone) != 0)
+	if (!InforAcc)
+	{
+		invalidBitMask |= BIT(TEXFIELD_PHONE_NUMBER_FORGOTPW);
+	}
+
+	if (phoneNumber.mPhoneNumber.compare("") == 0)
 	{
 		invalidBitMask |= BIT(TEXFIELD_PHONE_NUMBER_FORGOTPW);
 	}
@@ -194,25 +207,39 @@ bool SceneControl::signIn()
 
 	// Get SignUp information after create account to Login
 
-	stSignUpInfo signUpInfor = pSharedData->getSignUpInfomation();
+	stSignUpInfo* signUpInfor = pSharedData->GetInformationAccoutByPhone(signInInfo.mPhoneNumber);
 
 	// Check invalid status of signup info
 	int invalidBitMask = 0;
-
+	
+	if (!signUpInfor)
+	{
+		if (signInInfo.mPhoneNumber.compare(ID_SIGNIN_ADMIN_PHONE_NUMBER) != 0 || signInInfo.mPassword.compare(ID_SIGNIN_ADMIN_PASSWORD) != 0)
+		{
+			invalidBitMask |= BIT(TEXTFILED_SIGNIN_PHONE_NUMBER);
+			invalidBitMask |= BIT(TEXTFILED_SIGNIN_PASSWORD);
+		}
+	}
 	// Check account admin
 	if (signInInfo.mPhoneNumber.compare("") == 0 || signInInfo.mPhoneNumber.compare(ID_SIGNIN_ADMIN_PHONE_NUMBER) != 0)
 	{
-		if (signInInfo.mPhoneNumber.compare("") == 0 || signInInfo.mPhoneNumber.compare(signUpInfor.mPhoneNumber) != 0)
+		if (signUpInfor)
 		{
-			invalidBitMask |= BIT(TEXTFILED_SIGNIN_PHONE_NUMBER);
+			if (signInInfo.mPhoneNumber.compare("") == 0 || signInInfo.mPhoneNumber.compare(signUpInfor->mPhoneNumber) != 0)
+			{
+				invalidBitMask |= BIT(TEXTFILED_SIGNIN_PHONE_NUMBER);
+			}
 		}
 	}
 
 	if (signInInfo.mPassword.compare("") == 0 || signInInfo.mPassword.compare(ID_SIGNIN_ADMIN_PASSWORD) != 0)
 	{
-		if (signInInfo.mPassword.compare("") == 0 || signInInfo.mPassword.compare(signUpInfor.mPassWord) != 0)
+		if (signUpInfor)
 		{
-			invalidBitMask |= BIT(TEXTFILED_SIGNIN_PASSWORD);
+			if (signInInfo.mPassword.compare("") == 0 || signInInfo.mPassword.compare(signUpInfor->mPassWord) != 0)
+			{
+				invalidBitMask |= BIT(TEXTFILED_SIGNIN_PASSWORD);
+			}
 		}
 	}
 
@@ -225,7 +252,7 @@ bool SceneControl::signIn()
 	else
 	{
 		LOG_INFO("All information is valid! Move to Home Scene!");
-
+		SharedData::getInstance()->setSignInInformation(signInInfo);
 		// Notify change scene to Scene Home
 		SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(ecSCPSScene::SCPSHome, ecTransitionType::Transition, ecTransitionSubType::Transition_Forward_Force), ecEventRun::RunNow);
 	}

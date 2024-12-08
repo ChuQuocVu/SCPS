@@ -97,6 +97,9 @@ bool SCPSSceneManager::startScene(const ecSCPSScene &_sceneId)
 
 	bool bRtn = true;
 
+	stSignInInfo InforSignInAcc = SharedData::getInstance()->getSignInInfomation();
+	stSignUpInfo* InfornationAccc = SharedData::getInstance()->GetInformationAccoutByPhone(InforSignInAcc.mPhoneNumber);
+
 	switch (_sceneId)
 	{
 	case ecSCPSScene::SCPSVerify:
@@ -244,20 +247,28 @@ bool SCPSSceneManager::startScene(const ecSCPSScene &_sceneId)
 			break;
 		}
 
-		stSignInInfo InforSignIn = SharedData::getInstance()->getSignInInfomation();
-		stSignUpInfo InforPersonal = SharedData::getInstance()->getSignUpInfomation();
+		//stSignInInfo InforSignIn = SharedData::getInstance()->getSignInInfomation();
+		//stSignUpInfo InforPersonal = SharedData::getInstance()->getSignUpInfomation();
 
-		if (InforSignIn.mPhoneNumber.compare(ID_SIGNIN_ADMIN_PHONE_NUMBER) == 0 && InforSignIn.mPassword.compare(ID_SIGNIN_ADMIN_PASSWORD) == 0)
+		if (InforSignInAcc.mPhoneNumber.compare(ID_SIGNIN_ADMIN_PHONE_NUMBER) == 0 && InforSignInAcc.mPassword.compare(ID_SIGNIN_ADMIN_PASSWORD) == 0)
 		{
 			pTextFieldEditName->setText(ID_FULL_NAME_ADMIN_ACCOUNT);
 			pTextFieldEditPhone->setText(ID_SIGNIN_ADMIN_PHONE_NUMBER);
 		}
 
-		if (InforSignIn.mPhoneNumber.compare(InforPersonal.mPhoneNumber) == 0 && InforSignIn.mPassword.compare(InforPersonal.mPassWord) == 0)
+		if (InfornationAccc)
 		{
-			pTextFieldEditName->setText(InforPersonal.mFullName.c_str());
-			pTextFieldEditPhone->setText(InforPersonal.mPhoneNumber.c_str());
+			if (InforSignInAcc.mPhoneNumber.compare(InfornationAccc->mPhoneNumber) == 0 && InforSignInAcc.mPassword.compare(InfornationAccc->mPassWord) == 0)
+			{
+				pTextFieldEditName->setText(InfornationAccc->mFullName.c_str());
+				pTextFieldEditPhone->setText(InfornationAccc->mPhoneNumber.c_str());
+			}
 		}
+		else
+		{
+			LOG_ERROR("Get information by phone failed");
+		}
+
 
 
 		break;
@@ -272,18 +283,26 @@ bool SCPSSceneManager::startScene(const ecSCPSScene &_sceneId)
 			break;
 		}
 		
-		stSignUpInfo InforEditName = SharedData::getInstance()->getSignUpInfomation();
-
-		SCPSTextField* pEditName = dynamic_cast<SCPSTextField*>(pSceneEditName->getChild(ID_EDIT_NAME_TEXTFIELD_EDIT_NAME));
-
-		if (pEditName)
+		//stSignUpInfo InforEditName = SharedData::getInstance()->getSignUpInfomation();
+		if (InfornationAccc)
 		{
-			pEditName->setText(InforEditName.mFullName.c_str());
+			SCPSTextField* pEditName = dynamic_cast<SCPSTextField*>(pSceneEditName->getChild(ID_EDIT_NAME_TEXTFIELD_EDIT_NAME));
+
+			if (pEditName)
+			{
+				pEditName->setText(InfornationAccc->mFullName.c_str());
+			}
+			else
+			{
+				LOG_ERROR("Failed to get text field edit name");
+			}
 		}
 		else
 		{
-			LOG_ERROR("Failed to get text field edit name");
+			LOG_ERROR("Get information by phone failed");
 		}
+
+
 
 		break;
 	}
@@ -297,17 +316,24 @@ bool SCPSSceneManager::startScene(const ecSCPSScene &_sceneId)
 			break;
 		}
 
-		stSignUpInfo InforEditPhone = SharedData::getInstance()->getSignUpInfomation();
+		//stSignUpInfo InforEditPhone = SharedData::getInstance()->getSignUpInfomation();
 
-		SCPSTextField* pEditPhone = dynamic_cast<SCPSTextField*>(pSceneEditPhone->getChild(ID_EDIT_PHONE_TEXTFIELD_EDIT_PHONE));
-
-		if (pEditPhone)
+		if (InfornationAccc)
 		{
-			pEditPhone->setText(InforEditPhone.mPhoneNumber.c_str());
+			SCPSTextField* pEditPhone = dynamic_cast<SCPSTextField*>(pSceneEditPhone->getChild(ID_EDIT_PHONE_TEXTFIELD_EDIT_PHONE));
+
+			if (pEditPhone)
+			{
+				pEditPhone->setText(InfornationAccc->mPhoneNumber.c_str());
+			}
+			else
+			{
+				LOG_ERROR("Failed to get text field edit name");
+			}
 		}
 		else
 		{
-			LOG_ERROR("Failed to get text field edit name");
+			LOG_ERROR("Get information by phone failed");
 		}
 
 		break;
@@ -328,18 +354,26 @@ bool SCPSSceneManager::startScene(const ecSCPSScene &_sceneId)
 			break;
 		}
 
-		stSignUpInfo signUpinfor = SharedData::getInstance()->getSignUpInfomation();
-		stSignInInfo signIninfor = SharedData::getInstance()->getSignInInfomation();
+		//stSignUpInfo signUpinfor = SharedData::getInstance()->getSignUpInfomation();
+		//stSignInInfo signIninfor = SharedData::getInstance()->getSignInInfomation();
 
-		if (signIninfor.mPhoneNumber.compare(ID_SIGNIN_ADMIN_PHONE_NUMBER) == 0 && signIninfor.mPassword.compare(ID_SIGNIN_ADMIN_PASSWORD) == 0)
+		if (InforSignInAcc.mPhoneNumber.compare(ID_SIGNIN_ADMIN_PHONE_NUMBER) == 0 && InforSignInAcc.mPassword.compare(ID_SIGNIN_ADMIN_PASSWORD) == 0)
 		{
 			pLabelName->setText(ID_FULL_NAME_ADMIN_ACCOUNT);
 		}
 
-		if (signIninfor.mPhoneNumber.compare(signUpinfor.mPhoneNumber) == 0 && signIninfor.mPassword.compare(signUpinfor.mPassWord) == 0)
+		if (InfornationAccc)
 		{
-			pLabelName->setText(signUpinfor.mFullName.c_str());
+			if (InforSignInAcc.mPhoneNumber.compare(InfornationAccc->mPhoneNumber) == 0 && InforSignInAcc.mPassword.compare(InfornationAccc->mPassWord) == 0)
+			{
+				pLabelName->setText(InfornationAccc->mFullName.c_str());
+			}
 		}
+		else
+		{
+			LOG_ERROR("Get information by phone failed");
+		}
+
 
 		break;
 	}
@@ -489,6 +523,17 @@ void SCPSSceneManager::endScene(const ecSCPSScene &_sceneId)
 		{
 			LOG_ERROR("Get text field enter pass failed");
 		}
+		break;
+	}
+	case ecSCPSScene::SCPSVerify:
+	{
+		SCPSScene* pSceneVeryify = dynamic_cast<SCPSScene*>(this->getScene(_sceneId));
+		SCPSLabel* pPhoneNumLable = dynamic_cast<SCPSLabel*>(pSceneVeryify->getChild(ID_VERIFY_LABEL_NOTICE_ENTER_CODE));
+		std::string sText = pPhoneNumLable->text().toStdString();
+		std::string sSignUpPhoneNumber = SharedData::getInstance()->getSignUpInfomation().mPhoneNumber;
+		sSignUpPhoneNumber.replace(3, 4, "****");
+		CommonFunc::replaceSubString(sText, sSignUpPhoneNumber,ID_VERIFY_PHONE_NUM_PLACEHODLER);
+		pPhoneNumLable->setText(sText.c_str());
 		break;
 	}
 	default:

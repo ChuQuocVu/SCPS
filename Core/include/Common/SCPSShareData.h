@@ -71,6 +71,10 @@ public:
     stSignInInfo getSignInInfomation();
     void setSignInInvalidBitMask(const int&);
 
+    // Information account
+    void SetInformationAccount(const stSignUpInfo&);
+    stSignUpInfo* GetInformationAccoutByPhone(const std::string&);
+
 private:
     SharedData() = default;
     static SharedData *m_Instance;
@@ -85,6 +89,7 @@ private:
     int m_signUpInvalidBitMask;
     int m_forGotPassWordBitMask;
     int m_resetPasswordBitMask;
+    std::vector<stSignUpInfo> m_InformationAccoutList;
 
     // Array stored otp key user inputed -> X is unknown key
     std::string m_otpValue{"XXXX"};

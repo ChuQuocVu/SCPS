@@ -118,18 +118,24 @@ bool SCPSScene::processNotifyEvent(const ecNotifyType &_notifyType, const ecSCPS
         case ecSCPSScene::SCPSSignUp:
         {
             int invalidBitMask = SharedData::getInstance()->getInvalidBitMask(_sceneId);
-
             if (invalidBitMask)
             {
                 // Create WidgetBase pointer that handle all child widgets get from SignUp Scene
                 WidgetBase *pWidget = nullptr;
                 bool bWrongPass = false;
+                bool bPhoneValid = false;
                 for (int i = eSignUpInvalid::TEXTFILED_SIGNUP_PHONE_NUMBER; i < eSignUpInvalid::MAX; i++)
                 {
                     if (invalidBitMask & BIT(i))
                     {
                         // Only set flag bWrongPass if TextField Confim Password is invalid
-                        if (i == eSignUpInvalid::TEXTFILED_SIGNUP_CONFIRM_PASSWORD)
+                        stSignUpInfo inforSignUp = SharedData::getInstance()->getSignUpInfomation();
+                        stSignUpInfo* inforAcc = SharedData::getInstance()->GetInformationAccoutByPhone(inforSignUp.mPhoneNumber);
+                        if (inforAcc)
+                        {
+                            bPhoneValid = true;
+                        }
+                        else if(i == eSignUpInvalid::TEXTFILED_SIGNUP_CONFIRM_PASSWORD)
                         {
                             bWrongPass = true;
                         }
@@ -161,7 +167,16 @@ bool SCPSScene::processNotifyEvent(const ecNotifyType &_notifyType, const ecSCPS
 
                 pWidget = nullptr;
                 // If Phone TextField is invalid -> Display label Password not match
-                if (bWrongPass)
+                if (bPhoneValid)
+                {
+                    pWidget = getChild(ID_SIGNUP_LABEL_REGISTERED_PHONE_NUMBER);
+                    pWidget->toWidgetInterface()->setVisible(true);
+                    pWidget = getChild(ID_SIGNUP_LABEL_PASSWORD_NOT_MATCH);
+                    pWidget->toWidgetInterface()->setVisible(false);
+                    pWidget = getChild(ID_SIGNUP_LABEL_MISSING_INFORMATION);
+                    pWidget->toWidgetInterface()->setVisible(false);
+                }
+                else if (bWrongPass)
                 {
                     pWidget = getChild(ID_SIGNUP_LABEL_PASSWORD_NOT_MATCH);
                     pWidget->toWidgetInterface()->setVisible(true);

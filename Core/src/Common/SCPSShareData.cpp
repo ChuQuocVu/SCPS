@@ -139,7 +139,25 @@ std::string SharedData::getOTPGene()
 {
     return m_otpValueGene;
 }
+
 void SharedData::setSignInInvalidBitMask(const int& _bitMask)
 {
     m_signInInvalidBitMask = _bitMask;
+}
+
+void SharedData::SetInformationAccount(const stSignUpInfo& _information)
+{
+    m_InformationAccoutList.push_back(_information);
+}
+
+stSignUpInfo* SharedData::GetInformationAccoutByPhone(const std::string& _phoneNumber)
+{
+    for (auto& _infor : m_InformationAccoutList)
+    {
+        if (_phoneNumber.compare(_infor.mPhoneNumber) == 0)
+        {
+            return &_infor;
+        }
+    }
+    return nullptr;
 }

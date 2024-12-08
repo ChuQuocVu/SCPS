@@ -40,6 +40,7 @@
 #define ID_SIGNUP_TEXTFIELD_ENTER_FULL_NAME "textField-enter-full-name"
 #define ID_SIGNUP_LABEL_MISSING_INFORMATION "label-missing-information"
 #define ID_SIGNUP_LABEL_PASSWORD_NOT_MATCH "label-password-not-match"
+#define ID_SIGNUP_LABEL_REGISTERED_PHONE_NUMBER "label-registered-phone-number"
 
 // Verify Scene
 #define ID_VERIFY_LABEL_NOTICE_ENTER_CODE "label-notice-enter-code"

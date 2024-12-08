@@ -167,5 +167,6 @@
         <file>Assest/Images/Button/button-save-edit-phone.png</file>
         <file>Assest/StyleSheet/Button/button-save-edit-phone.qss</file>
         <file>Assest/StyleSheet/Label/label-sign-up.qss</file>
+        <file>Assest/StyleSheet/Label/label-registered-phone-number.qss</file>
     </qresource>
 </RCC>
