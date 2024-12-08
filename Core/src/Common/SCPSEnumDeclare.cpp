@@ -149,6 +149,10 @@ bool SCPSEnumDeclare::initializeMethodId()
             m_mapMethodId.emplace("button-save-edit-name", methodId);
             m_mapMethodString.emplace(methodId, "button-save-edit-name");
             break;
+        case ecMethodId::Scene_Button_Save_EditPhone:
+            m_mapMethodId.emplace("button-save-edit-phone", methodId);
+            m_mapMethodString.emplace(methodId, "button-save-edit-phone");
+            break;
         case ecMethodId::Scene_Home_MyCar_Pressed:
             m_mapMethodId.emplace("frame-home-mycar-function", methodId);
             m_mapMethodString.emplace(methodId, "frame-home-mycar-function");
@@ -253,6 +257,10 @@ bool SCPSEnumDeclare::initializeSceneId()
         case ecSCPSScene::SCPSSupportAndHelp:
             m_mapSceneId.emplace("scene-support-and-help", sceneId);
             m_mapSceneString.emplace(sceneId, "scene-support-and-help");
+            break;
+        case ecSCPSScene::SCPSSceneVerifyFogotPassWord:
+            m_mapSceneId.emplace("scene-verify-resetpass", sceneId);
+            m_mapSceneString.emplace(sceneId, "scene-verify-resetpass");
             break;
         default:
             m_mapSceneId.emplace("SceneId_MAX", sceneId);

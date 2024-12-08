@@ -37,6 +37,20 @@ struct stResetPassWordInfo
     std::string mComfirmNewPassWord{""};
 };
 
+struct stEditName
+{
+    stEditName() = default;
+    ~stEditName() = default;
+    std::string mFullNameEdit{ "" };
+};
+
+struct stEditPhone
+{
+    stEditPhone() = default;
+    ~stEditPhone() = default;
+    std::string mPhoneEdit{ "" };
+};
+
 class WidgetBase;
 class SCPS_API SharedData
 {
@@ -70,6 +84,10 @@ public:
     void setSignInInformation(const stSignInInfo&);
     stSignInInfo getSignInInfomation();
     void setSignInInvalidBitMask(const int&);
+    void setEditNewName(const stEditName&);
+    stEditName getEditNewName();
+    void setEditNewPhone(const stEditPhone&);
+    stEditPhone getEditNewPhone();
 
     // Information account
     void SetInformationAccount(const stSignUpInfo&);
@@ -86,6 +104,8 @@ private:
     stSignUpInfo m_signUpInfo;
     stPhoneForgotInfor m_phoneNumberForgot;
     stResetPassWordInfo m_ResetPassWordInfor;
+    stEditName m_EditName;
+    stEditPhone m_PhoneEdit;
     int m_signUpInvalidBitMask;
     int m_forGotPassWordBitMask;
     int m_resetPasswordBitMask;

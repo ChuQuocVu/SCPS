@@ -161,3 +161,23 @@ stSignUpInfo* SharedData::GetInformationAccoutByPhone(const std::string& _phoneN
     }
     return nullptr;
 }
+
+void SharedData::setEditNewName(const stEditName& _editName)
+{
+    m_EditName = _editName;
+}
+
+stEditName SharedData::getEditNewName()
+{
+    return m_EditName;
+}
+
+void SharedData::setEditNewPhone(const stEditPhone& _editPhone)
+{
+    m_PhoneEdit = _editPhone;
+}
+
+stEditPhone SharedData::getEditNewPhone()
+{
+    return m_PhoneEdit;
+}

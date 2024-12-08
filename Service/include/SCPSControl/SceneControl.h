@@ -22,4 +22,6 @@ public:
 	bool PressedProfileNavigation();
 	bool EditPersonalInformation();
 	bool signIn();
+	bool SaveEditNewName();
+	bool SaveEditNewPhone();
 };

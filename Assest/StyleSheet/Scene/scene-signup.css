@@ -205,7 +205,7 @@
 		type: Label;
 		padding: 500 96 288 70;
 		color: #E94242;
-		text-align: center;
+		text-align: left;
                 font-type: Regular;
                 font-family: Roboto/Roboto-Regular.ttf;
 		content: Phone number has been registered! Please log in!;

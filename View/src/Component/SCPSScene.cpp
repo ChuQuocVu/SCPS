@@ -378,6 +378,28 @@ bool SCPSScene::processNotifyEvent(const ecNotifyType &_notifyType, const ecSCPS
             this->changeToState(ecSceneState::VERIFY_INVALID_OTP);
             break;
         }
+        case ecSCPSScene::SCPSEditPhoneNumber:
+        {
+            WidgetBase* pWidget = nullptr;
+            pWidget = getChild(ID_EDIT_PHONE_TEXTFIELD_EDIT_PHONE);
+            if (pWidget)
+            {
+                SCPSTextField* pTextField = dynamic_cast<SCPSTextField*>(pWidget);
+                pTextField->setValid(false);
+            }
+            else
+            {
+                LOG_ERROR("Get text field edit phone failded");
+            }
+
+            pWidget = nullptr;
+            pWidget = getChild(ID_EDIT_PHONE_LABEL_EDIT_PHONE_SUCCESS);
+            pWidget->toWidgetInterface()->setVisible(false);
+            pWidget = getChild(ID_EDIT_PHONE_LABEL_EDIT_PHONE_VALIDED);
+            pWidget->toWidgetInterface()->setVisible(true);
+
+            break;
+        }
         default:
             break;
         }
@@ -515,6 +537,22 @@ bool SCPSScene::processNotifyEvent(const ecNotifyType &_notifyType, const ecSCPS
                 SCPSTextField *pConFirmPasss = dynamic_cast<SCPSTextField *>(pWidget);
                 pConFirmPasss->setText("");
             }
+            break;
+        }
+        case ecSCPSScene::SCPSEditName:
+        {
+            WidgetBase* pWidget = nullptr;
+            pWidget = getChild(ID_EDIT_NAME_LABEL_EDIT_NAME_SUCCESS);
+            pWidget->toWidgetInterface()->setVisible(true);
+            break;
+        }
+        case ecSCPSScene::SCPSEditPhoneNumber:
+        {
+            WidgetBase* pWidget = nullptr;
+            pWidget = getChild(ID_EDIT_PHONE_LABEL_EDIT_PHONE_VALIDED);
+            pWidget->toWidgetInterface()->setVisible(false);
+            pWidget = getChild(ID_EDIT_PHONE_LABEL_EDIT_PHONE_SUCCESS);
+            pWidget->toWidgetInterface()->setVisible(true);
             break;
         }
         default:

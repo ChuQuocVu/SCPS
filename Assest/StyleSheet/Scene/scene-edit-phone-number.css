@@ -59,3 +59,33 @@
             padding: 334 16 430 16;
         }
 }
+
+.label-edit-phone-success
+{
+	.main
+	{
+		type: Label;
+		padding: 253 74 542 57;
+		color: #6467DC;
+		text-align: left;
+                font-type: Regular;
+                font-family: Roboto/Roboto-Regular.ttf;
+		content: Phone number changed successfully;
+                visibility: false;
+	}
+}
+
+.label-edit-phone-valid
+{
+	.main
+	{
+		type: Label;
+		padding: 253 74 542 57;
+		color: #6467DC;
+		text-align: left;
+                font-type: Regular;
+                font-family: Roboto/Roboto-Regular.ttf;
+		content: Registered phone number;
+                visibility: false;
+	}
+}

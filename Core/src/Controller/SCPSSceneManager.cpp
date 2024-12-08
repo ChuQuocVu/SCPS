@@ -536,6 +536,26 @@ void SCPSSceneManager::endScene(const ecSCPSScene &_sceneId)
 		pPhoneNumLable->setText(sText.c_str());
 		break;
 	}
+	case ecSCPSScene::SCPSEditName:
+	{
+		SCPSScene* pSceneEditName = dynamic_cast<SCPSScene*>(this->getScene(_sceneId));
+		if (!pSceneEditName)
+		{
+			LOG_ERROR("Get Scene Edit Name Failed");
+			break;
+		}
+
+		SCPSLabel* pLabelEditNameSuccess = dynamic_cast<SCPSLabel*>(pSceneEditName->getChild(ID_EDIT_NAME_LABEL_EDIT_NAME_SUCCESS));
+		if (pLabelEditNameSuccess)
+		{
+			pLabelEditNameSuccess->setVisible(false);
+		}
+		else
+		{
+			LOG_ERROR("Get label Edit name success failed");
+		}
+		break;
+	}
 	default:
 		break;
 	}

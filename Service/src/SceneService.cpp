@@ -118,6 +118,16 @@ bool SceneService::action(const int &_actionID, const int &_arg1)
         m_pSceneControl->EditPersonalInformation();
         break;
     }
+    case ecSceneActionID::Scene_Button_Save_EditName:
+    {
+        m_pSceneControl->SaveEditNewName();
+        break;
+    }
+    case ecSceneActionID::Scene_Button_Save_EditPhone:
+    {
+        m_pSceneControl->SaveEditNewPhone();
+        break;
+    }
     default:
         break;
     }

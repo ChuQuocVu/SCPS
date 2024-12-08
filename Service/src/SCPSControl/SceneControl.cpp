@@ -259,3 +259,42 @@ bool SceneControl::signIn()
 
 	return true;
 }
+
+bool SceneControl::SaveEditNewName()
+{
+	bool bRtn = true;
+	stSignInInfo InforLogIn = SharedData::getInstance()->getSignInInfomation();
+	stSignUpInfo* InforAccLogIn = SharedData::getInstance()->GetInformationAccoutByPhone(InforLogIn.mPhoneNumber);
+	stEditName editNewName = SharedData::getInstance()->getEditNewName();
+
+	if (InforAccLogIn)
+	{
+		InforAccLogIn->mFullName = editNewName.mFullNameEdit;
+		SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSEditName, ecNotifyType::Notify_All_Valid_Information), ecEventRun::RunNow);
+	}
+
+	return bRtn;
+}
+
+bool SceneControl::SaveEditNewPhone()
+{
+	bool bRtn = true;
+	stSignInInfo InforLogIn = SharedData::getInstance()->getSignInInfomation();
+	stSignUpInfo* InforAccLogIn = SharedData::getInstance()->GetInformationAccoutByPhone(InforLogIn.mPhoneNumber);
+	stEditPhone editNewPhone = SharedData::getInstance()->getEditNewPhone();
+	int invalidBitMask = 0;
+
+	if (InforAccLogIn)
+	{
+		if (SharedData::getInstance()->GetInformationAccoutByPhone(editNewPhone.mPhoneEdit))
+		{
+			SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSEditPhoneNumber, ecNotifyType::Notify_Invalid_Information), ecEventRun::RunNow);
+		}
+		else
+		{
+			InforAccLogIn->mPhoneNumber = editNewPhone.mPhoneEdit;
+			SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSEditPhoneNumber, ecNotifyType::Notify_All_Valid_Information), ecEventRun::RunNow);
+		}
+	}
+	return bRtn;
+}

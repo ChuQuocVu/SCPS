@@ -290,7 +290,68 @@ bool SCPSMethod::scene_method(const ecMethodId &_methodId, WidgetBase *_object, 
     }
     case ecMethodId::Scene_Button_Save_EditName:
     {
-        LOG_INFO("Save name");
+        stEditName editNewName = stEditName();
+        WidgetBase* pSceneEditName = _object->getParent();
+
+        if (pSceneEditName)
+        {
+            SCPSTextField* pTextFieldEditName = dynamic_cast<SCPSTextField*>(pSceneEditName->getChild(ID_EDIT_NAME_TEXTFIELD_EDIT_NAME));
+
+            if (pTextFieldEditName)
+            {
+                std::string newName = pTextFieldEditName->text().toStdString();
+                editNewName.mFullNameEdit = newName;
+            }
+            else
+            {
+                LOG_ERROR("Get Text Field Edit Name Failed");
+                bRtn = false;
+            }
+        }
+        else
+        {
+            LOG_ERROR("Get Scene edit name failed");
+            bRtn = false;
+        }
+
+        if (bRtn)
+        {
+            SharedData::getInstance()->setEditNewName(editNewName);
+            bRtn = SCPS::Scene::action((int)ecSceneActionID::Scene_Button_Save_EditName);
+        }
+        break;
+    }
+    case ecMethodId::Scene_Button_Save_EditPhone:
+    {
+        stEditPhone editNewPhone = stEditPhone();
+        WidgetBase* pSceneEditPhone = _object->getParent();
+
+        if (pSceneEditPhone)
+        {
+            SCPSTextField* pTextFieldEditPhone = dynamic_cast<SCPSTextField*>(pSceneEditPhone->getChild(ID_EDIT_PHONE_TEXTFIELD_EDIT_PHONE));
+
+            if (pTextFieldEditPhone)
+            {
+                std::string newPhone = pTextFieldEditPhone->text().toStdString();
+                editNewPhone.mPhoneEdit = newPhone;
+            }
+            else
+            {
+                LOG_ERROR("Get Text Field Edit phone Failed");
+                bRtn = false;
+            }
+        }
+        else
+        {
+            LOG_ERROR("Get Scene edit phone failed");
+            bRtn = false;
+        }
+
+        if (bRtn)
+        {
+            SharedData::getInstance()->setEditNewPhone(editNewPhone);
+            bRtn = SCPS::Scene::action((int)ecSceneActionID::Scene_Button_Save_EditPhone);
+        }
         break;
     }
     default:

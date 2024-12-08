@@ -78,9 +78,12 @@
 
 //Edit Name
 #define ID_EDIT_NAME_TEXTFIELD_EDIT_NAME "textField-edit-name-edit-name"
+#define ID_EDIT_NAME_LABEL_EDIT_NAME_SUCCESS "label-edit-name-success"
 
 //Edit Phone
 #define ID_EDIT_PHONE_TEXTFIELD_EDIT_PHONE "textField-edit-phone-number-edit-phone-number"
+#define ID_EDIT_PHONE_LABEL_EDIT_PHONE_SUCCESS "label-edit-phone-success"
+#define ID_EDIT_PHONE_LABEL_EDIT_PHONE_VALIDED "label-edit-phone-valid"
 
 // Scene profile
 #define ID_PROFILE_LABEL_NAME_PROFILE "label-name-profile"
@@ -159,6 +162,12 @@ enum eSignInInvalid
     MAX_SIGNIN
 };
 
+enum eEditPhoneNumber
+{
+    TEXTFILED_EDIT_PHONE_NUMBER = 0,
+    MAX_EDITPHONE
+};
+
 enum class ecSCPSScene
 {
     None = -1,
@@ -179,6 +188,7 @@ enum class ecSCPSScene
     SCPSEditPassWord,
     SCPSSupportAndHelp,
     SCPSVerify,
+    SCPSSceneVerifyFogotPassWord,
     MAX
 };
 
@@ -270,7 +280,9 @@ const std::unordered_map<ecSCPSScene, std::string> g_vSCPSSceneList =
         {ecSCPSScene::SCPSEditPhoneNumber, "scene-edit-phone-number"},
         {ecSCPSScene::SCPSEditPassWord, "scene-edit-password"},
         {ecSCPSScene::SCPSSupportAndHelp, "scene-support-and-help"},
-        {ecSCPSScene::SCPSVerify, "scene-verify"}};
+        {ecSCPSScene::SCPSVerify, "scene-verify"},
+        {ecSCPSScene::SCPSSceneVerifyFogotPassWord, "scene-verify-resetpass"}
+};
 
 #pragma endregion
 
@@ -313,6 +325,7 @@ enum class ecMethodId
     Scene_Button_Edit_Name,
     Scene_Button_Edit_Phone,
     Scene_Button_Save_EditName,
+    Scene_Button_Save_EditPhone,
 
     Scene_Forgot_PassWord,
     Scene_Forgot_PassWord_First,
