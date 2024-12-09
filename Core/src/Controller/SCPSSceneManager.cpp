@@ -97,6 +97,9 @@ bool SCPSSceneManager::startScene(const ecSCPSScene &_sceneId)
 
 	bool bRtn = true;
 
+	stSignInInfo InforSignInAcc = SharedData::getInstance()->getSignInInfomation();
+	stSignUpInfo* InfornationAccc = SharedData::getInstance()->GetInformationAccoutByPhone(InforSignInAcc.mPhoneNumber);
+
 	switch (_sceneId)
 	{
 	case ecSCPSScene::SCPSVerify:
@@ -223,6 +226,8 @@ bool SCPSSceneManager::startScene(const ecSCPSScene &_sceneId)
 	case ecSCPSScene::SCPSPersonalInformation:
 	{
 		SCPSScene* pPersonalInfor = dynamic_cast<SCPSScene*>(this->getScene(_sceneId));
+		SCPSTextField* pTextFieldEditName = dynamic_cast<SCPSTextField*>(pPersonalInfor->getChild(ID_PERSONAL_INFORMATION_TEXTFIELD_NAME_EDIT));
+		SCPSTextField* pTextFieldEditPhone = dynamic_cast<SCPSTextField*>(pPersonalInfor->getChild(ID_PERSONAL_INFORMATION_TEXTFIELD_PHONE_EDIT));
 
 		if (!pPersonalInfor)
 		{
@@ -230,29 +235,41 @@ bool SCPSSceneManager::startScene(const ecSCPSScene &_sceneId)
 			break;
 		}
 
-		stSignUpInfo InforPersonal = SharedData::getInstance()->getSignUpInfomation();
-
-		SCPSTextField* pTextFieldEditName = dynamic_cast<SCPSTextField*>(pPersonalInfor->getChild(ID_PERSONAL_INFORMATION_TEXTFIELD_NAME_EDIT));
-		
-		if (pTextFieldEditName)
-		{
-			pTextFieldEditName->setText(InforPersonal.mFullName.c_str());
-		}
-		else
+		if (!pTextFieldEditName)
 		{
 			LOG_ERROR("Failed to get text field edit name");
+			break;
 		}
 
-		SCPSTextField* pTextFieldEditPhone = dynamic_cast<SCPSTextField*>(pPersonalInfor->getChild(ID_PERSONAL_INFORMATION_TEXTFIELD_PHONE_EDIT));
-
-		if (pTextFieldEditPhone)
+		if (!pTextFieldEditPhone)
 		{
-			pTextFieldEditPhone->setText(InforPersonal.mPhoneNumber.c_str());
+			LOG_ERROR("Failed to get text field edit phone");
+			break;
+		}
+
+		//stSignInInfo InforSignIn = SharedData::getInstance()->getSignInInfomation();
+		//stSignUpInfo InforPersonal = SharedData::getInstance()->getSignUpInfomation();
+
+		if (InforSignInAcc.mPhoneNumber.compare(ID_SIGNIN_ADMIN_PHONE_NUMBER) == 0 && InforSignInAcc.mPassword.compare(ID_SIGNIN_ADMIN_PASSWORD) == 0)
+		{
+			pTextFieldEditName->setText(ID_FULL_NAME_ADMIN_ACCOUNT);
+			pTextFieldEditPhone->setText(ID_SIGNIN_ADMIN_PHONE_NUMBER);
+		}
+
+		if (InfornationAccc)
+		{
+			if (InforSignInAcc.mPhoneNumber.compare(InfornationAccc->mPhoneNumber) == 0 && InforSignInAcc.mPassword.compare(InfornationAccc->mPassWord) == 0)
+			{
+				pTextFieldEditName->setText(InfornationAccc->mFullName.c_str());
+				pTextFieldEditPhone->setText(InfornationAccc->mPhoneNumber.c_str());
+			}
 		}
 		else
 		{
-			LOG_ERROR("Failed to get text field edit phone");
+			LOG_ERROR("Get information by phone failed");
 		}
+
+
 
 		break;
 	}
@@ -266,18 +283,26 @@ bool SCPSSceneManager::startScene(const ecSCPSScene &_sceneId)
 			break;
 		}
 		
-		stSignUpInfo InforEditName = SharedData::getInstance()->getSignUpInfomation();
-
-		SCPSTextField* pEditName = dynamic_cast<SCPSTextField*>(pSceneEditName->getChild(ID_EDIT_NAME_TEXTFIELD_EDIT_NAME));
-
-		if (pEditName)
+		//stSignUpInfo InforEditName = SharedData::getInstance()->getSignUpInfomation();
+		if (InfornationAccc)
 		{
-			pEditName->setText(InforEditName.mFullName.c_str());
+			SCPSTextField* pEditName = dynamic_cast<SCPSTextField*>(pSceneEditName->getChild(ID_EDIT_NAME_TEXTFIELD_EDIT_NAME));
+
+			if (pEditName)
+			{
+				pEditName->setText(InfornationAccc->mFullName.c_str());
+			}
+			else
+			{
+				LOG_ERROR("Failed to get text field edit name");
+			}
 		}
 		else
 		{
-			LOG_ERROR("Failed to get text field edit name");
+			LOG_ERROR("Get information by phone failed");
 		}
+
+
 
 		break;
 	}
@@ -291,19 +316,170 @@ bool SCPSSceneManager::startScene(const ecSCPSScene &_sceneId)
 			break;
 		}
 
-		stSignUpInfo InforEditPhone = SharedData::getInstance()->getSignUpInfomation();
+		//stSignUpInfo InforEditPhone = SharedData::getInstance()->getSignUpInfomation();
 
-		SCPSTextField* pEditPhone = dynamic_cast<SCPSTextField*>(pSceneEditPhone->getChild(ID_EDIT_PHONE_TEXTFIELD_EDIT_PHONE));
-
-		if (pEditPhone)
+		if (InfornationAccc)
 		{
-			pEditPhone->setText(InforEditPhone.mPhoneNumber.c_str());
+			SCPSTextField* pEditPhone = dynamic_cast<SCPSTextField*>(pSceneEditPhone->getChild(ID_EDIT_PHONE_TEXTFIELD_EDIT_PHONE));
+
+			if (pEditPhone)
+			{
+				pEditPhone->setText(InfornationAccc->mPhoneNumber.c_str());
+			}
+			else
+			{
+				LOG_ERROR("Failed to get text field edit name");
+			}
 		}
 		else
 		{
-			LOG_ERROR("Failed to get text field edit name");
+			LOG_ERROR("Get information by phone failed");
 		}
 
+		break;
+	}
+	case ecSCPSScene::SCPSProfile:
+	{
+		SCPSScene* pSceneProfile = dynamic_cast<SCPSScene*>(this->getScene(_sceneId));
+		if (!pSceneProfile)
+		{
+			LOG_ERROR("Get Scene Profile failed");
+			break;
+		}
+
+		SCPSLabel* pLabelName = dynamic_cast<SCPSLabel*>(pSceneProfile->getChild(ID_PROFILE_LABEL_NAME_PROFILE));
+		if (!pLabelName)
+		{
+			LOG_ERROR("Get label name failed");
+			break;
+		}
+
+		//stSignUpInfo signUpinfor = SharedData::getInstance()->getSignUpInfomation();
+		//stSignInInfo signIninfor = SharedData::getInstance()->getSignInInfomation();
+
+		if (InforSignInAcc.mPhoneNumber.compare(ID_SIGNIN_ADMIN_PHONE_NUMBER) == 0 && InforSignInAcc.mPassword.compare(ID_SIGNIN_ADMIN_PASSWORD) == 0)
+		{
+			pLabelName->setText(ID_FULL_NAME_ADMIN_ACCOUNT);
+		}
+
+		if (InfornationAccc)
+		{
+			if (InforSignInAcc.mPhoneNumber.compare(InfornationAccc->mPhoneNumber) == 0 && InforSignInAcc.mPassword.compare(InfornationAccc->mPassWord) == 0)
+			{
+				pLabelName->setText(InfornationAccc->mFullName.c_str());
+			}
+		}
+		else
+		{
+			LOG_ERROR("Get information by phone failed");
+		}
+
+
+		break;
+	}
+	case ecSCPSScene::SCPSSceneVerifyFogotPassWord:
+	{
+		// Init vars
+		int nCountDownVal = 30;
+		std::string sCountDownStr = ID_VERIFY_FORGOT_PASS_COUNT_DOWN_VALUE;
+		SCPSThreadMonitor* pThreadMonitor = SCPSThreadMonitor::getInstance();
+		SCPSTimerMonitor* pTimerMonitor = SCPSTimerMonitor::getInstance();
+
+		// Sync infor display in Verify Scene with SignUp information
+		SCPSScene* pVerifyScene = dynamic_cast<SCPSScene*>(this->getScene(_sceneId));
+		if (!pVerifyScene)
+		{
+			LOG_ERROR("Failed to get Verify Scene!");
+			break;
+		}
+
+		// Clear TextField's content and Set focus for first field in list OTP
+		SCPSListOTP* pListOtp = dynamic_cast<SCPSListOTP*>(pVerifyScene->getChild(ID_VERIFY_LIST_OTP)->toWidgetInterface());
+		pListOtp->clearOTP();
+
+		// SyncUp PhoneNumber content
+		//SCPSLabel* pPhoneNumLable = dynamic_cast<SCPSLabel*>(pVerifyScene->getChild(ID_VERIFY_LABEL_NOTICE_ENTER_CODE));
+		//std::string sText = pPhoneNumLable->text().toStdString();
+		//std::string sSignUpPhoneNumber = SharedData::getInstance()->getSignUpInfomation().mPhoneNumber;
+		//sSignUpPhoneNumber.replace(3, 4, "****");
+		//CommonFunc::replaceSubString(sText, ID_VERIFY_PHONE_NUM_PLACEHODLER, sSignUpPhoneNumber);
+		//pPhoneNumLable->setText(sText.c_str());
+
+		// Replace countdown value
+		SCPSLabel* pCountDownLabel = dynamic_cast<SCPSLabel*>(pVerifyScene->getChild(ID_VERIFY_FORGOT_PASS_LABEL_COUNT_DOWN));
+		if (pCountDownLabel)
+		{
+			// Reduce count down value by 1 if it still greater than zero
+
+			// Get Label CountDown current text
+			std::string sContent = pCountDownLabel->text().toStdString();
+			// Replace old count down val string by the new one
+			CommonFunc::replaceSubString(sContent, ID_VERIFY_FORGOT_PASS_COUNT_DOWN_VAL_PLACEHODLER, std::to_string(nCountDownVal));
+			pCountDownLabel->setText(sContent.c_str());
+		}
+
+		// Create lambda function update count down value whenever timer timeout
+		auto pUpdateCountDownValueFunc = [pVerifyScene, this, _sceneId]()
+			{
+				LOG_INFO("Timer timed out!");
+				static int nCountDownVal = 30;
+				static std::string sCountDownStr = ID_VERIFY_FORGOT_PASS_COUNT_DOWN_VALUE;
+				static bool bTimeExpired = false;
+
+				// Reset countDown value when resetFlag is set
+				if (SharedData::getInstance()->isResetOTP())
+				{
+					nCountDownVal = 30;
+					bTimeExpired = false;
+					SharedData::getInstance()->setResetOTPFlag(false);
+				}
+
+				SCPSLabel* pCountDownLabel = dynamic_cast<SCPSLabel*>(pVerifyScene->getChild(ID_VERIFY_FORGOT_PASS_LABEL_COUNT_DOWN));
+				if (pCountDownLabel)
+				{
+					// Reduce count down value by 1 if it still greater than zero
+					nCountDownVal = (nCountDownVal > 0) ? nCountDownVal - 1 : nCountDownVal;
+
+					// Get Label CountDown current text
+					std::string sContent = pCountDownLabel->text().toStdString();
+					// Replace old count down val string by the new one
+					CommonFunc::replaceSubString(sContent, sCountDownStr, std::to_string((int)nCountDownVal));
+					pCountDownLabel->setText(sContent.c_str());
+
+					// Update CountDownValue string to the new one
+					sCountDownStr = std::to_string(nCountDownVal);
+
+					if (!nCountDownVal && !bTimeExpired)
+					{
+						// Mark that CountDown timer of Verify Scene was expried (30s) and notify Timer Expried event
+						/*bTimeExpired = true;*/
+						/*SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSVerify, ecNotifyType::Notify_Time_Expired));*/
+					}
+				}
+				else
+				{
+					LOG_ERROR("Failed to get Label CountDown!");
+				}
+			};
+
+		// Create lambda function to count down expired time (about 30s)
+		auto pTimerExpiredFunc = [&nCountDownVal, this, _sceneId, pTimerMonitor, pThreadMonitor, pVerifyScene, pUpdateCountDownValueFunc]()
+			{
+				int nCountDownVal = 30;
+				static bool bMoved = false;
+				std::string sCountDownStr = ID_VERIFY_FORGOT_PASS_COUNT_DOWN_VALUE;
+
+				pTimerMonitor->createTimer(ID_VERIFY_FORGOT_PASS_COUNT_DOWN_TIMER, 1000, pUpdateCountDownValueFunc); // Create Timer with interval is 1sec
+
+				// Start timer verify
+				pTimerMonitor->startTimer(ID_VERIFY_FORGOT_PASS_COUNT_DOWN_TIMER);
+			};
+
+		// Create Thread and Timer for Verify Scene
+		pThreadMonitor->createThread(ID_VERIFY_FORGOT_PASS_COUNT_DOWN_THREAD, pTimerExpiredFunc);
+
+		// Run Thread
+		pThreadMonitor->startThread(ID_VERIFY_FORGOT_PASS_COUNT_DOWN_THREAD);
 		break;
 	}
 	default:
@@ -387,6 +563,223 @@ void SCPSSceneManager::endScene(const ecSCPSScene &_sceneId)
 		else
 		{
 			LOG_ERROR("Faied to get label changed password successfully");
+		}
+
+		break;
+	}
+	case ecSCPSScene::SCPSSignIn:
+	{
+		SCPSScene* pSceneSignIn = dynamic_cast<SCPSScene*>(this->getScene(_sceneId));
+
+		if (!pSceneSignIn)
+		{
+			LOG_ERROR("Failed to get Scene sign in");
+			break;
+		}
+
+		SCPSLabel* pLabelWrong = dynamic_cast<SCPSLabel*>(pSceneSignIn->getChild(ID_SIGNIN_LABEL_INVALID_INFORMATION));
+		if (pLabelWrong)
+		{
+			pLabelWrong->setVisible(false);
+		}
+		else
+		{
+			LOG_ERROR("Get label wrong information failed");
+		}
+
+		SCPSLabel* pLabelForgotPass = dynamic_cast<SCPSLabel*>(pSceneSignIn->getChild(ID_SIGNIN_LABEL_FORGOT_PASSWORD));
+		if (pLabelForgotPass)
+		{
+			pLabelForgotPass->setVisible(true);
+		}
+		else
+		{
+			LOG_ERROR("Get label forgot pass failed");
+		}
+
+		SCPSLabel* pLabelForgotPassMove = dynamic_cast<SCPSLabel*>(pSceneSignIn->getChild(ID_SIGNIN_LABEL_FORGOT_PASSWORD_MOVE));
+		if (pLabelForgotPassMove)
+		{
+			pLabelForgotPassMove->setVisible(false);
+		}
+		else
+		{
+			LOG_ERROR("Get label forgot pass move failed");
+		}
+
+		SCPSTextField* pTextFiledPhone = dynamic_cast<SCPSTextField*>(pSceneSignIn->getChild(ID_SIGNIN_TEXTFIELD_ENTER_PHONE_NUMBER));
+		if (pTextFiledPhone)
+		{
+			pTextFiledPhone->setText("");
+			pTextFiledPhone->setValid(true);
+		}
+		else
+		{
+			LOG_ERROR("Get text field enter phone failed");
+		}
+
+		SCPSTextField* pTextFiledPasss = dynamic_cast<SCPSTextField*>(pSceneSignIn->getChild(ID_SIGNIN_TEXTFIELD_ENTER_YOUR_PASSWORD));
+		if (pTextFiledPasss)
+		{
+			pTextFiledPasss->setText("");
+			pTextFiledPasss->setValid(true);
+		}
+		else
+		{
+			LOG_ERROR("Get text field enter pass failed");
+		}
+		break;
+	}
+	case ecSCPSScene::SCPSVerify:
+	{
+		SCPSScene* pSceneVeryify = dynamic_cast<SCPSScene*>(this->getScene(_sceneId));
+		SCPSLabel* pPhoneNumLable = dynamic_cast<SCPSLabel*>(pSceneVeryify->getChild(ID_VERIFY_LABEL_NOTICE_ENTER_CODE));
+		std::string sText = pPhoneNumLable->text().toStdString();
+		std::string sSignUpPhoneNumber = SharedData::getInstance()->getSignUpInfomation().mPhoneNumber;
+		sSignUpPhoneNumber.replace(3, 4, "****");
+		CommonFunc::replaceSubString(sText, sSignUpPhoneNumber,ID_VERIFY_PHONE_NUM_PLACEHODLER);
+		pPhoneNumLable->setText(sText.c_str());
+		break;
+	}
+	case ecSCPSScene::SCPSSceneVerifyFogotPassWord:
+	{
+		SCPSScene* pSceneVerifyPass = dynamic_cast<SCPSScene*>(this->getScene(_sceneId));
+		if (!pSceneVerifyPass)
+		{
+			LOG_ERROR("Get scene faild");
+			break;
+		}
+		SCPSLabel* pLabelInvalid = dynamic_cast<SCPSLabel*>(pSceneVerifyPass->getChild(ID_VERIFY_FORGOT_PASS_LABEL_OTP_INVALID));
+		if (pLabelInvalid)
+		{
+			pLabelInvalid->setVisible(false);
+		}
+		else
+		{
+			LOG_ERROR("Get label faild");
+		}
+		break;
+	}
+	case ecSCPSScene::SCPSEditName:
+	{
+		SCPSScene* pSceneEditName = dynamic_cast<SCPSScene*>(this->getScene(_sceneId));
+		if (!pSceneEditName)
+		{
+			LOG_ERROR("Get Scene Edit Name Failed");
+			break;
+		}
+
+		SCPSLabel* pLabelEditNameSuccess = dynamic_cast<SCPSLabel*>(pSceneEditName->getChild(ID_EDIT_NAME_LABEL_EDIT_NAME_SUCCESS));
+		if (pLabelEditNameSuccess)
+		{
+			pLabelEditNameSuccess->setVisible(false);
+		}
+		else
+		{
+			LOG_ERROR("Get label Edit name success failed");
+		}
+		break;
+	}
+	case ecSCPSScene::SCPSEditPhoneNumber:
+	{
+		SCPSScene* pSceneEditPhone = dynamic_cast<SCPSScene*>(this->getScene(_sceneId));
+		if (!pSceneEditPhone)
+		{
+			LOG_ERROR("Get Scene Edit Phone Failed");
+			break;
+		}
+
+		SCPSLabel* pLabelEditPhoneSuccess = dynamic_cast<SCPSLabel*>(pSceneEditPhone->getChild(ID_EDIT_PHONE_LABEL_EDIT_PHONE_SUCCESS));
+		if (pLabelEditPhoneSuccess)
+		{
+			pLabelEditPhoneSuccess->setVisible(false);
+		}
+		else
+		{
+			LOG_ERROR("Get label Edit Phone success failed");
+		}
+
+		SCPSLabel* pLabelEditPhoneValid = dynamic_cast<SCPSLabel*>(pSceneEditPhone->getChild(ID_EDIT_PHONE_LABEL_EDIT_PHONE_VALIDED));
+		if (pLabelEditPhoneValid)
+		{
+			pLabelEditPhoneValid->setVisible(false);
+		}
+		else
+		{
+			LOG_ERROR("Get label Edit Phone Valid failed");
+		}
+		break;
+	}
+	case ecSCPSScene::SCPSEditPassWord:
+	{
+		SCPSScene* pSceneEditPass = dynamic_cast<SCPSScene*>(this->getScene(_sceneId));
+		if (!pSceneEditPass)
+		{
+			LOG_ERROR("Get Scene Edit Pass Failed");
+			break;
+		}
+
+		SCPSLabel* pLabelOldPassWordWrong = dynamic_cast<SCPSLabel*>(pSceneEditPass->getChild(ID_EDIT_PASS_LABEL_PASSWORD_OLD_WRONG));
+		if (pLabelOldPassWordWrong)
+		{
+			pLabelOldPassWordWrong->setVisible(false);
+		}
+		else
+		{
+			LOG_ERROR("Get label pass old wrong failed");
+		}
+
+		SCPSLabel* pLabelNotmatch = dynamic_cast<SCPSLabel*>(pSceneEditPass->getChild(ID_EDIT_PASS_LABEL_PASSWORD_NOT_MATCH));
+		if (pLabelNotmatch)
+		{
+			pLabelNotmatch->setVisible(false);
+		}
+		else
+		{
+			LOG_ERROR("Get label pass not match failed");
+		}
+
+		SCPSLabel* pLabelDone = dynamic_cast<SCPSLabel*>(pSceneEditPass->getChild(ID_EDIT_PASS_LABEL_CHANGE_SUCCESS));
+		if (pLabelDone)
+		{
+			pLabelDone->setVisible(false);
+		}
+		else
+		{
+			LOG_ERROR("Get label pass done failed");
+		}
+
+		SCPSTextField* pTextFileOldPass = dynamic_cast<SCPSTextField*>(pSceneEditPass->getChild(ID_EDIT_PASS_TEXTFIELD_ENTER_OLD_PASS));
+		if (pTextFileOldPass)
+		{
+			pTextFileOldPass->setText("");
+			pTextFileOldPass->setValid(true);
+		}
+		else
+		{
+			LOG_ERROR("Get text field enter old pass failed");
+		}
+
+		SCPSTextField* pTextFileNewPass = dynamic_cast<SCPSTextField*>(pSceneEditPass->getChild(ID_EDIT_PASS_TEXTFIELD_ENTER_YOUR_NEW_PASSWORD));
+		if (pTextFileNewPass)
+		{
+			pTextFileNewPass->setText("");
+			pTextFileNewPass->setValid(true);
+		}
+		else
+		{
+			LOG_ERROR("Get text field enter new pass failed");
+		}
+
+		SCPSTextField* pTextFileConfirmPass = dynamic_cast<SCPSTextField*>(pSceneEditPass->getChild(ID_EDIT_PASS_TEXTFIELD_CONFIRM_YOUR_NEW_PASSWORD));
+		if (pTextFileConfirmPass)
+		{
+			pTextFileConfirmPass->setText("");
+			pTextFileConfirmPass->setValid(true);
+		}
+		else
+		{
+			LOG_ERROR("Get text field confirm new pass failed");
 		}
 
 		break;

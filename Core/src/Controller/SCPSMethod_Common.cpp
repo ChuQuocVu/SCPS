@@ -120,6 +120,46 @@ bool SCPSMethod::common_method(const ecMethodId &_methodId, WidgetBase *_object,
         SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(ecSCPSScene::SCPSEditName, ecTransitionType::Transition), ecEventRun::RunNow);
         break;
     }
+    case ecMethodId::Scene_Forgot_PassWord:
+    {
+        SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(ecSCPSScene::SCPSForgotPassWord, ecTransitionType::Transition), ecEventRun::RunNow);
+        break;
+    }
+    case ecMethodId::Scene_Forgot_PassWord_First:
+    {
+        SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(ecSCPSScene::SCPSForgotPassWord, ecTransitionType::Transition), ecEventRun::RunNow);
+        break;
+    }
+    case ecMethodId::Scene_SignIn_Label_SignUp:
+    {
+        SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(ecSCPSScene::SCPSSignUp, ecTransitionType::Transition), ecEventRun::RunNow);
+        break;
+    }
+    case ecMethodId::Scene_Button_Log_Out_Profile:
+    {
+        SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(ecSCPSScene::SCPSSignIn, ecTransitionType::Transition), ecEventRun::RunNow);
+        break;
+    }
+    case ecMethodId::Scene_Account_Button_PassWord:
+    {
+        SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(ecSCPSScene::SCPSEditPassWord, ecTransitionType::Transition), ecEventRun::RunNow);
+        break;
+    }
+    case ecMethodId::Scene_Home_MyCar_Pressed:
+    {
+        SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(ecSCPSScene::SCPSMyCar, ecTransitionType::Transition), ecEventRun::RunNow);
+        break;
+    }
+    case ecMethodId::Scene_Home_MyBooking_Pressed:
+    {
+        SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(ecSCPSScene::SCPSSCeneMyBooking, ecTransitionType::Transition), ecEventRun::RunNow);
+        break;
+    }
+    case ecMethodId::Scene_Home_Invoice_Pressed:
+    {
+        SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(ecSCPSScene::SCPSSCeneInvoices, ecTransitionType::Transition), ecEventRun::RunNow);
+        break;
+    }
     default:
         break;
     }

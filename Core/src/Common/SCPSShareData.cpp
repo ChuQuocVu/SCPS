@@ -40,7 +40,17 @@ stSignUpInfo SharedData::getSignUpInfomation()
     return m_signUpInfo;
 }
 
-int SharedData::getInvalidBitMask(const ecSCPSScene &_sceneId)
+void SharedData::setSignInInformation(const stSignInInfo& _signInInfo)
+{
+    m_signInInfo = _signInInfo;
+}
+
+stSignInInfo SharedData::getSignInInfomation()
+{
+    return m_signInInfo;
+}
+
+int SharedData::getInvalidBitMask(const ecSCPSScene& _sceneId)
 {
     int bitMask = 0;
     switch (_sceneId)
@@ -48,11 +58,17 @@ int SharedData::getInvalidBitMask(const ecSCPSScene &_sceneId)
     case ecSCPSScene::SCPSSignUp:
         bitMask = m_signUpInvalidBitMask;
         break;
+    case ecSCPSScene::SCPSSignIn:
+        bitMask = m_signInInvalidBitMask;
+        break;
     case ecSCPSScene::SCPSForgotPassWord:
         bitMask = m_forGotPassWordBitMask;
         break;
     case ecSCPSScene::SCPSResetPassWord:
         bitMask = m_resetPasswordBitMask;
+        break;
+    case ecSCPSScene::SCPSEditPassWord:
+        bitMask = m_changePassWordBitMask;
         break;
     default:
         break;
@@ -125,4 +141,61 @@ void SharedData::setOTPGene(const std::string& _otpVal)
 std::string SharedData::getOTPGene()
 {
     return m_otpValueGene;
+}
+
+void SharedData::setSignInInvalidBitMask(const int& _bitMask)
+{
+    m_signInInvalidBitMask = _bitMask;
+}
+
+void SharedData::SetInformationAccount(const stSignUpInfo& _information)
+{
+    m_InformationAccoutList.push_back(_information);
+}
+
+stSignUpInfo* SharedData::GetInformationAccoutByPhone(const std::string& _phoneNumber)
+{
+    for (auto& _infor : m_InformationAccoutList)
+    {
+        if (_phoneNumber.compare(_infor.mPhoneNumber) == 0)
+        {
+            return &_infor;
+        }
+    }
+    return nullptr;
+}
+
+void SharedData::setEditNewName(const stEditName& _editName)
+{
+    m_EditName = _editName;
+}
+
+stEditName SharedData::getEditNewName()
+{
+    return m_EditName;
+}
+
+void SharedData::setEditNewPhone(const stEditPhone& _editPhone)
+{
+    m_PhoneEdit = _editPhone;
+}
+
+stEditPhone SharedData::getEditNewPhone()
+{
+    return m_PhoneEdit;
+}
+
+void SharedData::setChangePassWord(const stChangePassWord& _changePassInfor)
+{
+    m_ChangePassWord = _changePassInfor;
+}
+
+stChangePassWord SharedData::getPassWordSceneChanged()
+{
+    return m_ChangePassWord;
+}
+
+void SharedData::setChangePassInvalidBitMask(const int& _bitMask)
+{
+    m_changePassWordBitMask = _bitMask;
 }

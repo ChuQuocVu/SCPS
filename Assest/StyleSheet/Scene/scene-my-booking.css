@@ -1,0 +1,53 @@
+.main {
+	type: Scene;
+}
+
+.label-my-car
+{
+    .main
+    {
+        type: Label;
+        padding: 55 51 733 229;
+        color: #333333;
+		text-align: left;
+                font-type: Regular;
+                font-family: Roboto/Roboto-Bold.ttf;
+		content: My Booking;
+    }
+}
+
+.button-arrow-left
+{
+        .main
+        {
+                type: Button;
+                padding: 55 16 733 335;
+        }
+}
+
+.button-navigation-home
+{
+		.main
+        {
+            type: Button;
+            padding: 756 0 0 250;
+        }
+}
+
+.button-navigation-notifications
+{
+		.main
+        {
+            type: Button;
+            padding: 756 125 0 125;
+        }
+}
+
+.button-navigation-profile
+{
+		.main
+        {
+            type: Button;
+            padding: 756 250 0 0;
+        }
+}

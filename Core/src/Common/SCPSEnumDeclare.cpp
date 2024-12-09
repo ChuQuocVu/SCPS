@@ -69,6 +69,14 @@ bool SCPSEnumDeclare::initializeMethodId()
             m_mapMethodId.emplace("hide-password", methodId);
             m_mapMethodString.emplace(methodId, "hide-password");
             break;
+        case ecMethodId::Scene_Forgot_PassWord:
+            m_mapMethodId.emplace("label-forgot-password-true", methodId);
+            m_mapMethodString.emplace(methodId, "label-forgot-password-true");
+            break;
+        case ecMethodId::Scene_Forgot_PassWord_First:
+            m_mapMethodId.emplace("label-forgot-password", methodId);
+            m_mapMethodString.emplace(methodId, "label-forgot-password");
+            break;
         case ecMethodId::Scene_Global_Back_Button_Pressed:
             m_mapMethodId.emplace("button-arrow-left", methodId);
             m_mapMethodString.emplace(methodId, "button-arrow-left");
@@ -101,6 +109,10 @@ bool SCPSEnumDeclare::initializeMethodId()
             m_mapMethodId.emplace("label-resend", methodId);
             m_mapMethodString.emplace(methodId, "label-resend");
             break;
+        case ecMethodId::Scene_Verify_Forgot_Pass_Label_Resend_Pressed:
+            m_mapMethodId.emplace("label-resend-forgot-password", methodId);
+            m_mapMethodString.emplace(methodId, "label-resend-forgot-password");
+            break;
         case ecMethodId::Scene_Verify_Button_Exit:
             m_mapMethodId.emplace("button-exit-otp", methodId);
             m_mapMethodString.emplace(methodId, "button-exit-otp");
@@ -113,6 +125,10 @@ bool SCPSEnumDeclare::initializeMethodId()
             m_mapMethodId.emplace("button-submit-otp", methodId);
             m_mapMethodString.emplace(methodId, "button-submit-otp");
             break;
+        case ecMethodId::Scene_Verify_Forgot_Pass_Button_Submit:
+            m_mapMethodId.emplace("button-submit-otp-forgot-password", methodId);
+            m_mapMethodString.emplace(methodId, "button-submit-otp-forgot-password");
+            break;
         case ecMethodId::Scene_SignUp_Label_SignIn:
             m_mapMethodId.emplace("label-sign-in", methodId);
             m_mapMethodString.emplace(methodId, "label-sign-in");
@@ -120,6 +136,10 @@ bool SCPSEnumDeclare::initializeMethodId()
         case ecMethodId::Scene_Button_Navigation_Home:
             m_mapMethodId.emplace("button-navigation-home", methodId);
             m_mapMethodString.emplace(methodId, "button-navigation-home");
+            break;
+        case ecMethodId::Scene_Button_Navigation_Notifications:
+            m_mapMethodId.emplace("button-navigation-notifications", methodId);
+            m_mapMethodString.emplace(methodId, "button-navigation-notifications");
             break;
         case ecMethodId::Scene_Button_Navigation_Profile:
             m_mapMethodId.emplace("button-navigation-profile", methodId);
@@ -140,6 +160,34 @@ bool SCPSEnumDeclare::initializeMethodId()
         case ecMethodId::Scene_Button_Save_EditName:
             m_mapMethodId.emplace("button-save-edit-name", methodId);
             m_mapMethodString.emplace(methodId, "button-save-edit-name");
+            break;
+        case ecMethodId::Scene_Button_Save_EditPhone:
+            m_mapMethodId.emplace("button-save-edit-phone", methodId);
+            m_mapMethodString.emplace(methodId, "button-save-edit-phone");
+            break;
+        case ecMethodId::Scene_Home_MyCar_Pressed:
+            m_mapMethodId.emplace("button-my-car", methodId);
+            m_mapMethodString.emplace(methodId, "button-my-car");
+            break;
+        case ecMethodId::Scene_Home_MyBooking_Pressed:
+            m_mapMethodId.emplace("button-my-booking", methodId);
+            m_mapMethodString.emplace(methodId, "button-my-booking");
+            break;
+        case ecMethodId::Scene_Home_Invoice_Pressed:
+            m_mapMethodId.emplace("button-invoice", methodId);
+            m_mapMethodString.emplace(methodId, "button-invoice");
+            break;
+        case ecMethodId::Scene_SignIn_Label_SignUp:
+            m_mapMethodId.emplace("label-sign-up", methodId);
+            m_mapMethodString.emplace(methodId, "label-sign-up");
+            break;
+        case ecMethodId::Scene_Account_Button_PassWord:
+            m_mapMethodId.emplace("button-password-account-options", methodId);
+            m_mapMethodString.emplace(methodId, "button-password-account-options");
+            break;
+        case ecMethodId::Scene_EditPass_Button_ChangePass:
+            m_mapMethodId.emplace("button-change-password", methodId);
+            m_mapMethodString.emplace(methodId, "button-change-password");
             break;
         default:
             m_mapMethodId.emplace("ecMethodId_MAX", methodId);
@@ -229,6 +277,22 @@ bool SCPSEnumDeclare::initializeSceneId()
         case ecSCPSScene::SCPSSupportAndHelp:
             m_mapSceneId.emplace("scene-support-and-help", sceneId);
             m_mapSceneString.emplace(sceneId, "scene-support-and-help");
+            break;
+        case ecSCPSScene::SCPSSceneVerifyFogotPassWord:
+            m_mapSceneId.emplace("scene-verify-resetpass", sceneId);
+            m_mapSceneString.emplace(sceneId, "scene-verify-resetpass");
+            break;
+        case ecSCPSScene::SCPSSCeneNotifications:
+            m_mapSceneId.emplace("scene-notification", sceneId);
+            m_mapSceneString.emplace(sceneId, "scene-notification");
+            break;
+        case ecSCPSScene::SCPSSCeneMyBooking:
+            m_mapSceneId.emplace("scene-my-booking", sceneId);
+            m_mapSceneString.emplace(sceneId, "scene-my-booking");
+            break;
+        case ecSCPSScene::SCPSSCeneInvoices:
+            m_mapSceneId.emplace("scene-my-invoce", sceneId);
+            m_mapSceneString.emplace(sceneId, "scene-my-invoce");
             break;
         default:
             m_mapSceneId.emplace("SceneId_MAX", sceneId);

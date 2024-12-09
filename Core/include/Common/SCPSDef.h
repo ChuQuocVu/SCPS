@@ -40,6 +40,7 @@
 #define ID_SIGNUP_TEXTFIELD_ENTER_FULL_NAME "textField-enter-full-name"
 #define ID_SIGNUP_LABEL_MISSING_INFORMATION "label-missing-information"
 #define ID_SIGNUP_LABEL_PASSWORD_NOT_MATCH "label-password-not-match"
+#define ID_SIGNUP_LABEL_REGISTERED_PHONE_NUMBER "label-registered-phone-number"
 
 // Verify Scene
 #define ID_VERIFY_LABEL_NOTICE_ENTER_CODE "label-notice-enter-code"
@@ -57,6 +58,18 @@
 #define ID_VERIFY_BUTTON_RESEND "button-resend"
 #define ID_VERIFY_BUTTON_EXIT "button-exit-otp"
 #define ID_VERIFY_BUTTON_SUBMIT "button-submit-otp"
+
+// Veryfy scene forgot pass
+#define ID_VERIFY_FORGOT_PASS_COUNT_DOWN_VALUE "30"
+#define ID_VERIFY_FORGOT_PASS_LABEL_RESEND "label-resend-forgot-password"
+#define ID_VERIFY_FORGOT_PASS_LIST_OTP "list-otp"
+#define ID_VERIFY_FORGOT_PASS_BUTTON_SUBMIT "button-submit-otp-forgot-password"
+#define ID_VERIFY_FORGOT_PASS_COUNT_DOWN_THREAD "COUNT_DOWN_THREAD_2"
+#define ID_VERIFY_FORGOT_PASS_LABEL_COUNT_DOWN "label-count-down"
+#define ID_VERIFY_FORGOT_PASS_COUNT_DOWN_VAL_PLACEHODLER "COUNT_DOWN_VAL"
+#define ID_VERIFY_FORGOT_PASS_LABEL_COUNT_DOWN "label-count-down"
+#define ID_VERIFY_FORGOT_PASS_LABEL_OTP_INVALID "label-otp-invalid"
+#define ID_VERIFY_FORGOT_PASS_COUNT_DOWN_TIMER "COUNT_DOWN_TIMER_2"
 
 // Forgot pass word Scene
 #define ID_FORGOT_PASSWORD_TEXTFIELD_ENTER_PHONE_NUMBER "textField-enter-your-phone-number"
@@ -77,15 +90,40 @@
 
 //Edit Name
 #define ID_EDIT_NAME_TEXTFIELD_EDIT_NAME "textField-edit-name-edit-name"
+#define ID_EDIT_NAME_LABEL_EDIT_NAME_SUCCESS "label-edit-name-success"
 
 //Edit Phone
 #define ID_EDIT_PHONE_TEXTFIELD_EDIT_PHONE "textField-edit-phone-number-edit-phone-number"
+#define ID_EDIT_PHONE_LABEL_EDIT_PHONE_SUCCESS "label-edit-phone-success"
+#define ID_EDIT_PHONE_LABEL_EDIT_PHONE_VALIDED "label-edit-phone-valid"
+
+// Scene profile
+#define ID_PROFILE_LABEL_NAME_PROFILE "label-name-profile"
 
 // Common component
 #define ID_ICON_SHOW_PASSWORD "show-password"
 #define ID_ICON_HIDE_PASSWORD "hide-password"
 
 /*------------------ Definitions for place holder string ------------------*/
+// Sign In Scene
+#define ID_SIGNIN_TEXTFIELD_ENTER_PHONE_NUMBER "textField-enter-your-phone-number"
+#define ID_SIGNIN_TEXTFIELD_ENTER_YOUR_PASSWORD "textField-enter-your-password"
+#define ID_SIGNIN_LABEL_INVALID_INFORMATION "label-noti-incorrect"
+#define ID_SIGNIN_LABEL_FORGOT_PASSWORD "label-forgot-password"
+#define ID_SIGNIN_LABEL_FORGOT_PASSWORD_MOVE "label-forgot-password-true"
+#define ID_SIGNIN_ADMIN_PHONE_NUMBER "admin"
+#define ID_SIGNIN_ADMIN_PASSWORD "admin"
+#define ID_FULL_NAME_ADMIN_ACCOUNT "ADMIN"
+
+// Scene edit pass
+#define ID_EDIT_PASS_TEXTFIELD_ENTER_OLD_PASS "textField-enter-your-old-password"
+#define ID_EDIT_PASS_TEXTFIELD_ENTER_YOUR_NEW_PASSWORD "textField-enter-your-new-password"
+#define ID_EDIT_PASS_TEXTFIELD_CONFIRM_YOUR_NEW_PASSWORD "textField-confirm-your-new-password"
+#define ID_EDIT_PASS_LABEL_CHANGE_SUCCESS "label-edit-name-success"
+#define ID_EDIT_PASS_LABEL_PASSWORD_NOT_MATCH "label-password-not-match"
+#define ID_EDIT_PASS_LABEL_PASSWORD_OLD_WRONG "label-password-old-wrong"
+
+
 #define DEFAULT_STATE_STR "DEFAULT"
 #define PRESSED_STATE_STR "PRESSED"
 #define LOADING_STATE_STR "LOADING"
@@ -138,6 +176,27 @@ enum eResetPassWord
     RESETPW_MAX
 };
 
+enum eSignInInvalid
+{
+    TEXTFILED_SIGNIN_PHONE_NUMBER = 0,
+    TEXTFILED_SIGNIN_PASSWORD,
+    MAX_SIGNIN
+};
+
+enum eEditPhoneNumber
+{
+    TEXTFILED_EDIT_PHONE_NUMBER = 0,
+    MAX_EDITPHONE
+};
+
+enum eChangedPassWord
+{
+    TEXTFIELD_ENTER_OLD_PASSWORD_EDIT = 0,
+    TEXTFIELD_ENTER_NEW_PASSWORD_EDIT,
+    TEXTFIELD_CONFIRM_PASSWORD_EDIT,
+    CHANGEDPW_MAX
+};
+
 enum class ecSCPSScene
 {
     None = -1,
@@ -158,6 +217,10 @@ enum class ecSCPSScene
     SCPSEditPassWord,
     SCPSSupportAndHelp,
     SCPSVerify,
+    SCPSSceneVerifyFogotPassWord,
+    SCPSSCeneNotifications,
+    SCPSSCeneMyBooking,
+    SCPSSCeneInvoices,
     MAX
 };
 
@@ -249,7 +312,12 @@ const std::unordered_map<ecSCPSScene, std::string> g_vSCPSSceneList =
         {ecSCPSScene::SCPSEditPhoneNumber, "scene-edit-phone-number"},
         {ecSCPSScene::SCPSEditPassWord, "scene-edit-password"},
         {ecSCPSScene::SCPSSupportAndHelp, "scene-support-and-help"},
-        {ecSCPSScene::SCPSVerify, "scene-verify"}};
+        {ecSCPSScene::SCPSVerify, "scene-verify"},
+        {ecSCPSScene::SCPSSceneVerifyFogotPassWord, "scene-verify-resetpass"},
+        {ecSCPSScene::SCPSSCeneNotifications, "scene-notification"},
+        {ecSCPSScene::SCPSSCeneMyBooking, "scene-my-booking"},
+        {ecSCPSScene::SCPSSCeneInvoices, "scene-my-invoce"}
+};
 
 #pragma endregion
 
@@ -281,17 +349,30 @@ enum class ecMethodId
     Scene_Verify_Button_Submit,
     Scene_Verify_Button_Resend,
     Scene_Verify_Button_Exit,
+    Scene_Verify_Forgot_Pass_Button_Submit,
 
     // Label
     Scene_Verify_Label_Resend_Pressed,
     Scene_SignUp_Label_SignIn,
+    Scene_SignIn_Label_SignUp,
     Scene_Button_Navigation_Home,
     Scene_Button_Navigation_Profile,
+    Scene_Button_Navigation_Notifications,
     Scene_Button_Personal_Information,
     Scene_Button_Edit_Name,
     Scene_Button_Edit_Phone,
     Scene_Button_Save_EditName,
+    Scene_Button_Save_EditPhone,
+    Scene_Verify_Forgot_Pass_Label_Resend_Pressed,
 
+    Scene_Forgot_PassWord,
+    Scene_Forgot_PassWord_First,
+    Scene_Arrow_Left_Button,
+    Scene_Home_MyCar_Pressed,
+    Scene_Home_MyBooking_Pressed,
+    Scene_Home_Invoice_Pressed,
+    Scene_Account_Button_PassWord,
+    Scene_EditPass_Button_ChangePass,
     MAX
 
     // Clicked Widget method...

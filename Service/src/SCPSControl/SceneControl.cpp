@@ -28,9 +28,16 @@ bool SceneControl::signUp()
 
 	// Get SignUp information from ShareData
 	stSignUpInfo signUpInfo = pSharedData->getSignUpInfomation();
+	stSignUpInfo* informationAccount = pSharedData->GetInformationAccoutByPhone(signUpInfo.mPhoneNumber);
 
 	// Check invalid status of signup info
 	int invalidBitMask = 0;
+
+	if (informationAccount)
+	{
+		invalidBitMask |= BIT(TEXTFILED_SIGNUP_PHONE_NUMBER);
+	}
+
 	if (signUpInfo.mPhoneNumber.compare("") == 0)
 	{
 		invalidBitMask |= BIT(TEXTFILED_SIGNUP_PHONE_NUMBER);
@@ -45,7 +52,7 @@ bool SceneControl::signUp()
 	{
 		invalidBitMask |= BIT(TEXTFILED_SIGNUP_CONFIRM_PASSWORD);
 	}
-
+	
 	if (signUpInfo.mFullName.compare("") == 0)
 	{
 		invalidBitMask |= BIT(TEXTFILED_SIGNUP_FULL_NAME);
@@ -64,6 +71,7 @@ bool SceneControl::signUp()
 		SharedData::getInstance()->setOTPGene(otpGen);
 
 		LOG_INFO("All information is valid! Move to verified Scene!");
+		SharedData::getInstance()->SetInformationAccount(signUpInfo);
 		SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSSignUp, ecNotifyType::Notify_All_Valid_Information), ecEventRun::RunNow);
 		// Sync Label in Scene Verify with SignUp information
 		// Notify change scene to Scene Verify
@@ -76,11 +84,16 @@ bool SceneControl::signUp()
 bool SceneControl::NextButtonPressed()
 {
 	bool bRtn = true;
-	std::string testPhone = "0123456789";
 	stPhoneForgotInfor phoneNumber = SharedData::getInstance()->getPhoneNumberForgot();
+	stSignUpInfo* InforAcc = SharedData::getInstance()->GetInformationAccoutByPhone(phoneNumber.mPhoneNumber);
 	int invalidBitMask = 0;
 
-	if (phoneNumber.mPhoneNumber.compare("") == 0 || phoneNumber.mPhoneNumber.compare(testPhone) != 0)
+	if (!InforAcc)
+	{
+		invalidBitMask |= BIT(TEXFIELD_PHONE_NUMBER_FORGOTPW);
+	}
+
+	if (phoneNumber.mPhoneNumber.compare("") == 0)
 	{
 		invalidBitMask |= BIT(TEXFIELD_PHONE_NUMBER_FORGOTPW);
 	}
@@ -93,7 +106,10 @@ bool SceneControl::NextButtonPressed()
 	}
 	else
 	{
-		SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(ecSCPSScene::SCPSResetPassWord, ecTransitionType::Transition), ecEventRun::RunNow);
+		std::string otpGen = CommonFunc::generateOTP(4);
+		SharedData::getInstance()->setOTPGene(otpGen);
+		SharedData::getInstance()->setPhoneNumberForgot(phoneNumber);
+		SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(ecSCPSScene::SCPSSceneVerifyFogotPassWord, ecTransitionType::Transition), ecEventRun::RunNow);
 	}
 
 	return bRtn;
@@ -104,6 +120,13 @@ bool SceneControl::SaveButtonPressed()
 	bool bRtn = true;
 	std::string newPassWord = "";
 	stResetPassWordInfo resetPassInfor = SharedData::getInstance()->getResetPasswordInfor();
+	stPhoneForgotInfor phoneForgot = SharedData::getInstance()->getPhoneNumberForgot();
+	stSignUpInfo* AccForgot = SharedData::getInstance()->GetInformationAccoutByPhone(phoneForgot.mPhoneNumber);
+	if (!AccForgot)
+	{
+		LOG_ERROR("Get infor faild");
+		return false;
+	}
 	int invalidBitMask = 0;
 
 	if (resetPassInfor.mNewPassWord.compare("") == 0)
@@ -124,8 +147,9 @@ bool SceneControl::SaveButtonPressed()
 	}
 	else
 	{
+		AccForgot->mPassWord = resetPassInfor.mNewPassWord;
 		SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSResetPassWord, ecNotifyType::Notify_All_Valid_Information), ecEventRun::RunNow);
-		newPassWord = resetPassInfor.mNewPassWord;
+		 
 	}
 
 	return bRtn;
@@ -157,6 +181,27 @@ void SceneControl::submitOTP()
 	}
 }
 
+void SceneControl::submitOTPForgotPass()
+{
+	// This function just for testing
+	std::string sOtpGene = SharedData::getInstance()->getOTPGene();
+	std::string sOtpInputed = SharedData::getInstance()->getOTPValue();
+
+	// If Otp is valid
+	if (!sOtpGene.compare(sOtpInputed))
+	{
+		// Request register new account into databse...
+
+		// Move back to R Scene
+		SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(ecSCPSScene::SCPSResetPassWord, ecTransitionType::Transition, ecTransitionSubType::Transition_Forward_Force), ecEventRun::RunNow);
+	}
+	else
+	{
+		// If OTP is not valid, notify invalid information for Scene Verify
+		SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSSceneVerifyFogotPassWord, ecNotifyType::Notify_Invalid_Information), ecEventRun::RunNow);
+	}
+}
+
 void SceneControl::exitOTP()
 {
 	// Move back to SignUp Scene
@@ -167,6 +212,13 @@ bool SceneControl::PressedHomeNavigation()
 {
 	bool bRtn = true;
 	SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(ecSCPSScene::SCPSHome, ecTransitionType::Transition), ecEventRun::RunNow);
+	return bRtn;
+}
+
+bool SceneControl::PressedNotificationsNavigation()
+{
+	bool bRtn = true;
+	SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(ecSCPSScene::SCPSSCeneNotifications, ecTransitionType::Transition), ecEventRun::RunNow);
 	return bRtn;
 }
 
@@ -182,4 +234,144 @@ bool SceneControl::EditPersonalInformation()
 	bool bRtn = true;
 	SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(ecSCPSScene::SCPSPersonalInformation, ecTransitionType::Transition), ecEventRun::RunNow);
 	return bRtn;
+}
+
+bool SceneControl::signIn()
+{
+	bool bRtn = true;
+	SharedData* pSharedData = SharedData::getInstance();
+
+	// Get SignIn information from ShareData
+	stSignInInfo signInInfo = pSharedData->getSignInInfomation();
+
+	// Get SignUp information after create account to Login
+
+	stSignUpInfo* signUpInfor = pSharedData->GetInformationAccoutByPhone(signInInfo.mPhoneNumber);
+
+	// Check invalid status of signup info
+	int invalidBitMask = 0;
+	
+	if (!signUpInfor)
+	{
+		if (signInInfo.mPhoneNumber.compare(ID_SIGNIN_ADMIN_PHONE_NUMBER) != 0 || signInInfo.mPassword.compare(ID_SIGNIN_ADMIN_PASSWORD) != 0)
+		{
+			invalidBitMask |= BIT(TEXTFILED_SIGNIN_PHONE_NUMBER);
+			invalidBitMask |= BIT(TEXTFILED_SIGNIN_PASSWORD);
+		}
+	}
+	// Check account admin
+	if (signInInfo.mPhoneNumber.compare("") == 0 || signInInfo.mPhoneNumber.compare(ID_SIGNIN_ADMIN_PHONE_NUMBER) != 0)
+	{
+		if (signUpInfor)
+		{
+			if (signInInfo.mPhoneNumber.compare("") == 0 || signInInfo.mPhoneNumber.compare(signUpInfor->mPhoneNumber) != 0)
+			{
+				invalidBitMask |= BIT(TEXTFILED_SIGNIN_PHONE_NUMBER);
+			}
+		}
+	}
+
+	if (signInInfo.mPassword.compare("") == 0 || signInInfo.mPassword.compare(ID_SIGNIN_ADMIN_PASSWORD) != 0)
+	{
+		if (signUpInfor)
+		{
+			if (signInInfo.mPassword.compare("") == 0 || signInInfo.mPassword.compare(signUpInfor->mPassWord) != 0)
+			{
+				invalidBitMask |= BIT(TEXTFILED_SIGNIN_PASSWORD);
+			}
+		}
+	}
+
+	// If is there any invalid textfield existed
+	if (invalidBitMask) 
+	{
+		SharedData::getInstance()->setSignInInvalidBitMask(invalidBitMask);
+		SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSSignIn, ecNotifyType::Notify_Invalid_Information), ecEventRun::RunNow);
+	}
+	else
+	{
+		LOG_INFO("All information is valid! Move to Home Scene!");
+		SharedData::getInstance()->setSignInInformation(signInInfo);
+		// Notify change scene to Scene Home
+		SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(ecSCPSScene::SCPSHome, ecTransitionType::Transition, ecTransitionSubType::Transition_Forward_Force), ecEventRun::RunNow);
+	}
+
+	return true;
+}
+
+bool SceneControl::SaveEditNewName()
+{
+	bool bRtn = true;
+	stSignInInfo InforLogIn = SharedData::getInstance()->getSignInInfomation();
+	stSignUpInfo* InforAccLogIn = SharedData::getInstance()->GetInformationAccoutByPhone(InforLogIn.mPhoneNumber);
+	stEditName editNewName = SharedData::getInstance()->getEditNewName();
+
+	if (InforAccLogIn)
+	{
+		InforAccLogIn->mFullName = editNewName.mFullNameEdit;
+		SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSEditName, ecNotifyType::Notify_All_Valid_Information), ecEventRun::RunNow);
+	}
+
+	return bRtn;
+}
+
+bool SceneControl::SaveEditNewPhone()
+{
+	bool bRtn = true;
+	stSignInInfo InforLogIn = SharedData::getInstance()->getSignInInfomation();
+	stSignUpInfo* InforAccLogIn = SharedData::getInstance()->GetInformationAccoutByPhone(InforLogIn.mPhoneNumber);
+	stEditPhone editNewPhone = SharedData::getInstance()->getEditNewPhone();
+	int invalidBitMask = 0;
+
+	if (InforAccLogIn)
+	{
+		if (SharedData::getInstance()->GetInformationAccoutByPhone(editNewPhone.mPhoneEdit))
+		{
+			SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSEditPhoneNumber, ecNotifyType::Notify_Invalid_Information), ecEventRun::RunNow);
+		}
+		else
+		{
+			InforAccLogIn->mPhoneNumber = editNewPhone.mPhoneEdit;
+			SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSEditPhoneNumber, ecNotifyType::Notify_All_Valid_Information), ecEventRun::RunNow);
+		}
+	}
+	return bRtn;
+}
+
+bool SceneControl::ChangedPassWordPress()
+{
+	bool bRtn = true;
+	stSignInInfo AccLogedIn = SharedData::getInstance()->getSignInInfomation();
+	stChangePassWord ChangePassWord = SharedData::getInstance()->getPassWordSceneChanged();
+	stSignUpInfo* InforAcc = SharedData::getInstance()->GetInformationAccoutByPhone(AccLogedIn.mPhoneNumber);
+	int invalidBitMask = 0;
+
+	if (!InforAcc)
+	{
+		LOG_ERROR("Get account faild");
+		return false;
+	}
+
+	if (ChangePassWord.mOldPassWord.compare("") == 0 || ChangePassWord.mOldPassWord.compare(InforAcc->mPassWord) != 0)
+	{
+		invalidBitMask |= BIT(TEXTFIELD_ENTER_OLD_PASSWORD_EDIT);
+	}
+
+	if (ChangePassWord.mNewPassWord.compare("") == 0 || ChangePassWord.mConfirmPass.compare(ChangePassWord.mNewPassWord) != 0)
+	{
+		invalidBitMask |= BIT(TEXTFIELD_ENTER_NEW_PASSWORD_EDIT);
+		invalidBitMask |= BIT(TEXTFIELD_CONFIRM_PASSWORD_EDIT);
+	}
+
+	if (invalidBitMask)
+	{
+		SharedData::getInstance()->setChangePassInvalidBitMask(invalidBitMask);
+		SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSEditPassWord, ecNotifyType::Notify_Invalid_Information), ecEventRun::RunNow);
+		LOG_INFO("Phone number is Invalid please fill it");
+	}
+	else
+	{
+		InforAcc->mPassWord = ChangePassWord.mNewPassWord;
+		SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSEditPassWord, ecNotifyType::Notify_All_Valid_Information), ecEventRun::RunNow);
+	}
 }

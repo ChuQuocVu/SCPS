@@ -79,7 +79,6 @@
         <file>Assest/StyleSheet/Scene/scene-booking.css</file>
         <file>Assest/StyleSheet/Scene/scene-my-car.css</file>
         <file>Assest/StyleSheet/Button/button-new-in-mycar.qss</file>
-        <file>Assest/Images/Button/button-new-in-mycar.png</file>
         <file>Assest/StyleSheet/Label/label-booking.qss</file>
         <file>Assest/StyleSheet/Frame/frame-entry-map.qss</file>
         <file>Assest/Images/Frame/frame-entry-map.png</file>
@@ -166,5 +165,19 @@
         <file>Assest/StyleSheet/Button/button-save-edit-name.qss</file>
         <file>Assest/Images/Button/button-save-edit-phone.png</file>
         <file>Assest/StyleSheet/Button/button-save-edit-phone.qss</file>
+        <file>Assest/StyleSheet/Label/label-sign-up.qss</file>
+        <file>Assest/StyleSheet/Label/label-registered-phone-number.qss</file>
+        <file>Assest/StyleSheet/Label/label-edit-name-success.qss</file>
+        <file>Assest/StyleSheet/Label/label-edit-phone-success.qss</file>
+        <file>Assest/StyleSheet/Label/label-edit-phone-valid.qss</file>
+        <file>Assest/StyleSheet/Scene/scene-verify-resetpass.css</file>
+        <file>Assest/Images/Button/button-submit-otp-forgot-password.png</file>
+        <file>Assest/StyleSheet/Button/button-submit-otp-forgot-password.qss</file>
+        <file>Assest/StyleSheet/Label/label-resend-forgot-password.qss</file>
+        <file>Assest/StyleSheet/Label/label-password-old-wrong.qss</file>
+        <file>Assest/Images/Button/button-new-in-mycar.png</file>
+        <file>Assest/StyleSheet/Scene/scene-notification.css</file>
+        <file>Assest/StyleSheet/Scene/scene-my-booking.css</file>
+        <file>Assest/StyleSheet/Scene/scene-my-invoce.css</file>
     </qresource>
 </RCC>

@@ -59,3 +59,18 @@
             padding: 336 16 428 16;
         }
 }
+
+.label-edit-name-success
+{
+	.main
+	{
+		type: Label;
+		padding: 253 80 542 80;
+		color: #6467DC;
+		text-align: left;
+                font-type: Regular;
+                font-family: Roboto/Roboto-Regular.ttf;
+		content: Username changed successfully;
+                visibility: false;
+	}
+}

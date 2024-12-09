@@ -118,18 +118,24 @@ bool SCPSScene::processNotifyEvent(const ecNotifyType &_notifyType, const ecSCPS
         case ecSCPSScene::SCPSSignUp:
         {
             int invalidBitMask = SharedData::getInstance()->getInvalidBitMask(_sceneId);
-
             if (invalidBitMask)
             {
                 // Create WidgetBase pointer that handle all child widgets get from SignUp Scene
                 WidgetBase *pWidget = nullptr;
                 bool bWrongPass = false;
+                bool bPhoneValid = false;
                 for (int i = eSignUpInvalid::TEXTFILED_SIGNUP_PHONE_NUMBER; i < eSignUpInvalid::MAX; i++)
                 {
                     if (invalidBitMask & BIT(i))
                     {
                         // Only set flag bWrongPass if TextField Confim Password is invalid
-                        if (i == eSignUpInvalid::TEXTFILED_SIGNUP_CONFIRM_PASSWORD)
+                        stSignUpInfo inforSignUp = SharedData::getInstance()->getSignUpInfomation();
+                        stSignUpInfo* inforAcc = SharedData::getInstance()->GetInformationAccoutByPhone(inforSignUp.mPhoneNumber);
+                        if (inforAcc)
+                        {
+                            bPhoneValid = true;
+                        }
+                        else if(i == eSignUpInvalid::TEXTFILED_SIGNUP_CONFIRM_PASSWORD)
                         {
                             bWrongPass = true;
                         }
@@ -161,7 +167,16 @@ bool SCPSScene::processNotifyEvent(const ecNotifyType &_notifyType, const ecSCPS
 
                 pWidget = nullptr;
                 // If Phone TextField is invalid -> Display label Password not match
-                if (bWrongPass)
+                if (bPhoneValid)
+                {
+                    pWidget = getChild(ID_SIGNUP_LABEL_REGISTERED_PHONE_NUMBER);
+                    pWidget->toWidgetInterface()->setVisible(true);
+                    pWidget = getChild(ID_SIGNUP_LABEL_PASSWORD_NOT_MATCH);
+                    pWidget->toWidgetInterface()->setVisible(false);
+                    pWidget = getChild(ID_SIGNUP_LABEL_MISSING_INFORMATION);
+                    pWidget->toWidgetInterface()->setVisible(false);
+                }
+                else if (bWrongPass)
                 {
                     pWidget = getChild(ID_SIGNUP_LABEL_PASSWORD_NOT_MATCH);
                     pWidget->toWidgetInterface()->setVisible(true);
@@ -181,6 +196,71 @@ bool SCPSScene::processNotifyEvent(const ecNotifyType &_notifyType, const ecSCPS
             {
                 LOG_WARNING("Invalid BitMask is not set!");
                 bRtn = false;
+            }
+            break;
+        }
+        case ecSCPSScene::SCPSSignIn:
+        {
+            WidgetBase* pWidget = nullptr;
+            bool bWrongPhone = false;
+            bool bWrongPass = false;
+            int invalidBitMask = SharedData::getInstance()->getInvalidBitMask(_sceneId);
+
+            if (invalidBitMask)
+            {
+                for (int i = eSignInInvalid::TEXTFILED_SIGNIN_PHONE_NUMBER; i < eSignInInvalid::MAX_SIGNIN; i++)
+                {
+                    if (i == eSignInInvalid::TEXTFILED_SIGNIN_PHONE_NUMBER || i == eSignInInvalid::TEXTFILED_SIGNIN_PASSWORD)
+                    {
+                        bWrongPhone = true;
+                        bWrongPass = true;
+                    }
+
+                    if (invalidBitMask & BIT(i))
+                    {
+                        std::string sWidgetId = getChildIdByBitMaskIndex(_sceneId, i);
+                        if (sWidgetId.compare("") != 0)
+                        {
+                            // Get Child by sWidgetId
+                            pWidget = this->getChild(sWidgetId);
+                            // If child widget is exist
+                            if (pWidget)
+                            {
+                                SCPSTextField* pTextField = dynamic_cast<SCPSTextField*>(pWidget);
+                                pTextField->setValid(false);
+                            }
+                            else
+                            {
+                                LOG_ERROR("Pointer handle SignIn PhoneNumber TextField is NULL or Invalid!");
+                                bRtn = false;
+                            }
+                        }
+                        else
+                        {
+                            LOG_ERROR("WidgetId is Empty or Invalid!");
+                            bRtn = false;
+                        }
+                    }
+                }
+            }
+            else
+            {
+                LOG_WARNING("Invalid BitMask is not set!");
+                bRtn = false;
+            }
+
+            
+
+            pWidget = nullptr;
+            // If Confirm Password TextField is invalid -> Display label invalid information
+            if (bWrongPhone || bWrongPass)
+            {
+                pWidget = getChild(ID_SIGNIN_LABEL_INVALID_INFORMATION);
+                pWidget->toWidgetInterface()->setVisible(true);
+                pWidget = getChild(ID_SIGNIN_LABEL_FORGOT_PASSWORD);
+                pWidget->toWidgetInterface()->setVisible(false);
+                pWidget = getChild(ID_SIGNIN_LABEL_FORGOT_PASSWORD_MOVE);
+                pWidget->toWidgetInterface()->setVisible(true);
             }
             break;
         }
@@ -298,6 +378,112 @@ bool SCPSScene::processNotifyEvent(const ecNotifyType &_notifyType, const ecSCPS
             this->changeToState(ecSceneState::VERIFY_INVALID_OTP);
             break;
         }
+        case ecSCPSScene::SCPSSceneVerifyFogotPassWord:
+        {
+            if (m_sceneId != ecSCPSScene::SCPSSceneVerifyFogotPassWord)
+                break;
+            WidgetBase* pWidget = nullptr;
+            pWidget = getChild(ID_VERIFY_LIST_OTP);
+            dynamic_cast<SCPSListOTP*>(pWidget)->clearOTP();
+            pWidget = getChild(ID_VERIFY_FORGOT_PASS_LABEL_OTP_INVALID);
+            pWidget->toWidgetInterface()->setVisible(true);
+            
+            break;
+        }
+        case ecSCPSScene::SCPSEditPhoneNumber:
+        {
+            WidgetBase* pWidget = nullptr;
+            pWidget = getChild(ID_EDIT_PHONE_TEXTFIELD_EDIT_PHONE);
+            if (pWidget)
+            {
+                SCPSTextField* pTextField = dynamic_cast<SCPSTextField*>(pWidget);
+                pTextField->setValid(false);
+            }
+            else
+            {
+                LOG_ERROR("Get text field edit phone failded");
+            }
+
+            pWidget = nullptr;
+            pWidget = getChild(ID_EDIT_PHONE_LABEL_EDIT_PHONE_SUCCESS);
+            pWidget->toWidgetInterface()->setVisible(false);
+            pWidget = getChild(ID_EDIT_PHONE_LABEL_EDIT_PHONE_VALIDED);
+            pWidget->toWidgetInterface()->setVisible(true);
+
+            break;
+        }
+        case ecSCPSScene::SCPSEditPassWord:
+        {
+            int invalidBitMask = SharedData::getInstance()->getInvalidBitMask(_sceneId);
+            if (invalidBitMask)
+            {
+                // Create WidgetBase pointer that handle all child widgets get from SignUp Scene
+                WidgetBase* pWidget = nullptr;
+                bool bWrongPassOld = false;
+                for (int i = eChangedPassWord::TEXTFIELD_ENTER_OLD_PASSWORD_EDIT; i < eChangedPassWord::CHANGEDPW_MAX; i++)
+                {
+                    if (invalidBitMask & BIT(i))
+                    {
+                        // Only set flag bWrongPass if TextField Confim Password is invalid
+                        stSignUpInfo inforSignUp = SharedData::getInstance()->getSignUpInfomation();
+                        stSignUpInfo* inforAcc = SharedData::getInstance()->GetInformationAccoutByPhone(inforSignUp.mPhoneNumber);
+                        if (i == eChangedPassWord::TEXTFIELD_ENTER_OLD_PASSWORD_EDIT)
+                        {
+                            bWrongPassOld = true;
+                        }
+
+                        std::string sWidgetId = getChildIdByBitMaskIndex(_sceneId, i);
+                        if (sWidgetId.compare("") != 0)
+                        {
+                            // Get Child by sWidgetId
+                            pWidget = this->getChild(sWidgetId);
+                            // If child widget is exist
+                            if (pWidget)
+                            {
+                                SCPSTextField* pTextField = dynamic_cast<SCPSTextField*>(pWidget);
+                                pTextField->setValid(false);
+                            }
+                            else
+                            {
+                                LOG_ERROR("Pointer handle EDIT PASS TextField is NULL or Invalid!");
+                                bRtn = false;
+                            }
+                        }
+                        else
+                        {
+                            LOG_ERROR("WidgetId is Empty or Invalid!");
+                            bRtn = false;
+                        }
+                    }
+                }
+
+                pWidget = nullptr;
+                if (bWrongPassOld)
+                {
+                    pWidget = getChild(ID_EDIT_PASS_LABEL_PASSWORD_OLD_WRONG);
+                    pWidget->toWidgetInterface()->setVisible(true);
+                    pWidget = getChild(ID_EDIT_PASS_LABEL_CHANGE_SUCCESS);
+                    pWidget->toWidgetInterface()->setVisible(false);
+                    pWidget = getChild(ID_EDIT_PASS_LABEL_PASSWORD_NOT_MATCH);
+                    pWidget->toWidgetInterface()->setVisible(false);
+                }
+                else
+                {
+                    pWidget = getChild(ID_EDIT_PASS_LABEL_PASSWORD_OLD_WRONG);
+                    pWidget->toWidgetInterface()->setVisible(false);
+                    pWidget = getChild(ID_EDIT_PASS_LABEL_CHANGE_SUCCESS);
+                    pWidget->toWidgetInterface()->setVisible(false);
+                    pWidget = getChild(ID_EDIT_PASS_LABEL_PASSWORD_NOT_MATCH);
+                    pWidget->toWidgetInterface()->setVisible(true);
+                }
+            }
+            else
+            {
+                LOG_WARNING("Invalid BitMask is not set!");
+                bRtn = false;
+            }
+            break;
+        }
         default:
             break;
         }
@@ -339,9 +525,49 @@ bool SCPSScene::processNotifyEvent(const ecNotifyType &_notifyType, const ecSCPS
 
                 // Hide all warning lable if all textfield is valid
                 pWidget = getChild(ID_SIGNUP_LABEL_MISSING_INFORMATION);
-                pWidget->toWidgetInterface()->setVisible(false);
+                pWidget->toWidgetInterface()->setVisible(true);
                 pWidget = getChild(ID_SIGNUP_LABEL_PASSWORD_NOT_MATCH);
+                pWidget->toWidgetInterface()->setVisible(true);
+            }
+            break;
+        }
+
+        case ecSCPSScene::SCPSSignIn:
+        {
+            WidgetBase* pWidget = nullptr;
+            // Set all textfield border to normal if all information is valid
+            for (int i = eSignInInvalid::TEXTFILED_SIGNIN_PHONE_NUMBER; i < eSignInInvalid::MAX_SIGNIN; i++)
+            {
+                std::string sWidgetId = getChildIdByBitMaskIndex(_sceneId, i);
+                if (sWidgetId.compare("") != 0)
+                {
+                    // Get Child by sWidgetId
+                    pWidget = this->getChild(sWidgetId);
+                    // If child widget is exist
+                    if (pWidget)
+                    {
+                        SCPSTextField* pTextField = dynamic_cast<SCPSTextField*>(pWidget);
+                        pTextField->setValid(true);
+                    }
+                    else
+                    {
+                        LOG_ERROR("Pointer handle SignUp PhoneNumber TextField is NULL or Invalid!");
+                        bRtn = false;
+                    }
+                }
+                else
+                {
+                    LOG_ERROR("WidgetId is Empty or Invalid!");
+                    bRtn = false;
+                }
+
+                // Hide all warning lable if all textfield is valid
+                pWidget = getChild(ID_SIGNIN_LABEL_INVALID_INFORMATION);
+                pWidget->toWidgetInterface()->setVisible(true);
+                pWidget = getChild(ID_SIGNIN_LABEL_FORGOT_PASSWORD);
                 pWidget->toWidgetInterface()->setVisible(false);
+                pWidget = getChild(ID_SIGNIN_LABEL_FORGOT_PASSWORD_MOVE);
+                pWidget->toWidgetInterface()->setVisible(true);
             }
             break;
         }
@@ -397,11 +623,64 @@ bool SCPSScene::processNotifyEvent(const ecNotifyType &_notifyType, const ecSCPS
             }
             break;
         }
+        case ecSCPSScene::SCPSEditName:
+        {
+            WidgetBase* pWidget = nullptr;
+            pWidget = getChild(ID_EDIT_NAME_LABEL_EDIT_NAME_SUCCESS);
+            pWidget->toWidgetInterface()->setVisible(true);
+            break;
+        }
+        case ecSCPSScene::SCPSEditPhoneNumber:
+        {
+            WidgetBase* pWidget = nullptr;
+            pWidget = getChild(ID_EDIT_PHONE_LABEL_EDIT_PHONE_VALIDED);
+            pWidget->toWidgetInterface()->setVisible(false);
+            pWidget = getChild(ID_EDIT_PHONE_LABEL_EDIT_PHONE_SUCCESS);
+            pWidget->toWidgetInterface()->setVisible(true);
+            break;
+        }
+        case ecSCPSScene::SCPSEditPassWord:
+        {
+            WidgetBase* pWidget = nullptr;
+            for (int i = eChangedPassWord::TEXTFIELD_ENTER_OLD_PASSWORD_EDIT; i < eChangedPassWord::CHANGEDPW_MAX; i++)
+            {
+                std::string sWidgetId = getChildIdByBitMaskIndex(_sceneId, i);
+                if (sWidgetId.compare("") != 0)
+                {
+                    // Get Child by sWidgetId
+                    pWidget = this->getChild(sWidgetId);
+                    // If child widget is exist
+                    if (pWidget)
+                    {
+                        SCPSTextField* pTextField = dynamic_cast<SCPSTextField*>(pWidget);
+                        pTextField->setValid(true);
+                        pTextField->setText("");
+                    }
+                    else
+                    {
+                        LOG_ERROR("Pointer handle change password TextField is NULL or Invalid!");
+                        bRtn = false;
+                    }
+                }
+                else
+                {
+                    LOG_ERROR("WidgetId is Empty or Invalid!");
+                    bRtn = false;
+                }
+            }
+            pWidget = getChild(ID_EDIT_PASS_LABEL_PASSWORD_OLD_WRONG);
+            pWidget->toWidgetInterface()->setVisible(false);
+            pWidget = getChild(ID_EDIT_PASS_LABEL_CHANGE_SUCCESS);
+            pWidget->toWidgetInterface()->setVisible(true);
+            pWidget = getChild(ID_EDIT_PASS_LABEL_PASSWORD_NOT_MATCH);
+            pWidget->toWidgetInterface()->setVisible(false);
+            break;
+        }
         default:
             break;
         }
         break;
-    }
+        }
     case ecNotifyType::Notify_Time_Expired:
     {
         ecSCPSScene curSceneId = SharedData::getInstance()->getCurrentScene();
@@ -436,6 +715,7 @@ std::string SCPSScene::getChildIdByBitMaskIndex(const ecSCPSScene &_sceneId, con
     switch (_sceneId)
     {
     case ecSCPSScene::SCPSSignUp:
+    {
         switch (_bitMaskIdx)
         {
         case eSignUpInvalid::TEXTFILED_SIGNUP_PHONE_NUMBER:
@@ -455,6 +735,7 @@ std::string SCPSScene::getChildIdByBitMaskIndex(const ecSCPSScene &_sceneId, con
             break;
         }
         break;
+    }
     case ecSCPSScene::SCPSForgotPassWord:
     {
         switch (_bitMaskIdx)
@@ -468,7 +749,23 @@ std::string SCPSScene::getChildIdByBitMaskIndex(const ecSCPSScene &_sceneId, con
         }
         break;
     }
+    case ecSCPSScene::SCPSSignIn:
+    {
+        switch (_bitMaskIdx)
+        {
+        case eSignInInvalid::TEXTFILED_SIGNIN_PHONE_NUMBER:
+            sWidgetId = ID_SIGNIN_TEXTFIELD_ENTER_PHONE_NUMBER;
+            break;
+        case eSignInInvalid::TEXTFILED_SIGNIN_PASSWORD:
+            sWidgetId = ID_SIGNIN_TEXTFIELD_ENTER_YOUR_PASSWORD;
+            break;
+        default:
+            break;
+        }
+        break;
+    }
     case ecSCPSScene::SCPSResetPassWord:
+    {
         switch (_bitMaskIdx)
         {
         case eResetPassWord::TEXTFIELD_ENTER_NEW_PASSWORD:
@@ -480,11 +777,30 @@ std::string SCPSScene::getChildIdByBitMaskIndex(const ecSCPSScene &_sceneId, con
         default:
             break;
         }
+        break;
+    }
+    case ecSCPSScene::SCPSEditPassWord:
+    {
+        switch (_bitMaskIdx)
+        {
+        case eChangedPassWord::TEXTFIELD_ENTER_OLD_PASSWORD_EDIT:
+            sWidgetId = ID_EDIT_PASS_TEXTFIELD_ENTER_OLD_PASS;
+            break;
+        case eChangedPassWord::TEXTFIELD_ENTER_NEW_PASSWORD_EDIT:
+            sWidgetId = ID_EDIT_PASS_TEXTFIELD_ENTER_YOUR_NEW_PASSWORD;
+            break;
+        case eChangedPassWord::TEXTFIELD_CONFIRM_PASSWORD_EDIT:
+            sWidgetId = ID_EDIT_PASS_TEXTFIELD_CONFIRM_YOUR_NEW_PASSWORD;
+            break;
+        default:
+            break;
+        }
+    }
     default:
         LOG_WARNING("-- SCPSScene::getChildIdByBitMaskIndex -- Invalid Scene Id!");
         break;
     }
-
+    
     return sWidgetId;
 }
 
@@ -514,7 +830,6 @@ void SCPSScene::changeToState(const ecSceneState &_state)
 
         // Move all OTP Fields to origin position
         pWidget = this->getChild(ID_VERIFY_LIST_OTP);
-        SCPS_ASSERT(pWidget, "pWidget Pointer is NULL or Invalid");
         pWidget->toWidgetInterface()->move(pWidget->getMainFormat().mLeftPadding, pWidget->getMainFormat().mTopPadding);
 
         // Set all widgets visibility to default
@@ -538,7 +853,6 @@ void SCPSScene::changeToState(const ecSceneState &_state)
 
         // Move all OTP Fields down by verical for 38 distance
         pWidget = this->getChild(ID_VERIFY_LIST_OTP);
-        SCPS_ASSERT(pWidget, "pWidget Pointer is NULL or Invalid");
         double moveYFactor = (this->height() * 38) / (double)m_mainFormat.mFigmaHeigh;
         pWidget->toWidgetInterface()->move(pWidget->getMainFormat().mLeftPadding, pWidget->getMainFormat().mTopPadding + moveYFactor);
 
@@ -547,7 +861,6 @@ void SCPSScene::changeToState(const ecSceneState &_state)
 
         // Show label OTP invalid
         pWidget = this->getChild(ID_VERIFY_LABEL_OTP_INVALID);
-        SCPS_ASSERT(pWidget, "Label OTP Invalid is NULL or Invalid");
         pWidget->toWidgetInterface()->setVisible(true);
 
         // Hide label notice resend code
@@ -597,7 +910,6 @@ void SCPSScene::changeToState(const ecSceneState &_state)
 
         // Move all OTP Fields down by verical for 38 distance
         pWidget = this->getChild(ID_VERIFY_LIST_OTP);
-        SCPS_ASSERT(pWidget, "pWidget Pointer is NULL or Invalid");
         double moveYFactor = (this->height() * 38) / (double)m_mainFormat.mFigmaHeigh;
         pWidget->toWidgetInterface()->move(pWidget->getMainFormat().mLeftPadding, pWidget->getMainFormat().mTopPadding + moveYFactor);
 

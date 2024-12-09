@@ -65,7 +65,7 @@ bool SceneService::action(const int &_actionID, const int &_arg1)
     case ecSceneActionID::Scene_SignIn_Button_Pressed:
     {
         // Call to SceneControl
-        m_pSceneControl->testlog();
+        m_pSceneControl->signIn();
         break;
     }
     case ecSceneActionID::Scene_SignUp_Button_Pressed:
@@ -88,9 +88,19 @@ bool SceneService::action(const int &_actionID, const int &_arg1)
         m_pSceneControl->resendOTP();
         break;
     }
+    case ecSceneActionID::Scene_Verify_Forgot_Pass_Label_Resend_Pressed:
+    {
+        m_pSceneControl->resendOTP();
+        break;
+    }
     case ecSceneActionID::Scene_Verify_Button_Submit_Pressed:
     {
         m_pSceneControl->submitOTP();
+        break;
+    }
+    case ecSceneActionID::Scene_Verify_Forgot_Pass_Button_Submit_Pressed:
+    {
+        m_pSceneControl->submitOTPForgotPass();
         break;
     }
     case ecSceneActionID::Scene_Verify_Button_Resend_Pressed:
@@ -108,6 +118,11 @@ bool SceneService::action(const int &_actionID, const int &_arg1)
         m_pSceneControl->PressedHomeNavigation();
         break;
     }
+    case ecSceneActionID::Scene_Button_Navigation_Notifications:
+    {
+        m_pSceneControl->PressedNotificationsNavigation();
+        break;
+    }
     case ecSceneActionID::Scene_Button_Navigation_Profile:
     {
         m_pSceneControl->PressedProfileNavigation();
@@ -116,6 +131,21 @@ bool SceneService::action(const int &_actionID, const int &_arg1)
     case ecSceneActionID::Scene_Button_Personal_Information:
     {
         m_pSceneControl->EditPersonalInformation();
+        break;
+    }
+    case ecSceneActionID::Scene_Button_Save_EditName:
+    {
+        m_pSceneControl->SaveEditNewName();
+        break;
+    }
+    case ecSceneActionID::Scene_Button_Save_EditPhone:
+    {
+        m_pSceneControl->SaveEditNewPhone();
+        break;
+    }
+    case ecSceneActionID::Scene_EditPass_Button_ChangePass:
+    {
+        m_pSceneControl->ChangedPassWordPress();
         break;
     }
     default:

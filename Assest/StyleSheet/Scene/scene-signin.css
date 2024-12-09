@@ -102,6 +102,7 @@
                 font-type: Regular;
                 font-family: Roboto/Roboto-Regular.ttf;
 		content: Forgot password;
+		clickable: true;
 	}
 }
 
@@ -117,6 +118,7 @@
                 font-family: Roboto/Roboto-Regular.ttf;
 		content: Forgot password;
 		visibility: false;
+		clickable: true;
 	}
 }
 
@@ -149,7 +151,7 @@
 	}
 }
 
-.label-sign-in
+.label-sign-up
 {
 	.main
 	{
@@ -160,6 +162,7 @@
                 font-type: Regular;
                 font-family: Roboto/Roboto-Regular.ttf;
 		content: Sign up;
+		clickable: true;
 	}
 }
 

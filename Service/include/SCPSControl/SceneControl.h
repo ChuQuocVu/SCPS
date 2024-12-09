@@ -17,8 +17,14 @@ public:
 	// OTP
 	bool resendOTP();
 	void submitOTP();
+	void submitOTPForgotPass();
 	void exitOTP();
 	bool PressedHomeNavigation();
 	bool PressedProfileNavigation();
 	bool EditPersonalInformation();
+	bool signIn();
+	bool SaveEditNewName();
+	bool SaveEditNewPhone();
+	bool ChangedPassWordPress();
+	bool PressedNotificationsNavigation();
 };

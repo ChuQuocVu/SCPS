@@ -25,7 +25,7 @@ struct stSignInInfo
     stSignInInfo() = default;
     ~stSignInInfo() = default;
 
-    std::string mUserName{""};
+    std::string mPhoneNumber{""};
     std::string mPassword{""};
 };
 
@@ -35,6 +35,29 @@ struct stResetPassWordInfo
     ~stResetPassWordInfo() = default;
     std::string mNewPassWord{""};
     std::string mComfirmNewPassWord{""};
+};
+
+struct stEditName
+{
+    stEditName() = default;
+    ~stEditName() = default;
+    std::string mFullNameEdit{ "" };
+};
+
+struct stEditPhone
+{
+    stEditPhone() = default;
+    ~stEditPhone() = default;
+    std::string mPhoneEdit{ "" };
+};
+
+struct stChangePassWord
+{
+    stChangePassWord() = default;
+    ~stChangePassWord() = default;
+    std::string mOldPassWord{ "" };
+    std::string mNewPassWord{ "" };
+    std::string mConfirmPass{ "" };
 };
 
 class WidgetBase;
@@ -66,6 +89,21 @@ public:
     bool isResetOTP();
     std::string getOTPGene();
     void setOTPGene(const std::string &);
+    // sign in
+    void setSignInInformation(const stSignInInfo&);
+    stSignInInfo getSignInInfomation();
+    void setSignInInvalidBitMask(const int&);
+    void setEditNewName(const stEditName&);
+    stEditName getEditNewName();
+    void setEditNewPhone(const stEditPhone&);
+    stEditPhone getEditNewPhone();
+    void setChangePassWord(const stChangePassWord&);
+    stChangePassWord getPassWordSceneChanged();
+    void setChangePassInvalidBitMask(const int& _bitMask);
+
+    // Information account
+    void SetInformationAccount(const stSignUpInfo&);
+    stSignUpInfo* GetInformationAccoutByPhone(const std::string&);
 
 private:
     SharedData() = default;
@@ -78,9 +116,14 @@ private:
     stSignUpInfo m_signUpInfo;
     stPhoneForgotInfor m_phoneNumberForgot;
     stResetPassWordInfo m_ResetPassWordInfor;
+    stEditName m_EditName;
+    stEditPhone m_PhoneEdit;
+    stChangePassWord m_ChangePassWord;
     int m_signUpInvalidBitMask;
     int m_forGotPassWordBitMask;
     int m_resetPasswordBitMask;
+    int m_changePassWordBitMask;
+    std::vector<stSignUpInfo> m_InformationAccoutList;
 
     // Array stored otp key user inputed -> X is unknown key
     std::string m_otpValue{"XXXX"};
@@ -89,4 +132,6 @@ private:
 
 private:
     std::mutex m_shareDataLock;
+    stSignInInfo m_signInInfo;
+    int m_signInInvalidBitMask;
 };

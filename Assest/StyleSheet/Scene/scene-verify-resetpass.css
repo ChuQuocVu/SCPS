@@ -1,0 +1,149 @@
+.main {
+	type: Scene;
+}
+
+.button-arrow-left
+{
+        .main
+        {
+                type: Button;
+                padding: 55 16 733 335;
+        }
+}
+
+.label-otp-code-sent
+{
+	.main
+	{
+		type: Label;
+		padding: 111 16 665 225;
+		color: #333333;
+		text-align: left;
+                font-type: Bold;
+                font-family: Roboto/Roboto-Bold.ttf;
+		content: Verification;
+	}
+}
+
+.label-notice-enter-code
+{
+	.main
+	{
+		type: Label;
+		padding: 159 16 605 16;
+		color: #333;
+		text-align: left;
+                font-type: Regular;
+                font-family: Roboto/Roboto-Regular.ttf;
+		content: Enter the OTP code from your SMS we just sent you.;
+	}
+}
+
+.label-resend-forgot-password
+{
+	.main
+	{
+		type: Label;
+		padding: 395 231 393 80;
+		color: #9098E9;
+		text-align: center;
+                font-type: Regular;
+                font-family: Roboto/Roboto-Regular.ttf;
+		content: Resend;
+		clickable: true;
+	}
+}
+
+.label-count-down
+{
+	.main
+	{
+		type: Label;
+		padding: 394 296 394 37;
+		color: #555;
+		text-align: center;
+                font-type: Regular;
+                font-family: Roboto/Roboto-Regular.ttf;
+		content: (COUNT_DOWN_VALs);
+	}
+}
+
+.button-submit-otp-forgot-password
+{
+        .main
+        {
+            type: Button;
+            padding: 433 16 331 16;
+        }
+}
+
+.label-otp-invalid
+{
+	.main
+	{
+		type: Label;
+		padding: 300 57 488 58;
+		color: #E94242;
+		text-align: center;
+                font-type: Regular;
+                font-family: Roboto/Roboto-Regular.ttf;
+		content: Invalid OTP code. Please enter again;
+		visibility: false;
+	}
+}
+
+.list-otp
+{
+	.main
+	{
+		type: ListOTP;
+		padding: 319 47 443.85 47;
+		spacing: 28.125;
+		delegate-num: 4;
+	}
+	
+	.textField-otp
+	{
+		.main
+		{
+			type: TextField;
+			padding: 0 0 0 231.85;
+			figma-size: 49.155 49.155;
+			font-type: Bold;
+			font-family: Roboto/Roboto-Bold.ttf;
+			validator: digit-only;
+			text-align: center;
+			clickable: false;
+			max-length: 1;
+		}
+	}
+}	
+
+.label-notice-resend-code
+{
+	.main
+	{
+		type: Label;
+		padding: 395 32 393 149;
+		color: #555;
+		text-align: center;
+                font-type: Regular;
+                font-family: Roboto/Roboto-Regular.ttf;
+		content: Didn't receive OTP code!;
+	}
+}
+
+.label-otp-invalid
+{
+	.main
+	{
+		type: Label;
+		padding: 250 57 538 58;
+		color: #E94242;
+		text-align: center;
+                font-type: Regular;
+                font-family: Roboto/Roboto-Regular.ttf;
+		content: Invalid OTP code. Please enter again;
+		visibility: false;
+	}
+}
