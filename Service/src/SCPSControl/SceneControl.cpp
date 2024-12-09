@@ -215,6 +215,13 @@ bool SceneControl::PressedHomeNavigation()
 	return bRtn;
 }
 
+bool SceneControl::PressedNotificationsNavigation()
+{
+	bool bRtn = true;
+	SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(ecSCPSScene::SCPSSCeneNotifications, ecTransitionType::Transition), ecEventRun::RunNow);
+	return bRtn;
+}
+
 bool SceneControl::PressedProfileNavigation()
 {
 	bool bRtn = true;

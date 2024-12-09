@@ -313,6 +313,11 @@ bool SCPSMethod::scene_method(const ecMethodId &_methodId, WidgetBase *_object, 
         bRtn = SCPS::Scene::action((int)ecSceneActionID::Scene_Button_Navigation_Home);
         break;
     }
+    case ecMethodId::Scene_Button_Navigation_Notifications:
+    {
+        bRtn = SCPS::Scene::action((int)ecSceneActionID::Scene_Button_Navigation_Notifications);
+        break;
+    }
     case ecMethodId::Scene_Button_Navigation_Profile:
     {
         bRtn = SCPS::Scene::action((int)ecSceneActionID::Scene_Button_Navigation_Profile);

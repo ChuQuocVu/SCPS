@@ -145,6 +145,21 @@ bool SCPSMethod::common_method(const ecMethodId &_methodId, WidgetBase *_object,
         SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(ecSCPSScene::SCPSEditPassWord, ecTransitionType::Transition), ecEventRun::RunNow);
         break;
     }
+    case ecMethodId::Scene_Home_MyCar_Pressed:
+    {
+        SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(ecSCPSScene::SCPSMyCar, ecTransitionType::Transition), ecEventRun::RunNow);
+        break;
+    }
+    case ecMethodId::Scene_Home_MyBooking_Pressed:
+    {
+        SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(ecSCPSScene::SCPSSCeneMyBooking, ecTransitionType::Transition), ecEventRun::RunNow);
+        break;
+    }
+    case ecMethodId::Scene_Home_Invoice_Pressed:
+    {
+        SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(ecSCPSScene::SCPSSCeneInvoices, ecTransitionType::Transition), ecEventRun::RunNow);
+        break;
+    }
     default:
         break;
     }

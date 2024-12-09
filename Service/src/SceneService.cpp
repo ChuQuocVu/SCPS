@@ -118,6 +118,11 @@ bool SceneService::action(const int &_actionID, const int &_arg1)
         m_pSceneControl->PressedHomeNavigation();
         break;
     }
+    case ecSceneActionID::Scene_Button_Navigation_Notifications:
+    {
+        m_pSceneControl->PressedNotificationsNavigation();
+        break;
+    }
     case ecSceneActionID::Scene_Button_Navigation_Profile:
     {
         m_pSceneControl->PressedProfileNavigation();

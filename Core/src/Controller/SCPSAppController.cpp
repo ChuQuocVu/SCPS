@@ -120,7 +120,7 @@ void SCPSAppController::run()
     SCPSTimer::getInstance()->m_timer.start(SCPS_MAIN_DELAYTIME);
     // Show List Scene on the Screen
 
-    ecSCPSScene startUpSceneId = ecSCPSScene::SCPSSignIn;
+    ecSCPSScene startUpSceneId = ecSCPSScene::SCPSMyCar;
     SCPSSceneManager::getInstance()->switchToScene(startUpSceneId);
     SharedData::getInstance()->setCurrentScene(startUpSceneId);
 

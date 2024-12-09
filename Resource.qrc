@@ -79,7 +79,6 @@
         <file>Assest/StyleSheet/Scene/scene-booking.css</file>
         <file>Assest/StyleSheet/Scene/scene-my-car.css</file>
         <file>Assest/StyleSheet/Button/button-new-in-mycar.qss</file>
-        <file>Assest/Images/Button/button-new-in-mycar.png</file>
         <file>Assest/StyleSheet/Label/label-booking.qss</file>
         <file>Assest/StyleSheet/Frame/frame-entry-map.qss</file>
         <file>Assest/Images/Frame/frame-entry-map.png</file>
@@ -176,5 +175,9 @@
         <file>Assest/StyleSheet/Button/button-submit-otp-forgot-password.qss</file>
         <file>Assest/StyleSheet/Label/label-resend-forgot-password.qss</file>
         <file>Assest/StyleSheet/Label/label-password-old-wrong.qss</file>
+        <file>Assest/Images/Button/button-new-in-mycar.png</file>
+        <file>Assest/StyleSheet/Scene/scene-notification.css</file>
+        <file>Assest/StyleSheet/Scene/scene-my-booking.css</file>
+        <file>Assest/StyleSheet/Scene/scene-my-invoce.css</file>
     </qresource>
 </RCC>

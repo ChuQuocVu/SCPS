@@ -218,6 +218,9 @@ enum class ecSCPSScene
     SCPSSupportAndHelp,
     SCPSVerify,
     SCPSSceneVerifyFogotPassWord,
+    SCPSSCeneNotifications,
+    SCPSSCeneMyBooking,
+    SCPSSCeneInvoices,
     MAX
 };
 
@@ -310,7 +313,10 @@ const std::unordered_map<ecSCPSScene, std::string> g_vSCPSSceneList =
         {ecSCPSScene::SCPSEditPassWord, "scene-edit-password"},
         {ecSCPSScene::SCPSSupportAndHelp, "scene-support-and-help"},
         {ecSCPSScene::SCPSVerify, "scene-verify"},
-        {ecSCPSScene::SCPSSceneVerifyFogotPassWord, "scene-verify-resetpass"}
+        {ecSCPSScene::SCPSSceneVerifyFogotPassWord, "scene-verify-resetpass"},
+        {ecSCPSScene::SCPSSCeneNotifications, "scene-notification"},
+        {ecSCPSScene::SCPSSCeneMyBooking, "scene-my-booking"},
+        {ecSCPSScene::SCPSSCeneInvoices, "scene-my-invoce"}
 };
 
 #pragma endregion
@@ -351,6 +357,7 @@ enum class ecMethodId
     Scene_SignIn_Label_SignUp,
     Scene_Button_Navigation_Home,
     Scene_Button_Navigation_Profile,
+    Scene_Button_Navigation_Notifications,
     Scene_Button_Personal_Information,
     Scene_Button_Edit_Name,
     Scene_Button_Edit_Phone,
