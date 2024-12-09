@@ -80,6 +80,12 @@
 #include<QMutexLocker>
 #include<QSemaphore>
 
+// Qt SQL Server
+#include <QSqlQuery>
+#include <QtSql/QSqlDatabase>
+#include <QSqlError>
+#include <QSqlRecord>
+
 //Function libraries
 // #include<stdio.h>
 // #include<stdarg.h>

@@ -1,6 +1,9 @@
 
 project(View VERSION 0.1)
 
+find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Sql Widgets)
+find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Sql Widgets)
+
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_STANDARD 17)
 
@@ -13,4 +16,4 @@ file(GLOB_RECURSE SRC_FILES ${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp CMAKE_CONFIGUR
 add_library(${PROJECT_NAME} STATIC ${SRC_FILES})
 
 target_compile_definitions(${PROJECT_NAME} PUBLIC ${DEFINITION_FLAGS})
-target_link_libraries(${PROJECT_NAME} PRIVATE Qt${QT_VERSION_MAJOR}::Widgets)
+target_link_libraries(${PROJECT_NAME} PRIVATE  Qt${QT_VERSION_MAJOR}::Sql Qt${QT_VERSION_MAJOR}::Widgets)

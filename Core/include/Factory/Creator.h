@@ -5,6 +5,7 @@
 #include<Interface/ServiceBase.h>
 
 class SCPSCore;
+class SCPSDBManager;
 class SCPSCreator
 {
 public:
@@ -24,11 +25,15 @@ public:
     virtual void destroyCore();
 
     virtual void createScenesFactory();
+
+    virtual void createDBManager();
+    virtual void destroyDBManager(SCPSDBManager*);
 };
 
 extern std::unordered_map<ecSCPSScene, std::function<WidgetBase *()>> g_sceneFactory;
 extern std::unordered_map<ecServiceId, ServiceBase*> g_servicePtrList;
 extern SCPSCreator* g_pCreator;
+extern SCPSCore* g_pCore;
+extern SCPSDBManager* g_pDBManager;
 extern SCPSCreator* createSCPSCreator();
 extern void destroySCPSCreator();
-extern SCPSCore* g_pCore;

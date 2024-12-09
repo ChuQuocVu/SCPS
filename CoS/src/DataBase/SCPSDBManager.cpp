@@ -1,0 +1,185 @@
+#include <DataBase/SCPSDBManager.h>
+#include <Timer/SCPSTimerMonitor.h>
+#include <DataBase/DB/DB_Account.h>
+
+bool SCPSDBManager::onInitialize(std::string _connectionStr)
+{
+	bool bRtn = true;
+
+	// If connection string is empty -> Create default connection string
+	if (_connectionStr.compare("") == 0)
+	{
+		QString connectStr = QString("DRIVER={%1};").arg(DB_DRIVER_NAME);
+		connectStr.append(QString("SERVER=%1,%2;").arg(DB_SERVER).arg(DB_PORT_PRIMARY));
+		connectStr.append(QString("DATABASE=%1;").arg(DB_NAME));
+		connectStr.append(QString("UID=%1;").arg(DB_USERID));
+		connectStr.append(QString("PWD=%1;").arg(DB_PASSWORD));
+
+		// Update connection String
+		_connectionStr = connectStr.toStdString();
+	}
+
+	// Set local connection String
+	m_connectionString = _connectionStr;
+	
+	QSqlDatabase database = QSqlDatabase::addDatabase(DB_DRIVER_TYPE);
+	m_pDataBase = &database;
+
+	// Set DataBase name
+	m_pDataBase->setDatabaseName(QString(m_connectionString.c_str()));
+
+	// Open DataBase
+	m_bConnected = m_pDataBase->open();
+	if (m_bConnected)
+	{
+		// Create all Database 's tables
+		createTables();
+	}
+	else
+	{
+		std::string errMsg = "Faield to open DataBase: " + m_pDataBase->lastError().text().toStdString();
+		LOG_ERROR(errMsg);
+	}
+
+	// Callback function to reconnect database
+	auto heartBeatFunc = [=]()
+	{
+		QSqlQuery query(*m_pDataBase);
+		if (!query.exec("SELECT 1"))
+		{
+			LOG_ERROR("Database connection lost. Attempting to reconnect...");
+			if (m_pDataBase->isOpen()) m_pDataBase->close();
+			if (m_pDataBase->open())
+			{
+				LOG_INFO("Reconnected to the database.");
+				// If Database have not connected before -> Create all Tables
+				if (!m_bConnected)
+				{
+					m_bConnected = true;
+					LOG_INFO("Connected database at the first time -- Creating Tables....");
+					createTables();
+				}
+			}
+			else
+			{
+				std::string errMsg = "Failed to reconnect to the database: " + m_pDataBase->lastError().text().toStdString();
+				LOG_ERROR(errMsg);
+			}
+		}
+	};
+
+	// Create hearbeat lifecycle for Database after 30s
+	SCPSTimerMonitor::getInstance()->createTimer(DB_HEARBEAT_TIMER_ID, 30000, heartBeatFunc);
+	SCPSTimerMonitor::getInstance()->startTimer(DB_HEARBEAT_TIMER_ID);
+
+	return bRtn;
+}
+
+bool SCPSDBManager::isAlive()
+{
+	std::lock_guard<std::mutex> lock(m_heartBeatLock);
+	return m_bConnected;
+}
+
+void SCPSDBManager::onFinalize()
+{
+	// Close database
+	if (m_pDataBase->isOpen())
+	{
+		m_pDataBase->close();
+		m_pDataBase = nullptr;
+	}
+
+	// Destroy all tables
+	for (auto table : m_DBTables)
+	{
+		SCPS_FREE_MEMORY(table.second)
+	}
+	m_DBTables.clear();
+	std::unordered_map<ecTableID, IDBTable*>().swap(m_DBTables);
+
+	// Destroy timer
+	SCPSTimerMonitor::getInstance()->destroyTimer(DB_HEARBEAT_TIMER_ID);
+}
+
+void SCPSDBManager::createTables()
+{
+	QStringList tableList = m_pDataBase->tables();
+	for (auto tableName : tableList)
+	{
+		IDBTable* pTable = nullptr;
+
+		auto iter = g_DBTableMap.find(tableName.toStdString());
+		if (iter != g_DBTableMap.end())
+		{
+			ecTableID tableId = iter->second;
+			switch (tableId)
+			{
+			case ecTableID::DB_ACCOUNT:
+			{
+				pTable = new DB_Account(tableName.toStdString());
+				break;
+			}
+			case ecTableID::DB_REQUEST_OTP:
+				break;
+			case ecTableID::DB_VEHICLES:
+				break;
+			case ecTableID::DB_PARKING_SPOTS:
+				break;
+			case ecTableID::DB_PARKING_RECORDS:
+				break;
+			case ecTableID::DB_BOOKING_RECORDS:
+				break;
+			default:
+				LOG_WARNING("TableId is invalid!");
+				break;
+			}
+
+			// If table is valid --> Add into DBtable Map
+			if (pTable)
+			{
+				m_DBTables.emplace(tableId, pTable);
+			}
+		}
+	}
+}
+
+void SCPSDBManager::onUpdate()
+{
+
+}
+
+SCPS_Err SCPSDBManager::requestQuery(const ecTableID& _tableId, const int& _filterIndex, std::string& _filterVal, CallBack _callBack)
+{
+	SCPS_Err err = Err_OK;
+	if (_tableId == ecTableID::None || _tableId == ecTableID::MAX)
+	{
+		LOG_WARNING("TableId is invalid");
+		err = Err_DB_INFO_INVALID;
+	}
+	else
+	{
+		switch (_tableId)
+		{
+		case ecTableID::DB_ACCOUNT:
+		{
+			auto iter = m_DBTables.find(_tableId);
+			if (iter != m_DBTables.end())
+			{
+				DB_Account* pAccountTable = dynamic_cast<DB_Account*>(iter->second);
+				std::string query = pAccountTable->createQuery(DWORD_MAX, _filterIndex, _filterVal);
+				if (query.compare(""))
+				{
+					// Perform query
+					err = pAccountTable->query(QString(query.c_str()), _callBack);
+				}
+			}
+			break;
+		}
+		default:
+			break;
+		}
+	}
+
+	return err;
+}

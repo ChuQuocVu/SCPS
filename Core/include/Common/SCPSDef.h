@@ -421,6 +421,88 @@ enum class ecServiceId
 
 #pragma endregion
 
+#pragma region DB Definition
+/* -------------------------------------------------------------------------------------------------------------- */
+/*
+
+                                                  DB Definition
+
+*/
+/* -------------------------------------------------------------------------------------------------------------- */
+
+// DB Driver
+#define DB_DRIVER_TYPE "QODBC"
+#define DB_DRIVER_NAME "ODBC Driver 17 for SQL Server"
+// DB SQL Server
+#define DB_SERVER "157.66.219.15"
+// DB Port
+#define DB_PORT_DEFAULT "3306"
+#define DB_PORT_PRIMARY "1433"
+#define DB_PORT_SECONDARY "39715"
+// DB Name
+#define DB_NAME "SmartCarParkingDB"
+// DB UserID & PW
+#define DB_USERID "admin"
+#define DB_PASSWORD "123"
+
+// Database Table names
+#define DB_TABLE_ACCOUNT "Account"
+#define DB_TABLE_VEHICLES "Vehicles"
+#define DB_TABLE_PARKING_SPOTS "ParkingSpots"
+#define DB_TABLE_PARKING_RECORDS "ParkingRecords"
+#define DB_TABLE_BOOKING_RECORDS "BookingRecords"
+
+// Database Table ID
+enum class ecTableID
+{
+	None = 0,
+
+	DB_ACCOUNT,			// ID for Table Account
+	DB_REQUEST_OTP,		// ID for Table RequestOTP
+	DB_VEHICLES,		// ID for Table Vehicle
+	DB_PARKING_SPOTS,		// ID for Table Parking Spot
+	DB_PARKING_RECORDS,		// ID for Table Parking Records
+	DB_BOOKING_RECORDS,		// ID for Table Booking Records
+
+	MAX
+};
+
+const std::unordered_map<std::string, ecTableID> g_DBTableMap =
+{
+    {"Account", ecTableID::DB_ACCOUNT},
+    {"Vehicles", ecTableID::DB_VEHICLES},
+    {"ParkingSpots", ecTableID::DB_PARKING_SPOTS},
+    {"ParkingRecords", ecTableID::DB_PARKING_RECORDS},
+    {"BookingRecords", ecTableID::DB_BOOKING_RECORDS},
+    {"RequestOTP", ecTableID::DB_REQUEST_OTP}
+};
+// Define all field type -> Bit index
+enum class ecFieldId
+{
+    NONE,
+
+    // Account Table
+    TABLE_ACCOUNT_ACCOUNT_ID = BIT(1),
+    TABLE_ACCOUNT_PASSWORD = BIT(2),
+    TABLE_ACCOUNT_FULL_NAME = BIT(3),
+    TABLE_ACCOUNT_APPROVED_STATUS = BIT(4),
+
+    // Table Vehicles
+    TABLE_VEHICLE_LICENSE_PLATE = BIT(5),
+    TABLE_VEHICLE_ACCOUNT_ID = BIT(6),
+    TABLE_VEHICLE_BRAND = BIT(7),
+    TABLE_VEHICLE_COLOR = BIT(8),
+    TABLE_VEHICLE_APPROVED_STATUS = BIT(9),
+
+    MAX
+};
+
+// DataBase Thread to keep alive
+#define DB_HEARBEAT_TIMER_ID "DataBase HeartBeat"
+
+#pragma endregion
+
+
 #pragma region Common Definition
 /* -------------------------------------------------------------------------------------------------------------- */
 /*
@@ -435,6 +517,16 @@ enum class ecServiceId
 #define LOG_DEBUG(content) qDebug() << "[DEBUG] " << content
 #define LOG_ERROR(content) qDebug() << "[ERROR] " << content
 #define LOG_FATAL(content) qDebug() << "[FATAL] " << content
+
+enum SCPS_Err
+{
+    Err_OK = 0,
+    Err_DB_INFO_NOT_EXIST,
+    Err_DB_INFO_NOT_SUPPORTED,
+    Err_DB_INFO_INVALID,
+
+    Err_Max
+};
 
 namespace CommonFunc
 {

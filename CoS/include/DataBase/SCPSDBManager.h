@@ -1,0 +1,34 @@
+#pragma once
+#include <pch.h>
+#include <Common/SCPSDef.h>
+
+// Booking Service callBack
+using CallBack = std::function<void(QList<std::string>)>;
+
+// Class to manage Main DataBase and all Tables exist
+class IDBTable;
+class SCPS_API SCPSDBManager
+{
+public:
+
+	SCPSDBManager() = default;
+	virtual ~SCPSDBManager() = default;
+	bool onInitialize(std::string _connectionStr = "");
+	void onUpdate();
+	void onFinalize();
+
+public:
+	virtual SCPS_Err requestQuery(const ecTableID&, const int&, std::string&, CallBack _callBack);
+	bool isAlive();
+
+protected:
+	// Create DB Tables after connect successfully
+	virtual void createTables();
+
+private:
+	std::unordered_map<ecTableID, IDBTable*> m_DBTables;
+	QSqlDatabase* m_pDataBase{ nullptr };
+	bool m_bConnected{ false };	// Flag to check database is connected successfully at first time
+	std::string m_connectionString;
+	std::mutex m_heartBeatLock;
+};

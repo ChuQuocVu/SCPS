@@ -9,9 +9,11 @@
 #include <Controller/SCPSCore.h>
 #include <ListView/View/SCPSListView.h>
 #include <ListView/Delegate/SCPSListItem.h>
+#include <DataBase/SCPSDBManager.h>
 
 SCPSCreator *g_pCreator = nullptr;
 SCPSCore *g_pCore = nullptr;
+SCPSDBManager* g_pDBManager = nullptr;
 std::unordered_map<ecServiceId, ServiceBase *> g_servicePtrList = {};
 std::unordered_map<ecSCPSScene, std::function<WidgetBase *()>> g_sceneFactory = {};
 
@@ -182,4 +184,18 @@ void SCPSCreator::createScenesFactory()
             return createComponent(ecWidgetType::Scene, id, nullptr, nullptr);
         };
     }
+}
+
+void SCPSCreator::createDBManager()
+{
+    if (!g_pDBManager)
+    {
+        g_pDBManager = new SCPSDBManager();
+    }
+}
+
+void SCPSCreator::destroyDBManager(SCPSDBManager* _dbManager)
+{
+    _dbManager->onFinalize();
+    SCPS_FREE_MEMORY(_dbManager)
 }
