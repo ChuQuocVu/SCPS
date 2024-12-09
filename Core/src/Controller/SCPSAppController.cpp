@@ -9,6 +9,7 @@
 #include <Timer/SCPSTimer.h>
 #include <Controller/SCPSCore.h>
 #include <Controller/SCPSSceneManager.h>
+#include <DataBase/SCPSDBManager.h>
 
 extern SCPSCreator *createSCPSCreator();
 extern void destroySCPSCreator();
@@ -74,6 +75,14 @@ bool SCPSAppController::onInitialize()
     if (!SCPSSceneManager::getInstance()->onInitialize())
     {
         LOG_ERROR("Failed to create & Init SceneManager! Exit!");
+        return false;
+    }
+
+    // Init DataBase
+    g_pCreator->createDBManager();
+    if (!g_pDBManager->onInitialize())
+    {
+        LOG_ERROR("Failed to create & Init DataBase Management! Exit!");
         return false;
     }
 
