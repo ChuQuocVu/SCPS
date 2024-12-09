@@ -88,9 +88,19 @@ bool SceneService::action(const int &_actionID, const int &_arg1)
         m_pSceneControl->resendOTP();
         break;
     }
+    case ecSceneActionID::Scene_Verify_Forgot_Pass_Label_Resend_Pressed:
+    {
+        m_pSceneControl->resendOTP();
+        break;
+    }
     case ecSceneActionID::Scene_Verify_Button_Submit_Pressed:
     {
         m_pSceneControl->submitOTP();
+        break;
+    }
+    case ecSceneActionID::Scene_Verify_Forgot_Pass_Button_Submit_Pressed:
+    {
+        m_pSceneControl->submitOTPForgotPass();
         break;
     }
     case ecSceneActionID::Scene_Verify_Button_Resend_Pressed:

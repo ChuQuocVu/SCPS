@@ -17,6 +17,7 @@ public:
 	// OTP
 	bool resendOTP();
 	void submitOTP();
+	void submitOTPForgotPass();
 	void exitOTP();
 	bool PressedHomeNavigation();
 	bool PressedProfileNavigation();

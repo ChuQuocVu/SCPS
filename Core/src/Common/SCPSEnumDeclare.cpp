@@ -109,6 +109,10 @@ bool SCPSEnumDeclare::initializeMethodId()
             m_mapMethodId.emplace("label-resend", methodId);
             m_mapMethodString.emplace(methodId, "label-resend");
             break;
+        case ecMethodId::Scene_Verify_Forgot_Pass_Label_Resend_Pressed:
+            m_mapMethodId.emplace("label-resend-forgot-password", methodId);
+            m_mapMethodString.emplace(methodId, "label-resend-forgot-password");
+            break;
         case ecMethodId::Scene_Verify_Button_Exit:
             m_mapMethodId.emplace("button-exit-otp", methodId);
             m_mapMethodString.emplace(methodId, "button-exit-otp");
@@ -120,6 +124,10 @@ bool SCPSEnumDeclare::initializeMethodId()
         case ecMethodId::Scene_Verify_Button_Submit:
             m_mapMethodId.emplace("button-submit-otp", methodId);
             m_mapMethodString.emplace(methodId, "button-submit-otp");
+            break;
+        case ecMethodId::Scene_Verify_Forgot_Pass_Button_Submit:
+            m_mapMethodId.emplace("button-submit-otp-forgot-password", methodId);
+            m_mapMethodString.emplace(methodId, "button-submit-otp-forgot-password");
             break;
         case ecMethodId::Scene_SignUp_Label_SignIn:
             m_mapMethodId.emplace("label-sign-in", methodId);

@@ -59,6 +59,17 @@
 #define ID_VERIFY_BUTTON_EXIT "button-exit-otp"
 #define ID_VERIFY_BUTTON_SUBMIT "button-submit-otp"
 
+// Veryfy scene forgot pass
+#define ID_VERIFY_FORGOT_PASS_COUNT_DOWN_VALUE "30"
+#define ID_VERIFY_FORGOT_PASS_LABEL_RESEND "label-resend-forgot-password"
+#define ID_VERIFY_FORGOT_PASS_LIST_OTP "list-otp"
+#define ID_VERIFY_FORGOT_PASS_BUTTON_SUBMIT "button-submit-otp-forgot-password"
+#define ID_VERIFY_FORGOT_PASS_COUNT_DOWN_THREAD "COUNT_DOWN_THREAD_2"
+#define ID_VERIFY_FORGOT_PASS_LABEL_COUNT_DOWN "label-count-down"
+#define ID_VERIFY_FORGOT_PASS_COUNT_DOWN_VAL_PLACEHODLER "COUNT_DOWN_VAL"
+#define ID_VERIFY_FORGOT_PASS_LABEL_COUNT_DOWN "label-count-down"
+#define ID_VERIFY_FORGOT_PASS_LABEL_OTP_INVALID "label-otp-invalid"
+
 // Forgot pass word Scene
 #define ID_FORGOT_PASSWORD_TEXTFIELD_ENTER_PHONE_NUMBER "textField-enter-your-phone-number"
 #define ID_FORGOT_PASSWORD_LABEL_PHONE_NOT_MATCH "label-phone-number-not-match"
@@ -314,6 +325,7 @@ enum class ecMethodId
     Scene_Verify_Button_Submit,
     Scene_Verify_Button_Resend,
     Scene_Verify_Button_Exit,
+    Scene_Verify_Forgot_Pass_Button_Submit,
 
     // Label
     Scene_Verify_Label_Resend_Pressed,
@@ -326,6 +338,7 @@ enum class ecMethodId
     Scene_Button_Edit_Phone,
     Scene_Button_Save_EditName,
     Scene_Button_Save_EditPhone,
+    Scene_Verify_Forgot_Pass_Label_Resend_Pressed,
 
     Scene_Forgot_PassWord,
     Scene_Forgot_PassWord_First,

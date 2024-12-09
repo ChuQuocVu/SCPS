@@ -378,6 +378,18 @@ bool SCPSScene::processNotifyEvent(const ecNotifyType &_notifyType, const ecSCPS
             this->changeToState(ecSceneState::VERIFY_INVALID_OTP);
             break;
         }
+        case ecSCPSScene::SCPSSceneVerifyFogotPassWord:
+        {
+            if (m_sceneId != ecSCPSScene::SCPSSceneVerifyFogotPassWord)
+                break;
+            WidgetBase* pWidget = nullptr;
+            pWidget = getChild(ID_VERIFY_LIST_OTP);
+            dynamic_cast<SCPSListOTP*>(pWidget)->clearOTP();
+            pWidget = getChild(ID_VERIFY_FORGOT_PASS_LABEL_OTP_INVALID);
+            pWidget->toWidgetInterface()->setVisible(true);
+            
+            break;
+        }
         case ecSCPSScene::SCPSEditPhoneNumber:
         {
             WidgetBase* pWidget = nullptr;

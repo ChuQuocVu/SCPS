@@ -106,7 +106,10 @@ bool SceneControl::NextButtonPressed()
 	}
 	else
 	{
-		SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(ecSCPSScene::SCPSResetPassWord, ecTransitionType::Transition), ecEventRun::RunNow);
+		std::string otpGen = CommonFunc::generateOTP(4);
+		SharedData::getInstance()->setOTPGene(otpGen);
+		SharedData::getInstance()->setPhoneNumberForgot(phoneNumber);
+		SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(ecSCPSScene::SCPSSceneVerifyFogotPassWord, ecTransitionType::Transition), ecEventRun::RunNow);
 	}
 
 	return bRtn;
@@ -117,6 +120,13 @@ bool SceneControl::SaveButtonPressed()
 	bool bRtn = true;
 	std::string newPassWord = "";
 	stResetPassWordInfo resetPassInfor = SharedData::getInstance()->getResetPasswordInfor();
+	stPhoneForgotInfor phoneForgot = SharedData::getInstance()->getPhoneNumberForgot();
+	stSignUpInfo* AccForgot = SharedData::getInstance()->GetInformationAccoutByPhone(phoneForgot.mPhoneNumber);
+	if (!AccForgot)
+	{
+		LOG_ERROR("Get infor faild");
+		return false;
+	}
 	int invalidBitMask = 0;
 
 	if (resetPassInfor.mNewPassWord.compare("") == 0)
@@ -137,8 +147,9 @@ bool SceneControl::SaveButtonPressed()
 	}
 	else
 	{
+		AccForgot->mPassWord = resetPassInfor.mNewPassWord;
 		SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSResetPassWord, ecNotifyType::Notify_All_Valid_Information), ecEventRun::RunNow);
-		newPassWord = resetPassInfor.mNewPassWord;
+		 
 	}
 
 	return bRtn;
@@ -167,6 +178,27 @@ void SceneControl::submitOTP()
 	{
 		// If OTP is not valid, notify invalid information for Scene Verify
 		SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSVerify, ecNotifyType::Notify_Invalid_Information), ecEventRun::RunNow);
+	}
+}
+
+void SceneControl::submitOTPForgotPass()
+{
+	// This function just for testing
+	std::string sOtpGene = SharedData::getInstance()->getOTPGene();
+	std::string sOtpInputed = SharedData::getInstance()->getOTPValue();
+
+	// If Otp is valid
+	if (!sOtpGene.compare(sOtpInputed))
+	{
+		// Request register new account into databse...
+
+		// Move back to R Scene
+		SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(ecSCPSScene::SCPSResetPassWord, ecTransitionType::Transition, ecTransitionSubType::Transition_Forward_Force), ecEventRun::RunNow);
+	}
+	else
+	{
+		// If OTP is not valid, notify invalid information for Scene Verify
+		SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSSceneVerifyFogotPassWord, ecNotifyType::Notify_Invalid_Information), ecEventRun::RunNow);
 	}
 }
 

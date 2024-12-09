@@ -82,7 +82,7 @@
 	.main
 	{
 		type: Label;
-		padding: 322 57 466 58;
+		padding: 300 57 488 58;
 		color: #E94242;
 		text-align: center;
                 font-type: Regular;
@@ -130,5 +130,20 @@
                 font-type: Regular;
                 font-family: Roboto/Roboto-Regular.ttf;
 		content: Didn't receive OTP code!;
+	}
+}
+
+.label-otp-invalid
+{
+	.main
+	{
+		type: Label;
+		padding: 322 57 466 58;
+		color: #E94242;
+		text-align: center;
+                font-type: Regular;
+                font-family: Roboto/Roboto-Regular.ttf;
+		content: Invalid OTP code. Please enter again;
+		visibility: false;
 	}
 }

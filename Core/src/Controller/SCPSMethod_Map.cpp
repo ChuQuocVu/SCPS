@@ -247,6 +247,36 @@ bool SCPSMethod::scene_method(const ecMethodId &_methodId, WidgetBase *_object, 
 
         break;
     }
+    case ecMethodId::Scene_Verify_Forgot_Pass_Label_Resend_Pressed:
+    {
+        WidgetBase* pVerifyScene = _object->getParent();
+        if (pVerifyScene)
+        {
+            SCPSListOTP* pListOTP = dynamic_cast<SCPSListOTP*>(pVerifyScene->getChild(ID_VERIFY_LIST_OTP));
+            if (pListOTP)
+            {
+                // Clear all content of OTP field and set focus to the first OTP Field
+                pListOTP->clearOTP();
+
+                // Set OTP reset flag to reset countDown value
+                SharedData::getInstance()->setResetOTPFlag(true);
+
+                // Resend OTP
+                SCPS::Scene::action(static_cast<int>(ecSceneActionID::Scene_Verify_Forgot_Pass_Label_Resend_Pressed));
+            }
+            else
+            {
+                LOG_ERROR("Failed to get List OTP!");
+            }
+        }
+        else
+        {
+            LOG_ERROR("Failed to get Scene Verify!");
+            bRtn = false;
+        }
+
+        break;
+    }
     case ecMethodId::Scene_Verify_Button_Exit:
     {
         SCPS::Scene::action((int)ecSceneActionID::Scene_Verify_Button_Exit_Pressed);
@@ -271,6 +301,11 @@ bool SCPSMethod::scene_method(const ecMethodId &_methodId, WidgetBase *_object, 
     case ecMethodId::Scene_Verify_Button_Submit:
     {
         SCPS::Scene::action((int)ecSceneActionID::Scene_Verify_Button_Submit_Pressed);
+        break;
+    }
+    case ecMethodId::Scene_Verify_Forgot_Pass_Button_Submit:
+    {
+        SCPS::Scene::action((int)ecSceneActionID::Scene_Verify_Forgot_Pass_Button_Submit_Pressed);
         break;
     }
     case ecMethodId::Scene_Button_Navigation_Home:
