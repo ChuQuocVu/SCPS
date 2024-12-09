@@ -67,6 +67,9 @@ int SharedData::getInvalidBitMask(const ecSCPSScene& _sceneId)
     case ecSCPSScene::SCPSResetPassWord:
         bitMask = m_resetPasswordBitMask;
         break;
+    case ecSCPSScene::SCPSEditPassWord:
+        bitMask = m_changePassWordBitMask;
+        break;
     default:
         break;
     }
@@ -180,4 +183,19 @@ void SharedData::setEditNewPhone(const stEditPhone& _editPhone)
 stEditPhone SharedData::getEditNewPhone()
 {
     return m_PhoneEdit;
+}
+
+void SharedData::setChangePassWord(const stChangePassWord& _changePassInfor)
+{
+    m_ChangePassWord = _changePassInfor;
+}
+
+stChangePassWord SharedData::getPassWordSceneChanged()
+{
+    return m_ChangePassWord;
+}
+
+void SharedData::setChangePassInvalidBitMask(const int& _bitMask)
+{
+    m_changePassWordBitMask = _bitMask;
 }

@@ -389,6 +389,65 @@ bool SCPSMethod::scene_method(const ecMethodId &_methodId, WidgetBase *_object, 
         }
         break;
     }
+    case ecMethodId::Scene_EditPass_Button_ChangePass:
+    {
+        stChangePassWord ChangePassword = stChangePassWord();
+
+        WidgetBase* pSceneChangePassword = _object->getParent();
+
+        if (pSceneChangePassword)
+        {
+            WidgetBase* pOldPassWord = pSceneChangePassword->getChild(ID_EDIT_PASS_TEXTFIELD_ENTER_OLD_PASS);
+            WidgetBase* pNewPassWord = pSceneChangePassword->getChild(ID_EDIT_PASS_TEXTFIELD_ENTER_YOUR_NEW_PASSWORD);
+            WidgetBase* pConfirmPassWord = pSceneChangePassword->getChild(ID_EDIT_PASS_TEXTFIELD_CONFIRM_YOUR_NEW_PASSWORD);
+
+            if (pNewPassWord)
+            {
+                std::string newPassWord = dynamic_cast<SCPSTextField*>(pNewPassWord)->text().toStdString();
+                ChangePassword.mNewPassWord = newPassWord;
+            }
+            else
+            {
+                LOG_ERROR("Pointer Text field new pass word null");
+                bRtn = false;
+            }
+
+            if (pOldPassWord)
+            {
+                std::string oldPassWord = dynamic_cast<SCPSTextField*>(pOldPassWord)->text().toStdString();
+                ChangePassword.mOldPassWord = oldPassWord;
+            }
+            else
+            {
+                LOG_ERROR("Pointer Text field old pass word null");
+                bRtn = false;
+            }
+
+            if (pConfirmPassWord)
+            {
+                std::string conFirmPassWord = dynamic_cast<SCPSTextField*>(pConfirmPassWord)->text().toStdString();
+                ChangePassword.mConfirmPass = conFirmPassWord;
+            }
+            else
+            {
+                LOG_ERROR("Pointer Text field confirm pass word null");
+                bRtn = false;
+            }
+        }
+        else
+        {
+            LOG_ERROR("Pointer Scene Edit Pass word Null");
+            bRtn = false;
+        }
+
+        if (bRtn)
+        {
+            SharedData::getInstance()->setChangePassWord(ChangePassword);
+            bRtn = SCPS::Scene::action((int)ecSceneActionID::Scene_EditPass_Button_ChangePass);
+        }
+
+        break;
+    }
     default:
         break;
     }

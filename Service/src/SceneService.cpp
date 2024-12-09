@@ -138,6 +138,11 @@ bool SceneService::action(const int &_actionID, const int &_arg1)
         m_pSceneControl->SaveEditNewPhone();
         break;
     }
+    case ecSceneActionID::Scene_EditPass_Button_ChangePass:
+    {
+        m_pSceneControl->ChangedPassWordPress();
+        break;
+    }
     default:
         break;
     }

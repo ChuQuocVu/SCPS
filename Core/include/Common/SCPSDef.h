@@ -69,6 +69,7 @@
 #define ID_VERIFY_FORGOT_PASS_COUNT_DOWN_VAL_PLACEHODLER "COUNT_DOWN_VAL"
 #define ID_VERIFY_FORGOT_PASS_LABEL_COUNT_DOWN "label-count-down"
 #define ID_VERIFY_FORGOT_PASS_LABEL_OTP_INVALID "label-otp-invalid"
+#define ID_VERIFY_FORGOT_PASS_COUNT_DOWN_TIMER "COUNT_DOWN_TIMER_2"
 
 // Forgot pass word Scene
 #define ID_FORGOT_PASSWORD_TEXTFIELD_ENTER_PHONE_NUMBER "textField-enter-your-phone-number"
@@ -113,6 +114,15 @@
 #define ID_SIGNIN_ADMIN_PHONE_NUMBER "admin"
 #define ID_SIGNIN_ADMIN_PASSWORD "admin"
 #define ID_FULL_NAME_ADMIN_ACCOUNT "ADMIN"
+
+// Scene edit pass
+#define ID_EDIT_PASS_TEXTFIELD_ENTER_OLD_PASS "textField-enter-your-old-password"
+#define ID_EDIT_PASS_TEXTFIELD_ENTER_YOUR_NEW_PASSWORD "textField-enter-your-new-password"
+#define ID_EDIT_PASS_TEXTFIELD_CONFIRM_YOUR_NEW_PASSWORD "textField-confirm-your-new-password"
+#define ID_EDIT_PASS_LABEL_CHANGE_SUCCESS "label-edit-name-success"
+#define ID_EDIT_PASS_LABEL_PASSWORD_NOT_MATCH "label-password-not-match"
+#define ID_EDIT_PASS_LABEL_PASSWORD_OLD_WRONG "label-password-old-wrong"
+
 
 #define DEFAULT_STATE_STR "DEFAULT"
 #define PRESSED_STATE_STR "PRESSED"
@@ -177,6 +187,14 @@ enum eEditPhoneNumber
 {
     TEXTFILED_EDIT_PHONE_NUMBER = 0,
     MAX_EDITPHONE
+};
+
+enum eChangedPassWord
+{
+    TEXTFIELD_ENTER_OLD_PASSWORD_EDIT = 0,
+    TEXTFIELD_ENTER_NEW_PASSWORD_EDIT,
+    TEXTFIELD_CONFIRM_PASSWORD_EDIT,
+    CHANGEDPW_MAX
 };
 
 enum class ecSCPSScene
@@ -346,6 +364,8 @@ enum class ecMethodId
     Scene_Home_MyCar_Pressed,
     Scene_Home_MyBooking_Pressed,
     Scene_Home_Invoice_Pressed,
+    Scene_Account_Button_PassWord,
+    Scene_EditPass_Button_ChangePass,
     MAX
 
     // Clicked Widget method...

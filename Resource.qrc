@@ -175,5 +175,6 @@
         <file>Assest/Images/Button/button-submit-otp-forgot-password.png</file>
         <file>Assest/StyleSheet/Button/button-submit-otp-forgot-password.qss</file>
         <file>Assest/StyleSheet/Label/label-resend-forgot-password.qss</file>
+        <file>Assest/StyleSheet/Label/label-password-old-wrong.qss</file>
     </qresource>
 </RCC>

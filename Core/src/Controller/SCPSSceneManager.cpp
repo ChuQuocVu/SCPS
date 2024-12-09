@@ -469,10 +469,10 @@ bool SCPSSceneManager::startScene(const ecSCPSScene &_sceneId)
 				static bool bMoved = false;
 				std::string sCountDownStr = ID_VERIFY_FORGOT_PASS_COUNT_DOWN_VALUE;
 
-				pTimerMonitor->createTimer(ID_VERIFY_COUNT_DOWN_TIMER, 1000, pUpdateCountDownValueFunc); // Create Timer with interval is 1sec
+				pTimerMonitor->createTimer(ID_VERIFY_FORGOT_PASS_COUNT_DOWN_TIMER, 1000, pUpdateCountDownValueFunc); // Create Timer with interval is 1sec
 
 				// Start timer verify
-				pTimerMonitor->startTimer(ID_VERIFY_COUNT_DOWN_TIMER);
+				pTimerMonitor->startTimer(ID_VERIFY_FORGOT_PASS_COUNT_DOWN_TIMER);
 			};
 
 		// Create Thread and Timer for Verify Scene
@@ -678,6 +678,110 @@ void SCPSSceneManager::endScene(const ecSCPSScene &_sceneId)
 		{
 			LOG_ERROR("Get label Edit name success failed");
 		}
+		break;
+	}
+	case ecSCPSScene::SCPSEditPhoneNumber:
+	{
+		SCPSScene* pSceneEditPhone = dynamic_cast<SCPSScene*>(this->getScene(_sceneId));
+		if (!pSceneEditPhone)
+		{
+			LOG_ERROR("Get Scene Edit Phone Failed");
+			break;
+		}
+
+		SCPSLabel* pLabelEditPhoneSuccess = dynamic_cast<SCPSLabel*>(pSceneEditPhone->getChild(ID_EDIT_PHONE_LABEL_EDIT_PHONE_SUCCESS));
+		if (pLabelEditPhoneSuccess)
+		{
+			pLabelEditPhoneSuccess->setVisible(false);
+		}
+		else
+		{
+			LOG_ERROR("Get label Edit Phone success failed");
+		}
+
+		SCPSLabel* pLabelEditPhoneValid = dynamic_cast<SCPSLabel*>(pSceneEditPhone->getChild(ID_EDIT_PHONE_LABEL_EDIT_PHONE_VALIDED));
+		if (pLabelEditPhoneValid)
+		{
+			pLabelEditPhoneValid->setVisible(false);
+		}
+		else
+		{
+			LOG_ERROR("Get label Edit Phone Valid failed");
+		}
+		break;
+	}
+	case ecSCPSScene::SCPSEditPassWord:
+	{
+		SCPSScene* pSceneEditPass = dynamic_cast<SCPSScene*>(this->getScene(_sceneId));
+		if (!pSceneEditPass)
+		{
+			LOG_ERROR("Get Scene Edit Pass Failed");
+			break;
+		}
+
+		SCPSLabel* pLabelOldPassWordWrong = dynamic_cast<SCPSLabel*>(pSceneEditPass->getChild(ID_EDIT_PASS_LABEL_PASSWORD_OLD_WRONG));
+		if (pLabelOldPassWordWrong)
+		{
+			pLabelOldPassWordWrong->setVisible(false);
+		}
+		else
+		{
+			LOG_ERROR("Get label pass old wrong failed");
+		}
+
+		SCPSLabel* pLabelNotmatch = dynamic_cast<SCPSLabel*>(pSceneEditPass->getChild(ID_EDIT_PASS_LABEL_PASSWORD_NOT_MATCH));
+		if (pLabelNotmatch)
+		{
+			pLabelNotmatch->setVisible(false);
+		}
+		else
+		{
+			LOG_ERROR("Get label pass not match failed");
+		}
+
+		SCPSLabel* pLabelDone = dynamic_cast<SCPSLabel*>(pSceneEditPass->getChild(ID_EDIT_PASS_LABEL_CHANGE_SUCCESS));
+		if (pLabelDone)
+		{
+			pLabelDone->setVisible(false);
+		}
+		else
+		{
+			LOG_ERROR("Get label pass done failed");
+		}
+
+		SCPSTextField* pTextFileOldPass = dynamic_cast<SCPSTextField*>(pSceneEditPass->getChild(ID_EDIT_PASS_TEXTFIELD_ENTER_OLD_PASS));
+		if (pTextFileOldPass)
+		{
+			pTextFileOldPass->setText("");
+			pTextFileOldPass->setValid(true);
+		}
+		else
+		{
+			LOG_ERROR("Get text field enter old pass failed");
+		}
+
+		SCPSTextField* pTextFileNewPass = dynamic_cast<SCPSTextField*>(pSceneEditPass->getChild(ID_EDIT_PASS_TEXTFIELD_ENTER_YOUR_NEW_PASSWORD));
+		if (pTextFileNewPass)
+		{
+			pTextFileNewPass->setText("");
+			pTextFileNewPass->setValid(true);
+		}
+		else
+		{
+			LOG_ERROR("Get text field enter new pass failed");
+		}
+
+		SCPSTextField* pTextFileConfirmPass = dynamic_cast<SCPSTextField*>(pSceneEditPass->getChild(ID_EDIT_PASS_TEXTFIELD_CONFIRM_YOUR_NEW_PASSWORD));
+		if (pTextFileConfirmPass)
+		{
+			pTextFileConfirmPass->setText("");
+			pTextFileConfirmPass->setValid(true);
+		}
+		else
+		{
+			LOG_ERROR("Get text field confirm new pass failed");
+		}
+
 		break;
 	}
 	default:

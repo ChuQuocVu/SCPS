@@ -22,5 +22,6 @@ enum class ecSceneActionID
     Scene_Home_Invoice_Pressed,
     Scene_Button_Save_EditName,
     Scene_Button_Save_EditPhone,
+    Scene_EditPass_Button_ChangePass,
     MAX
 };

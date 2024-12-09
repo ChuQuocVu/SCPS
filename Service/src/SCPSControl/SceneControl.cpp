@@ -330,3 +330,41 @@ bool SceneControl::SaveEditNewPhone()
 	}
 	return bRtn;
 }
+
+bool SceneControl::ChangedPassWordPress()
+{
+	bool bRtn = true;
+	stSignInInfo AccLogedIn = SharedData::getInstance()->getSignInInfomation();
+	stChangePassWord ChangePassWord = SharedData::getInstance()->getPassWordSceneChanged();
+	stSignUpInfo* InforAcc = SharedData::getInstance()->GetInformationAccoutByPhone(AccLogedIn.mPhoneNumber);
+	int invalidBitMask = 0;
+
+	if (!InforAcc)
+	{
+		LOG_ERROR("Get account faild");
+		return false;
+	}
+
+	if (ChangePassWord.mOldPassWord.compare("") == 0 || ChangePassWord.mOldPassWord.compare(InforAcc->mPassWord) != 0)
+	{
+		invalidBitMask |= BIT(TEXTFIELD_ENTER_OLD_PASSWORD_EDIT);
+	}
+
+	if (ChangePassWord.mNewPassWord.compare("") == 0 || ChangePassWord.mConfirmPass.compare(ChangePassWord.mNewPassWord) != 0)
+	{
+		invalidBitMask |= BIT(TEXTFIELD_ENTER_NEW_PASSWORD_EDIT);
+		invalidBitMask |= BIT(TEXTFIELD_CONFIRM_PASSWORD_EDIT);
+	}
+
+	if (invalidBitMask)
+	{
+		SharedData::getInstance()->setChangePassInvalidBitMask(invalidBitMask);
+		SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSEditPassWord, ecNotifyType::Notify_Invalid_Information), ecEventRun::RunNow);
+		LOG_INFO("Phone number is Invalid please fill it");
+	}
+	else
+	{
+		InforAcc->mPassWord = ChangePassWord.mNewPassWord;
+		SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSEditPassWord, ecNotifyType::Notify_All_Valid_Information), ecEventRun::RunNow);
+	}
+}

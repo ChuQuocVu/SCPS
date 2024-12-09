@@ -25,4 +25,5 @@ public:
 	bool signIn();
 	bool SaveEditNewName();
 	bool SaveEditNewPhone();
+	bool ChangedPassWordPress();
 };

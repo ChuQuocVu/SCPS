@@ -177,6 +177,14 @@ bool SCPSEnumDeclare::initializeMethodId()
             m_mapMethodId.emplace("label-sign-up", methodId);
             m_mapMethodString.emplace(methodId, "label-sign-up");
             break;
+        case ecMethodId::Scene_Account_Button_PassWord:
+            m_mapMethodId.emplace("button-password-account-options", methodId);
+            m_mapMethodString.emplace(methodId, "button-password-account-options");
+            break;
+        case ecMethodId::Scene_EditPass_Button_ChangePass:
+            m_mapMethodId.emplace("button-change-password", methodId);
+            m_mapMethodString.emplace(methodId, "button-change-password");
+            break;
         default:
             m_mapMethodId.emplace("ecMethodId_MAX", methodId);
             m_mapMethodString.emplace(methodId, "ecMethodId_MAX");

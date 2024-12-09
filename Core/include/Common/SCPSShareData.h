@@ -51,6 +51,15 @@ struct stEditPhone
     std::string mPhoneEdit{ "" };
 };
 
+struct stChangePassWord
+{
+    stChangePassWord() = default;
+    ~stChangePassWord() = default;
+    std::string mOldPassWord{ "" };
+    std::string mNewPassWord{ "" };
+    std::string mConfirmPass{ "" };
+};
+
 class WidgetBase;
 class SCPS_API SharedData
 {
@@ -88,6 +97,9 @@ public:
     stEditName getEditNewName();
     void setEditNewPhone(const stEditPhone&);
     stEditPhone getEditNewPhone();
+    void setChangePassWord(const stChangePassWord&);
+    stChangePassWord getPassWordSceneChanged();
+    void setChangePassInvalidBitMask(const int& _bitMask);
 
     // Information account
     void SetInformationAccount(const stSignUpInfo&);
@@ -106,9 +118,11 @@ private:
     stResetPassWordInfo m_ResetPassWordInfor;
     stEditName m_EditName;
     stEditPhone m_PhoneEdit;
+    stChangePassWord m_ChangePassWord;
     int m_signUpInvalidBitMask;
     int m_forGotPassWordBitMask;
     int m_resetPasswordBitMask;
+    int m_changePassWordBitMask;
     std::vector<stSignUpInfo> m_InformationAccoutList;
 
     // Array stored otp key user inputed -> X is unknown key
