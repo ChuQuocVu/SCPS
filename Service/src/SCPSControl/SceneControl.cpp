@@ -246,39 +246,34 @@ bool SceneControl::signIn()
 
 	// Get SignUp information after create account to Login
 
-	stSignUpInfo* signUpInfor = pSharedData->GetInformationAccoutByPhone(signInInfo.mPhoneNumber);
+	/*stSignUpInfo* signUpInfor = pSharedData->GetInformationAccoutByPhone(signInInfo.mPhoneNumber);*/
+
+	stQueryAccountInfo signUpInfor = pSharedData->getQueryAccountInfo();
 
 	// Check invalid status of signup info
 	int invalidBitMask = 0;
 	
-	if (!signUpInfor)
-	{
-		if (signInInfo.mPhoneNumber.compare(ID_SIGNIN_ADMIN_PHONE_NUMBER) != 0 || signInInfo.mPassword.compare(ID_SIGNIN_ADMIN_PASSWORD) != 0)
-		{
-			invalidBitMask |= BIT(TEXTFILED_SIGNIN_PHONE_NUMBER);
-			invalidBitMask |= BIT(TEXTFILED_SIGNIN_PASSWORD);
-		}
-	}
+	
+	//if (signInInfo.mPhoneNumber.compare(ID_SIGNIN_ADMIN_PHONE_NUMBER) != 0 || signInInfo.mPassword.compare(ID_SIGNIN_ADMIN_PASSWORD) != 0)
+	//{
+	//	invalidBitMask |= BIT(TEXTFILED_SIGNIN_PHONE_NUMBER);
+	//	invalidBitMask |= BIT(TEXTFILED_SIGNIN_PASSWORD);
+	//}
+	
 	// Check account admin
 	if (signInInfo.mPhoneNumber.compare("") == 0 || signInInfo.mPhoneNumber.compare(ID_SIGNIN_ADMIN_PHONE_NUMBER) != 0)
 	{
-		if (signUpInfor)
+		if (signInInfo.mPhoneNumber.compare("") == 0 || signInInfo.mPhoneNumber.compare(signUpInfor.mAccountId) != 0)
 		{
-			if (signInInfo.mPhoneNumber.compare("") == 0 || signInInfo.mPhoneNumber.compare(signUpInfor->mPhoneNumber) != 0)
-			{
-				invalidBitMask |= BIT(TEXTFILED_SIGNIN_PHONE_NUMBER);
-			}
+			invalidBitMask |= BIT(TEXTFILED_SIGNIN_PHONE_NUMBER);
 		}
 	}
 
 	if (signInInfo.mPassword.compare("") == 0 || signInInfo.mPassword.compare(ID_SIGNIN_ADMIN_PASSWORD) != 0)
 	{
-		if (signUpInfor)
+		if (signInInfo.mPassword.compare("") == 0 || signInInfo.mPassword.compare(signUpInfor.mPassWord) != 0)
 		{
-			if (signInInfo.mPassword.compare("") == 0 || signInInfo.mPassword.compare(signUpInfor->mPassWord) != 0)
-			{
-				invalidBitMask |= BIT(TEXTFILED_SIGNIN_PASSWORD);
-			}
+			invalidBitMask |= BIT(TEXTFILED_SIGNIN_PASSWORD);
 		}
 	}
 
@@ -374,4 +369,5 @@ bool SceneControl::ChangedPassWordPress()
 		InforAcc->mPassWord = ChangePassWord.mNewPassWord;
 		SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSEditPassWord, ecNotifyType::Notify_All_Valid_Information), ecEventRun::RunNow);
 	}
+	return bRtn;
 }

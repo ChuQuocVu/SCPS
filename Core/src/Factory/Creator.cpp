@@ -11,6 +11,7 @@
 #include <ListView/View/SCPSListCar.h>
 #include <ListView/Delegate/SCPSListItem.h>
 #include <DataBase/SCPSDBManager.h>
+#include <SearchService.h>
 
 SCPSCreator *g_pCreator = nullptr;
 SCPSCore *g_pCore = nullptr;
@@ -117,6 +118,13 @@ bool SCPSCreator::createService()
         {
         case ecServiceId::Scene:
             if (!addServicePtr(new SceneService()))
+            {
+                LOG_ERROR("Failed to add SystemService");
+                bRtn = false;
+            }
+            break;
+        case ecServiceId::Search:
+            if (!addServicePtr(new SearchService()))
             {
                 LOG_ERROR("Failed to add SystemService");
                 bRtn = false;

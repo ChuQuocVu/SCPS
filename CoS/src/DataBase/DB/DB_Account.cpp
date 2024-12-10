@@ -40,10 +40,9 @@ std::string DB_Account::createQuery(const int& _queryIndex, const int& _filterIn
 				queryContent.append(g_mAccountIndex[static_cast<ecFieldId>(i)].c_str()).append(",");
 			}
 		}
+		// Remove the last comma (',')
+		queryContent.pop_back();
 	}
-	
-	// Remove the last comma (',')
-	queryContent.pop_back();
 
 	// Make query
 	QString queryStr = QString("SELECT %1 FROM %2 WHERE %3='%4'").arg(QString(queryContent.c_str())).arg(QString(m_tableName.c_str()))\
@@ -61,33 +60,30 @@ SCPS_Err DB_Account::query(const QString& _queryStr, CallBack _callBack)
 	{
 		QSqlQuery query(_queryStr);
 		// If there is more than 1 phone number exist
-		if (query.exec())
+		if (query.size() > 1)
 		{
-			if (query.size() > 1)
+			LOG_WARNING("There is more than one account with same phonenumber");
+			err = Err_DB_INFO_INVALID;
+		}
+		//else if (query.size() < 0)
+		//{
+		//	LOG_WARNING("There is no account with specific phonenumber exist!");
+		//	err = Err_DB_INFO_NOT_EXIST;
+		//}
+		else
+		{
+			QList<std::string> accountInfo;
+			QSqlRecord record = query.record();
+			int fieldNum = record.count();
+			while (query.next())
 			{
-				LOG_WARNING("There is more than one account with same phonenumber");
-				err = Err_DB_INFO_INVALID;
-			}
-			else if (query.size() < 0)
-			{
-				LOG_WARNING("There is no account with specific phonenumber exist!");
-				err = Err_DB_INFO_NOT_EXIST;
-			}
-			else
-			{
-				QList<std::string> accountInfo;
-				QSqlRecord record = query.record();
-				int fieldNum = record.count();
-				while (query.next())
+				for (int i = 0; i < fieldNum; i++)
 				{
-					for (int i = 0; i < fieldNum; i++)
-					{
-						accountInfo.emplace_back(query.value(i).toString().toStdString());
-					}
+					accountInfo.emplace_back(query.value(i).toString().toStdString());
 				}
-				// Call Back to update accountInfo get from DataBase
-				_callBack(accountInfo);
 			}
+			// Call Back to update accountInfo get from DataBase
+			_callBack(accountInfo);
 		}
 	}
 	else
