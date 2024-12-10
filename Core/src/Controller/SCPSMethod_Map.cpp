@@ -1,9 +1,11 @@
 #include <Controller/SCPSMethod.h>
+#include <Event/NotifyEvent.h>
 #include <Common/SCPSEnumDeclare.h>
 #include <Common/SCPSDef.h>
 #include <Common/SCPSShareData.h>
 #include <SCPS.h>
 #include <SCPSSceneType.h>
+#include <SCPSSearchType.h>
 #include <Component/SCPSTextField.h>
 #include <Component/SCPSScene.h>
 #include <ListView/View/SCPSListOTP.h>
@@ -59,7 +61,20 @@ bool SCPSMethod::scene_method(const ecMethodId &_methodId, WidgetBase *_object, 
         if (bRtn)
         {
             SharedData::getInstance()->setSignInInformation(signInInfo);
-            bRtn = SCPS::Scene::action((int)ecSceneActionID::Scene_SignIn_Button_Pressed);
+            bool err = true;
+            err = SCPS::Search::action((int)ecSearchActionID::Search_Account_By_PhoneNumber);
+            // If Account does not exist in DB
+            if ((int)err == 1)
+            {
+                LOG_WARNING("Account is not exist!");
+                SharedData::getInstance()->setSignInInvalidBitMask(3);
+		        SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSSignIn, ecNotifyType::Notify_Invalid_Information), ecEventRun::RunNow);
+            }
+            // If Account Exist --> Compare User input with DB Information
+            else
+            {
+                bRtn = SCPS::Scene::action((int)ecSceneActionID::Scene_SignIn_Button_Pressed);
+            }
         }
 
         break;

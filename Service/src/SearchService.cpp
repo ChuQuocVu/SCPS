@@ -56,7 +56,7 @@ void SearchService::onUpdate()
     // Nothing to do at this moment
 }
 
-bool SearchService::action(const int& _actionID, const int& _arg1 = -1)
+bool SearchService::action(const int& _actionID, const int& _arg1)
 {
     bool bRtn = true;
 
@@ -65,12 +65,15 @@ bool SearchService::action(const int& _actionID, const int& _arg1 = -1)
     {
     case ecSearchActionID::Search_Account_By_PhoneNumber:
     {
+        // Get SignIn information user input
+        stSignInInfo signInInfo = SharedData::getInstance()->getSignInInfomation();
         // Call to SceneControl
-        m_pSearchControl->searchAccountByPhone("");
+        bRtn = m_pSearchControl->searchAccountByPhone(signInInfo.mPhoneNumber);
         break;
     }
     default:
         break;
+    }
 
     return bRtn;
 }

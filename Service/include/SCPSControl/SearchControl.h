@@ -3,7 +3,7 @@
 #include <Common/SCPSDef.h>
 
 using CallBack = std::function<void(QList<std::string>)>;
-class SCPS_API SearchControl
+class SearchControl
 {
 public:
 	SearchControl() = default;

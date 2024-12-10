@@ -17,7 +17,7 @@ include_directories(
     ${CMAKE_SOURCE_DIR}/Core/include
     ${CMAKE_SOURCE_DIR}/Service/include
     ${CMAKE_SOURCE_DIR}/View/include
-    ${CMAKE_SOURCE_DIR}/Cos/include
+    ${CMAKE_SOURCE_DIR}/CoS/include
     ${CMAKE_SOURCE_DIR}/Vendors/include
 )
 
@@ -37,15 +37,15 @@ file(GLOB_RECURSE SERVICE_SOURCES
 )
 
 file(GLOB_RECURSE COS_SOURCES
-    ${CMAKE_SOURCE_DIR}/Cos/include/*.h
-    ${CMAKE_SOURCE_DIR}/Cos/src/*.cpp
+    ${CMAKE_SOURCE_DIR}/CoS/include/*.h
+    ${CMAKE_SOURCE_DIR}/CoS/src/*.cpp
 )
 
 # Run all submodules
 add_subdirectory(Core)
 add_subdirectory(Service)
 add_subdirectory(View)
-add_subdirectory(Cos)
+add_subdirectory(CoS)
 
 # Wrap all sub module' source code into PROJECT_SOURCE
 set(PROJECT_SOURCES
@@ -89,7 +89,7 @@ if(${CMAKE_CXX_COMPILER_ID} STREQUAL MSVC)
     target_compile_definitions(${PROJECT_NAME} PUBLIC ${WINDOW_FLAG})
 endif()
 
-target_link_libraries(${PROJECT_NAME} PRIVATE Qt${QT_VERSION_MAJOR}::Sql Qt${QT_VERSION_MAJOR}::Widgets Core Service View CoS)
+target_link_libraries(${PROJECT_NAME} PRIVATE Qt${QT_VERSION_MAJOR}::Sql Qt${QT_VERSION_MAJOR}::Widgets CoS Core Service View)
 #target_compile_options(${PROJECT_NAME} PUBLIC ${Definiation_flag})
 target_precompile_headers(${PROJECT_NAME} PUBLIC ${CMAKE_SOURCE_DIR}/Core/include/pch.h)
 

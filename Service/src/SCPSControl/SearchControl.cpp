@@ -1,6 +1,6 @@
 #include <SCPSControl/SearchControl.h>
-#include <CoS.h>
 #include <Common/SCPSShareData.h>
+#include <CoS.h>
 
 bool SearchControl::onInitialize()
 {

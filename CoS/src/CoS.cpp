@@ -2,7 +2,7 @@
 #include <DataBase/SCPSDBManager.h>
 #include <Factory/Creator.h>
 
-namespace Cos
+namespace CoS
 {
 	namespace DB
 	{

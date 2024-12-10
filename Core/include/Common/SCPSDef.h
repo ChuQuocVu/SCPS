@@ -525,10 +525,10 @@ enum class ecFieldId
 
 enum SCPS_Err
 {
-    Err_OK = 0,
-    Err_DB_INFO_NOT_EXIST,
-    Err_DB_INFO_NOT_SUPPORTED,
-    Err_DB_INFO_INVALID,
+    Err_OK = 0,                     // Everything is OK
+    Err_DB_INFO_NOT_EXIST,          // Request Info query is not exist in DB      
+    Err_DB_INFO_NOT_SUPPORTED,      // Request Info is not supported to query
+    Err_DB_INFO_INVALID,            // Request Info is invalid
 
     Err_Max
 };
