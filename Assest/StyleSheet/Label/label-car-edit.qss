@@ -1,0 +1,7 @@
+QLabel {
+        color: #6467DC;
+        font-size: 11px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 24px;
+}

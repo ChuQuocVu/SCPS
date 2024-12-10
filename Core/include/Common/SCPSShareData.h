@@ -29,6 +29,17 @@ struct stSignInInfo
     std::string mPassword{""};
 };
 
+struct stQueryAccountInfo
+{
+    stQueryAccountInfo() = default;
+    ~stQueryAccountInfo() = default;
+
+    std::string mAccountId{ "" };
+    std::string mPassWord{ "" };
+    std::string mFullName{ "" };
+    bool mApproveStatus{ false };
+};
+
 struct stResetPassWordInfo
 {
     stResetPassWordInfo() = default;
@@ -105,6 +116,10 @@ public:
     void SetInformationAccount(const stSignUpInfo&);
     stSignUpInfo* GetInformationAccoutByPhone(const std::string&);
 
+    // Query Account Info
+    stQueryAccountInfo getQueryAccountInfo();
+    void setQueryAccountInfo(const stQueryAccountInfo&);
+
 private:
     SharedData() = default;
     static SharedData *m_Instance;
@@ -134,4 +149,7 @@ private:
     std::mutex m_shareDataLock;
     stSignInInfo m_signInInfo;
     int m_signInInvalidBitMask;
+    
+    // Query
+    stQueryAccountInfo m_DBAccountInfo;
 };

@@ -68,6 +68,7 @@
 #include<QAbstractListModel>
 #include<QListView>
 #include<QStyledItemDelegate>
+#include<QScrollArea>
 
 // Qt Events
 #include<QEventLoop>

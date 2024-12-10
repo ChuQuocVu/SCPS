@@ -22,14 +22,13 @@ bool SCPSDBManager::onInitialize(std::string _connectionStr)
 	// Set local connection String
 	m_connectionString = _connectionStr;
 	
-	QSqlDatabase database = QSqlDatabase::addDatabase(DB_DRIVER_TYPE);
-	m_pDataBase = &database;
+	m_dataBase = QSqlDatabase::addDatabase(DB_DRIVER_TYPE);
 
 	// Set DataBase name
-	m_pDataBase->setDatabaseName(QString(m_connectionString.c_str()));
+	m_dataBase.setDatabaseName(QString(m_connectionString.c_str()));
 
 	// Open DataBase
-	m_bConnected = m_pDataBase->open();
+	m_bConnected = m_dataBase.open();
 	if (m_bConnected)
 	{
 		// Create all Database 's tables
@@ -37,19 +36,19 @@ bool SCPSDBManager::onInitialize(std::string _connectionStr)
 	}
 	else
 	{
-		std::string errMsg = "Faield to open DataBase: " + m_pDataBase->lastError().text().toStdString();
+		std::string errMsg = "Faield to open DataBase: " + m_dataBase.lastError().text().toStdString();
 		LOG_ERROR(errMsg);
 	}
 
 	// Callback function to reconnect database
 	auto heartBeatFunc = [=]()
 	{
-		QSqlQuery query(*m_pDataBase);
-		if (!query.exec("SELECT 1"))
+		QSqlQuery query(m_dataBase);
+		if (!query.exec())
 		{
 			LOG_ERROR("Database connection lost. Attempting to reconnect...");
-			if (m_pDataBase->isOpen()) m_pDataBase->close();
-			if (m_pDataBase->open())
+			if (m_dataBase.isOpen()) m_dataBase.close();
+			if (m_dataBase.open())
 			{
 				LOG_INFO("Reconnected to the database.");
 				// If Database have not connected before -> Create all Tables
@@ -62,7 +61,7 @@ bool SCPSDBManager::onInitialize(std::string _connectionStr)
 			}
 			else
 			{
-				std::string errMsg = "Failed to reconnect to the database: " + m_pDataBase->lastError().text().toStdString();
+				std::string errMsg = "Failed to reconnect to the database: " + m_dataBase.lastError().text().toStdString();
 				LOG_ERROR(errMsg);
 			}
 		}
@@ -84,10 +83,9 @@ bool SCPSDBManager::isAlive()
 void SCPSDBManager::onFinalize()
 {
 	// Close database
-	if (m_pDataBase->isOpen())
+	if (m_dataBase.isOpen())
 	{
-		m_pDataBase->close();
-		m_pDataBase = nullptr;
+		m_dataBase.close();
 	}
 
 	// Destroy all tables
@@ -104,7 +102,7 @@ void SCPSDBManager::onFinalize()
 
 void SCPSDBManager::createTables()
 {
-	QStringList tableList = m_pDataBase->tables();
+	QStringList tableList = m_dataBase.tables();
 	for (auto tableName : tableList)
 	{
 		IDBTable* pTable = nullptr;
@@ -149,7 +147,7 @@ void SCPSDBManager::onUpdate()
 
 }
 
-SCPS_Err SCPSDBManager::requestQuery(const ecTableID& _tableId, const int& _filterIndex, std::string& _filterVal, CallBack _callBack)
+SCPS_Err SCPSDBManager::requestQuery(const ecTableID& _tableId, const int& _filterIndex, const std::string& _filterVal, CallBack _callBack)
 {
 	SCPS_Err err = Err_OK;
 	if (_tableId == ecTableID::None || _tableId == ecTableID::MAX)

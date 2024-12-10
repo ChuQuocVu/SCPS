@@ -346,6 +346,10 @@ bool SCPSEnumDeclare::initializeWidgetType()
             m_mapWidgetTypeString.emplace(type, "ListOTP");
             m_mapWidgetType.emplace("ListOTP", type);
             break;
+        case ecWidgetType::ListCar:
+            m_mapWidgetTypeString.emplace(type, "ListCar");
+            m_mapWidgetType.emplace("ListCar", type);
+            break;
         case ecWidgetType::MAX:
             m_mapWidgetTypeString.emplace(type, "MAX");
             m_mapWidgetType.emplace("MAX", type);

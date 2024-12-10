@@ -199,3 +199,13 @@ void SharedData::setChangePassInvalidBitMask(const int& _bitMask)
 {
     m_changePassWordBitMask = _bitMask;
 }
+
+void SharedData::setQueryAccountInfo(const stQueryAccountInfo& _accoutInfo)
+{
+    m_DBAccountInfo = _accoutInfo;
+}
+
+stQueryAccountInfo SharedData::getQueryAccountInfo()
+{
+    return m_DBAccountInfo;
+}

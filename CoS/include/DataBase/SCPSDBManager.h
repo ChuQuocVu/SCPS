@@ -18,7 +18,7 @@ public:
 	void onFinalize();
 
 public:
-	virtual SCPS_Err requestQuery(const ecTableID&, const int&, std::string&, CallBack _callBack);
+	virtual SCPS_Err requestQuery(const ecTableID&, const int&, const std::string&, CallBack _callBack);
 	bool isAlive();
 
 protected:
@@ -27,7 +27,7 @@ protected:
 
 private:
 	std::unordered_map<ecTableID, IDBTable*> m_DBTables;
-	QSqlDatabase* m_pDataBase{ nullptr };
+	QSqlDatabase m_dataBase;
 	bool m_bConnected{ false };	// Flag to check database is connected successfully at first time
 	std::string m_connectionString;
 	std::mutex m_heartBeatLock;

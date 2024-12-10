@@ -8,6 +8,7 @@
 #include <SceneService.h>
 #include <Controller/SCPSCore.h>
 #include <ListView/View/SCPSListView.h>
+#include <ListView/View/SCPSListCar.h>
 #include <ListView/Delegate/SCPSListItem.h>
 #include <DataBase/SCPSDBManager.h>
 
@@ -57,6 +58,9 @@ WidgetBase *SCPSCreator::createComponent(const ecWidgetType &_type, const std::s
         break;
     case ecWidgetType::ListOTP:
         component = new SCPSListOTP(_parent, _ref, _id);
+        break;
+    case ecWidgetType::ListCar:
+        component = new SCPSListCar(_parent, _ref, _id);
         break;
     case ecWidgetType::ListView:
         // Implement create ListView here...

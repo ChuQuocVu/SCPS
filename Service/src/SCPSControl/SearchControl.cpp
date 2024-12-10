@@ -1,0 +1,38 @@
+#include <SCPSControl/SearchControl.h>
+#include <CoS.h>
+#include <Common/SCPSShareData.h>
+
+bool SearchControl::onInitialize()
+{
+	return true;
+}
+
+void SearchControl::onFinalize()
+{
+
+}
+
+SCPS_Err SearchControl::searchAccountByPhone(const std::string& _phoneNumber)
+{
+	SCPS_Err err = Err_OK;
+	
+	// Set call back
+	CallBack callBack = std::bind(&SearchControl::onUpdateQueryResult, this, std::placeholders::_1);
+	// Perform Query
+	err = CoS::DB::requestQuery(ecTableID::DB_ACCOUNT, static_cast<int>(ecFieldId::TABLE_ACCOUNT_ACCOUNT_ID), _phoneNumber, callBack);
+	return err;
+}
+
+void SearchControl::onUpdateQueryResult(QList<std::string> _queryResult)
+{
+	SharedData* pSharedData = SharedData::getInstance();
+
+	stQueryAccountInfo accountInfo = pSharedData->getQueryAccountInfo();
+	accountInfo.mAccountId = _queryResult.at(0);
+	accountInfo.mPassWord = _queryResult.at(1);
+	accountInfo.mFullName = _queryResult.at(2);
+	accountInfo.mApproveStatus = _queryResult.at(5) == "1";
+
+	// Update QueryAccountInfo
+	pSharedData->setQueryAccountInfo(accountInfo);
+}

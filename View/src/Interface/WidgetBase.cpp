@@ -9,6 +9,7 @@
 #include <Common/SCPSResource.h>
 #include <Common/SCPSEnumDeclare.h>
 #include <ListView/View/SCPSListView.h>
+#include <ListView/View/SCPSListCar.h>
 #include <ListView/Delegate/SCPSListItem.h>
 
 WidgetBase::~WidgetBase()
@@ -85,6 +86,11 @@ QWidget *WidgetBase::toWidgetInterface()
     case ecWidgetType::ListOTP:
     {
         pWidget = dynamic_cast<SCPSListOTP *>(this);
+        break;
+    }
+    case ecWidgetType::ListCar:
+    {
+        pWidget = dynamic_cast<SCPSListCar *>(this);
         break;
     }
     case ecWidgetType::ListView:
@@ -211,6 +217,10 @@ bool WidgetBase::makeChildList(CSS_MAP _cssMap)
         else if (sCheckType.compare("ListOTP") == 0)
         {
             child = g_pCreator->createComponent(ecWidgetType::ListOTP, pair.first.substr(1), this->toWidgetInterface(), this);
+        }
+        else if (sCheckType.compare("ListCar") == 0)
+        {
+            child = g_pCreator->createComponent(ecWidgetType::ListCar, pair.first.substr(1), this->toWidgetInterface(), this);
         }
         else
         {
@@ -435,6 +445,14 @@ void WidgetBase::initMainFormat()
         else if (vTemp.at(0).compare("clickable") == 0)
         {
             m_mainFormat.mClickable = (vTemp.at(1).compare("true") == 0) ? true : false;
+        }
+        else if (vTemp.at(0).compare("scroll") == 0)
+        {
+            m_mainFormat.mScrollable = (vTemp.at(1).compare("true") == 0) ? true : false;
+        }
+        else if (vTemp.at(0).compare("wrap") == 0)
+        {
+            m_mainFormat.mWrapable = (vTemp.at(1).compare("true") == 0) ? true : false;
         }
         else
         {

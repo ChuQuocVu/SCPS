@@ -22,7 +22,8 @@
 */
 /* -------------------------------------------------------------------------------------------------------------- */
 
-#define CSS_REGEX_RULE R"((\.[\w-]+)\s*\{((?:[^{}]|\{(?:[^{}]*|\{[^{}]*\})*\})*)\})"
+//#define CSS_REGEX_RULE R"((\.[\w-]+)\s*\{((?:[^{}]|\{(?:[^{}]*|\{[^{}]*\})*\})*)\})"
+#define CSS_REGEX_RULE R"((\.[\w-]+)\s*\{((?:[^{}]|\{(?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*\})*)\})"
 #define CSS_MAP std::unordered_map<std::string, std::string>
 #define RESOURCE_PREFIX ":/Resource/Assest/"
 
@@ -150,6 +151,7 @@ enum class ecWidgetType
     TextField,
     ListItem,
     ListOTP,
+    ListCar,
     MAX
 };
 
@@ -262,6 +264,7 @@ struct stFormat
     std::string mContent{""};
     double mLineHeight{0};
     bool mClickable{false};
+    bool mWrapable{ true };
 
     // Atribute for TextField
     std::string mPlaceContent{""};
@@ -275,6 +278,7 @@ struct stFormat
     // Attribute for List
     int mDelegateNum{0};
     double mSpacing{0};
+    bool mScrollable{ false };
 
     // Atribute for Button
     std::string mContentButton{""};
@@ -399,6 +403,7 @@ enum class ecServiceId
 {
     None = -1,
     Scene,
+    Search,
 
     MAX
 };

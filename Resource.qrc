@@ -179,5 +179,14 @@
         <file>Assest/StyleSheet/Scene/scene-notification.css</file>
         <file>Assest/StyleSheet/Scene/scene-my-booking.css</file>
         <file>Assest/StyleSheet/Scene/scene-my-invoce.css</file>
+        <file>Assest/StyleSheet/Button/button-my-car-booking.qss</file>
+        <file>Assest/StyleSheet/Button/button-my-car-remove.qss</file>
+        <file>Assest/Images/Button/button-my-car-booking.png</file>
+        <file>Assest/Images/Button/button-my-car-remove.png</file>
+        <file>Assest/StyleSheet/Label/label-car-approval.qss</file>
+        <file>Assest/StyleSheet/Label/label-car-brand.qss</file>
+        <file>Assest/StyleSheet/Label/label-car-edit.qss</file>
+        <file>Assest/StyleSheet/Label/label-car-license-plate.qss</file>
+        <file>Assest/StyleSheet/Frame/frame-car.qss</file>
     </qresource>
 </RCC>
