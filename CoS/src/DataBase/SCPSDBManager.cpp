@@ -147,8 +147,54 @@ void SCPSDBManager::onUpdate()
 
 }
 
-SCPS_Err SCPSDBManager::requestQuery(const ecTableID& _tableId, const int& _filterIndex, const std::string& _filterVal, CallBack _callBack)
+SCPS_Err SCPSDBManager::requestQuery(const ecTableID& _tableId, const int& _filterIndex, const std::string& _filterVal,const eCreateQueryType& _queryType, CallBack _callBack)
 {
+	SCPS_Err err = Err_OK;
+	if (_tableId == ecTableID::None || _tableId == ecTableID::MAX)
+	{
+		LOG_WARNING("TableId is invalid");
+		err = Err_DB_INFO_INVALID;
+	}
+	else
+	{
+		switch (_tableId)
+		{
+		case ecTableID::DB_ACCOUNT:
+		{
+			switch (_queryType)
+			{
+			case eCreateQueryType::QuerySeach:
+			{
+				auto iter = m_DBTables.find(_tableId);
+				if (iter != m_DBTables.end())
+				{
+					DB_Account* pAccountTable = dynamic_cast<DB_Account*>(iter->second);
+					std::string query = pAccountTable->createQuery(DWORD_MAX, _filterIndex, _filterVal);
+					if (query.compare(""))
+					{
+						// Perform query
+						err = pAccountTable->query(QString(query.c_str()), _callBack);
+					}
+				}
+				break;
+			}
+			default:
+				break;
+			}
+			
+			break;
+		}
+		default:
+			break;
+		}
+	}
+
+	return err;
+}
+
+SCPS_Err SCPSDBManager::requestQuery(const ecTableID& _tableId, const stSignUpInfo& _signUpInfor)
+{
+
 	SCPS_Err err = Err_OK;
 	if (_tableId == ecTableID::None || _tableId == ecTableID::MAX)
 	{
@@ -165,11 +211,11 @@ SCPS_Err SCPSDBManager::requestQuery(const ecTableID& _tableId, const int& _filt
 			if (iter != m_DBTables.end())
 			{
 				DB_Account* pAccountTable = dynamic_cast<DB_Account*>(iter->second);
-				std::string query = pAccountTable->createQuery(DWORD_MAX, _filterIndex, _filterVal);
+				std::string query = pAccountTable->createQueryInsertAcount(DWORD_MAX, g_mAccountIndex, _signUpInfor);
 				if (query.compare(""))
 				{
 					// Perform query
-					err = pAccountTable->query(QString(query.c_str()), _callBack);
+					err = pAccountTable->query(QString(query.c_str()), nullptr);
 				}
 			}
 			break;
@@ -178,6 +224,5 @@ SCPS_Err SCPSDBManager::requestQuery(const ecTableID& _tableId, const int& _filt
 			break;
 		}
 	}
-
 	return err;
 }

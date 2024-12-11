@@ -146,7 +146,23 @@ bool SCPSMethod::scene_method(const ecMethodId &_methodId, WidgetBase *_object, 
         if (bRtn)
         {
             SharedData::getInstance()->setSignUpInformation(signUpInfo);
-            bRtn = SCPS::Scene::action((int)ecSceneActionID::Scene_SignUp_Button_Pressed);
+            stSignInInfo checkid = stSignInInfo();
+            checkid.mPhoneNumber = signUpInfo.mPhoneNumber;
+            SharedData::getInstance()->setSignInInformation(checkid);
+            bool err = true;
+            err = SCPS::Search::action((int)ecSearchActionID::Search_Account_By_PhoneNumber);
+
+            if ((int)err == 1)
+            {
+                LOG_WARNING("Account is exist!");
+                /*SharedData::getInstance()->setSignUpInvalidBitMask(0);
+                SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSSignUp, ecNotifyType::Notify_Invalid_Information), ecEventRun::RunNow);*/
+            }
+            else
+            {
+                bRtn = SCPS::Scene::action((int)ecSceneActionID::Scene_SignUp_Button_Pressed);
+            }
+            
         }
 
         break;

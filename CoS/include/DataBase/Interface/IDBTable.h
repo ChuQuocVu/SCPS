@@ -1,6 +1,7 @@
 #pragma once
 #include <pch.h>
 #include <Common/SCPSDef.h>
+#include <Common/SCPSShareData.h>
 
 // Booking Service callBack
 using CallBack = std::function<void(QList<std::string>)>;
@@ -16,7 +17,8 @@ public:
 	virtual ecTableID getTableId() { return m_tableId; }
 
 	virtual SCPS_Err query(const QString& _queryStr, CallBack _callBack) = 0;	// Perform query to current table
-	virtual std::string createQuery(const int& _queryIndex, const int& _filterIndex, const std::string& _filterVal) = 0; // Create Query to get value base on filterIndex
+	virtual std::string createQuery(const int& _queryIndex, const int& _filterIndex, const std::string& _filterVal) = 0;
+	virtual std::string createQueryInsertAcount(const int& _queryIndex, const std::unordered_map<ecFieldId, std::string>& _accountField, const stSignUpInfo& _signUpInfor) = 0;// Create Query to get value base on filterIndex
 
 protected:
 	std::string m_tableName;

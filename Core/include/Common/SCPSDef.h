@@ -472,6 +472,15 @@ enum class ecTableID
 	MAX
 };
 
+enum class eCreateQueryType
+{
+    None = 0,
+    QuerySeach, // ex : SECLECT *FROM TABLE* WHERE
+    QueryInsert, // ex : INSERT IN TO TABEL
+
+    MAX
+};
+
 const std::unordered_map<std::string, ecTableID> g_DBTableMap =
 {
     {"Account", ecTableID::DB_ACCOUNT},

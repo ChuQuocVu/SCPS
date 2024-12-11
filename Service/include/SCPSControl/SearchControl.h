@@ -1,6 +1,7 @@
 #pragma once
 #include <pch.h>
 #include <Common/SCPSDef.h>
+#include <Common/SCPSShareData.h>
 
 using CallBack = std::function<void(QList<std::string>)>;
 class SearchControl
@@ -13,6 +14,7 @@ public:
 	virtual void onFinalize();
 
 	SCPS_Err searchAccountByPhone(const std::string&);
+	SCPS_Err updateNewAccount(const stSignUpInfo&);
 
 	void onUpdateQueryResult(QList<std::string>);
 };

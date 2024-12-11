@@ -1,5 +1,4 @@
 #include <SCPSControl/SearchControl.h>
-#include <Common/SCPSShareData.h>
 #include <CoS.h>
 
 bool SearchControl::onInitialize()
@@ -19,7 +18,14 @@ SCPS_Err SearchControl::searchAccountByPhone(const std::string& _phoneNumber)
 	// Set call back
 	CallBack callBack = std::bind(&SearchControl::onUpdateQueryResult, this, std::placeholders::_1);
 	// Perform Query
-	err = CoS::DB::requestQuery(ecTableID::DB_ACCOUNT, static_cast<int>(ecFieldId::TABLE_ACCOUNT_ACCOUNT_ID), _phoneNumber, callBack);
+	err = CoS::DB::requestQuery(ecTableID::DB_ACCOUNT, static_cast<int>(ecFieldId::TABLE_ACCOUNT_ACCOUNT_ID), _phoneNumber, eCreateQueryType::QuerySeach, callBack);
+	return err;
+}
+
+SCPS_Err SearchControl::updateNewAccount(const stSignUpInfo& _signUpInfo)
+{
+	SCPS_Err err = Err_OK;
+	err = CoS::DB::requestQuery(ecTableID::DB_ACCOUNT,_signUpInfo);
 	return err;
 }
 

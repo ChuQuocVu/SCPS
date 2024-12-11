@@ -1,6 +1,7 @@
 #pragma once
 #include <pch.h>
 #include <Common/SCPSDef.h>
+#include <Common/SCPSShareData.h>
 
 // Booking Service callBack
 using CallBack = std::function<void(QList<std::string>)>;
@@ -18,7 +19,8 @@ public:
 	void onFinalize();
 
 public:
-	virtual SCPS_Err requestQuery(const ecTableID&, const int&, const std::string&, CallBack _callBack);
+	virtual SCPS_Err requestQuery(const ecTableID&, const int&, const std::string&,const eCreateQueryType&, CallBack _callBack);
+	virtual SCPS_Err requestQuery(const ecTableID&, const stSignUpInfo&);
 	bool isAlive();
 
 protected:

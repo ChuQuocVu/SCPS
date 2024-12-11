@@ -11,6 +11,7 @@ struct stSignUpInfo
     std::string mPassWord{""};
     std::string mConfirmPassWord{""};
     std::string mFullName{""};
+    bool mIsApproved{ true };
 };
 
 struct stPhoneForgotInfor

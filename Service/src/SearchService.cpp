@@ -71,6 +71,14 @@ bool SearchService::action(const int& _actionID, const int& _arg1)
         bRtn = m_pSearchControl->searchAccountByPhone(signInInfo.mPhoneNumber);
         break;
     }
+
+    case ecSearchActionID::Update_New_Account_Into_Table:
+    {
+        stSignUpInfo signUpInfo = SharedData::getInstance()->getSignUpInfomation();
+        bRtn = m_pSearchControl->updateNewAccount(signUpInfo);
+        break;
+    }
+
     default:
         break;
     }

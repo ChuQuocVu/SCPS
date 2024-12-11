@@ -1,5 +1,6 @@
 #pragma once
 #include <DataBase/Interface/IDBTable.h>
+#include <Common/SCPSShareData.h>
 
 // Struct to contain each account information query from Table Account
 struct stAccountInfo_Str
@@ -18,7 +19,7 @@ public:
 
 	virtual SCPS_Err query(const QString& _queryStr, CallBack _callBack) override;	// Perform query to current table
 	virtual std::string createQuery(const int& _queryIndex, const int& _filterIndex, const std::string& _filterVal) override; // Create Query to get value base on filterIndex
-
+	virtual std::string createQueryInsertAcount(const int& _queryIndex, const std::unordered_map<ecFieldId, std::string> & _accountField, const stSignUpInfo& _signUpInfor) override;
 private:
 	QList<stAccountInfo_Str> m_infos;
 };

@@ -51,6 +51,59 @@ std::string DB_Account::createQuery(const int& _queryIndex, const int& _filterIn
 	return queryStr.toStdString();
 }
 
+std::string DB_Account::createQueryInsertAcount(const int& _queryIndex, const std::unordered_map<ecFieldId, std::string>& _accountField, const stSignUpInfo& _signUpInfor)
+{
+	std::string queryColumns = "";
+	std::string queryValues = "";
+
+	for (int i = (int)ecFieldId::TABLE_ACCOUNT_ACCOUNT_ID; i <= (int)ecFieldId::TABLE_ACCOUNT_APPROVED_STATUS; i++)
+	{
+		if (_queryIndex & BIT(i))
+		{
+			auto colIter = _accountField.find(static_cast<ecFieldId>(i));
+			if (colIter == _accountField.end())
+			{
+				LOG_ERROR("Missing column mapping for field index: " + std::to_string(i));
+				return "";
+			}
+
+			queryColumns.append(colIter->second).append(",");
+			switch (static_cast<ecFieldId>(i))
+			{
+			case ecFieldId::TABLE_ACCOUNT_ACCOUNT_ID:
+				queryValues.append("'").append((_signUpInfor.mPhoneNumber)).append("',");
+				break;
+			case ecFieldId::TABLE_ACCOUNT_PASSWORD:
+				queryValues.append("'").append(_signUpInfor.mPassWord).append("',");
+				break;
+			case ecFieldId::TABLE_ACCOUNT_FULL_NAME:
+				queryValues.append("'").append(_signUpInfor.mFullName).append("',");
+				break;
+			case ecFieldId::TABLE_ACCOUNT_APPROVED_STATUS:
+				queryValues.append("'").append(_signUpInfor.mIsApproved ? "1" : "0").append("',");
+				break;
+			default:
+				LOG_ERROR("Unhandled field in SignUpInfo");
+				return "";
+			}
+		}
+	}
+
+	
+	if (!queryColumns.empty())
+		queryColumns.pop_back();
+	if (!queryValues.empty())
+		queryValues.pop_back();
+
+	
+	QString queryStr = QString("INSERT INTO %1 (%2) VALUES (%3)")
+		.arg(QString(m_tableName.c_str()))
+		.arg(QString(queryColumns.c_str()))
+		.arg(QString(queryValues.c_str()));
+
+	return queryStr.toStdString();
+}
+
 SCPS_Err DB_Account::query(const QString& _queryStr, CallBack _callBack)
 {
 	SCPS_Err err = Err_OK;
@@ -83,7 +136,10 @@ SCPS_Err DB_Account::query(const QString& _queryStr, CallBack _callBack)
 				}
 			}
 			// Call Back to update accountInfo get from DataBase
-			_callBack(accountInfo);
+			if (_callBack) {
+				_callBack(accountInfo);
+			}
+			
 		}
 	}
 	else

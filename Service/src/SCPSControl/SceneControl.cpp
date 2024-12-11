@@ -28,12 +28,14 @@ bool SceneControl::signUp()
 
 	// Get SignUp information from ShareData
 	stSignUpInfo signUpInfo = pSharedData->getSignUpInfomation();
-	stSignUpInfo* informationAccount = pSharedData->GetInformationAccoutByPhone(signUpInfo.mPhoneNumber);
+	/*stSignUpInfo* informationAccount = pSharedData->GetInformationAccoutByPhone(signUpInfo.mPhoneNumber);*/
+
+	stQueryAccountInfo informationAccount = pSharedData->getQueryAccountInfo();
 
 	// Check invalid status of signup info
 	int invalidBitMask = 0;
 
-	if (informationAccount)
+	if (signUpInfo.mPhoneNumber.compare(informationAccount.mAccountId) == 0)
 	{
 		invalidBitMask |= BIT(TEXTFILED_SIGNUP_PHONE_NUMBER);
 	}
@@ -172,6 +174,7 @@ void SceneControl::submitOTP()
 		// Request register new account into databse...
 
 		// Move back to SignIn Scene
+
 		SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(ecSCPSScene::SCPSSignIn, ecTransitionType::Transition, ecTransitionSubType::Transition_Forward), ecEventRun::RunNow);
 	}
 	else
