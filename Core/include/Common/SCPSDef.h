@@ -477,6 +477,8 @@ enum class eCreateQueryType
     None = 0,
     QuerySeach, // ex : SECLECT *FROM TABLE* WHERE
     QueryInsert, // ex : INSERT IN TO TABEL
+    QueryUpdateName,
+    QueryUpdatePassWord,
 
     MAX
 };

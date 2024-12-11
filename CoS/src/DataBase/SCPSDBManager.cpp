@@ -178,6 +178,41 @@ SCPS_Err SCPSDBManager::requestQuery(const ecTableID& _tableId, const int& _filt
 				}
 				break;
 			}
+			case eCreateQueryType::QueryUpdateName:
+			{
+				stEditName editNameVal = SharedData::getInstance()->getEditNewName();
+				stQueryAccountInfo accInfor = SharedData::getInstance()->getQueryAccountInfo();
+				accInfor.mFullName = editNameVal.mFullNameEdit;
+				SharedData::getInstance()->setQueryAccountInfo(accInfor);
+				auto iter = m_DBTables.find(_tableId);
+				if (iter != m_DBTables.end())
+				{
+					DB_Account* pAccountTable = dynamic_cast<DB_Account*>(iter->second);
+					std::string query = pAccountTable->createQueryUpdateAccount(DWORD_MAX, _filterIndex, _filterVal, editNameVal.mFullNameEdit, g_mAccountIndex.at(ecFieldId::TABLE_ACCOUNT_ACCOUNT_ID));
+					if (query.compare(""))
+					{
+						// Perform query
+						err = pAccountTable->queryUpdate(QString(query.c_str()), nullptr);
+					}
+				}
+				break;
+			}
+			case eCreateQueryType::QueryUpdatePassWord:
+			{
+				stChangePassWord passWordVal = SharedData::getInstance()->getPassWordSceneChanged();
+				auto iter = m_DBTables.find(_tableId);
+				if (iter != m_DBTables.end())
+				{
+					DB_Account* pAccountTable = dynamic_cast<DB_Account*>(iter->second);
+					std::string query = pAccountTable->createQueryUpdateAccount(DWORD_MAX, _filterIndex, _filterVal, passWordVal.mNewPassWord, g_mAccountIndex.at(ecFieldId::TABLE_ACCOUNT_ACCOUNT_ID));
+					if (query.compare(""))
+					{
+						// Perform query
+						err = pAccountTable->queryUpdate(QString(query.c_str()), nullptr);
+					}
+				}
+				break;
+			}
 			default:
 				break;
 			}
@@ -215,7 +250,7 @@ SCPS_Err SCPSDBManager::requestQuery(const ecTableID& _tableId, const stSignUpIn
 				if (query.compare(""))
 				{
 					// Perform query
-					err = pAccountTable->query(QString(query.c_str()), nullptr);
+					err = pAccountTable->queryInsert(QString(query.c_str()), nullptr);
 				}
 			}
 			break;

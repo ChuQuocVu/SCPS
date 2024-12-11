@@ -51,42 +51,56 @@ std::string DB_Account::createQuery(const int& _queryIndex, const int& _filterIn
 	return queryStr.toStdString();
 }
 
+std::string DB_Account::createQueryUpdateAccount(const int& _queryIndex, const int& _filterIndex, const std::string& _filterVal, const std::string& _value, const std::string& _fieldName)
+{
+	auto iter = g_mAccountIndex.find(static_cast<ecFieldId>(_filterIndex));
+	if (iter == g_mAccountIndex.end())
+	{
+		LOG_ERROR("Filter index is invalid");
+		return "";
+	}
+
+	// Make query
+	QString queryStr = QString("UPDATE %1 SET %2='%3' WHERE %4='%5'").arg(QString(m_tableName.c_str()))\
+		.arg(QString((*iter).second.c_str())).arg(QString(_value.c_str())).arg(QString(_fieldName.c_str())).arg(QString(_filterVal.c_str()));
+
+	return queryStr.toStdString();
+}
+
 std::string DB_Account::createQueryInsertAcount(const int& _queryIndex, const std::unordered_map<ecFieldId, std::string>& _accountField, const stSignUpInfo& _signUpInfor)
 {
 	std::string queryColumns = "";
 	std::string queryValues = "";
 
-	for (int i = (int)ecFieldId::TABLE_ACCOUNT_ACCOUNT_ID; i <= (int)ecFieldId::TABLE_ACCOUNT_APPROVED_STATUS; i++)
+	for (int i = (int)ecFieldId::TABLE_ACCOUNT_ACCOUNT_ID; i <= (int)ecFieldId::TABLE_ACCOUNT_APPROVED_STATUS; i*=2)
 	{
-		if (_queryIndex & BIT(i))
-		{
-			auto colIter = _accountField.find(static_cast<ecFieldId>(i));
-			if (colIter == _accountField.end())
-			{
-				LOG_ERROR("Missing column mapping for field index: " + std::to_string(i));
-				return "";
-			}
 
-			queryColumns.append(colIter->second).append(",");
-			switch (static_cast<ecFieldId>(i))
-			{
-			case ecFieldId::TABLE_ACCOUNT_ACCOUNT_ID:
-				queryValues.append("'").append((_signUpInfor.mPhoneNumber)).append("',");
-				break;
-			case ecFieldId::TABLE_ACCOUNT_PASSWORD:
-				queryValues.append("'").append(_signUpInfor.mPassWord).append("',");
-				break;
-			case ecFieldId::TABLE_ACCOUNT_FULL_NAME:
-				queryValues.append("'").append(_signUpInfor.mFullName).append("',");
-				break;
-			case ecFieldId::TABLE_ACCOUNT_APPROVED_STATUS:
-				queryValues.append("'").append(_signUpInfor.mIsApproved ? "1" : "0").append("',");
-				break;
-			default:
-				LOG_ERROR("Unhandled field in SignUpInfo");
-				return "";
-			}
+		auto colIter = _accountField.find(static_cast<ecFieldId>(i));
+		if (colIter == _accountField.end())
+		{
+			LOG_ERROR("Missing column mapping for field index: " + std::to_string(i));
 		}
+
+		queryColumns.append(colIter->second).append(",");
+		switch (static_cast<ecFieldId>(i))
+		{
+		case ecFieldId::TABLE_ACCOUNT_ACCOUNT_ID:
+			queryValues.append("'").append((_signUpInfor.mPhoneNumber)).append("',");
+			break;
+		case ecFieldId::TABLE_ACCOUNT_PASSWORD:
+			queryValues.append("'").append(_signUpInfor.mPassWord).append("',");
+			break;
+		case ecFieldId::TABLE_ACCOUNT_FULL_NAME:
+			queryValues.append("'").append(_signUpInfor.mFullName).append("',");
+			break;
+		case ecFieldId::TABLE_ACCOUNT_APPROVED_STATUS:
+			queryValues.append("'").append(_signUpInfor.mIsApproved ? "1" : "0").append("',");
+			break;
+		default:
+			LOG_ERROR("Unhandled field in SignUpInfo");
+			break;
+		}
+		
 	}
 
 	
@@ -137,7 +151,14 @@ SCPS_Err DB_Account::query(const QString& _queryStr, CallBack _callBack)
 			}
 			// Call Back to update accountInfo get from DataBase
 			if (_callBack) {
-				_callBack(accountInfo);
+				if (accountInfo.size()) {
+					_callBack(accountInfo);
+				}
+				else
+				{
+					LOG_WARNING("Infor is not exist in DB");
+					err = Err_DB_INFO_NOT_EXIST;
+				}
 			}
 			
 		}
@@ -147,6 +168,26 @@ SCPS_Err DB_Account::query(const QString& _queryStr, CallBack _callBack)
 		LOG_INFO("Search by contain does not support yet!");
 		err = Err_DB_INFO_NOT_SUPPORTED;
 	}
+
+	return err;
+}
+
+SCPS_Err DB_Account::queryInsert(const QString& _queryStr, CallBack _callBack)
+{
+	SCPS_Err err = Err_OK;
+
+	// Insert to table
+	QSqlQuery query(_queryStr);
+
+	return err;
+}
+
+SCPS_Err DB_Account::queryUpdate(const QString& _queryStr, CallBack _callBack)
+{
+	SCPS_Err err = Err_OK;
+
+	// Insert to table
+	QSqlQuery query(_queryStr);
 
 	return err;
 }

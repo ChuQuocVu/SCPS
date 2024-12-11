@@ -29,6 +29,22 @@ SCPS_Err SearchControl::updateNewAccount(const stSignUpInfo& _signUpInfo)
 	return err;
 }
 
+SCPS_Err SearchControl::UpdateNameToAccount(const std::string& _phoneNumber)
+{
+	SCPS_Err err = Err_OK;
+	// Perform Query
+	err = CoS::DB::requestQuery(ecTableID::DB_ACCOUNT, static_cast<int>(ecFieldId::TABLE_ACCOUNT_FULL_NAME), _phoneNumber, eCreateQueryType::QueryUpdateName, nullptr);
+	return err;
+}
+
+SCPS_Err SearchControl::UpdatePassWordtoAccount(const std::string& _phoneNumber)
+{
+	SCPS_Err err = Err_OK;
+	// Perform Query
+	err = CoS::DB::requestQuery(ecTableID::DB_ACCOUNT, static_cast<int>(ecFieldId::TABLE_ACCOUNT_PASSWORD), _phoneNumber, eCreateQueryType::QueryUpdatePassWord, nullptr);
+	return err;
+}
+
 void SearchControl::onUpdateQueryResult(QList<std::string> _queryResult)
 {
 	SharedData* pSharedData = SharedData::getInstance();

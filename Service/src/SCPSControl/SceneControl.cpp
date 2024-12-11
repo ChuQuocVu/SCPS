@@ -6,6 +6,9 @@
 #include <Event/NotifyEvent.h>
 #include <Event/TransitionEvent.h>
 #include <Controller/SCPSSceneManager.h>
+#include <SCPSSceneType.h>
+#include <SCPSSearchType.h>
+#include <SCPS.h>
 
 bool SceneControl::onInitialize()
 {
@@ -174,8 +177,14 @@ void SceneControl::submitOTP()
 		// Request register new account into databse...
 
 		// Move back to SignIn Scene
+		bool err = true;
+		err = SCPS::Search::action((int)ecSearchActionID::Update_New_Account_Into_Table);
 
-		SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(ecSCPSScene::SCPSSignIn, ecTransitionType::Transition, ecTransitionSubType::Transition_Forward), ecEventRun::RunNow);
+		if ((int)err == 0)
+		{
+			SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(ecSCPSScene::SCPSSignIn, ecTransitionType::Transition, ecTransitionSubType::Transition_Forward), ecEventRun::RunNow);
+		}
+		/*SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(ecSCPSScene::SCPSSignIn, ecTransitionType::Transition, ecTransitionSubType::Transition_Forward), ecEventRun::RunNow);*/
 	}
 	else
 	{
@@ -300,13 +309,10 @@ bool SceneControl::signIn()
 bool SceneControl::SaveEditNewName()
 {
 	bool bRtn = true;
-	stSignInInfo InforLogIn = SharedData::getInstance()->getSignInInfomation();
-	stSignUpInfo* InforAccLogIn = SharedData::getInstance()->GetInformationAccoutByPhone(InforLogIn.mPhoneNumber);
-	stEditName editNewName = SharedData::getInstance()->getEditNewName();
-
-	if (InforAccLogIn)
+	bool err = true;
+	err = SCPS::Search::action((int)ecSearchActionID::Update_New_Name_Into_Accout);
+	if ((int)err == 0)
 	{
-		InforAccLogIn->mFullName = editNewName.mFullNameEdit;
 		SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSEditName, ecNotifyType::Notify_All_Valid_Information), ecEventRun::RunNow);
 	}
 

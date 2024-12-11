@@ -130,8 +130,9 @@ bool SCPSScene::processNotifyEvent(const ecNotifyType &_notifyType, const ecSCPS
                     {
                         // Only set flag bWrongPass if TextField Confim Password is invalid
                         stSignUpInfo inforSignUp = SharedData::getInstance()->getSignUpInfomation();
-                        stSignUpInfo* inforAcc = SharedData::getInstance()->GetInformationAccoutByPhone(inforSignUp.mPhoneNumber);
-                        if (inforAcc)
+                        /*stSignUpInfo* inforAcc = SharedData::getInstance()->GetInformationAccoutByPhone(inforSignUp.mPhoneNumber*/
+                        stQueryAccountInfo inforAcc = SharedData::getInstance()->getQueryAccountInfo();
+                        if (inforSignUp.mPhoneNumber.compare(inforAcc.mAccountId) == 0)
                         {
                             bPhoneValid = true;
                         }

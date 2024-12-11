@@ -7,7 +7,7 @@
     .main
     {
         type: Label;
-        padding: 160 125 628 120;
+        padding: 160 0 628 0;
         color: #333333;
 		text-align: center;
                 font-type: bold;

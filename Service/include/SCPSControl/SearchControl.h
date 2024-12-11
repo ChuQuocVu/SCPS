@@ -15,6 +15,8 @@ public:
 
 	SCPS_Err searchAccountByPhone(const std::string&);
 	SCPS_Err updateNewAccount(const stSignUpInfo&);
+	SCPS_Err UpdateNameToAccount(const std::string&);
+	SCPS_Err UpdatePassWordtoAccount(const std::string&);
 
 	void onUpdateQueryResult(QList<std::string>);
 };

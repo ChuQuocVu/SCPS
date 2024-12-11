@@ -78,7 +78,18 @@ bool SearchService::action(const int& _actionID, const int& _arg1)
         bRtn = m_pSearchControl->updateNewAccount(signUpInfo);
         break;
     }
-
+    case ecSearchActionID::Update_New_Name_Into_Accout:
+    {
+        stQueryAccountInfo accInfor = SharedData::getInstance()->getQueryAccountInfo();
+        bRtn = m_pSearchControl->UpdateNameToAccount(accInfor.mAccountId);
+        break;
+    }
+    case ecSearchActionID::Update_New_PassWord_Into_Account:
+    {
+        stQueryAccountInfo accInfor = SharedData::getInstance()->getQueryAccountInfo();
+        bRtn = m_pSearchControl->UpdatePassWordtoAccount(accInfor.mAccountId);
+        break;
+    }
     default:
         break;
     }
