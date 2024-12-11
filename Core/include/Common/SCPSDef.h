@@ -124,6 +124,11 @@
 #define ID_EDIT_PASS_LABEL_PASSWORD_NOT_MATCH "label-password-not-match"
 #define ID_EDIT_PASS_LABEL_PASSWORD_OLD_WRONG "label-password-old-wrong"
 
+// Scene My Car
+#define ID_MY_CAR_ELEMENT_LICENSE_PLATE "label-car-license-plate"
+#define ID_MY_CAR_ELEMENT_BRAND "label-car-brand"
+#define ID_MY_CAR_ELEMENT_APPROVAL "label-car-approval"
+
 
 #define DEFAULT_STATE_STR "DEFAULT"
 #define PRESSED_STATE_STR "PRESSED"

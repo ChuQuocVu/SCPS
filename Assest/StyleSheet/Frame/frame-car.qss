@@ -3,6 +3,6 @@ QFrame {
     background-position: center;
     background-repeat: no-repeat;
     background-size: cover;
-    border: 1px solid #DCDCDC;
+    border: 3px #DCDCDC;
     border-radius: 10px; /* Bo góc 10 pixel */
 }

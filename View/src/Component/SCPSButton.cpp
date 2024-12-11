@@ -75,5 +75,6 @@ void SCPSButton::mousePressEvent(QMouseEvent *e)
     {
         LOG_WARNING("This Button does not support MethodId yet!");
     }
+
     QPushButton::mousePressEvent(e);
 }

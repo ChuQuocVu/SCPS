@@ -9,14 +9,14 @@
 		type: ListCar;
 		padding: 150 19 107 17;
 		spacing: 21;
-		delegate-num: 2;
-		scroll: false;
+		delegate-num: 15;
+		scroll: true;
 	}
 	
 	.frame-car
 	{
 		.main
-		{
+		{	
 			type: Frame;
 			padding: 0 0 431 0;
 		}

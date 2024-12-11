@@ -69,6 +69,7 @@
 #include<QListView>
 #include<QStyledItemDelegate>
 #include<QScrollArea>
+#include<QScroller>
 
 // Qt Events
 #include<QEventLoop>

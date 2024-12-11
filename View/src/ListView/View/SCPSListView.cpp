@@ -190,8 +190,8 @@ void SCPSListView::currentChanged(const QModelIndex &current, const QModelIndex 
     // Update focus flag of current & previous item when focus status changed.
     if (pCurrentItem && pPreviousItem)
     {
-        pCurrentItem->setFocus(true);
-        pPreviousItem->setFocus(false);
+        //pCurrentItem->setFocus(true);
+        //pPreviousItem->setFocus(false);
     }
     else
     {

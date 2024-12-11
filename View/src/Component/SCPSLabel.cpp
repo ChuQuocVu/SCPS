@@ -97,4 +97,6 @@ void SCPSLabel::mousePressEvent(QMouseEvent* event)
             LOG_WARNING("This label does not support MethodId yet!");
         }
     }
+
+    QLabel::mousePressEvent(event);
 }

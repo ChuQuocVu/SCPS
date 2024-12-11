@@ -817,3 +817,12 @@ ecSCPSScene SCPSSceneManager::getTopSceneStack()
 
 	return preScene;
 }
+
+void SCPSSceneManager::onUpdate()
+{
+	// Update all Scenes
+	for (auto sceneMap : m_sceneMap)
+	{
+		sceneMap.second->onUpdate();
+	}
+}

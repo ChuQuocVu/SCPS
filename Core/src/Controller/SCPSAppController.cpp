@@ -158,6 +158,10 @@ void SCPSAppController::onUpdate()
 
 void SCPSAppController::onRendering()
 {
+    // Update Scene
+    SCPSSceneManager::getInstance()->onUpdate();
+
+    // Update Switch Scene
     ecSCPSScene currentScene = SharedData::getInstance()->getCurrentScene();
     SCPSSceneManager::getInstance()->switchToScene(currentScene);
 }
