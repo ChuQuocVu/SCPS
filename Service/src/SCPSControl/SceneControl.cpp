@@ -90,13 +90,7 @@ bool SceneControl::NextButtonPressed()
 {
 	bool bRtn = true;
 	stPhoneForgotInfor phoneNumber = SharedData::getInstance()->getPhoneNumberForgot();
-	stSignUpInfo* InforAcc = SharedData::getInstance()->GetInformationAccoutByPhone(phoneNumber.mPhoneNumber);
 	int invalidBitMask = 0;
-
-	if (!InforAcc)
-	{
-		invalidBitMask |= BIT(TEXFIELD_PHONE_NUMBER_FORGOTPW);
-	}
 
 	if (phoneNumber.mPhoneNumber.compare("") == 0)
 	{
@@ -126,12 +120,8 @@ bool SceneControl::SaveButtonPressed()
 	std::string newPassWord = "";
 	stResetPassWordInfo resetPassInfor = SharedData::getInstance()->getResetPasswordInfor();
 	stPhoneForgotInfor phoneForgot = SharedData::getInstance()->getPhoneNumberForgot();
-	stSignUpInfo* AccForgot = SharedData::getInstance()->GetInformationAccoutByPhone(phoneForgot.mPhoneNumber);
-	if (!AccForgot)
-	{
-		LOG_ERROR("Get infor faild");
-		return false;
-	}
+
+
 	int invalidBitMask = 0;
 
 	if (resetPassInfor.mNewPassWord.compare("") == 0)
@@ -152,9 +142,15 @@ bool SceneControl::SaveButtonPressed()
 	}
 	else
 	{
-		AccForgot->mPassWord = resetPassInfor.mNewPassWord;
-		SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSResetPassWord, ecNotifyType::Notify_All_Valid_Information), ecEventRun::RunNow);
-		 
+		stChangePassWord setPasschange = stChangePassWord();
+		setPasschange.mNewPassWord = resetPassInfor.mNewPassWord;
+		SharedData::getInstance()->setChangePassWord(setPasschange);
+		bool err = true;
+		err = SCPS::Search::action((int)ecSearchActionID::Update_New_PassWord_Into_Account);
+		if ((int)err == 0)
+		{
+			SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSResetPassWord, ecNotifyType::Notify_All_Valid_Information), ecEventRun::RunNow);
+		}
 	}
 
 	return bRtn;
@@ -345,18 +341,14 @@ bool SceneControl::SaveEditNewPhone()
 bool SceneControl::ChangedPassWordPress()
 {
 	bool bRtn = true;
-	stSignInInfo AccLogedIn = SharedData::getInstance()->getSignInInfomation();
+	/*stSignInInfo AccLogedIn = SharedData::getInstance()->getSignInInfomation();*/
 	stChangePassWord ChangePassWord = SharedData::getInstance()->getPassWordSceneChanged();
-	stSignUpInfo* InforAcc = SharedData::getInstance()->GetInformationAccoutByPhone(AccLogedIn.mPhoneNumber);
+	//stSignUpInfo* InforAcc = SharedData::getInstance()->GetInformationAccoutByPhone(AccLogedIn.mPhoneNumber);
+	stQueryAccountInfo InforAcc = SharedData::getInstance()->getQueryAccountInfo();
 	int invalidBitMask = 0;
 
-	if (!InforAcc)
-	{
-		LOG_ERROR("Get account faild");
-		return false;
-	}
 
-	if (ChangePassWord.mOldPassWord.compare("") == 0 || ChangePassWord.mOldPassWord.compare(InforAcc->mPassWord) != 0)
+	if (ChangePassWord.mOldPassWord.compare("") == 0 || ChangePassWord.mOldPassWord.compare(InforAcc.mPassWord) != 0)
 	{
 		invalidBitMask |= BIT(TEXTFIELD_ENTER_OLD_PASSWORD_EDIT);
 	}
@@ -375,8 +367,12 @@ bool SceneControl::ChangedPassWordPress()
 	}
 	else
 	{
-		InforAcc->mPassWord = ChangePassWord.mNewPassWord;
-		SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSEditPassWord, ecNotifyType::Notify_All_Valid_Information), ecEventRun::RunNow);
+		bool err = true;
+		err = SCPS::Search::action((int)ecSearchActionID::Update_New_PassWord_Into_Account);
+		if ((int)err == 0)
+		{
+			SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSEditPassWord, ecNotifyType::Notify_All_Valid_Information), ecEventRun::RunNow);
+		}
 	}
 	return bRtn;
 }

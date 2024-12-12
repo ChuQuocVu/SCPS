@@ -183,9 +183,6 @@ SCPS_Err SCPSDBManager::requestQuery(const ecTableID& _tableId, const int& _filt
 			case eCreateQueryType::QueryUpdateName:
 			{
 				stEditName editNameVal = SharedData::getInstance()->getEditNewName();
-				stQueryAccountInfo accInfor = SharedData::getInstance()->getQueryAccountInfo();
-				accInfor.mFullName = editNameVal.mFullNameEdit;
-				SharedData::getInstance()->setQueryAccountInfo(accInfor);
 				auto iter = m_DBTables.find(_tableId);
 				if (iter != m_DBTables.end())
 				{
@@ -197,6 +194,9 @@ SCPS_Err SCPSDBManager::requestQuery(const ecTableID& _tableId, const int& _filt
 						err = pAccountTable->queryUpdate(QString(query.c_str()), nullptr);
 					}
 				}
+				stQueryAccountInfo accInfor = SharedData::getInstance()->getQueryAccountInfo();
+				accInfor.mFullName = editNameVal.mFullNameEdit;
+				SharedData::getInstance()->setQueryAccountInfo(accInfor);
 				break;
 			}
 			case eCreateQueryType::QueryUpdatePassWord:
@@ -213,6 +213,9 @@ SCPS_Err SCPSDBManager::requestQuery(const ecTableID& _tableId, const int& _filt
 						err = pAccountTable->queryUpdate(QString(query.c_str()), nullptr);
 					}
 				}
+				stQueryAccountInfo accInfor = SharedData::getInstance()->getQueryAccountInfo();
+				accInfor.mPassWord = passWordVal.mNewPassWord;
+				SharedData::getInstance()->setQueryAccountInfo(accInfor);
 				break;
 			}
 			default:

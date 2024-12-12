@@ -201,7 +201,21 @@ bool SCPSMethod::scene_method(const ecMethodId &_methodId, WidgetBase *_object, 
         if (bRtn)
         {
             SharedData::getInstance()->setPhoneNumberForgot(phoneForgot);
-            bRtn = SCPS::Scene::action((int)ecSceneActionID::Scene_Button_Next_Forgot_PassWord);
+            stSignInInfo checkid = stSignInInfo();
+            checkid.mPhoneNumber = phoneForgot.mPhoneNumber;
+            SharedData::getInstance()->setSignInInformation(checkid);
+            bool err = true;
+            err = SCPS::Search::action((int)ecSearchActionID::Search_Account_By_PhoneNumber);
+            if ((int)err == 1)
+            {
+                SharedData::getInstance()->setForGotPasswordBitmask(15);
+                SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSForgotPassWord, ecNotifyType::Notify_Invalid_Information), ecEventRun::RunNow);
+                LOG_INFO("Phone number is Invalid please fill it");
+            }
+            else
+            {
+                bRtn = SCPS::Scene::action((int)ecSceneActionID::Scene_Button_Next_Forgot_PassWord);
+            }
         }
 
         break;
