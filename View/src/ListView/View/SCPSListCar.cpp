@@ -249,7 +249,7 @@ bool SCPSListCar::addNewCar(const std::string& _licensePlate, const std::string&
             bRtn = false;
         }
 
-        double moveFactorY = (double)m_carNum * (pNewCar->toWidgetInterface()->height() + m_mainFormat.mSpacing);
+        double moveFactorY = (double)(m_carNum+1) * (pNewCar->toWidgetInterface()->height() + m_mainFormat.mSpacing);
         pNewCar->toWidgetInterface()->move(0, moveFactorY);
     }
     else

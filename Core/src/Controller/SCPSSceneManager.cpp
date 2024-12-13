@@ -460,6 +460,10 @@ bool SCPSSceneManager::startScene(const ecSCPSScene &_sceneId)
 			// Clear textfield brand
 			pTextField = dynamic_cast<SCPSTextField*>(pAddNewCarScene->getChild(ID_ADD_NEW_CAR_TEXTFIELD_BRAND));
 			pTextField->setText("");
+
+			// Hide all warning
+			SCPSLabel* warningLabel = dynamic_cast<SCPSLabel*>(pAddNewCarScene->getChild(ID_ADD_NEW_CAR_LABEL_LICENSE_ALREADY_REGISTERED));
+			warningLabel->setVisible(false);
 		}
 		else
 		{

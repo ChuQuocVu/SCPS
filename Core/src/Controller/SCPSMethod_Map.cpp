@@ -516,8 +516,7 @@ bool SCPSMethod::scene_method(const ecMethodId &_methodId, WidgetBase *_object, 
     {
         // Remove Car from DB
         SCPSFrame* pCarItem = dynamic_cast<SCPSFrame*>(_object->getParent());
-        SCPSScene* pMyCarScene = dynamic_cast<SCPSScene*>(pCarItem->getParent());
-        SCPSListCar* pListCar = dynamic_cast<SCPSListCar*>(pMyCarScene->getChild(ID_MY_CAR_LIST_MY_CAR));
+        SCPSListCar* pListCar = dynamic_cast<SCPSListCar*>(pCarItem->getParent());
 
         // Get Car's License
         std::string sCarLicense = dynamic_cast<SCPSLabel*>(pCarItem->getChild(ID_MY_CAR_ELEMENT_LICENSE_PLATE))->text().toStdString();

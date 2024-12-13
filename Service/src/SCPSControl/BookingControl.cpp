@@ -42,6 +42,9 @@ void BookingControl::addNewCar()
         {
             // Notify update List Car 
             SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSMyCar, ecNotifyType::Notify_Update_List, eNotifySubType::NotifySubType_List_Add_New), ecEventRun::RunNow);
+
+            // Move Back to Scene My Car
+            SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(ecSCPSScene::SCPSMyCar, ecTransitionType::Transition_Back), ecEventRun::RunNow);
         }
         else
         {
