@@ -197,6 +197,14 @@ bool SCPSEnumDeclare::initializeMethodId()
             m_mapMethodId.emplace("button-add-this-car", methodId);
             m_mapMethodString.emplace(methodId, "button-add-this-car");
             break;
+        case ecMethodId::Scene_Remove_Car_Button_Button_Pressed:
+            m_mapMethodId.emplace("button-my-car-remove", methodId);
+            m_mapMethodString.emplace(methodId, "button-my-car-remove");
+            break;
+        case ecMethodId::Scene_New_Booking_Button_Button_Pressed:
+            m_mapMethodId.emplace("button-my-car-booking", methodId);
+            m_mapMethodString.emplace(methodId, "button-my-car-booking");
+            break;
         default:
             m_mapMethodId.emplace("ecMethodId_MAX", methodId);
             m_mapMethodString.emplace(methodId, "ecMethodId_MAX");

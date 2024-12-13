@@ -218,6 +218,15 @@ std::string DB_Vehicle::createQueryUpdate(QList<std::string> _updateVals, const 
 	return queryStr.toStdString();
 }
 
+std::string DB_Vehicle::createQueryDelete(const int& _filterIdx, const std::string& _filterVal)
+{
+	QString condition = QString("%1='%2'").arg(g_mVehicleIndex[(ecFieldId)_filterIdx].c_str()).arg(_filterVal.c_str());
+
+	QString queryStr = QString("DELETE FROM %1 WHERE %3'").arg(m_tableName.c_str()).arg(condition);
+
+	return queryStr.toStdString();
+}
+
 SCPS_Err DB_Vehicle::query(const QString& _queryStr, CallBack_Muliple _callBack)
 {
 	SCPS_Err err = Err_OK;
@@ -269,17 +278,7 @@ SCPS_Err DB_Vehicle::query(const QString& _queryStr, CallBack_Muliple _callBack)
 	return err;
 }
 
-SCPS_Err DB_Vehicle::queryInsert(const QString& _queryStr, CallBack_Muliple _callBack)
-{
-	SCPS_Err err = Err_OK;
-
-	// Insert to table
-	QSqlQuery query(_queryStr);
-
-	return err;
-}
-
-SCPS_Err DB_Vehicle::queryUpdate(const QString& _queryStr, CallBack_Muliple _callBack)
+SCPS_Err DB_Vehicle::queryNonCallBack(const QString& _queryStr)
 {
 	SCPS_Err err = Err_OK;
 

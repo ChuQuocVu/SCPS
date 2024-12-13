@@ -13,6 +13,7 @@ public:
 	virtual void onFinalize();
 
 	virtual void addNewCar();
+	virtual void removeCar();
 
 	// CallBacks
 	virtual void onUpdateVehicleInfo(std::vector<QList<std::string>>);

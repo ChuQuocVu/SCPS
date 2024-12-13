@@ -320,3 +320,14 @@ void SCPSListCar::removeCarAt(const int& _index)
         }
     }
 }
+
+int SCPSListCar::carIndex(WidgetBase* _pCar)
+{
+    if (!_pCar)
+    {
+        LOG_ERROR("Widget is NULL or Invalid!");
+        return -1;
+    }
+
+    return m_carList.indexOf(_pCar);
+}

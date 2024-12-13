@@ -55,6 +55,26 @@ void BookingControl::addNewCar()
     }
 }
 
+void BookingControl::removeCar()
+{
+    SCPS_Err err = Err_OK;
+    // Remove Car in DB
+    stCarRemoveInfo removeInfo = SharedData::getInstance()->getVehicleRemoveInfo();
+    QList<std::string> queryInput;
+    queryInput.emplace_back(removeInfo.mLicensePlate);
+    err = CoS::DB::requestQuery(ecTableID::DB_VEHICLES, (int)ecFieldId::TABLE_VEHICLE_LICENSE_PLATE, queryInput, eCreateQueryType::QueryDelete, nullptr);
+    if (err == Err_OK)
+    {
+        // Notify update List Car 
+        SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSMyCar, ecNotifyType::Notify_Update_List, eNotifySubType::NotifySubType_List_Remove), ecEventRun::RunNow);
+    }
+    else
+    {
+        LOG_ERROR("Failed to insert DB!");
+    }
+
+}
+
 void BookingControl::onUpdateVehicleInfo(std::vector<QList<std::string>> _vehicles)
 {
     std::vector<stCarInfo> listCarInfo;

@@ -28,9 +28,9 @@ public:
 	virtual std::string createQuery(const int& _queryIndex, const int& _filterIndex, const QList<std::string>& _filterVals); // Create Query to get value base on multiple filterIndex
 	virtual std::string createQueryInsert(QList<std::string>);
 	virtual std::string createQueryUpdate(QList<std::string>, const int&, std::string&);
+	virtual std::string createQueryDelete(const int&, const std::string&);
 	virtual SCPS_Err query(const QString& _queryStr, CallBack_Muliple _callBack);      // Perform query to current table
-	virtual SCPS_Err queryInsert(const QString& _queryStr, CallBack_Muliple _callBack);
-	virtual SCPS_Err queryUpdate(const QString& _queryStr, CallBack_Muliple _callBack);
+	virtual SCPS_Err queryNonCallBack(const QString& _queryStr);
 private:
 	QList<stVehicleInfo_Str> m_infos;
 };

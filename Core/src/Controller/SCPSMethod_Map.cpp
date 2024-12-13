@@ -9,7 +9,10 @@
 #include <SCPSSearchType.h>
 #include <Component/SCPSTextField.h>
 #include <Component/SCPSScene.h>
+#include <Component/SCPSFrame.h>
+#include <Component/SCPSLabel.h>
 #include <ListView/View/SCPSListOTP.h>
+#include <ListView/View/SCPSListCar.h>
 
 bool SCPSMethod::scene_method(const ecMethodId &_methodId, WidgetBase *_object, const std::string &_objectName, const std::string &_keyword, const int &_arg1, const int &_arg2)
 {
@@ -507,6 +510,26 @@ bool SCPSMethod::scene_method(const ecMethodId &_methodId, WidgetBase *_object, 
             LOG_ERROR("Failed to get Scene Add New Car!");
             bRtn = false;
         }
+        break;
+    }
+    case ecMethodId::Scene_Remove_Car_Button_Button_Pressed:
+    {
+        // Remove Car from DB
+        SCPSFrame* pCarItem = dynamic_cast<SCPSFrame*>(_object->getParent());
+        SCPSScene* pMyCarScene = dynamic_cast<SCPSScene*>(pCarItem->getParent());
+        SCPSListCar* pListCar = dynamic_cast<SCPSListCar*>(pMyCarScene->getChild(ID_MY_CAR_LIST_MY_CAR));
+
+        // Get Car's License
+        std::string sCarLicense = dynamic_cast<SCPSLabel*>(pCarItem->getChild(ID_MY_CAR_ELEMENT_LICENSE_PLATE))->text().toStdString();
+        int removeIdx = pListCar->carIndex(pCarItem);
+        stCarRemoveInfo removeInfo;
+        removeInfo.mLicensePlate = sCarLicense;
+        removeInfo.m_removeIndex = removeIdx;
+
+        SharedData::getInstance()->setVehicleRemoveInfo(removeInfo);
+
+        SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new MethodEvent(ecMethodId::Booking_Remove_Car, _object), ecEventRun::RunNow);
+
         break;
     }
     default:

@@ -26,6 +26,11 @@ bool SCPSMethod::booking_method(const ecMethodId& _methodId, WidgetBase* _object
         SCPS::Booking::action((int)ecBookingActionID::Booking_Add_New_Car);
         break;
     }
+    case ecMethodId::Booking_Remove_Car:
+    {
+        SCPS::Booking::action((int)ecBookingActionID::Booking_Remove_Car);
+        break;
+    }
     default:
         break;
     }

@@ -234,12 +234,12 @@ std::vector<stCarInfo> SharedData::getDBCarInformation()
     return m_DBVehicleInfos;
 }
 
-void SharedData::setVehicleRemoveIndex(const int& _index)
+void SharedData::setVehicleRemoveInfo(const stCarRemoveInfo& _carInfo)
 {
-    m_vehicleRemoveIndex = _index;
+    m_carRemoveInfo = _carInfo;
 }
 
-int SharedData::getVehicleRemoveIndex()
+stCarRemoveInfo SharedData::getVehicleRemoveInfo()
 {
-    return m_vehicleRemoveIndex;
+    return m_carRemoveInfo;
 }

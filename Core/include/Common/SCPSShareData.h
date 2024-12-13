@@ -82,6 +82,14 @@ struct stCarInfo
     std::string mIsApproved{ "Approved" };
 };
 
+struct stCarRemoveInfo
+{
+    stCarRemoveInfo() = default;
+    ~stCarRemoveInfo() = default;
+    std::string mLicensePlate{ "" };
+    int m_removeIndex{ -1 };
+};
+
 class WidgetBase;
 class SCPS_API SharedData
 {
@@ -132,8 +140,8 @@ public:
     stCarInfo getCarInformation();
     void setDBCarInformation(std::vector<stCarInfo>);
     std::vector<stCarInfo> getDBCarInformation();
-    void setVehicleRemoveIndex(const int&);
-    int getVehicleRemoveIndex();
+    void setVehicleRemoveInfo(const stCarRemoveInfo&);
+    stCarRemoveInfo getVehicleRemoveInfo();
 
     // Query Account Info
     stQueryAccountInfo getQueryAccountInfo();
@@ -172,7 +180,7 @@ private:
     // Car Infor
     stCarInfo m_carInfo;
     std::vector<stCarInfo> m_DBVehicleInfos;
-    int m_vehicleRemoveIndex; // Index car will be removed from list
+    stCarRemoveInfo m_carRemoveInfo;
     
     // Query
     stQueryAccountInfo m_DBAccountInfo;

@@ -735,8 +735,8 @@ bool SCPSScene::processNotifyEvent(const ecNotifyType &_notifyType, const ecSCPS
                 }
                 else if (_arg1 == eNotifySubType::NotifySubType_List_Remove)
                 {
-                    int removeIdx = SharedData::getInstance()->getVehicleRemoveIndex();
-                    pListCar->removeCarAt(removeIdx);
+                    stCarRemoveInfo removeInfo = SharedData::getInstance()->getVehicleRemoveInfo();
+                    pListCar->removeCarAt(removeInfo.m_removeIndex);
                 }
             }
             else

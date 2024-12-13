@@ -368,6 +368,8 @@ enum class ecMethodId
     Scene_Verify_Forgot_Pass_Button_Submit,
     Scene_MyCar_Button_New_Car_Pressed,
     Scene_Add_New_Car_Button_Button_Pressed,
+    Scene_Remove_Car_Button_Button_Pressed,
+    Scene_New_Booking_Button_Button_Pressed,
 
     // Label
     Scene_Verify_Label_Resend_Pressed,
@@ -392,8 +394,10 @@ enum class ecMethodId
     Scene_Account_Button_PassWord,
     Scene_EditPass_Button_ChangePass,
 
-    // Method
+    // Booking Service
     Booking_Add_New_Car,
+    Booking_Remove_Car,
+    Booking_New_Booking,
 
     MAX
 
@@ -496,6 +500,8 @@ enum class eCreateQueryType
     None = 0,
     QuerySeach, // ex : SECLECT *FROM TABLE* WHERE
     QueryInsert, // ex : INSERT IN TO TABEL
+    QueryDelete,
+    QueryUpdate,
     QueryUpdateName,
     QueryUpdatePassWord,
 

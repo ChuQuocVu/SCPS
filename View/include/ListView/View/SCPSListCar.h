@@ -16,6 +16,7 @@ public:
 	virtual void onFinalize() override;
 
 	virtual WidgetBase* getCarAt(const int&);
+	int carIndex(WidgetBase*);
 
 	// Modified APIs
 	virtual bool addNewCar(WidgetBase*);
