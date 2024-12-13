@@ -25,6 +25,124 @@
         }
 }
 
+.list-my-car
+{
+	.main
+	{
+		type: ListCar;
+		padding: 121 41 107 40;
+		spacing: 42;
+		delegate-num: 2;
+		scroll: true;
+	}
+	
+	.frame-car
+	{
+		.main
+		{	
+			type: Frame;
+			padding: 0 0 267 0;
+		}
+		.label-invoiceID
+		{
+			.main
+			{
+				type: Label;
+				padding: 27 34 255 196;
+				color: #333333;
+				text-align: left;
+				font-type: Regular;
+				font-family: Roboto/Roboto-Bold.ttf;
+				content: InvoiceID -;
+			}
+		}
+		.label-bookingID
+		{
+			.main
+			{
+				type: Label;
+				padding: 59 33 223 188;
+				color: #333333;
+				text-align: left;
+				font-type: Regular;
+				font-family: Roboto/Roboto-Regular.ttf;
+				content: BookingID -;
+				wrap: false;
+			}
+		}
+		.label-start-invoice
+		{
+			.main
+			{
+				type: Label;
+				padding: 91 33 191 148;
+				color: #333333;
+				text-align: left;
+				font-type: Regular;
+				font-family: Roboto/Roboto-Regular.ttf;
+				content: Start - 2024/10/11;
+                wrap: false;
+			}
+		}
+        .label-end-invoice
+		{
+			.main
+			{
+				type: Label;
+				padding: 123 33 159 150;
+				color: #333333;
+				text-align: left;
+				font-type: Regular;
+				font-family: Roboto/Roboto-Regular.ttf;
+				content: End - 2024/10/13;
+                wrap: false;
+			}
+		}
+        .label-amount-invoice
+		{
+			.main
+			{
+				type: Label;
+				padding: 155 33 127 141;
+				color: #333333;
+				text-align: left;
+				font-type: Regular;
+				font-family: Roboto/Roboto-Regular.ttf;
+				content: Amount - 70.000 VND;
+                wrap: false;
+			}
+		}
+		.label-time-charged
+		{
+			.main
+			{
+				type: Label;
+				padding: 187 31 95 49;
+				color: #6467DC;
+				text-align: left;
+				font-type: Regular;
+				font-family: Roboto/Roboto-Regular.ttf;
+				content: Time Charged- 2024/11/23T 18-00-00;
+                wrap: false;
+			}
+		}
+        .label-payment-status
+		{
+			.main
+			{
+				type: Label;
+				padding: 220 33 62 137;
+				color: #6467DC;
+				text-align: left;
+				font-type: Regular;
+				font-family: Roboto/Roboto-Regular.ttf;
+				content: Payment Status - Paid;
+                wrap: false;
+			}
+		}
+	}
+}
+
 .button-navigation-home
 {
 		.main

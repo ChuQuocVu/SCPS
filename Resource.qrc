@@ -198,5 +198,12 @@
         <file>Assest/StyleSheet/Button/button-checkout.qss</file>
         <file>Assest/Images/Button/button-check-in.png</file>
         <file>Assest/Images/Button/button-checkout.png</file>
+        <file>Assest/StyleSheet/Label/label-amount-invoice.qss</file>
+        <file>Assest/StyleSheet/Label/label-bookingID.qss</file>
+        <file>Assest/StyleSheet/Label/label-end-invoice.qss</file>
+        <file>Assest/StyleSheet/Label/label-invoiceID.qss</file>
+        <file>Assest/StyleSheet/Label/label-payment-status.qss</file>
+        <file>Assest/StyleSheet/Label/label-start-invoice.qss</file>
+        <file>Assest/StyleSheet/Label/label-time-charged.qss</file>
     </qresource>
 </RCC>
