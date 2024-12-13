@@ -31,10 +31,10 @@ void BookingControl::addNewCar()
     {
         QList<std::string> queryInput;
         queryInput.emplace_back(carInfo_UserInput.mLicensePlate);
-        queryInput.emplace_back(carInfo_UserInput.mBrand);
         queryInput.emplace_back(accountInfo.mPhoneNumber);
+        queryInput.emplace_back(carInfo_UserInput.mBrand);
         queryInput.emplace_back(carInfo_UserInput.mColor);
-        queryInput.emplace_back(carInfo_UserInput.mIsApproved);
+        queryInput.emplace_back(carInfo_UserInput.mIsApproved == "Approved" ? "1": "0");
         // If Car is not exist --> Add new Car to DB
         err = CoS::DB::requestQuery(ecTableID::DB_VEHICLES, DWORD_MAX, queryInput, eCreateQueryType::QueryInsert, nullptr);
 

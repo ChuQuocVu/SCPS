@@ -122,6 +122,7 @@ void SCPSDBManager::createTables()
 			case ecTableID::DB_REQUEST_OTP:
 				break;
 			case ecTableID::DB_VEHICLES:
+				pTable = new DB_Vehicle(tableName.toStdString());
 				break;
 			case ecTableID::DB_PARKING_SPOTS:
 				break;

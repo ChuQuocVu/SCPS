@@ -62,7 +62,7 @@ std::string DB_Vehicle::createQuery(const int& _queryIndex, const int& _filterIn
 	{
 		if (_filterIndex & i)
 		{
-			condition = QString(" AND %1 = '%2'").arg(g_mVehicleIndex[(ecFieldId)i].c_str()).arg(_filterVal.at(idx++).c_str());
+			condition.append(QString(" AND %1 = '%2'").arg(g_mVehicleIndex[(ecFieldId)i].c_str()).arg(_filterVal.at(idx++).c_str()));
 		}
 	}
 
@@ -92,7 +92,7 @@ std::string DB_Vehicle::createQuery(const int& _queryIndex, const int& _filterIn
 
 	// Make query
 	QString queryStr = QString("SELECT %1 FROM %2 WHERE %3").arg(QString(queryContent.c_str())).arg(QString(m_tableName.c_str()))\
-		.arg(QString(queryCondition.c_str()));
+		.arg(QString(sCondition.c_str()));
 
 	return queryStr.toStdString();
 }
@@ -256,17 +256,18 @@ SCPS_Err DB_Vehicle::query(const QString& _queryStr, CallBack_Muliple _callBack)
 				queryResult.emplace_back(queryInfo);
 			}
 			// Call Back to update accountInfo get from DataBase
-			if (_callBack) {
-				if (queryResult.size()) {
+			
+			if (queryResult.size()) {
+				if (_callBack) 
+				{
 					_callBack(queryResult);
 				}
-				else
-				{
-					LOG_WARNING("Infor is not exist in DB");
-					err = Err_DB_INFO_NOT_EXIST;
-				}
 			}
-
+			else
+			{
+				LOG_WARNING("Infor is not exist in DB");
+				err = Err_DB_INFO_NOT_EXIST;
+			}
 		}
 	}
 	else

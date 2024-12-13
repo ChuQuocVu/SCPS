@@ -86,7 +86,7 @@ void SCPSScene::dispatchEvent(EventBase *_event)
             {
                 return;
             }
-            this->processNotifyEvent(pEvent->m_notifyType, pEvent->m_sceneId);
+            this->processNotifyEvent(pEvent->m_notifyType, pEvent->m_sceneId, pEvent->m_arg1);
         }
         break;
     }
