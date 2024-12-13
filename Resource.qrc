@@ -188,5 +188,15 @@
         <file>Assest/StyleSheet/Label/label-car-edit.qss</file>
         <file>Assest/StyleSheet/Label/label-car-license-plate.qss</file>
         <file>Assest/StyleSheet/Frame/frame-car.qss</file>
+        <file>Assest/StyleSheet/Label/label-car-license-plate-booking.qss</file>
+        <file>Assest/StyleSheet/Label/label-expiry-time.qss</file>
+        <file>Assest/StyleSheet/Label/label-expiry-yes-no.qss</file>
+        <file>Assest/StyleSheet/Label/label-parking-spotID.qss</file>
+        <file>Assest/StyleSheet/Label/label-status-parking.qss</file>
+        <file>Assest/StyleSheet/Label/label-time-mounth.qss</file>
+        <file>Assest/StyleSheet/Button/button-check-in.qss</file>
+        <file>Assest/StyleSheet/Button/button-checkout.qss</file>
+        <file>Assest/Images/Button/button-check-in.png</file>
+        <file>Assest/Images/Button/button-checkout.png</file>
     </qresource>
 </RCC>

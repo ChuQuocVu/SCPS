@@ -56,6 +56,7 @@
             {
                 type: Frame;
                 padding: 12 303 12 16;
+                clickable: true;
             }
 
         }
@@ -92,6 +93,7 @@
             {
                 type: Frame;
                 padding: 12 303 12 16;
+                clickable: true;
             }
 
         }
