@@ -1,17 +1,21 @@
 #include <Factory/Creator.h>
+// Components/SCPSLists
 #include <Component/SCPSScene.h>
 #include <Component/SCPSFrame.h>
 #include <Component/SCPSLabel.h>
 #include <Component/SCPSButton.h>
 #include <Component/SCPSTextField.h>
 #include <ListView/View/SCPSListOTP.h>
-#include <SceneService.h>
-#include <Controller/SCPSCore.h>
 #include <ListView/View/SCPSListView.h>
 #include <ListView/View/SCPSListCar.h>
 #include <ListView/Delegate/SCPSListItem.h>
-#include <DataBase/SCPSDBManager.h>
+// Services
+#include <SceneService.h>
 #include <SearchService.h>
+#include <BookingService.h>
+#include <Controller/SCPSCore.h>
+// DB
+#include <DataBase/SCPSDBManager.h>
 
 SCPSCreator *g_pCreator = nullptr;
 SCPSCore *g_pCore = nullptr;
@@ -125,6 +129,13 @@ bool SCPSCreator::createService()
             break;
         case ecServiceId::Search:
             if (!addServicePtr(new SearchService()))
+            {
+                LOG_ERROR("Failed to add SystemService");
+                bRtn = false;
+            }
+            break;
+        case ecServiceId::Booking:
+            if (!addServicePtr(new BookingService()))
             {
                 LOG_ERROR("Failed to add SystemService");
                 bRtn = false;

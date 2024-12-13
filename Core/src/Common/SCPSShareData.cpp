@@ -209,3 +209,27 @@ stQueryAccountInfo SharedData::getQueryAccountInfo()
 {
     return m_DBAccountInfo;
 }
+
+stCarInfo SharedData::getCarInformation()
+{
+    std::lock_guard<std::mutex> lock(m_shareDataLock);
+    return m_carInfo;
+}
+
+void SharedData::setCarInformation(const stCarInfo& _carInfo)
+{
+    std::lock_guard<std::mutex> lock(m_shareDataLock);
+    m_carInfo = _carInfo;
+}
+
+void SharedData::setDBCarInformation(std::vector<stCarInfo> _dbCarInfo)
+{
+    std::lock_guard<std::mutex> lock(m_shareDataLock);
+    m_DBVehicleInfos = _dbCarInfo;
+}
+
+std::vector<stCarInfo> SharedData::getDBCarInformation()
+{
+    std::lock_guard<std::mutex> lock(m_shareDataLock);
+    return m_DBVehicleInfos;
+}

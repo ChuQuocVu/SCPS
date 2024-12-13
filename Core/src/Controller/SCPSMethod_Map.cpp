@@ -1,5 +1,6 @@
 #include <Controller/SCPSMethod.h>
 #include <Event/NotifyEvent.h>
+#include <Event/MethodEvent.h>
 #include <Common/SCPSEnumDeclare.h>
 #include <Common/SCPSDef.h>
 #include <Common/SCPSShareData.h>
@@ -482,6 +483,30 @@ bool SCPSMethod::scene_method(const ecMethodId &_methodId, WidgetBase *_object, 
             bRtn = SCPS::Scene::action((int)ecSceneActionID::Scene_EditPass_Button_ChangePass);
         }
 
+        break;
+    }
+    case ecMethodId::Scene_Add_New_Car_Button_Button_Pressed:
+    {
+        // Collect car's infor user inputted
+        stCarInfo carInfo = SharedData::getInstance()->getCarInformation();
+        SCPSScene* pAddNewCarScene = dynamic_cast<SCPSScene*>(_object->getParent());
+        if (pAddNewCarScene)
+        {
+            SCPSTextField* pTextField = nullptr;
+            pTextField = dynamic_cast<SCPSTextField*>(pAddNewCarScene->getChild(ID_ADD_NEW_CAR_TEXTFIELD_LICENSE_PLATE));
+            carInfo.mLicensePlate = pTextField->text().toStdString();
+            pTextField = dynamic_cast<SCPSTextField*>(pAddNewCarScene->getChild(ID_ADD_NEW_CAR_TEXTFIELD_BRAND));
+            carInfo.mBrand = pTextField->text().toStdString();
+            SharedData::getInstance()->setCarInformation(carInfo);
+
+            // Add Event to perform add new vehicle
+            SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new MethodEvent(ecMethodId::Booking_Add_New_Car, _object), ecEventRun::RunNow);
+        }
+        else
+        {
+            LOG_ERROR("Failed to get Scene Add New Car!");
+            bRtn = false;
+        }
         break;
     }
     default:

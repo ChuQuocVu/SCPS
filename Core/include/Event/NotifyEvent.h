@@ -16,6 +16,12 @@ enum class ecNotifyType
 	MAX
 };
 
+enum eNotifySubType
+{
+	None = 0,
+	NotifySubType_Data_Exist
+};
+
 class WidgetBase;
 class NotifyEvent : public EventBase
 {

@@ -160,6 +160,11 @@ bool SCPSMethod::common_method(const ecMethodId &_methodId, WidgetBase *_object,
         SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(ecSCPSScene::SCPSSCeneInvoices, ecTransitionType::Transition), ecEventRun::RunNow);
         break;
     }
+    case ecMethodId::Scene_MyCar_Button_New_Car_Pressed:
+    {
+        SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(ecSCPSScene::SCPSAddNewCar, ecTransitionType::Transition, ecTransitionSubType::Transition_Forward), ecEventRun::RunNow);
+        break;
+    }
     default:
         break;
     }

@@ -32,7 +32,7 @@ std::string DB_Account::createQuery(const int& _queryIndex, const int& _filterIn
 	}
 	else
 	{
-		for (int i = (int)ecFieldId::TABLE_ACCOUNT_ACCOUNT_ID; i <= (int)ecFieldId::TABLE_ACCOUNT_APPROVED_STATUS; i++)
+		for (int i = (int)ecFieldId::TABLE_ACCOUNT_ACCOUNT_ID; i <= (int)ecFieldId::TABLE_ACCOUNT_APPROVED_STATUS; i*=2)
 		{
 			if (_queryIndex & BIT(i))
 			{

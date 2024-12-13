@@ -5,6 +5,7 @@
 
 // Booking Service callBack
 using CallBack = std::function<void(QList<std::string>)>;
+using CallBack_Mulitple = std::function<void(std::vector<QList<std::string>>)>;
 
 // Class to manage Main DataBase and all Tables exist
 class IDBTable;
@@ -20,6 +21,7 @@ public:
 
 public:
 	virtual SCPS_Err requestQuery(const ecTableID&, const int&, const std::string&,const eCreateQueryType&, CallBack _callBack);
+	virtual SCPS_Err requestQuery(const ecTableID&, const int&, const QList<std::string>&,const eCreateQueryType&, CallBack_Mulitple _callBack);
 	virtual SCPS_Err requestQuery(const ecTableID&, const stSignUpInfo&);
 	bool isAlive();
 

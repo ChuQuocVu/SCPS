@@ -72,6 +72,16 @@ struct stChangePassWord
     std::string mConfirmPass{ "" };
 };
 
+struct stCarInfo
+{
+    stCarInfo() = default;
+    ~stCarInfo() = default;
+    std::string mLicensePlate{ "" };
+    std::string mBrand{ "" };
+    std::string mColor{ "Red" };
+    std::string mIsApproved{ "Approved" };
+};
+
 class WidgetBase;
 class SCPS_API SharedData
 {
@@ -117,6 +127,12 @@ public:
     void SetInformationAccount(const stSignUpInfo&);
     stSignUpInfo* GetInformationAccoutByPhone(const std::string&);
 
+    // Car Information
+    void setCarInformation(const stCarInfo&);
+    stCarInfo getCarInformation();
+    void setDBCarInformation(std::vector<stCarInfo>);
+    std::vector<stCarInfo> getDBCarInformation();
+
     // Query Account Info
     stQueryAccountInfo getQueryAccountInfo();
     void setQueryAccountInfo(const stQueryAccountInfo&);
@@ -150,6 +166,10 @@ private:
     std::mutex m_shareDataLock;
     stSignInInfo m_signInInfo;
     int m_signInInvalidBitMask;
+
+    // Car Infor
+    stCarInfo m_carInfo;
+    std::vector<stCarInfo> m_DBVehicleInfos;
     
     // Query
     stQueryAccountInfo m_DBAccountInfo;

@@ -1,6 +1,7 @@
 #include <DataBase/SCPSDBManager.h>
 #include <Timer/SCPSTimerMonitor.h>
 #include <DataBase/DB/DB_Account.h>
+#include <DataBase/DB/DB_Vehicles.h>
 
 bool SCPSDBManager::onInitialize(std::string _connectionStr)
 {
@@ -217,6 +218,47 @@ SCPS_Err SCPSDBManager::requestQuery(const ecTableID& _tableId, const int& _filt
 				break;
 			}
 			
+			break;
+		}
+		default:
+			break;
+		}
+	}
+
+	return err;
+}
+
+SCPS_Err SCPSDBManager::requestQuery(const ecTableID& _tableId, const int& _filterIndex, const QList<std::string>& _filterVal, const eCreateQueryType& _queryType, CallBack_Muliple _callBack)
+{
+	SCPS_Err err = Err_OK;
+	if (_tableId == ecTableID::None || _tableId == ecTableID::MAX)
+	{
+		LOG_WARNING("TableId is invalid");
+		err = Err_DB_INFO_INVALID;
+	}
+	else
+	{
+		switch (_tableId)
+		{
+		case ecTableID::DB_VEHICLES:
+		{
+			DB_Vehicle* pVehicleTable = dynamic_cast<DB_Vehicle*>(m_DBTables[_tableId]);
+			std::string queryStr = "";
+			switch (_queryType)
+			{
+			case eCreateQueryType::QuerySeach:
+			{
+				queryStr = pVehicleTable->createQuery(DWORD_MAX, _filterIndex, _filterVal);
+				if (queryStr.compare("") != 0)
+				{
+					// Perform Query
+					err = pVehicleTable->query(queryStr.c_str(), _callBack);
+				}
+				break;
+			}
+			default:
+				break;
+			}
 			break;
 		}
 		default:

@@ -1,5 +1,6 @@
 #include <Component/SCPSScene.h>
 #include <Component/SCPSTextField.h>
+#include <Component/SCPSLabel.h>
 #include <ListView/View/SCPSListOTP.h>
 #include <Event/SCPSEventHandler.h>
 #include <Event/NotifyEvent.h>
@@ -532,7 +533,6 @@ bool SCPSScene::processNotifyEvent(const ecNotifyType &_notifyType, const ecSCPS
             }
             break;
         }
-
         case ecSCPSScene::SCPSSignIn:
         {
             WidgetBase* pWidget = nullptr;
@@ -675,6 +675,21 @@ bool SCPSScene::processNotifyEvent(const ecNotifyType &_notifyType, const ecSCPS
             pWidget->toWidgetInterface()->setVisible(true);
             pWidget = getChild(ID_EDIT_PASS_LABEL_PASSWORD_NOT_MATCH);
             pWidget->toWidgetInterface()->setVisible(false);
+            break;
+        }
+        case ecSCPSScene::SCPSAddNewCar:
+        {
+            // Set 2 textfiled is in valid
+            SCPSTextField* pTextField = nullptr;
+            pTextField = dynamic_cast<SCPSTextField*>(this->getChild(ID_ADD_NEW_CAR_TEXTFIELD_LICENSE_PLATE));
+            pTextField->setValid(false);
+            pTextField = dynamic_cast<SCPSTextField*>(this->getChild(ID_ADD_NEW_CAR_TEXTFIELD_BRAND));
+            pTextField->setText("");
+            pTextField->setValid(false);
+            
+            // Show warning
+            SCPSLabel* pWarningLabel = dynamic_cast<SCPSLabel*>(this->getChild(ID_ADD_NEW_CAR_LABEL_LICENSE_ALREADY_REGISTERED));
+            pWarningLabel->setVisible(true);
             break;
         }
         default:

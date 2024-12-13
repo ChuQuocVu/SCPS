@@ -446,6 +446,27 @@ bool SCPSSceneManager::startScene(const ecSCPSScene &_sceneId)
 		pThreadMonitor->startThread(ID_VERIFY_FORGOT_PASS_COUNT_DOWN_THREAD);
 		break;
 	}
+	case ecSCPSScene::SCPSAddNewCar:
+	{
+		SCPSScene* pAddNewCarScene = dynamic_cast<SCPSScene*>(m_sceneMap[_sceneId]);
+		if (pAddNewCarScene)
+		{
+			SCPSTextField* pTextField = nullptr;
+
+			// Clear textfield license plate
+			pTextField = dynamic_cast<SCPSTextField*>(pAddNewCarScene->getChild(ID_ADD_NEW_CAR_TEXTFIELD_LICENSE_PLATE));
+			pTextField->setText("");
+
+			// Clear textfield brand
+			pTextField = dynamic_cast<SCPSTextField*>(pAddNewCarScene->getChild(ID_ADD_NEW_CAR_TEXTFIELD_BRAND));
+			pTextField->setText("");
+		}
+		else
+		{
+			LOG_ERROR("Failed to get Scene Add New Car!");
+		}
+		break;
+	}
 	default:
 		break;
 	}

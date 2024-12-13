@@ -105,6 +105,11 @@
 #define ID_ICON_SHOW_PASSWORD "show-password"
 #define ID_ICON_HIDE_PASSWORD "hide-password"
 
+// Scene Add New Car
+#define ID_ADD_NEW_CAR_TEXTFIELD_LICENSE_PLATE "textField-license-plate"
+#define ID_ADD_NEW_CAR_TEXTFIELD_BRAND "textField-brand"
+#define ID_ADD_NEW_CAR_LABEL_LICENSE_ALREADY_REGISTERED "label-this-license-plate-has-been-registered"
+
 /*------------------ Definitions for place holder string ------------------*/
 // Sign In Scene
 #define ID_SIGNIN_TEXTFIELD_ENTER_PHONE_NUMBER "textField-enter-your-phone-number"
@@ -343,6 +348,7 @@ const std::unordered_map<ecSCPSScene, std::string> g_vSCPSSceneList =
 enum class ecMethodId
 {
     None = 0,
+    // Common buttons
     Scene_Global_Next_Button_Pressed,
     Scene_SignIn_Button_Pressed,
     Scene_SignUp_Button_Pressed,
@@ -359,6 +365,8 @@ enum class ecMethodId
     Scene_Verify_Button_Resend,
     Scene_Verify_Button_Exit,
     Scene_Verify_Forgot_Pass_Button_Submit,
+    Scene_MyCar_Button_New_Car_Pressed,
+    Scene_Add_New_Car_Button_Button_Pressed,
 
     // Label
     Scene_Verify_Label_Resend_Pressed,
@@ -382,6 +390,10 @@ enum class ecMethodId
     Scene_Home_Invoice_Pressed,
     Scene_Account_Button_PassWord,
     Scene_EditPass_Button_ChangePass,
+
+    // Method
+    Booking_Add_New_Car,
+
     MAX
 
     // Clicked Widget method...
@@ -409,6 +421,7 @@ enum class ecServiceId
     None = -1,
     Scene,
     Search,
+    Booking,
 
     MAX
 };

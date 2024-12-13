@@ -1,0 +1,34 @@
+#include <Controller/SCPSMethod.h>
+#include <Common/SCPSEnumDeclare.h>
+#include <Common/SCPSDef.h>
+#include <Common/SCPSShareData.h>
+#include <SCPS.h>
+#include <SCPSCommonType.h>
+#include <SCPSBookingType.h>
+#include <Component/SCPSTextField.h>
+#include <Controller/SCPSSceneManager.h>
+#include <Event/SCPSEventHandler.h>
+#include <Event/TransitionEvent.h>
+
+// DB
+#include <CoS.h>
+
+bool SCPSMethod::booking_method(const ecMethodId& _methodId, WidgetBase* _object, const std::string& _objectName, const std::string& _keyword, const int& _arg1, const int& _arg2)
+{
+    // All methodIds related to Scene will be implemented here!
+    std::string methodMsg = "-- booking_method -- Trigger MethodId: " + SCPSEnumDeclare::getInstance()->convertToMethodString(_methodId);
+
+    bool bRtn = true;
+    switch (_methodId)
+    {
+    case ecMethodId::Booking_Add_New_Car:
+    {
+        SCPS::Booking::action((int)ecBookingActionID::Booking_Add_New_Car);
+        break;
+    }
+    default:
+        break;
+    }
+
+    return bRtn;
+}
