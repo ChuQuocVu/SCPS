@@ -1,8 +1,8 @@
 QFrame {
-    background-color: #FFF; /* Màu nền (Light Blue) */
+    background-color: #FFF;
     background-position: center;
     background-repeat: no-repeat;
     background-size: cover;
     border: 3px #DCDCDC;
-    border-radius: 10px; /* Bo góc 10 pixel */
+    border-radius: 10px;
 }

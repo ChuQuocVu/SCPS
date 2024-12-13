@@ -30,9 +30,9 @@
 	.main
 	{
 		type: ListCar;
-		padding: 150 19 239 17;
+		padding: 121 19 107 17;
 		spacing: 43;
-		delegate-num: 3;
+		delegate-num: 2;
 		scroll: true;
 	}
 	
@@ -41,7 +41,7 @@
 		.main
 		{	
 			type: Frame;
-			padding: 0 0 328 0;
+			padding: 0 0 460 0;
 		}
 		.label-car-license-plate-booking
 		{
@@ -66,7 +66,7 @@
 				text-align: left;
 				font-type: Regular;
 				font-family: Roboto/Roboto-Regular.ttf;
-				content: Parking Spot ID: 1;
+				content: Parking Spot ID - 1;
 				wrap: false;
 			}
 		}
@@ -80,7 +80,7 @@
 				text-align: left;
 				font-type: Regular;
 				font-family: Roboto/Roboto-Regular.ttf;
-				content: Expiry Time: 24/08/2024;
+				content: Expiry Time - 24/08/2024;
 			}
 		}
         .label-status-parking
@@ -93,7 +93,7 @@
 				text-align: left;
 				font-type: Regular;
 				font-family: Roboto/Roboto-Regular.ttf;
-				content: Status: ;
+				content: Status - ;
 			}
 		}
         .label-expiry-yes-no
@@ -106,7 +106,7 @@
 				text-align: left;
 				font-type: Regular;
 				font-family: Roboto/Roboto-Regular.ttf;
-				content: Expired: Yes/No;
+				content: Expired - Yes/No;
 			}
 		}
 		.label-time-mounth
@@ -120,7 +120,6 @@
 				font-type: Regular;
 				font-family: Roboto/Roboto-Regular.ttf;
 				content: 08/09/2024;
-				clickable: false;
 			}
 		}
 		.button-check-in

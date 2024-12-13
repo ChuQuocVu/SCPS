@@ -46,8 +46,8 @@ bool SCPSListCar::onInitialize(const std::string& _cssStyle)
         // Optional: Customize scrolling behavior (e.g., speed, friction)
         m_scroller = QScroller::scroller(m_pScrollArea->viewport());
         QScrollerProperties properties = m_scroller->scrollerProperties();
-        properties.setScrollMetric(QScrollerProperties::ScrollMetric::HorizontalOvershootPolicy, QScrollerProperties::OvershootAlwaysOff);
-        properties.setScrollMetric(QScrollerProperties::ScrollMetric::VerticalOvershootPolicy, QScrollerProperties::OvershootAlwaysOff);
+        //properties.setScrollMetric(QScrollerProperties::ScrollMetric::HorizontalOvershootPolicy, QScrollerProperties::OvershootAlwaysOff);
+        //properties.setScrollMetric(QScrollerProperties::ScrollMetric::VerticalOvershootPolicy, QScrollerProperties::OvershootAlwaysOff);
         m_scroller->setScrollerProperties(properties);
         m_pScrollArea->setStyleSheet("QScrollArea { border: none; }");
         m_pScrollArea->setWidget(this);
