@@ -22,5 +22,11 @@ namespace CoS
 			SCPS_Err err = g_pDBManager->requestQuery(_tableId, _signUpInfor);
 			return err;
 		}
+
+		SCPS_Err requestQuery(const ecTableID& _tableId, QList<std::string> _insertInfo)
+		{
+			SCPS_Err err = g_pDBManager->requestQuery(_tableId, _insertInfo);
+			return err;
+		}
 	}
 }

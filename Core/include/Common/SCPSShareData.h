@@ -132,6 +132,8 @@ public:
     stCarInfo getCarInformation();
     void setDBCarInformation(std::vector<stCarInfo>);
     std::vector<stCarInfo> getDBCarInformation();
+    void setVehicleRemoveIndex(const int&);
+    int getVehicleRemoveIndex();
 
     // Query Account Info
     stQueryAccountInfo getQueryAccountInfo();
@@ -170,6 +172,7 @@ private:
     // Car Infor
     stCarInfo m_carInfo;
     std::vector<stCarInfo> m_DBVehicleInfos;
+    int m_vehicleRemoveIndex; // Index car will be removed from list
     
     // Query
     stQueryAccountInfo m_DBAccountInfo;

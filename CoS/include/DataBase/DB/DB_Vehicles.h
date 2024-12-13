@@ -20,13 +20,17 @@ public:
 	DB_Vehicle(const std::string&);
 	~DB_Vehicle() = default;
 
+	virtual std::string createQuery(const int& _queryIndex, const int& _filterIndex, const std::string& _filterVal) override; // Create Query to get value base on filterIndex
+	virtual std::string createQueryUpdateAccount(const int& _queryIndex, const int& _filterIndex, const std::string& _filterVal, const std::string& _value, const std::string& _fieldName) override;
+	virtual std::string createQueryInsertAcount(const int& _queryIndex, const std::unordered_map<ecFieldId, std::string>& _accountField, const stSignUpInfo& _signUpInfor) override;
+
+	// New Design
+	virtual std::string createQuery(const int& _queryIndex, const int& _filterIndex, const QList<std::string>& _filterVals); // Create Query to get value base on multiple filterIndex
+	virtual std::string createQueryInsert(QList<std::string>);
+	virtual std::string createQueryUpdate(QList<std::string>, const int&, std::string&);
 	virtual SCPS_Err query(const QString& _queryStr, CallBack_Muliple _callBack);      // Perform query to current table
 	virtual SCPS_Err queryInsert(const QString& _queryStr, CallBack_Muliple _callBack);
 	virtual SCPS_Err queryUpdate(const QString& _queryStr, CallBack_Muliple _callBack);
-	virtual std::string createQuery(const int& _queryIndex, const int& _filterIndex, const std::string& _filterVal) override; // Create Query to get value base on filterIndex
-	virtual std::string createQuery(const int& _queryIndex, const int& _filterIndex, const QList<std::string>& _filterVals); // Create Query to get value base on multiple filterIndex
-	virtual std::string createQueryUpdateAccount(const int& _queryIndex, const int& _filterIndex, const std::string& _filterVal, const std::string& _value, const std::string& _fieldName) override;
-	virtual std::string createQueryInsertAcount(const int& _queryIndex, const std::unordered_map<ecFieldId, std::string>& _accountField, const stSignUpInfo& _signUpInfor) override;
 private:
 	QList<stVehicleInfo_Str> m_infos;
 };

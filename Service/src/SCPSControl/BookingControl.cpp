@@ -23,19 +23,36 @@ void BookingControl::addNewCar()
     stSignInInfo accountInfo = SharedData::getInstance()->getSignInInfomation();
     int filterIndex = (int)ecFieldId::TABLE_VEHICLE_LICENSE_PLATE | (int)ecFieldId::TABLE_VEHICLE_ACCOUNT_ID;
     QList<std::string> filterVals;
+    filterVals.emplace_back(carInfo_UserInput.mLicensePlate);
     filterVals.emplace_back(accountInfo.mPhoneNumber);
-    // Reqest to check if this car exist in DB before
+    // Reqest to check if this car exist in DB before -> No need to callBack
     err = CoS::DB::requestQuery(ecTableID::DB_VEHICLES, filterIndex, filterVals, eCreateQueryType::QuerySeach, nullptr);
     if (err == Err_DB_INFO_NOT_EXIST)
     {
-        // If Car
+        QList<std::string> queryInput;
+        queryInput.emplace_back(carInfo_UserInput.mLicensePlate);
+        queryInput.emplace_back(carInfo_UserInput.mBrand);
+        queryInput.emplace_back(accountInfo.mPhoneNumber);
+        queryInput.emplace_back(carInfo_UserInput.mColor);
+        queryInput.emplace_back(carInfo_UserInput.mIsApproved);
+        // If Car is not exist --> Add new Car to DB
+        err = CoS::DB::requestQuery(ecTableID::DB_VEHICLES, DWORD_MAX, queryInput, eCreateQueryType::QueryInsert, nullptr);
+
+        if (err == Err_OK)
+        {
+            // Notify update List Car 
+            SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSMyCar, ecNotifyType::Notify_Update_List, eNotifySubType::NotifySubType_List_Add_New), ecEventRun::RunNow);
+        }
+        else
+        {
+            LOG_ERROR("Failed to insert DB!");
+        }
     }
     else
     {
         LOG_ERROR("This vehicle already exist in DB!");
-        SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSAddNewCar, ecNotifyType::Notify_Invalid_Information, NotifySubType_Data_Exist), ecEventRun::RunNow);
+        SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSAddNewCar, ecNotifyType::Notify_Invalid_Information), ecEventRun::RunNow);
     }
-
 }
 
 void BookingControl::onUpdateVehicleInfo(std::vector<QList<std::string>> _vehicles)

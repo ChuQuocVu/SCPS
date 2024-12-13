@@ -12,6 +12,9 @@ enum class ecNotifyType
 
 	// Time Notify
 	Notify_Time_Expired,
+	
+	// Update List
+	Notify_Update_List,
 
 	MAX
 };
@@ -19,7 +22,9 @@ enum class ecNotifyType
 enum eNotifySubType
 {
 	None = 0,
-	NotifySubType_Data_Exist
+	NotifySubType_Data_Exist,
+	NotifySubType_List_Add_New,
+	NotifySubType_List_Remove
 };
 
 class WidgetBase;

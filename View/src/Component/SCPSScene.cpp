@@ -2,6 +2,7 @@
 #include <Component/SCPSTextField.h>
 #include <Component/SCPSLabel.h>
 #include <ListView/View/SCPSListOTP.h>
+#include <ListView/View/SCPSListCar.h>
 #include <Event/SCPSEventHandler.h>
 #include <Event/NotifyEvent.h>
 #include <Common/SCPSShareData.h>
@@ -94,7 +95,7 @@ void SCPSScene::dispatchEvent(EventBase *_event)
     }
 }
 
-bool SCPSScene::processNotifyEvent(const ecNotifyType &_notifyType, const ecSCPSScene &_sceneId)
+bool SCPSScene::processNotifyEvent(const ecNotifyType &_notifyType, const ecSCPSScene &_sceneId, const int& _arg1)
 {
     if (_notifyType == ecNotifyType::None || _notifyType == ecNotifyType::MAX)
     {
@@ -486,6 +487,21 @@ bool SCPSScene::processNotifyEvent(const ecNotifyType &_notifyType, const ecSCPS
             }
             break;
         }
+        case ecSCPSScene::SCPSAddNewCar:
+        {
+            // Set 2 textfiled is in valid
+            SCPSTextField* pTextField = nullptr;
+            pTextField = dynamic_cast<SCPSTextField*>(this->getChild(ID_ADD_NEW_CAR_TEXTFIELD_LICENSE_PLATE));
+            pTextField->setValid(false);
+            pTextField = dynamic_cast<SCPSTextField*>(this->getChild(ID_ADD_NEW_CAR_TEXTFIELD_BRAND));
+            pTextField->setText("");
+            pTextField->setValid(false);
+
+            // Show warning
+            SCPSLabel* pWarningLabel = dynamic_cast<SCPSLabel*>(this->getChild(ID_ADD_NEW_CAR_LABEL_LICENSE_ALREADY_REGISTERED));
+            pWarningLabel->setVisible(true);
+            break;
+        }
         default:
             break;
         }
@@ -677,21 +693,6 @@ bool SCPSScene::processNotifyEvent(const ecNotifyType &_notifyType, const ecSCPS
             pWidget->toWidgetInterface()->setVisible(false);
             break;
         }
-        case ecSCPSScene::SCPSAddNewCar:
-        {
-            // Set 2 textfiled is in valid
-            SCPSTextField* pTextField = nullptr;
-            pTextField = dynamic_cast<SCPSTextField*>(this->getChild(ID_ADD_NEW_CAR_TEXTFIELD_LICENSE_PLATE));
-            pTextField->setValid(false);
-            pTextField = dynamic_cast<SCPSTextField*>(this->getChild(ID_ADD_NEW_CAR_TEXTFIELD_BRAND));
-            pTextField->setText("");
-            pTextField->setValid(false);
-            
-            // Show warning
-            SCPSLabel* pWarningLabel = dynamic_cast<SCPSLabel*>(this->getChild(ID_ADD_NEW_CAR_LABEL_LICENSE_ALREADY_REGISTERED));
-            pWarningLabel->setVisible(true);
-            break;
-        }
         default:
             break;
         }
@@ -711,6 +712,38 @@ bool SCPSScene::processNotifyEvent(const ecNotifyType &_notifyType, const ecSCPS
         case ecSCPSScene::SCPSVerify:
         {
             this->changeToState(ecSceneState::VERIFY_TIME_EXPIRED);
+            break;
+        }
+        default:
+            break;
+        }
+        break;
+    }
+    case ecNotifyType::Notify_Update_List:
+    {
+        switch (_sceneId)
+        {
+        case ecSCPSScene::SCPSMyCar:
+        {
+            SCPSListCar* pListCar = dynamic_cast<SCPSListCar*>(this->getChild(ID_MY_CAR_LIST_MY_CAR));
+            if (pListCar)
+            {
+                if (_arg1 == eNotifySubType::NotifySubType_List_Add_New)
+                {
+                    stCarInfo carInfo = SharedData::getInstance()->getCarInformation();
+                    pListCar->addNewCar(carInfo.mLicensePlate, carInfo.mBrand, true);
+                }
+                else if (_arg1 == eNotifySubType::NotifySubType_List_Remove)
+                {
+                    int removeIdx = SharedData::getInstance()->getVehicleRemoveIndex();
+                    pListCar->removeCarAt(removeIdx);
+                }
+            }
+            else
+            {
+                LOG_ERROR("Cannot get List Car!");
+                bRtn = false;
+            }
             break;
         }
         default:

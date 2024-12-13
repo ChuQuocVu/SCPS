@@ -31,7 +31,7 @@ public:
 public:
     virtual ecSCPSScene getSceneId();
     virtual void dispatchEvent(EventBase*) override;
-    virtual bool processNotifyEvent(const ecNotifyType&, const ecSCPSScene&);
+    virtual bool processNotifyEvent(const ecNotifyType&, const ecSCPSScene&, const int& _arg1=DWORD_MAX);
     virtual void changeToState(const ecSceneState&);
     virtual ecSceneState getState();
 

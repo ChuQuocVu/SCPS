@@ -165,6 +165,59 @@ std::string DB_Vehicle::createQueryInsertAcount(const int& _queryIndex, const st
 	return queryStr.toStdString();
 }
 
+std::string DB_Vehicle::createQueryInsert(QList<std::string> _insertVals)
+{
+	std::string queryColumns = "";
+	std::string queryValues = "";
+
+	int idx = 0;
+	for (int i = (int)ecFieldId::TABLE_VEHICLE_LICENSE_PLATE; i <= (int)ecFieldId::TABLE_VEHICLE_APPROVED_STATUS; i *= 2)
+	{
+		auto colIter = g_mVehicleIndex.find(static_cast<ecFieldId>(i));
+		if (colIter == g_mVehicleIndex.end())
+		{
+			LOG_ERROR("Missing column mapping for field index: " + std::to_string(i));
+		}
+
+		queryColumns.append(colIter->second).append(",");
+		queryValues.append("'").append(_insertVals.at(idx++)).append("',");
+	}
+
+
+	if (!queryColumns.empty())
+		queryColumns.pop_back();
+	if (!queryValues.empty())
+		queryValues.pop_back();
+
+
+	QString queryStr = QString("INSERT INTO %1 (%2) VALUES (%3)")
+		.arg(QString(m_tableName.c_str()))
+		.arg(QString(queryColumns.c_str()))
+		.arg(QString(queryValues.c_str()));
+
+	return queryStr.toStdString();
+}
+
+// For DB Vehicle -> Update follow key (LicensePlate) field
+std::string DB_Vehicle::createQueryUpdate(QList<std::string> _updateVals, const int& _filterIdx, std::string& _filterVal)
+{
+	QString sUpdateContent = "";
+	int idx = 0;
+	for (int i = (int)ecFieldId::TABLE_VEHICLE_LICENSE_PLATE; i <= (int)ecFieldId::TABLE_VEHICLE_APPROVED_STATUS; i *= 2)
+	{
+		sUpdateContent.append(QString(" AND %1='%2'").arg(g_mVehicleIndex[(ecFieldId)i].c_str()).arg(_updateVals.at(idx++).c_str()));
+	}
+
+	std::string updateContent = sUpdateContent.toStdString().substr(5);
+
+	QString queryStr = QString("UPDATE %1 SET %2 WHERE %3='%4'").arg(m_tableName.c_str())\
+		.arg(updateContent.c_str())\
+		.arg(g_mVehicleIndex[(ecFieldId)_filterIdx].c_str())\
+		.arg(_filterVal.c_str());
+
+	return queryStr.toStdString();
+}
+
 SCPS_Err DB_Vehicle::query(const QString& _queryStr, CallBack_Muliple _callBack)
 {
 	SCPS_Err err = Err_OK;

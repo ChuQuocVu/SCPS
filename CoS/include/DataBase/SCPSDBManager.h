@@ -23,6 +23,7 @@ public:
 	virtual SCPS_Err requestQuery(const ecTableID&, const int&, const std::string&,const eCreateQueryType&, CallBack _callBack);
 	virtual SCPS_Err requestQuery(const ecTableID&, const int&, const QList<std::string>&,const eCreateQueryType&, CallBack_Mulitple _callBack);
 	virtual SCPS_Err requestQuery(const ecTableID&, const stSignUpInfo&);
+	virtual SCPS_Err requestQuery(const ecTableID&, QList<std::string>);
 	bool isAlive();
 
 protected:

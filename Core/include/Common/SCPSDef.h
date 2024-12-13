@@ -133,6 +133,7 @@
 #define ID_MY_CAR_ELEMENT_LICENSE_PLATE "label-car-license-plate"
 #define ID_MY_CAR_ELEMENT_BRAND "label-car-brand"
 #define ID_MY_CAR_ELEMENT_APPROVAL "label-car-approval"
+#define ID_MY_CAR_LIST_MY_CAR "list-my-car"
 
 
 #define DEFAULT_STATE_STR "DEFAULT"

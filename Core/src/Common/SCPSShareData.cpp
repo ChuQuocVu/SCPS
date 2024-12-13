@@ -233,3 +233,13 @@ std::vector<stCarInfo> SharedData::getDBCarInformation()
     std::lock_guard<std::mutex> lock(m_shareDataLock);
     return m_DBVehicleInfos;
 }
+
+void SharedData::setVehicleRemoveIndex(const int& _index)
+{
+    m_vehicleRemoveIndex = _index;
+}
+
+int SharedData::getVehicleRemoveIndex()
+{
+    return m_vehicleRemoveIndex;
+}

@@ -256,6 +256,16 @@ SCPS_Err SCPSDBManager::requestQuery(const ecTableID& _tableId, const int& _filt
 				}
 				break;
 			}
+			case eCreateQueryType::QueryInsert:
+			{
+				queryStr = pVehicleTable->createQueryInsert(_filterVal);
+				if (queryStr.compare("") != 0)
+				{
+					// Perform Query
+					err = pVehicleTable->queryInsert(queryStr.c_str(), nullptr);
+				}
+				break;
+			}
 			default:
 				break;
 			}
@@ -303,3 +313,29 @@ SCPS_Err SCPSDBManager::requestQuery(const ecTableID& _tableId, const stSignUpIn
 	}
 	return err;
 }
+
+SCPS_Err SCPSDBManager::requestQuery(const ecTableID& _tableId, QList<std::string> _insertInfo)
+{
+
+	SCPS_Err err = Err_OK;
+	if (_tableId == ecTableID::None || _tableId == ecTableID::MAX)
+	{
+		LOG_WARNING("TableId is invalid");
+		err = Err_DB_INFO_INVALID;
+	}
+	else
+	{
+		IDBTable* pTable = m_DBTables[_tableId];
+		switch (_tableId)
+		{
+		case ecTableID::DB_VEHICLES:
+		{
+			DB_Vehicle* pTableVehicle = dynamic_cast<DB_Vehicle*>(pTable);
+		}
+		default:
+			break;
+		}
+	}
+	return err;
+}
+

@@ -309,11 +309,14 @@ void SCPSListCar::removeCar(const std::string& _lisencePlate)
 
 void SCPSListCar::removeCarAt(const int& _index)
 {
-    if (_index >= 0)
+    if (_index >= 0 && _index < m_carNum)
     {
         WidgetBase* pWidget = m_carList.at(_index);
-        pWidget->onFinalize();
-        SCPS_FREE_MEMORY(pWidget);
-        m_carList.removeAt(_index);
+        if (pWidget)
+        {
+            pWidget->onFinalize();
+            SCPS_FREE_MEMORY(pWidget);
+            m_carList.removeAt(_index);
+        }
     }
 }
