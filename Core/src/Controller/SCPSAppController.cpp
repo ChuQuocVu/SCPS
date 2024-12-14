@@ -129,7 +129,7 @@ void SCPSAppController::run()
     SCPSTimer::getInstance()->m_timer.start(SCPS_MAIN_DELAYTIME);
     // Show List Scene on the Screen
 
-    ecSCPSScene startUpSceneId = ecSCPSScene::SCPSSCeneMyBooking;
+    ecSCPSScene startUpSceneId = ecSCPSScene::SCPSSignIn;
     SCPSSceneManager::getInstance()->switchToScene(startUpSceneId);
     SharedData::getInstance()->setCurrentScene(startUpSceneId);
 

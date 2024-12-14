@@ -26,6 +26,10 @@ bool SCPSListCar::onInitialize(const std::string& _cssStyle)
     // Move widget to correct location
     this->setPosition(m_mainFormat.mTopPadding, m_mainFormat.mLeftPadding, m_mainFormat.mBottomPadding, m_mainFormat.mRightPadding);
 
+    // Set origin size
+    m_originWidth = this->width();
+    m_originHeigh = this->height();
+
     // Set field's number
     m_carNum = m_mainFormat.mDelegateNum;
 
@@ -238,6 +242,9 @@ bool SCPSListCar::addNewCar(const std::string& _licensePlate, const std::string&
     bool bRtn = true;
     WidgetBase* pNewCar = g_pCreator->createComponent(ecWidgetType::Frame, "frame-car", this->toWidgetInterface(), this);
 
+    // Resize list to origin size before add new element
+    this->resize(m_originWidth, m_originHeigh);
+
     if (pNewCar)
     {
         std::string sCSSStyle = m_cssMap[std::string(".").append(pNewCar->getId())];
@@ -248,8 +255,8 @@ bool SCPSListCar::addNewCar(const std::string& _licensePlate, const std::string&
             SCPS_FREE_MEMORY(pNewCar)
             bRtn = false;
         }
-
-        double moveFactorY = (double)m_carNum * (pNewCar->toWidgetInterface()->height() + m_mainFormat.mSpacing);
+        double newCarItemHeight = pNewCar->toWidgetInterface()->height();
+        double moveFactorY = (double)m_carNum * (newCarItemHeight + m_mainFormat.mSpacing);
         pNewCar->toWidgetInterface()->move(0, moveFactorY);
     }
     else

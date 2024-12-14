@@ -228,7 +228,7 @@ std::string DB_Vehicle::createQueryDelete(const int& _filterIdx, const std::stri
 {
 	QString condition = QString("%1='%2'").arg(g_mVehicleIndex[(ecFieldId)_filterIdx].c_str()).arg(_filterVal.c_str());
 
-	QString queryStr = QString("DELETE FROM %1 WHERE %3'").arg(m_tableName.c_str()).arg(condition);
+	QString queryStr = QString("DELETE FROM %1 WHERE %3").arg(m_tableName.c_str()).arg(condition);
 
 	return queryStr.toStdString();
 }

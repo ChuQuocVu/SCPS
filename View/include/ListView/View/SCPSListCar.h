@@ -31,6 +31,8 @@ protected:
 
 private:
 	int m_carNum; // Number of input field
+	double m_originWidth;
+	double m_originHeigh;
 	QList<WidgetBase*> m_carList;
 	QScrollArea* m_pScrollArea{ nullptr };
 	QScroller* m_scroller{ nullptr };
