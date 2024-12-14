@@ -55,6 +55,61 @@ bool SCPSScene::onInitialize(const std::string &_inputStr)
 
 void SCPSScene::onUpdate()
 {
+    switch (m_sceneId)
+    {
+    case ecSCPSScene::None:
+        break;
+    case ecSCPSScene::SCPSStartup:
+        break;
+    case ecSCPSScene::SCPSSignIn:
+        break;
+    case ecSCPSScene::SCPSSignUp:
+        break;
+    case ecSCPSScene::SCPSForgotPassWord:
+        break;
+    case ecSCPSScene::SCPSResetPassWord:
+        break;
+    case ecSCPSScene::SCPSHome:
+        break;
+    case ecSCPSScene::SCPSAddNewCar:
+        break;
+    case ecSCPSScene::SCPSMyCar:
+    {
+        SCPSListCar* pListCar = dynamic_cast<SCPSListCar*>(this->getChild(ID_MY_CAR_LIST_MY_CAR));
+        pListCar->onUpdate();
+        break;
+    }
+    case ecSCPSScene::SCPSBooking:
+        break;
+    case ecSCPSScene::SCPSProfile:
+        break;
+    case ecSCPSScene::SCPSAccountOptions:
+        break;
+    case ecSCPSScene::SCPSPersonalInformation:
+        break;
+    case ecSCPSScene::SCPSEditName:
+        break;
+    case ecSCPSScene::SCPSEditPhoneNumber:
+        break;
+    case ecSCPSScene::SCPSEditPassWord:
+        break;
+    case ecSCPSScene::SCPSSupportAndHelp:
+        break;
+    case ecSCPSScene::SCPSVerify:
+        break;
+    case ecSCPSScene::SCPSSceneVerifyFogotPassWord:
+        break;
+    case ecSCPSScene::SCPSSCeneNotifications:
+        break;
+    case ecSCPSScene::SCPSSCeneMyBooking:
+        break;
+    case ecSCPSScene::SCPSSCeneInvoices:
+        break;
+    case ecSCPSScene::MAX:
+        break;
+    default:
+        break;
+    }
 }
 
 void SCPSScene::onFinalize()

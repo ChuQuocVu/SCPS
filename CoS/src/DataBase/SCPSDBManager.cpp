@@ -150,7 +150,14 @@ void SCPSDBManager::createTables()
 
 void SCPSDBManager::onUpdate()
 {
-
+	for (auto table : m_DBTables)
+	{
+		// Update all tables exist
+		if (table.second)
+		{
+			table.second->onUpdate();
+		}
+	}
 }
 
 SCPS_Err SCPSDBManager::requestQuery(const ecTableID& _tableId, const int& _filterIndex, const std::string& _filterVal,const eCreateQueryType& _queryType, CallBack _callBack)
@@ -163,6 +170,13 @@ SCPS_Err SCPSDBManager::requestQuery(const ecTableID& _tableId, const int& _filt
 	}
 	else
 	{
+		IDBTable* pTable = m_DBTables[_tableId];
+		if (!pTable)
+		{
+			LOG_ERROR("DBTable is NULL of Invalid!");
+			return Err_DB_INFO_INVALID;
+		}
+
 		switch (_tableId)
 		{
 		case ecTableID::DB_ACCOUNT:
@@ -246,6 +260,13 @@ SCPS_Err SCPSDBManager::requestQuery(const ecTableID& _tableId, const int& _filt
 	}
 	else
 	{
+		IDBTable* pTable = m_DBTables[_tableId];
+		if (!pTable)
+		{
+			LOG_ERROR("DBTable is NULL of Invalid!");
+			return Err_DB_INFO_INVALID;
+		}
+
 		switch (_tableId)
 		{
 		case ecTableID::DB_VEHICLES:
@@ -328,6 +349,13 @@ SCPS_Err SCPSDBManager::requestQuery(const ecTableID& _tableId, const stSignUpIn
 	}
 	else
 	{
+		IDBTable* pTable = m_DBTables[_tableId];
+		if (!pTable)
+		{
+			LOG_ERROR("DBTable is NULL of Invalid!");
+			return Err_DB_INFO_INVALID;
+		}
+
 		switch (_tableId)
 		{
 		case ecTableID::DB_ACCOUNT:

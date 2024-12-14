@@ -15,6 +15,12 @@ DB_Vehicle::DB_Vehicle(const std::string& _tableName) :
 	m_tableId = ecTableID::DB_VEHICLES;
 }
 
+void DB_Vehicle::onUpdate()
+{
+	std::string phoneNumber = SharedData::getInstance()->getSignInInfomation().mPhoneNumber;
+	QString query = QString("SELECT * FROM %1 WHERE AccountID='%2'").arg(m_tableName.c_str()).arg(phoneNumber.c_str());
+}
+
 std::string DB_Vehicle::createQuery(const int& _queryIndex, const int& _filterIndex, const std::string& _filterVal)
 {
 	auto iter = g_mVehicleIndex.find(static_cast<ecFieldId>(_filterIndex));
