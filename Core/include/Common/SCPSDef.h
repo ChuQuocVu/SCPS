@@ -135,6 +135,9 @@
 #define ID_MY_CAR_ELEMENT_APPROVAL "label-car-approval"
 #define ID_MY_CAR_LIST_MY_CAR "list-my-car"
 
+// Scene my booking
+#define ID_MY_BOOKNG_LABLE_PARKING_SPOTID "label-parking-spotID"
+
 
 #define DEFAULT_STATE_STR "DEFAULT"
 #define PRESSED_STATE_STR "PRESSED"
@@ -370,6 +373,8 @@ enum class ecMethodId
     Scene_Add_New_Car_Button_Button_Pressed,
     Scene_Remove_Car_Button_Button_Pressed,
     Scene_New_Booking_Button_Button_Pressed,
+    Scene_My_Booking_Button_Check_In,
+    Scene_My_Booking_Button_Check_Out,
 
     // Label
     Scene_Verify_Label_Resend_Pressed,
@@ -398,6 +403,8 @@ enum class ecMethodId
     Booking_Add_New_Car,
     Booking_Remove_Car,
     Booking_New_Booking,
+    My_Booking_Check_In,
+    My_Booking_Check_Out,
 
     MAX
 
@@ -491,6 +498,7 @@ enum class ecTableID
 	DB_PARKING_SPOTS,		// ID for Table Parking Spot
 	DB_PARKING_RECORDS,		// ID for Table Parking Records
 	DB_BOOKING_RECORDS,		// ID for Table Booking Records
+    DB_BARRIERS,
 
 	MAX
 };
@@ -515,7 +523,8 @@ const std::unordered_map<std::string, ecTableID> g_DBTableMap =
     {"ParkingSpots", ecTableID::DB_PARKING_SPOTS},
     {"ParkingRecords", ecTableID::DB_PARKING_RECORDS},
     {"BookingRecords", ecTableID::DB_BOOKING_RECORDS},
-    {"RequestOTP", ecTableID::DB_REQUEST_OTP}
+    {"RequestOTP", ecTableID::DB_REQUEST_OTP},
+    {"Barriers", ecTableID::DB_BARRIERS}
 };
 // Define all field type -> Bit index
 enum class ecFieldId
@@ -535,6 +544,10 @@ enum class ecFieldId
     TABLE_VEHICLE_COLOR = BIT(8),
     TABLE_VEHICLE_APPROVED_STATUS = BIT(9),
 
+    // Table Barriers
+
+    TABLE_BARRIERS_PARKING_SPOT_ID = BIT(10),
+    TABLE_BARRIERS_STATUS = BIT(11),
     MAX
 };
 

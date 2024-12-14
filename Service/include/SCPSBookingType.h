@@ -6,5 +6,7 @@ enum class ecBookingActionID
 	None,
 	Booking_Add_New_Car,
 	Booking_Remove_Car,
+	My_Booking_Check_In,
+	My_Booking_Check_Out,
 	Max
 };

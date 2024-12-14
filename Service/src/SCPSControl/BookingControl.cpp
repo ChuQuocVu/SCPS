@@ -93,3 +93,24 @@ void BookingControl::onUpdateVehicleInfo(std::vector<QList<std::string>> _vehicl
 
     SharedData::getInstance()->setDBCarInformation(listCarInfo);
 }
+
+void BookingControl::CheckInSpotId()
+{
+    SCPS_Err err = Err_OK;
+    // Remove Car in DB
+    stParkingSpotId parkingSpotId = SharedData::getInstance()->getParkingSpotId();
+    QList<std::string> queryInput;
+    queryInput.emplace_back(parkingSpotId.mParkingSpotId);
+    queryInput.emplace_back("1");
+    err = CoS::DB::requestQuery(ecTableID::DB_BARRIERS, (int)ecFieldId::TABLE_BARRIERS_PARKING_SPOT_ID, queryInput, eCreateQueryType::QueryUpdate, nullptr);
+}
+
+void BookingControl::CheckOutSpotId()
+{
+    SCPS_Err err = Err_OK;
+    stParkingSpotId parkingSpotId = SharedData::getInstance()->getParkingSpotId();
+    QList<std::string> queryInput;
+    queryInput.emplace_back(parkingSpotId.mParkingSpotId);
+    queryInput.emplace_back("0");
+    err = CoS::DB::requestQuery(ecTableID::DB_BARRIERS, (int)ecFieldId::TABLE_BARRIERS_PARKING_SPOT_ID, queryInput, eCreateQueryType::QueryUpdate, nullptr);
+}

@@ -90,6 +90,13 @@ struct stCarRemoveInfo
     int m_removeIndex{ -1 };
 };
 
+struct stParkingSpotId
+{
+    stParkingSpotId() = default;
+    ~stParkingSpotId() = default;
+    std::string mParkingSpotId{ "" };
+};
+
 class WidgetBase;
 class SCPS_API SharedData
 {
@@ -130,6 +137,8 @@ public:
     void setChangePassWord(const stChangePassWord&);
     stChangePassWord getPassWordSceneChanged();
     void setChangePassInvalidBitMask(const int& _bitMask);
+    stParkingSpotId getParkingSpotId();
+    void setParkingSpotId(const stParkingSpotId&);
 
     // Information account
     void SetInformationAccount(const stSignUpInfo&);
@@ -161,6 +170,7 @@ private:
     stEditName m_EditName;
     stEditPhone m_PhoneEdit;
     stChangePassWord m_ChangePassWord;
+    stParkingSpotId m_ParkingSpotId;
     int m_signUpInvalidBitMask;
     int m_forGotPassWordBitMask;
     int m_resetPasswordBitMask;

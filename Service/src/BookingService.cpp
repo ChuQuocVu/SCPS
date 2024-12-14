@@ -73,6 +73,16 @@ bool BookingService::action(const int& _actionID, const int& _arg1)
         m_pBookingControl->removeCar();
         break;
     }
+    case ecBookingActionID::My_Booking_Check_In:
+    {
+        m_pBookingControl->CheckInSpotId();
+        break;
+    }
+    case ecBookingActionID::My_Booking_Check_Out:
+    {
+        m_pBookingControl->CheckOutSpotId();
+        break;
+    }
     default:
         break;
     }

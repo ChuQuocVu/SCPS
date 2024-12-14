@@ -2,6 +2,7 @@
 #include <Timer/SCPSTimerMonitor.h>
 #include <DataBase/DB/DB_Account.h>
 #include <DataBase/DB/DB_Vehicles.h>
+#include <DataBase/DB/DB_Barriers.h>
 
 bool SCPSDBManager::onInitialize(std::string _connectionStr)
 {
@@ -129,6 +130,9 @@ void SCPSDBManager::createTables()
 			case ecTableID::DB_PARKING_RECORDS:
 				break;
 			case ecTableID::DB_BOOKING_RECORDS:
+				break;
+			case ecTableID::DB_BARRIERS:
+				pTable = new DB_Barriers(tableName.toStdString());
 				break;
 			default:
 				LOG_WARNING("TableId is invalid!");
@@ -278,6 +282,27 @@ SCPS_Err SCPSDBManager::requestQuery(const ecTableID& _tableId, const int& _filt
 					// Perform Query
 					err = pVehicleTable->queryNonCallBack(queryStr.c_str());
 				}
+			}
+			default:
+				break;
+			}
+			break;
+		}
+		case ecTableID::DB_BARRIERS:
+		{
+			DB_Barriers* pBarriersTable = dynamic_cast<DB_Barriers*>(m_DBTables[_tableId]);
+			std::string queryStr = "";
+			switch (_queryType)
+			{
+			case eCreateQueryType::QueryUpdate:
+			{
+				queryStr = pBarriersTable->createQueryUpdate(_filterVal, _filterIndex, _filterVal.at(0));
+				if (queryStr.compare("") != 0)
+				{
+					// Perform Query
+					err = pBarriersTable->queryNonCallBack(queryStr.c_str());
+				}
+				break;
 			}
 			default:
 				break;

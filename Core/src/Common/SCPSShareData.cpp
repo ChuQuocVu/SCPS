@@ -243,3 +243,13 @@ stCarRemoveInfo SharedData::getVehicleRemoveInfo()
 {
     return m_carRemoveInfo;
 }
+
+stParkingSpotId SharedData::getParkingSpotId()
+{
+    return m_ParkingSpotId;
+}
+
+void SharedData::setParkingSpotId(const stParkingSpotId& _parkingSpotId)
+{
+    m_ParkingSpotId = _parkingSpotId;
+}

@@ -545,6 +545,17 @@ bool SCPSMethod::scene_method(const ecMethodId &_methodId, WidgetBase *_object, 
 
         break;
     }
+    case ecMethodId::Scene_My_Booking_Button_Check_In:
+    {
+        SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new MethodEvent(ecMethodId::My_Booking_Check_In, _object), ecEventRun::RunNow);
+        
+        break;
+    }
+    case ecMethodId::Scene_My_Booking_Button_Check_Out:
+    {
+        SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new MethodEvent(ecMethodId::My_Booking_Check_Out, _object), ecEventRun::RunNow);
+        break;
+    }
     default:
         break;
     }

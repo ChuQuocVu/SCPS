@@ -6,6 +6,7 @@
 #include <SCPSCommonType.h>
 #include <SCPSBookingType.h>
 #include <Component/SCPSTextField.h>
+#include <Component/SCPSLabel.h>
 #include <Controller/SCPSSceneManager.h>
 #include <Event/SCPSEventHandler.h>
 #include <Event/TransitionEvent.h>
@@ -29,6 +30,76 @@ bool SCPSMethod::booking_method(const ecMethodId& _methodId, WidgetBase* _object
     case ecMethodId::Booking_Remove_Car:
     {
         SCPS::Booking::action((int)ecBookingActionID::Booking_Remove_Car);
+        break;
+    }
+    case ecMethodId::My_Booking_Check_In:
+    {
+        stParkingSpotId parkingSpotId = stParkingSpotId();
+
+        WidgetBase* pFrameCar = _object->getParent();
+
+        if (pFrameCar)
+        {
+
+            WidgetBase* pLabelspotId = pFrameCar->getChild(ID_MY_BOOKNG_LABLE_PARKING_SPOTID);
+            if (pLabelspotId)
+            {
+                std::string textlael = dynamic_cast<SCPSLabel*> (pLabelspotId)->text().toStdString();
+                std::vector <std::string> idSpot = CommonFunc::splitString(textlael, '-');
+                parkingSpotId.mParkingSpotId = idSpot.at(1);
+            }
+            else
+            {
+                LOG_ERROR("Get label failded");
+                bRtn = false;
+            }
+
+        }
+        else
+        {
+            LOG_ERROR("Pointer Scene Null");
+            bRtn = false;
+        }
+        if (bRtn)
+        {
+            SharedData::getInstance()->setParkingSpotId(parkingSpotId);
+            SCPS::Booking::action((int)ecBookingActionID::My_Booking_Check_In);
+        }
+        break;
+    }
+    case ecMethodId::My_Booking_Check_Out:
+    {
+        stParkingSpotId parkingSpotId = stParkingSpotId();
+
+        WidgetBase* pFrameCar = _object->getParent();
+
+        if (pFrameCar)
+        {
+
+            WidgetBase* pLabelspotId = pFrameCar->getChild(ID_MY_BOOKNG_LABLE_PARKING_SPOTID);
+            if (pLabelspotId)
+            {
+                std::string textlael = dynamic_cast<SCPSLabel*> (pLabelspotId)->text().toStdString();
+                std::vector <std::string> idSpot = CommonFunc::splitString(textlael, '-');
+                parkingSpotId.mParkingSpotId = idSpot.at(1);
+            }
+            else
+            {
+                LOG_ERROR("Get label failded");
+                bRtn = false;
+            }
+
+        }
+        else
+        {
+            LOG_ERROR("Pointer Scene Null");
+            bRtn = false;
+        }
+        if (bRtn)
+        {
+            SharedData::getInstance()->setParkingSpotId(parkingSpotId);
+            SCPS::Booking::action((int)ecBookingActionID::My_Booking_Check_Out);
+        }
         break;
     }
     default:
