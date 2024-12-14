@@ -471,6 +471,23 @@ bool SCPSSceneManager::startScene(const ecSCPSScene &_sceneId)
 		}
 		break;
 	}
+	case ecSCPSScene::SCPSEditCar:
+	{
+		SCPSScene* pEditCarScene = dynamic_cast<SCPSScene*>(m_sceneMap[_sceneId]);
+		if (pEditCarScene)
+		{
+			SCPSTextField* pBrandTextField = dynamic_cast<SCPSTextField*>(pEditCarScene->getChild(ID_ADD_NEW_CAR_TEXTFIELD_BRAND));
+			pBrandTextField->setText("");
+			SCPSLabel* pSuccessLabel = dynamic_cast<SCPSLabel*>(pBrandTextField->getChild(ID_EDIT_CAR_LABEL_SUCCESS));
+			pSuccessLabel->setVisible(false);
+		}
+		else
+		{
+			LOG_ERROR("Failed to get Edit Car Scene!");
+			bRtn = false;
+		}
+		break;
+	}
 	default:
 		break;
 	}

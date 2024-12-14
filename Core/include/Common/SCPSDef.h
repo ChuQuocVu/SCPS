@@ -110,6 +110,9 @@
 #define ID_ADD_NEW_CAR_TEXTFIELD_BRAND "textField-brand"
 #define ID_ADD_NEW_CAR_LABEL_LICENSE_ALREADY_REGISTERED "label-this-license-plate-has-been-registered"
 
+// Scene Edit Car
+#define ID_EDIT_CAR_LABEL_SUCCESS "label-edit-name-success"
+
 /*------------------ Definitions for place holder string ------------------*/
 // Sign In Scene
 #define ID_SIGNIN_TEXTFIELD_ENTER_PHONE_NUMBER "textField-enter-your-phone-number"
@@ -237,6 +240,7 @@ enum class ecSCPSScene
     SCPSSCeneNotifications,
     SCPSSCeneMyBooking,
     SCPSSCeneInvoices,
+    SCPSEditCar,
     MAX
 };
 
@@ -334,7 +338,8 @@ const std::unordered_map<ecSCPSScene, std::string> g_vSCPSSceneList =
         {ecSCPSScene::SCPSSceneVerifyFogotPassWord, "scene-verify-resetpass"},
         {ecSCPSScene::SCPSSCeneNotifications, "scene-notification"},
         {ecSCPSScene::SCPSSCeneMyBooking, "scene-my-booking"},
-        {ecSCPSScene::SCPSSCeneInvoices, "scene-my-invoce"}
+        {ecSCPSScene::SCPSSCeneInvoices, "scene-my-invoce"},
+        {ecSCPSScene::SCPSEditCar, "scene-edit-car"}
 };
 
 #pragma endregion
