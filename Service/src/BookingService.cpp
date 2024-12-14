@@ -83,6 +83,11 @@ bool BookingService::action(const int& _actionID, const int& _arg1)
         m_pBookingControl->CheckOutSpotId();
         break;
     }
+    case ecBookingActionID::Booking_Load_List_Item:
+    {
+
+        break;
+    }
     default:
         break;
     }

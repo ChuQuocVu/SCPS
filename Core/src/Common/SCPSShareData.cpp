@@ -253,3 +253,25 @@ void SharedData::setParkingSpotId(const stParkingSpotId& _parkingSpotId)
 {
     m_ParkingSpotId = _parkingSpotId;
 }
+
+void SharedData::setBookingRecordInfomation(const stBookingRecord& _bookingRecord)
+{
+    m_bookingRecordInfo = _bookingRecord;
+}
+
+stBookingRecord SharedData::getBookingRecordInfomation()
+{
+    return m_bookingRecordInfo;
+}
+
+void SharedData::setBookingRecordInfoList(QList<stBookingRecord> _bookingRecordInfo)
+{
+    std::lock_guard<std::mutex> lock(m_shareDataLock);
+    m_bookingRecordInfoList = _bookingRecordInfo;
+}
+
+QList<stBookingRecord> SharedData::getBookingRecordInfoList()
+{
+    std::lock_guard<std::mutex> lock(m_shareDataLock);
+    return m_bookingRecordInfoList;
+}

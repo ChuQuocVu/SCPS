@@ -793,10 +793,52 @@ bool SCPSScene::processNotifyEvent(const ecNotifyType &_notifyType, const ecSCPS
                     stCarRemoveInfo removeInfo = SharedData::getInstance()->getVehicleRemoveInfo();
                     pListCar->removeCarAt(removeInfo.m_removeIndex);
                 }
+                else if (_arg1 == eNotifySubType::NotifySubType_List_Clear)
+                {
+                    // Clear all list
+                    pListCar->reset();
+                }
+                else
+                {
+                    // No action
+                }
             }
             else
             {
                 LOG_ERROR("Cannot get List Car!");
+                bRtn = false;
+            }
+            break;
+        }
+        case ecSCPSScene::SCPSSCeneMyBooking:
+        {
+            SCPSListCar* pListBooking = dynamic_cast<SCPSListCar*>(this->getChild(ID_MY_CAR_LIST_MY_CAR));
+            if (pListBooking)
+            {
+                if (_arg1 == eNotifySubType::NotifySubType_List_Add_New)
+                {
+                    // Create new Booking Record of list
+                    stBookingRecord record = SharedData::getInstance()->getBookingRecordInfomation();
+                    pListBooking->addNewCar(record);
+                }
+                //else if (_arg1 == eNotifySubType::NotifySubType_List_Remove)
+                //{
+                //    stCarRemoveInfo removeInfo = SharedData::getInstance()->getVehicleRemoveInfo();
+                //    pListBooking->removeCarAt(removeInfo.m_removeIndex);
+                //}
+                //else if (_arg1 == eNotifySubType::NotifySubType_List_Clear)
+                //{
+                //    // Clear all list
+                //    pListBooking->reset();
+                //}
+                else
+                {
+                    // No action
+                }
+            }
+            else
+            {
+                LOG_ERROR("Cannot get List My Booking!");
                 bRtn = false;
             }
             break;

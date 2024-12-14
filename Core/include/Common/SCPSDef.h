@@ -139,7 +139,12 @@
 #define ID_MY_CAR_LIST_MY_CAR "list-my-car"
 
 // Scene my booking
-#define ID_MY_BOOKNG_LABLE_PARKING_SPOTID "label-parking-spotID"
+#define ID_MY_BOOKNG_LABEL_LICENSE_PLATE "label-car-license-plate-booking"
+#define ID_MY_BOOKNG_LABEL_PARKING_SPOTID "label-parking-spotID"
+#define ID_MY_BOOKNG_LABEL_EXPIRED_TIME "label-expiry-time"
+#define ID_MY_BOOKNG_LABEL_STATUS_PARKING "label-status-parking"
+#define ID_MY_BOOKNG_LABEL_EXPIRED_STATUS "label-expiry-yes-no"
+#define ID_MY_BOOKNG_LABEL_TIME_START "label-time-mounth"
 
 
 #define DEFAULT_STATE_STR "DEFAULT"
@@ -410,6 +415,7 @@ enum class ecMethodId
     Booking_New_Booking,
     My_Booking_Check_In,
     My_Booking_Check_Out,
+    Booking_Load_List_Item,
 
     MAX
 
@@ -553,6 +559,14 @@ enum class ecFieldId
 
     TABLE_BARRIERS_PARKING_SPOT_ID = BIT(10),
     TABLE_BARRIERS_STATUS = BIT(11),
+
+    // Table BookingRecords
+    TABLE_BOOKING_RECORD_BOOKING_ID = BIT(20),
+    TABLE_BOOKING_RECORD_PARKING_SPOT_ID = BIT(21),
+    TABLE_BOOKING_RECORD_LICENSE_PLATE = BIT(22),
+    TABLE_BOOKING_RECORD_START_TIME = BIT(23),
+    TABLE_BOOKING_RECORD_BOOKING_PERIOD = BIT(24),
+    TABLE_BOOKING_RECORD_PRICE = BIT(25),
     MAX
 };
 
@@ -586,6 +600,9 @@ enum SCPS_Err
 
     Err_Max
 };
+
+#define DB_TIME_FORMAT "yyyy-MM-dd HH:mm:ss"
+#define DB_TIME_BOOKING_RECORD "dd/MM/yyyy"
 
 namespace CommonFunc
 {

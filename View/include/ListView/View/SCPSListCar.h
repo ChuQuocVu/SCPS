@@ -4,6 +4,7 @@
 #include <Interface/WidgetBase.h>
 
 class WidgetBase;
+struct stBookingRecord;
 class SCPS_API SCPSListCar : public QWidget, public WidgetBase
 {
 	Q_OBJECT
@@ -21,9 +22,11 @@ public:
 	// Modified APIs
 	virtual bool addNewCar(WidgetBase*);
 	virtual bool addNewCar(const std::string&, const std::string&, const bool&);
+	virtual bool addNewCar(stBookingRecord);
 	virtual void removeCarAt(const int&);		// Remove Car by index
 	virtual void removeCar(WidgetBase*);		// Remove Car by Object
 	virtual void removeCar(const std::string&);	// Remove Car by License Plate
+	virtual void reset();						// clear all list
 
 protected:
 	virtual bool makeChildList(CSS_MAP) override;

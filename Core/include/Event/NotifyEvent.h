@@ -24,7 +24,8 @@ enum eNotifySubType
 	None = 0,
 	NotifySubType_Data_Exist,
 	NotifySubType_List_Add_New,
-	NotifySubType_List_Remove
+	NotifySubType_List_Remove,
+	NotifySubType_List_Clear
 };
 
 class WidgetBase;

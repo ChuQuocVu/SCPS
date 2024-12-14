@@ -41,7 +41,7 @@ bool SCPSMethod::booking_method(const ecMethodId& _methodId, WidgetBase* _object
         if (pFrameCar)
         {
 
-            WidgetBase* pLabelspotId = pFrameCar->getChild(ID_MY_BOOKNG_LABLE_PARKING_SPOTID);
+            WidgetBase* pLabelspotId = pFrameCar->getChild(ID_MY_BOOKNG_LABEL_PARKING_SPOTID);
             if (pLabelspotId)
             {
                 std::string textlael = dynamic_cast<SCPSLabel*> (pLabelspotId)->text().toStdString();
@@ -76,7 +76,7 @@ bool SCPSMethod::booking_method(const ecMethodId& _methodId, WidgetBase* _object
         if (pFrameCar)
         {
 
-            WidgetBase* pLabelspotId = pFrameCar->getChild(ID_MY_BOOKNG_LABLE_PARKING_SPOTID);
+            WidgetBase* pLabelspotId = pFrameCar->getChild(ID_MY_BOOKNG_LABEL_PARKING_SPOTID);
             if (pLabelspotId)
             {
                 std::string textlael = dynamic_cast<SCPSLabel*> (pLabelspotId)->text().toStdString();
@@ -100,6 +100,11 @@ bool SCPSMethod::booking_method(const ecMethodId& _methodId, WidgetBase* _object
             SharedData::getInstance()->setParkingSpotId(parkingSpotId);
             SCPS::Booking::action((int)ecBookingActionID::My_Booking_Check_Out);
         }
+        break;
+    }
+    case ecMethodId::Booking_Load_List_Item:
+    {
+        SCPS::Booking::action((int)ecBookingActionID::Booking_Load_List_Item);
         break;
     }
     default:

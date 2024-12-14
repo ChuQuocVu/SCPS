@@ -295,6 +295,8 @@ bool SceneControl::signIn()
 	{
 		LOG_INFO("All information is valid! Move to Home Scene!");
 		SharedData::getInstance()->setSignInInformation(signInInfo);
+		// Load all List item
+		
 		// Notify change scene to Scene Home
 		SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(ecSCPSScene::SCPSHome, ecTransitionType::Transition, ecTransitionSubType::Transition_Forward_Force), ecEventRun::RunNow);
 	}

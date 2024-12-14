@@ -16,7 +16,9 @@ public:
 	virtual void removeCar();
 	virtual void CheckInSpotId();
 	virtual void CheckOutSpotId();
+	virtual void loadListItem();
 
 	// CallBacks
 	virtual void onUpdateVehicleInfo(std::vector<QList<std::string>>);
+	virtual void onUpdateBookingRecordInfo(std::vector<QList<std::string>>);
 };

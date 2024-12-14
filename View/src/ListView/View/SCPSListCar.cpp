@@ -286,6 +286,69 @@ bool SCPSListCar::addNewCar(const std::string& _licensePlate, const std::string&
     return bRtn;
 }
 
+bool SCPSListCar::addNewCar(stBookingRecord _bookingRecord)
+{
+    bool bRtn = true;
+    WidgetBase* pNewCar = g_pCreator->createComponent(ecWidgetType::Frame, "frame-car", this->toWidgetInterface(), this);
+
+    // Resize list to origin size before add new element
+    this->resize(m_originWidth, m_originHeigh);
+
+    if (pNewCar)
+    {
+        std::string sCSSStyle = m_cssMap[std::string(".").append(pNewCar->getId())];
+        if (!pNewCar->onInitialize(sCSSStyle))
+        {
+            qDebug() << "Failed to init component " << pNewCar->getId().c_str();
+            pNewCar->onFinalize();
+            SCPS_FREE_MEMORY(pNewCar)
+                bRtn = false;
+        }
+        double newCarItemHeight = pNewCar->toWidgetInterface()->height();
+        double moveFactorY = (double)m_carNum * (newCarItemHeight + m_mainFormat.mSpacing);
+        pNewCar->toWidgetInterface()->move(0, moveFactorY);
+    }
+    else
+    {
+        LOG_ERROR("Failed to alocated New Car memory!");
+        bRtn = false;
+    }
+
+    if (bRtn)
+    {
+        WidgetBase* pWidget = nullptr;
+
+        // Set Information for new Car
+        pWidget = pNewCar->getChild(ID_MY_BOOKNG_LABEL_LICENSE_PLATE);
+        dynamic_cast<SCPSLabel*>(pWidget)->setText(QString(_bookingRecord.mLicensePlate.c_str()));
+
+        pWidget = pNewCar->getChild(ID_MY_BOOKNG_LABEL_PARKING_SPOTID);
+        dynamic_cast<SCPSLabel*>(pWidget)->setText(QString(_bookingRecord.mParkingSpotID.c_str()));
+
+        pWidget = pNewCar->getChild(ID_MY_BOOKNG_LABEL_EXPIRED_TIME);
+        dynamic_cast<SCPSLabel*>(pWidget)->setText(QString(_bookingRecord.calculateExpiredTime().c_str()));
+
+        pWidget = pNewCar->getChild(ID_MY_BOOKNG_LABEL_STATUS_PARKING);
+        dynamic_cast<SCPSLabel*>(pWidget)->setText("Paid");
+
+        pWidget = pNewCar->getChild(ID_MY_BOOKNG_LABEL_EXPIRED_STATUS);
+        std::string sExpiredTime = _bookingRecord.calculateExpiredTime();
+        QDateTime dateTime = QDateTime::fromString(sExpiredTime.c_str(), DB_TIME_FORMAT);
+        std::string sExpiredStatus = dateTime < QDateTime::currentDateTime() ? "Yes" : "No";
+        dynamic_cast<SCPSLabel*>(pWidget)->setText(sExpiredStatus.c_str());
+
+        pWidget = pNewCar->getChild(ID_MY_BOOKNG_LABEL_TIME_START);
+        QDateTime startTime = QDateTime::fromString(_bookingRecord.mStartTime.c_str(), DB_TIME_FORMAT);
+        std::string sStartTime = startTime.toString(DB_TIME_BOOKING_RECORD).toStdString();
+        dynamic_cast<SCPSLabel*>(pWidget)->setText(sStartTime.c_str());
+
+        // If New Car is valid -> Add new Car into List
+        m_carList.emplace_back(pNewCar);
+    }
+
+    return bRtn;
+}
+
 void SCPSListCar::removeCar(WidgetBase* _car)
 {
     for (auto iter = m_carList.begin(); iter != m_carList.end(); iter++)
@@ -337,4 +400,18 @@ int SCPSListCar::carIndex(WidgetBase* _pCar)
     }
 
     return m_carList.indexOf(_pCar);
+}
+
+void SCPSListCar::reset()
+{
+    // Cleanning memory
+    for (auto field : m_carList)
+    {
+        field->onFinalize();
+        SCPS_FREE_MEMORY(field)
+    }
+
+    m_carList.clear();
+    QList<WidgetBase*>().swap(m_carList);
+    m_carNum = 0;
 }
