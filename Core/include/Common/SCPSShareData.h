@@ -11,6 +11,7 @@ struct stSignUpInfo
     std::string mPassWord{""};
     std::string mConfirmPassWord{""};
     std::string mFullName{""};
+    bool mIsApproved{ true };
 };
 
 struct stPhoneForgotInfor
@@ -27,6 +28,17 @@ struct stSignInInfo
 
     std::string mPhoneNumber{""};
     std::string mPassword{""};
+};
+
+struct stQueryAccountInfo
+{
+    stQueryAccountInfo() = default;
+    ~stQueryAccountInfo() = default;
+
+    std::string mAccountId{ "" };
+    std::string mPassWord{ "" };
+    std::string mFullName{ "" };
+    bool mApproveStatus{ false };
 };
 
 struct stResetPassWordInfo
@@ -58,6 +70,31 @@ struct stChangePassWord
     std::string mOldPassWord{ "" };
     std::string mNewPassWord{ "" };
     std::string mConfirmPass{ "" };
+};
+
+struct stCarInfo
+{
+    stCarInfo() = default;
+    ~stCarInfo() = default;
+    std::string mLicensePlate{ "" };
+    std::string mBrand{ "" };
+    std::string mColor{ "Red" };
+    std::string mIsApproved{ "Approved" };
+};
+
+struct stCarRemoveInfo
+{
+    stCarRemoveInfo() = default;
+    ~stCarRemoveInfo() = default;
+    std::string mLicensePlate{ "" };
+    int m_removeIndex{ -1 };
+};
+
+struct stParkingSpotId
+{
+    stParkingSpotId() = default;
+    ~stParkingSpotId() = default;
+    std::string mParkingSpotId{ "" };
 };
 
 class WidgetBase;
@@ -100,10 +137,24 @@ public:
     void setChangePassWord(const stChangePassWord&);
     stChangePassWord getPassWordSceneChanged();
     void setChangePassInvalidBitMask(const int& _bitMask);
+    stParkingSpotId getParkingSpotId();
+    void setParkingSpotId(const stParkingSpotId&);
 
     // Information account
     void SetInformationAccount(const stSignUpInfo&);
     stSignUpInfo* GetInformationAccoutByPhone(const std::string&);
+
+    // Car Information
+    void setCarInformation(const stCarInfo&);
+    stCarInfo getCarInformation();
+    void setDBCarInformation(std::vector<stCarInfo>);
+    std::vector<stCarInfo> getDBCarInformation();
+    void setVehicleRemoveInfo(const stCarRemoveInfo&);
+    stCarRemoveInfo getVehicleRemoveInfo();
+
+    // Query Account Info
+    stQueryAccountInfo getQueryAccountInfo();
+    void setQueryAccountInfo(const stQueryAccountInfo&);
 
 private:
     SharedData() = default;
@@ -119,6 +170,7 @@ private:
     stEditName m_EditName;
     stEditPhone m_PhoneEdit;
     stChangePassWord m_ChangePassWord;
+    stParkingSpotId m_ParkingSpotId;
     int m_signUpInvalidBitMask;
     int m_forGotPassWordBitMask;
     int m_resetPasswordBitMask;
@@ -134,4 +186,12 @@ private:
     std::mutex m_shareDataLock;
     stSignInInfo m_signInInfo;
     int m_signInInvalidBitMask;
+
+    // Car Infor
+    stCarInfo m_carInfo;
+    std::vector<stCarInfo> m_DBVehicleInfos;
+    stCarRemoveInfo m_carRemoveInfo;
+    
+    // Query
+    stQueryAccountInfo m_DBAccountInfo;
 };

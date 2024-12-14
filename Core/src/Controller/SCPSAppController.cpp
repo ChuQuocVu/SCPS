@@ -9,6 +9,7 @@
 #include <Timer/SCPSTimer.h>
 #include <Controller/SCPSCore.h>
 #include <Controller/SCPSSceneManager.h>
+#include <DataBase/SCPSDBManager.h>
 
 extern SCPSCreator *createSCPSCreator();
 extern void destroySCPSCreator();
@@ -77,6 +78,14 @@ bool SCPSAppController::onInitialize()
         return false;
     }
 
+    // Init DataBase
+    g_pCreator->createDBManager();
+    if (!g_pDBManager->onInitialize())
+    {
+        LOG_ERROR("Failed to create & Init DataBase Management! Exit!");
+        return false;
+    }
+
     // Create and mapping SceneId with Function to create it in g_sceneFactory
     g_pCreator->createScenesFactory();
 
@@ -120,7 +129,7 @@ void SCPSAppController::run()
     SCPSTimer::getInstance()->m_timer.start(SCPS_MAIN_DELAYTIME);
     // Show List Scene on the Screen
 
-    ecSCPSScene startUpSceneId = ecSCPSScene::SCPSMyCar;
+    ecSCPSScene startUpSceneId = ecSCPSScene::SCPSSCeneMyBooking;
     SCPSSceneManager::getInstance()->switchToScene(startUpSceneId);
     SharedData::getInstance()->setCurrentScene(startUpSceneId);
 
@@ -149,6 +158,10 @@ void SCPSAppController::onUpdate()
 
 void SCPSAppController::onRendering()
 {
+    // Update Scene
+    SCPSSceneManager::getInstance()->onUpdate();
+
+    // Update Switch Scene
     ecSCPSScene currentScene = SharedData::getInstance()->getCurrentScene();
     SCPSSceneManager::getInstance()->switchToScene(currentScene);
 }

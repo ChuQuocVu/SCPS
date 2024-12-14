@@ -1,17 +1,25 @@
 #include <Factory/Creator.h>
+// Components/SCPSLists
 #include <Component/SCPSScene.h>
 #include <Component/SCPSFrame.h>
 #include <Component/SCPSLabel.h>
 #include <Component/SCPSButton.h>
 #include <Component/SCPSTextField.h>
 #include <ListView/View/SCPSListOTP.h>
-#include <SceneService.h>
-#include <Controller/SCPSCore.h>
 #include <ListView/View/SCPSListView.h>
+#include <ListView/View/SCPSListCar.h>
 #include <ListView/Delegate/SCPSListItem.h>
+// Services
+#include <SceneService.h>
+#include <SearchService.h>
+#include <BookingService.h>
+#include <Controller/SCPSCore.h>
+// DB
+#include <DataBase/SCPSDBManager.h>
 
 SCPSCreator *g_pCreator = nullptr;
 SCPSCore *g_pCore = nullptr;
+SCPSDBManager* g_pDBManager = nullptr;
 std::unordered_map<ecServiceId, ServiceBase *> g_servicePtrList = {};
 std::unordered_map<ecSCPSScene, std::function<WidgetBase *()>> g_sceneFactory = {};
 
@@ -55,6 +63,9 @@ WidgetBase *SCPSCreator::createComponent(const ecWidgetType &_type, const std::s
         break;
     case ecWidgetType::ListOTP:
         component = new SCPSListOTP(_parent, _ref, _id);
+        break;
+    case ecWidgetType::ListCar:
+        component = new SCPSListCar(_parent, _ref, _id);
         break;
     case ecWidgetType::ListView:
         // Implement create ListView here...
@@ -111,6 +122,20 @@ bool SCPSCreator::createService()
         {
         case ecServiceId::Scene:
             if (!addServicePtr(new SceneService()))
+            {
+                LOG_ERROR("Failed to add SystemService");
+                bRtn = false;
+            }
+            break;
+        case ecServiceId::Search:
+            if (!addServicePtr(new SearchService()))
+            {
+                LOG_ERROR("Failed to add SystemService");
+                bRtn = false;
+            }
+            break;
+        case ecServiceId::Booking:
+            if (!addServicePtr(new BookingService()))
             {
                 LOG_ERROR("Failed to add SystemService");
                 bRtn = false;
@@ -182,4 +207,18 @@ void SCPSCreator::createScenesFactory()
             return createComponent(ecWidgetType::Scene, id, nullptr, nullptr);
         };
     }
+}
+
+void SCPSCreator::createDBManager()
+{
+    if (!g_pDBManager)
+    {
+        g_pDBManager = new SCPSDBManager();
+    }
+}
+
+void SCPSCreator::destroyDBManager(SCPSDBManager* _dbManager)
+{
+    _dbManager->onFinalize();
+    SCPS_FREE_MEMORY(_dbManager)
 }

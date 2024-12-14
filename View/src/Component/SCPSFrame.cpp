@@ -67,6 +67,21 @@ void SCPSFrame::onFinalize()
 
 void SCPSFrame::mousePressEvent(QMouseEvent *e)
 {
-    ecMethodId methodId = SCPSEnumDeclare::getInstance()->convertToMethodId(m_id);
-    SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new MethodEvent(methodId,this));
+    // Only handle mouse click at SCPSLabel when it is clickable
+    if (m_mainFormat.mClickable)
+    {
+        ecMethodId methodId = SCPSEnumDeclare::getInstance()->convertToMethodId(m_id);
+
+        if (methodId != ecMethodId::None && methodId != ecMethodId::MAX)
+        {
+            // Sent event to EventHandler
+            SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new MethodEvent(methodId, this));
+        }
+        else
+        {
+            LOG_WARNING("This Frame does not support MethodId yet!");
+        }
+    }
+
+    QFrame::mousePressEvent(e);
 }

@@ -2,6 +2,97 @@
 	type: Scene;
 }
 
+.list-my-car
+{
+	.main
+	{
+		type: ListCar;
+		padding: 150 19 107 17;
+		spacing: 21;
+		delegate-num: 0;
+		scroll: true;
+	}
+	
+	.frame-car
+	{
+		.main
+		{	
+			type: Frame;
+			padding: 0 0 431 0;
+		}
+		.label-car-license-plate
+		{
+			.main
+			{
+				type: Label;
+				padding: 11 14 89 207;
+				color: #333333;
+				text-align: left;
+				font-type: Bold;
+				font-family: Roboto/Roboto-Bold.ttf;
+				content: 30E - 666.79;
+			}
+		}
+		.label-car-brand
+		{
+			.main
+			{
+				type: Label;
+				padding: 48 14 52 239;
+				color: #333333;
+				text-align: left;
+				font-type: Regular;
+				font-family: Roboto/Roboto-Regular.ttf;
+				content: Brand - Toyota;
+				wrap: false;
+			}
+		}
+		.label-car-approval
+		{
+			.main
+			{
+				type: Label;
+				padding: 79 14 21 265;
+				color: #333333;
+				text-align: left;
+				font-type: Regular;
+				font-family: Roboto/Roboto-Regular.ttf;
+				content: Approved;
+			}
+		}
+		.label-car-edit
+		{
+			.main
+			{
+				type: Label;
+				padding: 6 296 94 20;
+				color: #6467DC;
+				text-align: left;
+				font-type: Regular;
+				font-family: Roboto/Roboto-Regular.ttf;
+				content: edit;
+				clickable: true;
+			}
+		}
+		.button-my-car-booking
+		{
+			.main
+			{
+				type: Button;
+				padding: 44 252 53.35 20;
+			}
+		}
+		.button-my-car-remove
+		{
+			.main
+			{
+				type: Button;
+				padding: 84 252 13.35 20;
+			}
+		}
+	}
+}
+
 .label-my-car
 {
     .main

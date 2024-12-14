@@ -36,7 +36,7 @@ bool SCPSLabel::onInitialize(const std::string & _inputStr)
     this->setAlignment(m_mainFormat.mTextAlign);
     this->adjustSize();
     this->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
-    this->setWordWrap(true);
+    this->setWordWrap(m_mainFormat.mWrapable);
 
     // Make StyleSheet
     if (!this->makeStyleSheet())
@@ -97,4 +97,6 @@ void SCPSLabel::mousePressEvent(QMouseEvent* event)
             LOG_WARNING("This label does not support MethodId yet!");
         }
     }
+
+    QLabel::mousePressEvent(event);
 }

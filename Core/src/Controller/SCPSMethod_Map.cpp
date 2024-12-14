@@ -1,12 +1,18 @@
 #include <Controller/SCPSMethod.h>
+#include <Event/NotifyEvent.h>
+#include <Event/MethodEvent.h>
 #include <Common/SCPSEnumDeclare.h>
 #include <Common/SCPSDef.h>
 #include <Common/SCPSShareData.h>
 #include <SCPS.h>
 #include <SCPSSceneType.h>
+#include <SCPSSearchType.h>
 #include <Component/SCPSTextField.h>
 #include <Component/SCPSScene.h>
+#include <Component/SCPSFrame.h>
+#include <Component/SCPSLabel.h>
 #include <ListView/View/SCPSListOTP.h>
+#include <ListView/View/SCPSListCar.h>
 
 bool SCPSMethod::scene_method(const ecMethodId &_methodId, WidgetBase *_object, const std::string &_objectName, const std::string &_keyword, const int &_arg1, const int &_arg2)
 {
@@ -59,7 +65,20 @@ bool SCPSMethod::scene_method(const ecMethodId &_methodId, WidgetBase *_object, 
         if (bRtn)
         {
             SharedData::getInstance()->setSignInInformation(signInInfo);
-            bRtn = SCPS::Scene::action((int)ecSceneActionID::Scene_SignIn_Button_Pressed);
+            bool err = true;
+            err = SCPS::Search::action((int)ecSearchActionID::Search_Account_By_PhoneNumber);
+            // If Account does not exist in DB
+            if ((int)err == 1)
+            {
+                LOG_WARNING("Account is not exist!");
+                SharedData::getInstance()->setSignInInvalidBitMask(3);
+		        SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSSignIn, ecNotifyType::Notify_Invalid_Information), ecEventRun::RunNow);
+            }
+            // If Account Exist --> Compare User input with DB Information
+            else
+            {
+                bRtn = SCPS::Scene::action((int)ecSceneActionID::Scene_SignIn_Button_Pressed);
+            }
         }
 
         break;
@@ -131,7 +150,23 @@ bool SCPSMethod::scene_method(const ecMethodId &_methodId, WidgetBase *_object, 
         if (bRtn)
         {
             SharedData::getInstance()->setSignUpInformation(signUpInfo);
-            bRtn = SCPS::Scene::action((int)ecSceneActionID::Scene_SignUp_Button_Pressed);
+            stSignInInfo checkid = stSignInInfo();
+            checkid.mPhoneNumber = signUpInfo.mPhoneNumber;
+            SharedData::getInstance()->setSignInInformation(checkid);
+            bool err = true;
+            err = SCPS::Search::action((int)ecSearchActionID::Search_Account_By_PhoneNumber);
+
+            if ((int)err == 0)
+            {
+                LOG_WARNING("Account is exist!");
+                SharedData::getInstance()->setSignUpInvalidBitMask(15);
+                SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSSignUp, ecNotifyType::Notify_Invalid_Information), ecEventRun::RunNow);
+            }
+            else
+            {
+                bRtn = SCPS::Scene::action((int)ecSceneActionID::Scene_SignUp_Button_Pressed);
+            }
+            
         }
 
         break;
@@ -166,7 +201,21 @@ bool SCPSMethod::scene_method(const ecMethodId &_methodId, WidgetBase *_object, 
         if (bRtn)
         {
             SharedData::getInstance()->setPhoneNumberForgot(phoneForgot);
-            bRtn = SCPS::Scene::action((int)ecSceneActionID::Scene_Button_Next_Forgot_PassWord);
+            stSignInInfo checkid = stSignInInfo();
+            checkid.mPhoneNumber = phoneForgot.mPhoneNumber;
+            SharedData::getInstance()->setSignInInformation(checkid);
+            bool err = true;
+            err = SCPS::Search::action((int)ecSearchActionID::Search_Account_By_PhoneNumber);
+            if ((int)err == 1)
+            {
+                SharedData::getInstance()->setForGotPasswordBitmask(15);
+                SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSForgotPassWord, ecNotifyType::Notify_Invalid_Information), ecEventRun::RunNow);
+                LOG_INFO("Phone number is Invalid please fill it");
+            }
+            else
+            {
+                bRtn = SCPS::Scene::action((int)ecSceneActionID::Scene_Button_Next_Forgot_PassWord);
+            }
         }
 
         break;
@@ -451,6 +500,60 @@ bool SCPSMethod::scene_method(const ecMethodId &_methodId, WidgetBase *_object, 
             bRtn = SCPS::Scene::action((int)ecSceneActionID::Scene_EditPass_Button_ChangePass);
         }
 
+        break;
+    }
+    case ecMethodId::Scene_Add_New_Car_Button_Button_Pressed:
+    {
+        // Collect car's infor user inputted
+        stCarInfo carInfo = SharedData::getInstance()->getCarInformation();
+        SCPSScene* pAddNewCarScene = dynamic_cast<SCPSScene*>(_object->getParent());
+        if (pAddNewCarScene)
+        {
+            SCPSTextField* pTextField = nullptr;
+            pTextField = dynamic_cast<SCPSTextField*>(pAddNewCarScene->getChild(ID_ADD_NEW_CAR_TEXTFIELD_LICENSE_PLATE));
+            carInfo.mLicensePlate = pTextField->text().toStdString();
+            pTextField = dynamic_cast<SCPSTextField*>(pAddNewCarScene->getChild(ID_ADD_NEW_CAR_TEXTFIELD_BRAND));
+            carInfo.mBrand = pTextField->text().toStdString();
+            SharedData::getInstance()->setCarInformation(carInfo);
+
+            // Add Event to perform add new vehicle
+            SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new MethodEvent(ecMethodId::Booking_Add_New_Car, _object), ecEventRun::RunNow);
+        }
+        else
+        {
+            LOG_ERROR("Failed to get Scene Add New Car!");
+            bRtn = false;
+        }
+        break;
+    }
+    case ecMethodId::Scene_Remove_Car_Button_Button_Pressed:
+    {
+        // Remove Car from DB
+        SCPSFrame* pCarItem = dynamic_cast<SCPSFrame*>(_object->getParent());
+        SCPSListCar* pListCar = dynamic_cast<SCPSListCar*>(pCarItem->getParent());
+
+        // Get Car's License
+        std::string sCarLicense = dynamic_cast<SCPSLabel*>(pCarItem->getChild(ID_MY_CAR_ELEMENT_LICENSE_PLATE))->text().toStdString();
+        int removeIdx = pListCar->carIndex(pCarItem);
+        stCarRemoveInfo removeInfo;
+        removeInfo.mLicensePlate = sCarLicense;
+        removeInfo.m_removeIndex = removeIdx;
+
+        SharedData::getInstance()->setVehicleRemoveInfo(removeInfo);
+
+        SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new MethodEvent(ecMethodId::Booking_Remove_Car, _object), ecEventRun::RunNow);
+
+        break;
+    }
+    case ecMethodId::Scene_My_Booking_Button_Check_In:
+    {
+        SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new MethodEvent(ecMethodId::My_Booking_Check_In, _object), ecEventRun::RunNow);
+        
+        break;
+    }
+    case ecMethodId::Scene_My_Booking_Button_Check_Out:
+    {
+        SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new MethodEvent(ecMethodId::My_Booking_Check_Out, _object), ecEventRun::RunNow);
         break;
     }
     default:

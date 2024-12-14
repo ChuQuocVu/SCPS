@@ -22,7 +22,8 @@
 */
 /* -------------------------------------------------------------------------------------------------------------- */
 
-#define CSS_REGEX_RULE R"((\.[\w-]+)\s*\{((?:[^{}]|\{(?:[^{}]*|\{[^{}]*\})*\})*)\})"
+//#define CSS_REGEX_RULE R"((\.[\w-]+)\s*\{((?:[^{}]|\{(?:[^{}]*|\{[^{}]*\})*\})*)\})"
+#define CSS_REGEX_RULE R"((\.[\w-]+)\s*\{((?:[^{}]|\{(?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*\})*)\})"
 #define CSS_MAP std::unordered_map<std::string, std::string>
 #define RESOURCE_PREFIX ":/Resource/Assest/"
 
@@ -104,6 +105,11 @@
 #define ID_ICON_SHOW_PASSWORD "show-password"
 #define ID_ICON_HIDE_PASSWORD "hide-password"
 
+// Scene Add New Car
+#define ID_ADD_NEW_CAR_TEXTFIELD_LICENSE_PLATE "textField-license-plate"
+#define ID_ADD_NEW_CAR_TEXTFIELD_BRAND "textField-brand"
+#define ID_ADD_NEW_CAR_LABEL_LICENSE_ALREADY_REGISTERED "label-this-license-plate-has-been-registered"
+
 /*------------------ Definitions for place holder string ------------------*/
 // Sign In Scene
 #define ID_SIGNIN_TEXTFIELD_ENTER_PHONE_NUMBER "textField-enter-your-phone-number"
@@ -122,6 +128,15 @@
 #define ID_EDIT_PASS_LABEL_CHANGE_SUCCESS "label-edit-name-success"
 #define ID_EDIT_PASS_LABEL_PASSWORD_NOT_MATCH "label-password-not-match"
 #define ID_EDIT_PASS_LABEL_PASSWORD_OLD_WRONG "label-password-old-wrong"
+
+// Scene My Car
+#define ID_MY_CAR_ELEMENT_LICENSE_PLATE "label-car-license-plate"
+#define ID_MY_CAR_ELEMENT_BRAND "label-car-brand"
+#define ID_MY_CAR_ELEMENT_APPROVAL "label-car-approval"
+#define ID_MY_CAR_LIST_MY_CAR "list-my-car"
+
+// Scene my booking
+#define ID_MY_BOOKNG_LABLE_PARKING_SPOTID "label-parking-spotID"
 
 
 #define DEFAULT_STATE_STR "DEFAULT"
@@ -150,6 +165,7 @@ enum class ecWidgetType
     TextField,
     ListItem,
     ListOTP,
+    ListCar,
     MAX
 };
 
@@ -262,6 +278,7 @@ struct stFormat
     std::string mContent{""};
     double mLineHeight{0};
     bool mClickable{false};
+    bool mWrapable{ true };
 
     // Atribute for TextField
     std::string mPlaceContent{""};
@@ -275,6 +292,7 @@ struct stFormat
     // Attribute for List
     int mDelegateNum{0};
     double mSpacing{0};
+    bool mScrollable{ false };
 
     // Atribute for Button
     std::string mContentButton{""};
@@ -334,6 +352,7 @@ const std::unordered_map<ecSCPSScene, std::string> g_vSCPSSceneList =
 enum class ecMethodId
 {
     None = 0,
+    // Common buttons
     Scene_Global_Next_Button_Pressed,
     Scene_SignIn_Button_Pressed,
     Scene_SignUp_Button_Pressed,
@@ -350,6 +369,12 @@ enum class ecMethodId
     Scene_Verify_Button_Resend,
     Scene_Verify_Button_Exit,
     Scene_Verify_Forgot_Pass_Button_Submit,
+    Scene_MyCar_Button_New_Car_Pressed,
+    Scene_Add_New_Car_Button_Button_Pressed,
+    Scene_Remove_Car_Button_Button_Pressed,
+    Scene_New_Booking_Button_Button_Pressed,
+    Scene_My_Booking_Button_Check_In,
+    Scene_My_Booking_Button_Check_Out,
 
     // Label
     Scene_Verify_Label_Resend_Pressed,
@@ -373,6 +398,14 @@ enum class ecMethodId
     Scene_Home_Invoice_Pressed,
     Scene_Account_Button_PassWord,
     Scene_EditPass_Button_ChangePass,
+
+    // Booking Service
+    Booking_Add_New_Car,
+    Booking_Remove_Car,
+    Booking_New_Booking,
+    My_Booking_Check_In,
+    My_Booking_Check_Out,
+
     MAX
 
     // Clicked Widget method...
@@ -399,6 +432,8 @@ enum class ecServiceId
 {
     None = -1,
     Scene,
+    Search,
+    Booking,
 
     MAX
 };
@@ -421,6 +456,107 @@ enum class ecServiceId
 
 #pragma endregion
 
+#pragma region DB Definition
+/* -------------------------------------------------------------------------------------------------------------- */
+/*
+
+                                                  DB Definition
+
+*/
+/* -------------------------------------------------------------------------------------------------------------- */
+
+// DB Driver
+#define DB_DRIVER_TYPE "QODBC"
+#define DB_DRIVER_NAME "ODBC Driver 17 for SQL Server"
+// DB SQL Server
+#define DB_SERVER "157.66.219.15"
+// DB Port
+#define DB_PORT_DEFAULT "3306"
+#define DB_PORT_PRIMARY "1433"
+#define DB_PORT_SECONDARY "39715"
+// DB Name
+#define DB_NAME "SmartCarParkingDB"
+// DB UserID & PW
+#define DB_USERID "admin"
+#define DB_PASSWORD "123"
+
+// Database Table names
+#define DB_TABLE_ACCOUNT "Account"
+#define DB_TABLE_VEHICLES "Vehicles"
+#define DB_TABLE_PARKING_SPOTS "ParkingSpots"
+#define DB_TABLE_PARKING_RECORDS "ParkingRecords"
+#define DB_TABLE_BOOKING_RECORDS "BookingRecords"
+
+// Database Table ID
+enum class ecTableID
+{
+	None = 0,
+
+	DB_ACCOUNT,			// ID for Table Account
+	DB_REQUEST_OTP,		// ID for Table RequestOTP
+	DB_VEHICLES,		// ID for Table Vehicle
+	DB_PARKING_SPOTS,		// ID for Table Parking Spot
+	DB_PARKING_RECORDS,		// ID for Table Parking Records
+	DB_BOOKING_RECORDS,		// ID for Table Booking Records
+    DB_BARRIERS,
+
+	MAX
+};
+
+enum class eCreateQueryType
+{
+    None = 0,
+    QuerySeach, // ex : SECLECT *FROM TABLE* WHERE
+    QueryInsert, // ex : INSERT IN TO TABEL
+    QueryDelete,
+    QueryUpdate,
+    QueryUpdateName,
+    QueryUpdatePassWord,
+
+    MAX
+};
+
+const std::unordered_map<std::string, ecTableID> g_DBTableMap =
+{
+    {"Account", ecTableID::DB_ACCOUNT},
+    {"Vehicles", ecTableID::DB_VEHICLES},
+    {"ParkingSpots", ecTableID::DB_PARKING_SPOTS},
+    {"ParkingRecords", ecTableID::DB_PARKING_RECORDS},
+    {"BookingRecords", ecTableID::DB_BOOKING_RECORDS},
+    {"RequestOTP", ecTableID::DB_REQUEST_OTP},
+    {"Barriers", ecTableID::DB_BARRIERS}
+};
+// Define all field type -> Bit index
+enum class ecFieldId
+{
+    NONE,
+
+    // Account Table
+    TABLE_ACCOUNT_ACCOUNT_ID = BIT(1),
+    TABLE_ACCOUNT_PASSWORD = BIT(2),
+    TABLE_ACCOUNT_FULL_NAME = BIT(3),
+    TABLE_ACCOUNT_APPROVED_STATUS = BIT(4),
+
+    // Table Vehicles
+    TABLE_VEHICLE_LICENSE_PLATE = BIT(5),
+    TABLE_VEHICLE_ACCOUNT_ID = BIT(6),
+    TABLE_VEHICLE_BRAND = BIT(7),
+    TABLE_VEHICLE_COLOR = BIT(8),
+    TABLE_VEHICLE_APPROVED_STATUS = BIT(9),
+
+    // Table Barriers
+
+    TABLE_BARRIERS_PARKING_SPOT_ID = BIT(10),
+    TABLE_BARRIERS_STATUS = BIT(11),
+    MAX
+};
+
+// DataBase Thread to keep alive
+#define DB_HEARBEAT_TIMER_ID "DataBase HeartBeat"
+
+#pragma endregion
+
+
 #pragma region Common Definition
 /* -------------------------------------------------------------------------------------------------------------- */
 /*
@@ -435,6 +571,16 @@ enum class ecServiceId
 #define LOG_DEBUG(content) qDebug() << "[DEBUG] " << content
 #define LOG_ERROR(content) qDebug() << "[ERROR] " << content
 #define LOG_FATAL(content) qDebug() << "[FATAL] " << content
+
+enum SCPS_Err
+{
+    Err_OK = 0,                     // Everything is OK
+    Err_DB_INFO_NOT_EXIST,          // Request Info query is not exist in DB      
+    Err_DB_INFO_NOT_SUPPORTED,      // Request Info is not supported to query
+    Err_DB_INFO_INVALID,            // Request Info is invalid
+
+    Err_Max
+};
 
 namespace CommonFunc
 {

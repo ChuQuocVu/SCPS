@@ -179,5 +179,31 @@
         <file>Assest/StyleSheet/Scene/scene-notification.css</file>
         <file>Assest/StyleSheet/Scene/scene-my-booking.css</file>
         <file>Assest/StyleSheet/Scene/scene-my-invoce.css</file>
+        <file>Assest/StyleSheet/Button/button-my-car-booking.qss</file>
+        <file>Assest/StyleSheet/Button/button-my-car-remove.qss</file>
+        <file>Assest/Images/Button/button-my-car-booking.png</file>
+        <file>Assest/Images/Button/button-my-car-remove.png</file>
+        <file>Assest/StyleSheet/Label/label-car-approval.qss</file>
+        <file>Assest/StyleSheet/Label/label-car-brand.qss</file>
+        <file>Assest/StyleSheet/Label/label-car-edit.qss</file>
+        <file>Assest/StyleSheet/Label/label-car-license-plate.qss</file>
+        <file>Assest/StyleSheet/Frame/frame-car.qss</file>
+        <file>Assest/StyleSheet/Label/label-car-license-plate-booking.qss</file>
+        <file>Assest/StyleSheet/Label/label-expiry-time.qss</file>
+        <file>Assest/StyleSheet/Label/label-expiry-yes-no.qss</file>
+        <file>Assest/StyleSheet/Label/label-parking-spotID.qss</file>
+        <file>Assest/StyleSheet/Label/label-status-parking.qss</file>
+        <file>Assest/StyleSheet/Label/label-time-mounth.qss</file>
+        <file>Assest/StyleSheet/Button/button-check-in.qss</file>
+        <file>Assest/StyleSheet/Button/button-checkout.qss</file>
+        <file>Assest/Images/Button/button-check-in.png</file>
+        <file>Assest/Images/Button/button-checkout.png</file>
+        <file>Assest/StyleSheet/Label/label-amount-invoice.qss</file>
+        <file>Assest/StyleSheet/Label/label-bookingID.qss</file>
+        <file>Assest/StyleSheet/Label/label-end-invoice.qss</file>
+        <file>Assest/StyleSheet/Label/label-invoiceID.qss</file>
+        <file>Assest/StyleSheet/Label/label-payment-status.qss</file>
+        <file>Assest/StyleSheet/Label/label-start-invoice.qss</file>
+        <file>Assest/StyleSheet/Label/label-time-charged.qss</file>
     </qresource>
 </RCC>

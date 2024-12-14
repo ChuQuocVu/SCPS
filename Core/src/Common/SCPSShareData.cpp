@@ -199,3 +199,57 @@ void SharedData::setChangePassInvalidBitMask(const int& _bitMask)
 {
     m_changePassWordBitMask = _bitMask;
 }
+
+void SharedData::setQueryAccountInfo(const stQueryAccountInfo& _accoutInfo)
+{
+    m_DBAccountInfo = _accoutInfo;
+}
+
+stQueryAccountInfo SharedData::getQueryAccountInfo()
+{
+    return m_DBAccountInfo;
+}
+
+stCarInfo SharedData::getCarInformation()
+{
+    std::lock_guard<std::mutex> lock(m_shareDataLock);
+    return m_carInfo;
+}
+
+void SharedData::setCarInformation(const stCarInfo& _carInfo)
+{
+    std::lock_guard<std::mutex> lock(m_shareDataLock);
+    m_carInfo = _carInfo;
+}
+
+void SharedData::setDBCarInformation(std::vector<stCarInfo> _dbCarInfo)
+{
+    std::lock_guard<std::mutex> lock(m_shareDataLock);
+    m_DBVehicleInfos = _dbCarInfo;
+}
+
+std::vector<stCarInfo> SharedData::getDBCarInformation()
+{
+    std::lock_guard<std::mutex> lock(m_shareDataLock);
+    return m_DBVehicleInfos;
+}
+
+void SharedData::setVehicleRemoveInfo(const stCarRemoveInfo& _carInfo)
+{
+    m_carRemoveInfo = _carInfo;
+}
+
+stCarRemoveInfo SharedData::getVehicleRemoveInfo()
+{
+    return m_carRemoveInfo;
+}
+
+stParkingSpotId SharedData::getParkingSpotId()
+{
+    return m_ParkingSpotId;
+}
+
+void SharedData::setParkingSpotId(const stParkingSpotId& _parkingSpotId)
+{
+    m_ParkingSpotId = _parkingSpotId;
+}

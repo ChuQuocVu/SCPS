@@ -9,6 +9,7 @@ public:
 	virtual ~SCPSSceneManager() = default;
 	static SCPSSceneManager* getInstance();
 	virtual bool onInitialize();
+	virtual void onUpdate();
 	virtual void onFinalize();
 
 	std::unordered_map<ecSCPSScene, WidgetBase*> getSceneMap(); // Get SceneMap

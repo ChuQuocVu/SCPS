@@ -98,7 +98,9 @@ bool SCPSSceneManager::startScene(const ecSCPSScene &_sceneId)
 	bool bRtn = true;
 
 	stSignInInfo InforSignInAcc = SharedData::getInstance()->getSignInInfomation();
-	stSignUpInfo* InfornationAccc = SharedData::getInstance()->GetInformationAccoutByPhone(InforSignInAcc.mPhoneNumber);
+	/*stSignUpInfo* InfornationAccc = SharedData::getInstance()->GetInformationAccoutByPhone(InforSignInAcc.mPhoneNumber);*/
+
+	stQueryAccountInfo InfornationAccc = SharedData::getInstance()->getQueryAccountInfo();
 
 	switch (_sceneId)
 	{
@@ -256,21 +258,8 @@ bool SCPSSceneManager::startScene(const ecSCPSScene &_sceneId)
 			pTextFieldEditPhone->setText(ID_SIGNIN_ADMIN_PHONE_NUMBER);
 		}
 
-		if (InfornationAccc)
-		{
-			if (InforSignInAcc.mPhoneNumber.compare(InfornationAccc->mPhoneNumber) == 0 && InforSignInAcc.mPassword.compare(InfornationAccc->mPassWord) == 0)
-			{
-				pTextFieldEditName->setText(InfornationAccc->mFullName.c_str());
-				pTextFieldEditPhone->setText(InfornationAccc->mPhoneNumber.c_str());
-			}
-		}
-		else
-		{
-			LOG_ERROR("Get information by phone failed");
-		}
-
-
-
+		pTextFieldEditName->setText(InfornationAccc.mFullName.c_str());
+		pTextFieldEditPhone->setText(InfornationAccc.mAccountId.c_str());
 		break;
 	}
 	case ecSCPSScene::SCPSEditName:
@@ -284,26 +273,17 @@ bool SCPSSceneManager::startScene(const ecSCPSScene &_sceneId)
 		}
 		
 		//stSignUpInfo InforEditName = SharedData::getInstance()->getSignUpInfomation();
-		if (InfornationAccc)
-		{
-			SCPSTextField* pEditName = dynamic_cast<SCPSTextField*>(pSceneEditName->getChild(ID_EDIT_NAME_TEXTFIELD_EDIT_NAME));
 
-			if (pEditName)
-			{
-				pEditName->setText(InfornationAccc->mFullName.c_str());
-			}
-			else
-			{
-				LOG_ERROR("Failed to get text field edit name");
-			}
+		SCPSTextField* pEditName = dynamic_cast<SCPSTextField*>(pSceneEditName->getChild(ID_EDIT_NAME_TEXTFIELD_EDIT_NAME));
+
+		if (pEditName)
+		{
+			pEditName->setText(InfornationAccc.mFullName.c_str());
 		}
 		else
 		{
-			LOG_ERROR("Get information by phone failed");
+			LOG_ERROR("Failed to get text field edit name");
 		}
-
-
-
 		break;
 	}
 	case ecSCPSScene::SCPSEditPhoneNumber:
@@ -318,23 +298,18 @@ bool SCPSSceneManager::startScene(const ecSCPSScene &_sceneId)
 
 		//stSignUpInfo InforEditPhone = SharedData::getInstance()->getSignUpInfomation();
 
-		if (InfornationAccc)
-		{
-			SCPSTextField* pEditPhone = dynamic_cast<SCPSTextField*>(pSceneEditPhone->getChild(ID_EDIT_PHONE_TEXTFIELD_EDIT_PHONE));
 
-			if (pEditPhone)
-			{
-				pEditPhone->setText(InfornationAccc->mPhoneNumber.c_str());
-			}
-			else
-			{
-				LOG_ERROR("Failed to get text field edit name");
-			}
+		SCPSTextField* pEditPhone = dynamic_cast<SCPSTextField*>(pSceneEditPhone->getChild(ID_EDIT_PHONE_TEXTFIELD_EDIT_PHONE));
+
+		if (pEditPhone)
+		{
+			pEditPhone->setText(InfornationAccc.mAccountId.c_str());
 		}
 		else
 		{
-			LOG_ERROR("Get information by phone failed");
+			LOG_ERROR("Failed to get text field edit name");
 		}
+	
 
 		break;
 	}
@@ -362,18 +337,7 @@ bool SCPSSceneManager::startScene(const ecSCPSScene &_sceneId)
 			pLabelName->setText(ID_FULL_NAME_ADMIN_ACCOUNT);
 		}
 
-		if (InfornationAccc)
-		{
-			if (InforSignInAcc.mPhoneNumber.compare(InfornationAccc->mPhoneNumber) == 0 && InforSignInAcc.mPassword.compare(InfornationAccc->mPassWord) == 0)
-			{
-				pLabelName->setText(InfornationAccc->mFullName.c_str());
-			}
-		}
-		else
-		{
-			LOG_ERROR("Get information by phone failed");
-		}
-
+		pLabelName->setText(InfornationAccc.mFullName.c_str());
 
 		break;
 	}
@@ -480,6 +444,31 @@ bool SCPSSceneManager::startScene(const ecSCPSScene &_sceneId)
 
 		// Run Thread
 		pThreadMonitor->startThread(ID_VERIFY_FORGOT_PASS_COUNT_DOWN_THREAD);
+		break;
+	}
+	case ecSCPSScene::SCPSAddNewCar:
+	{
+		SCPSScene* pAddNewCarScene = dynamic_cast<SCPSScene*>(m_sceneMap[_sceneId]);
+		if (pAddNewCarScene)
+		{
+			SCPSTextField* pTextField = nullptr;
+
+			// Clear textfield license plate
+			pTextField = dynamic_cast<SCPSTextField*>(pAddNewCarScene->getChild(ID_ADD_NEW_CAR_TEXTFIELD_LICENSE_PLATE));
+			pTextField->setText("");
+
+			// Clear textfield brand
+			pTextField = dynamic_cast<SCPSTextField*>(pAddNewCarScene->getChild(ID_ADD_NEW_CAR_TEXTFIELD_BRAND));
+			pTextField->setText("");
+
+			// Hide all warning
+			SCPSLabel* warningLabel = dynamic_cast<SCPSLabel*>(pAddNewCarScene->getChild(ID_ADD_NEW_CAR_LABEL_LICENSE_ALREADY_REGISTERED));
+			warningLabel->setVisible(false);
+		}
+		else
+		{
+			LOG_ERROR("Failed to get Scene Add New Car!");
+		}
 		break;
 	}
 	default:
@@ -852,4 +841,13 @@ ecSCPSScene SCPSSceneManager::getTopSceneStack()
 	m_sceneStack.pop();
 
 	return preScene;
+}
+
+void SCPSSceneManager::onUpdate()
+{
+	// Update all Scenes
+	for (auto sceneMap : m_sceneMap)
+	{
+		sceneMap.second->onUpdate();
+	}
 }

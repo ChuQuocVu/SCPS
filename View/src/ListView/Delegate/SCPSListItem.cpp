@@ -4,7 +4,7 @@
 SCPSListItem::SCPSListItem(QWidget *parent, WidgetBase *_ref, const std::string &_id) :
     SCPSFrame(parent, _ref, _id)
 {
-    connect(this, &SCPSListItem::focusChanged, this, &SCPSListItem::onFocusChanged);
+    //connect(this, &SCPSListItem::focusChanged, this, &SCPSListItem::onFocusChanged);
     m_type = ecWidgetType::ListItem;
 }
 
@@ -52,18 +52,3 @@ void SCPSListItem::onFinalize()
 {
 
 }
-
-void SCPSListItem::setFocus(const bool& _focus)
-{
-    if (m_bIsFocus != _focus)
-    {
-        m_bIsFocus = _focus;
-        emit focusChanged();
-    }
-}
-
-void SCPSListItem::onFocusChanged()
-{
-    // Update styleSheet of Item...
-}
-

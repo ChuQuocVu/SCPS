@@ -68,6 +68,8 @@
 #include<QAbstractListModel>
 #include<QListView>
 #include<QStyledItemDelegate>
+#include<QScrollArea>
+#include<QScroller>
 
 // Qt Events
 #include<QEventLoop>
@@ -79,6 +81,12 @@
 #include<QMutex>
 #include<QMutexLocker>
 #include<QSemaphore>
+
+// Qt SQL Server
+#include <QSqlQuery>
+#include <QtSql/QSqlDatabase>
+#include <QSqlError>
+#include <QSqlRecord>
 
 //Function libraries
 // #include<stdio.h>
