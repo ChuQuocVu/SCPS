@@ -10,6 +10,7 @@
 #include <Controller/SCPSCore.h>
 #include <Controller/SCPSSceneManager.h>
 #include <DataBase/SCPSDBManager.h>
+#include <Timer/SCPSTimerMonitor.h>
 
 extern SCPSCreator *createSCPSCreator();
 extern void destroySCPSCreator();
@@ -129,7 +130,16 @@ void SCPSAppController::run()
     SCPSTimer::getInstance()->m_timer.start(SCPS_MAIN_DELAYTIME);
     // Show List Scene on the Screen
 
-    ecSCPSScene startUpSceneId = ecSCPSScene::SCPSSignIn;
+    auto moveSceneFunc = [=]()
+        {
+            SCPSSceneManager::getInstance()->switchToScene(ecSCPSScene::SCPSSignIn);
+            SharedData::getInstance()->setCurrentScene(ecSCPSScene::SCPSSignIn);
+            SCPSTimerMonitor::getInstance()->destroyTimer(ID_STARTUP_TIMER);
+        };
+
+    SCPSTimerMonitor::getInstance()->createTimer(ID_STARTUP_TIMER, 3000, moveSceneFunc);
+    SCPSTimerMonitor::getInstance()->startTimer(ID_STARTUP_TIMER);
+    ecSCPSScene startUpSceneId = ecSCPSScene::SCPSStartup;
     SCPSSceneManager::getInstance()->switchToScene(startUpSceneId);
     SharedData::getInstance()->setCurrentScene(startUpSceneId);
 

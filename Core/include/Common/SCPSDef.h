@@ -34,6 +34,10 @@
         ID_SIGNUP_TEXTFIELD_ENTER_PHONE_NUMBER
         -> Present for textfield that is child of Scene SignUp and has Id "textfield-enter-your-phone-number"
 */
+
+// StartUp Scene
+#define ID_STARTUP_TIMER "STARTUP_SCENE_TIMER"
+
 // SignUp Scene
 #define ID_SIGNUP_TEXTFIELD_ENTER_PHONE_NUMBER "textField-enter-your-phone-number"
 #define ID_SIGNUP_TEXTFIELD_ENTER_YOUR_PASSWORD "textField-enter-your-password"
