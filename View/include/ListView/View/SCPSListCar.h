@@ -29,6 +29,8 @@ public:
 	virtual void removeCar(WidgetBase*);		// Remove Car by Object
 	virtual void removeCar(const std::string&);	// Remove Car by License Plate
 	virtual void reset();						// clear all list
+	virtual void refreshList(QList<stBookingRecord>);
+	virtual void refreshList(QList<stInvoice>);
 
 protected:
 	virtual bool makeChildList(CSS_MAP) override;

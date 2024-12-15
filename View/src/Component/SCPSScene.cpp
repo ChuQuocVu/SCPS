@@ -799,6 +799,10 @@ bool SCPSScene::processNotifyEvent(const ecNotifyType &_notifyType, const ecSCPS
                     // Clear all list
                     pListCar->reset();
                 }
+                else if (_arg1 == eNotifySubType::NotifySubType_List_Clear)
+                {
+
+                }
                 else
                 {
                     // No action

@@ -91,6 +91,7 @@
 			figma-size: 82 48;
             place-content: Amount;
             font-type: Regular;
+			text-align: center;
             font-family: Roboto/Roboto-Regular.ttf;
 
         }

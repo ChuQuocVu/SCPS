@@ -23,6 +23,7 @@ public:
 	virtual void show();										// Start to show SceneMonitor
 	virtual void pushCurrentSceneToStack(const ecSCPSScene&);
 	virtual ecSCPSScene getTopSceneStack();						// Get top scene in stack
+	virtual void clearSceneStack(const ecSCPSScene& _sceneId = ecSCPSScene::None); // Clear all scene in SceneStack
 
 private:
 	SCPSSceneManager();

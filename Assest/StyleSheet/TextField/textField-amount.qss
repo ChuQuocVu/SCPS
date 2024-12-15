@@ -3,6 +3,10 @@ QLineEdit {
         border-radius: 5px;
         border: 1px solid #E2E1E5;
         background-color: #FFFFFF;
-        color: #E2E1E5;
+        color: #000000;
         spacing: 10px;
+}
+
+QLineEdit:focus {
+       border: 1px solid #6467DC;
 }

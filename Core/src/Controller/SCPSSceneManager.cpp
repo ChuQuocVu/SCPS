@@ -890,3 +890,27 @@ void SCPSSceneManager::onUpdate()
 		sceneMap.second->onUpdate();
 	}
 }
+
+void SCPSSceneManager::clearSceneStack(const ecSCPSScene& _sceneId)
+{
+	if (_sceneId == ecSCPSScene::None)
+	{
+		// Clear all stack
+		std::stack<ecSCPSScene>().swap(m_sceneStack);
+	}
+	else
+	{
+		while (1)
+		{
+			ecSCPSScene topScene = m_sceneStack.top();
+			if (topScene == _sceneId)
+			{
+				break;
+			}
+			else
+			{
+				m_sceneStack.pop();
+			}
+		}
+	}
+}

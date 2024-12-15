@@ -608,7 +608,6 @@ bool SCPSMethod::scene_method(const ecMethodId &_methodId, WidgetBase *_object, 
                 std::string sDateTime = dateTime.toString(DB_TIME_FORMAT).toStdString();
                 std::string sPeriod = bookingInfo.mAmount + " " + bookingInfo.mPeriod;
                 std::string sAmount = std::to_string((std::stoi(bookingInfo.mAmount) * 2)) + "0000";
-                queryInput.emplace_back("N/A");
                 queryInput.emplace_back(bookingInfo.mParkingSpotID.substr(1));
                 queryInput.emplace_back(bookingInfo.mLicensePlate);
                 queryInput.emplace_back(sDateTime);
@@ -626,7 +625,7 @@ bool SCPSMethod::scene_method(const ecMethodId &_methodId, WidgetBase *_object, 
                 SharedData::getInstance()->setBookingRecordInfomation(bookingRecord);
                 QList<std::string> queryInput1;
                 queryInput1.emplace_back(bookingInfo.mLicensePlate);
-                queryInput1.emplace_back("Using");
+                queryInput1.emplace_back("Booking");
                 queryInput1.emplace_back(parkingSpotId.substr(1));
                 SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSSCeneMyBooking, ecNotifyType::Notify_Update_List, eNotifySubType::NotifySubType_List_Add_New), ecEventRun::RunNow);
                 CoS::DB::requestQuery(ecTableID::DB_PARKING_SPOTS, DWORD_MAX, queryInput1, eCreateQueryType::QueryUpdate, nullptr);
