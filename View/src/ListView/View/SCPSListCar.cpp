@@ -323,7 +323,7 @@ bool SCPSListCar::addNewCar(stBookingRecord _bookingRecord)
         dynamic_cast<SCPSLabel*>(pWidget)->setText(QString(_bookingRecord.mLicensePlate.c_str()));
 
         pWidget = pNewCar->getChild(ID_MY_BOOKNG_LABEL_PARKING_SPOTID);
-        std::string sParkingSpotID = "ParkingSpotID: " + _bookingRecord.mParkingSpotID;
+        std::string sParkingSpotID = "ParkingSpotID - " + _bookingRecord.mParkingSpotID;
         dynamic_cast<SCPSLabel*>(pWidget)->setText(sParkingSpotID.c_str());
 
         pWidget = pNewCar->getChild(ID_MY_BOOKNG_LABEL_EXPIRED_TIME);
