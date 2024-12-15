@@ -258,7 +258,7 @@ SCPS_Err SCPSDBManager::requestQuery(const ecTableID& _tableId, const int& _filt
 	return err;
 }
 
-SCPS_Err SCPSDBManager::requestQuery(const ecTableID& _tableId, const int& _filterIndex, const QList<std::string>& _filterVal, const eCreateQueryType& _queryType, CallBack_Muliple _callBack)
+SCPS_Err SCPSDBManager::requestQuery(const ecTableID& _tableId, const int& _filterIndex, const QList<std::string>& _filterVal, const eCreateQueryType& _queryType, CallBack_Muliple _callBack, const int& _queryIndex)
 {
 	SCPS_Err err = Err_OK;
 	if (_tableId == ecTableID::None || _tableId == ecTableID::MAX)
@@ -311,6 +311,7 @@ SCPS_Err SCPSDBManager::requestQuery(const ecTableID& _tableId, const int& _filt
 					// Perform Query
 					err = pVehicleTable->queryNonCallBack(queryStr.c_str());
 				}
+				break;
 			}
 			case eCreateQueryType::QueryUpdate:
 			{
@@ -382,6 +383,7 @@ SCPS_Err SCPSDBManager::requestQuery(const ecTableID& _tableId, const int& _filt
 					// Perform Query
 					err = pVehicleTable->queryNonCallBack(queryStr.c_str());
 				}
+				break;
 			}
 			//case eCreateQueryType::QueryUpdate:
 			//{
@@ -431,6 +433,17 @@ SCPS_Err SCPSDBManager::requestQuery(const ecTableID& _tableId, const int& _filt
 					// Perform Query
 					err = pVehicleTable->queryNonCallBack(queryStr.c_str());
 				}
+				break;
+			}
+			case eCreateQueryType::QueryUpdate:
+			{
+				queryStr = pVehicleTable->createQueryUpdate(_filterVal, _filterIndex, _filterVal.at(2));
+				if (queryStr.compare("") != 0)
+				{
+					// Perform Query
+					err = pVehicleTable->queryNonCallBack(queryStr.c_str());
+				}
+				break;
 			}
 			default:
 				break;
@@ -471,6 +484,7 @@ SCPS_Err SCPSDBManager::requestQuery(const ecTableID& _tableId, const int& _filt
 					// Perform Query
 					err = pVehicleTable->queryNonCallBack(queryStr.c_str());
 				}
+				break;
 			}
 			case eCreateQueryType::QueryUpdate:
 			{
@@ -480,6 +494,7 @@ SCPS_Err SCPSDBManager::requestQuery(const ecTableID& _tableId, const int& _filt
 					// Perform Query
 					err = pVehicleTable->queryNonCallBack(queryStr.c_str());
 				}
+				break;
 			}
 			default:
 				break;

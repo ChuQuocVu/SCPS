@@ -208,6 +208,7 @@ struct stVehicleBookingInfo
     std::string mParkingSpotID{ "" };
     std::string mPeriod{ "" };
     std::string mAmount{ "" };
+    std::string mVehicleExpiryTime{""};
 };
 
 struct stInforEditCar

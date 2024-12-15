@@ -233,6 +233,14 @@ bool SCPSEnumDeclare::initializeMethodId()
             m_mapMethodId.emplace("button-save-edit-car", methodId);
             m_mapMethodString.emplace(methodId, "button-save-edit-car");
             break;
+        case ecMethodId::Scene_Confirm_Booking_Continue:
+            m_mapMethodId.emplace("button-booking-continue", methodId);
+            m_mapMethodString.emplace(methodId, "button-booking-continue");
+            break;
+        case ecMethodId::Scene_Payment_Pay:
+            m_mapMethodId.emplace("button-pay", methodId);
+            m_mapMethodString.emplace(methodId, "button-pay");
+            break;
         default:
             m_mapMethodId.emplace("ecMethodId_MAX", methodId);
             m_mapMethodString.emplace(methodId, "ecMethodId_MAX");
@@ -341,6 +349,14 @@ bool SCPSEnumDeclare::initializeSceneId()
         case ecSCPSScene::SCPSEditCar:
             m_mapSceneId.emplace("scene-edit-car", sceneId);
             m_mapSceneString.emplace(sceneId, "scene-edit-car");
+            break;
+        case ecSCPSScene::SCPSConfirmBooking:
+            m_mapSceneId.emplace("scene-confirm-booking", sceneId);
+            m_mapSceneString.emplace(sceneId, "scene-confirm-booking");
+            break;
+        case ecSCPSScene::SCPSPayment:
+            m_mapSceneId.emplace("scene-payment", sceneId);
+            m_mapSceneString.emplace(sceneId, "scene-payment");
             break;
         default:
             m_mapSceneId.emplace("SceneId_MAX", sceneId);
