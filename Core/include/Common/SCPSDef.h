@@ -167,6 +167,13 @@
 #define ID_EDIT_CAR_TEXTFIELD_BRAND "textField-brand"
 #define ID_EDIT_CAR_LABEL_CHANGE_BRAND_SUCCESS "label-edit-name-success"
 
+// Scene Confirm Booking
+#define ID_CONFIRM_BOOKING_BOOKING_INFO "frame-booking-information"
+#define ID_CONFIRM_BOOKING_PERIOD_OF_TIME "label-period-of-time"
+
+// Scene Payment
+#define ID_PAYMENT_LABEL_AMOUNT "label-amount"
+#define ID_PAYMENT_LABEL_TRANSFER_CONTENT "label-transfer-content"
 
 #define DEFAULT_STATE_STR "DEFAULT"
 #define PRESSED_STATE_STR "PRESSED"
@@ -267,6 +274,8 @@ enum class ecSCPSScene
     SCPSSCeneMyBooking,
     SCPSSCeneInvoices,
     SCPSEditCar,
+    SCPSConfirmBooking,
+    SCPSPayment,
     MAX
 };
 
@@ -365,7 +374,9 @@ const std::unordered_map<ecSCPSScene, std::string> g_vSCPSSceneList =
         {ecSCPSScene::SCPSSCeneNotifications, "scene-notification"},
         {ecSCPSScene::SCPSSCeneMyBooking, "scene-my-booking"},
         {ecSCPSScene::SCPSSCeneInvoices, "scene-my-invoce"},
-        {ecSCPSScene::SCPSEditCar, "scene-edit-car"}
+        {ecSCPSScene::SCPSEditCar, "scene-edit-car"},
+        {ecSCPSScene::SCPSConfirmBooking, "scene-confirm-booking"},
+        {ecSCPSScene::SCPSPayment, "scene-payment"}
 };
 
 #pragma endregion
@@ -410,6 +421,8 @@ enum class ecMethodId
     Scene_Booking_ParkingSpot_Press_A2,
     Scene_Booking_ParkingSpot_Press_A3,
     Scene_Edit_Car_Save_Edit_Car,
+    Scene_Confirm_Booking_Continue,
+    Scene_Payment_Pay,
 
     // Label
     Scene_Verify_Label_Resend_Pressed,

@@ -55,33 +55,6 @@
 	}
 }
 
-.button-hour
-{
-    .main
-    {
-            type: Button;
-            padding: 616 32 169.35 276;
-    }
-}
-
-.button-day
-{
-    .main
-    {
-            type: Button;
-            padding: 616 154 169.35 154;
-    }
-}
-
-.button-month
-{
-    .main
-    {
-            type: Button;
-            padding: 616 276 169.35 32;
-    }
-}
-
 .textField-amount
 {
         .main
@@ -93,7 +66,6 @@
             font-type: Regular;
 			text-align: center;
             font-family: Roboto/Roboto-Regular.ttf;
-
         }
 }
 

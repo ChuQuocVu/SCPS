@@ -10,5 +10,7 @@ enum class ecBookingActionID
 	My_Booking_Check_Out,
 	Booking_Load_List_Item,
 	Mycar_Load_Vehicle_Update,
+	Refresh_Booking_Record_List,
+	Refresh_Invoice_List,
 	Max
 };

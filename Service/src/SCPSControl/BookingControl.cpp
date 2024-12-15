@@ -146,20 +146,16 @@ void BookingControl::loadListItem()
         queryInput.emplace_back(carInfo.mLicensePlate);
         CallBack_Mulitple pCallBack = std::bind(&BookingControl::onUpdateBookingRecordInfo, this, std::placeholders::_1);
         err = CoS::DB::requestQuery(ecTableID::DB_BOOKING_RECORDS, (int)ecFieldId::TABLE_BOOKING_RECORD_LICENSE_PLATE, queryInput, eCreateQueryType::QuerySeach, pCallBack);
-        
-        // If this lisence plate already have booking record
-        if (err == Err_OK)
-        {
-            // Request Clear List before add new
-            SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSSCeneMyBooking, ecNotifyType::Notify_Update_List, eNotifySubType::NotifySubType_List_Clear), ecEventRun::RunNow);
-            QList<stBookingRecord> bookingRecords = SharedData::getInstance()->getBookingRecordInfoList();
-            // Create List Car base on item get from DB
-            for (auto record : bookingRecords)
-            {
-                SharedData::getInstance()->setBookingRecordInfomation(record);
-                SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSSCeneMyBooking, ecNotifyType::Notify_Update_List, eNotifySubType::NotifySubType_List_Add_New), ecEventRun::RunNow);
-            }
-        }
+    }
+
+    // Request Clear List before add new
+    SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSSCeneMyBooking, ecNotifyType::Notify_Update_List, eNotifySubType::NotifySubType_List_Clear), ecEventRun::RunNow);
+    QList<stBookingRecord> bookingRecords = SharedData::getInstance()->getBookingRecordInfoList();
+    // Create List Car base on item get from DB
+    for (auto record : bookingRecords)
+    {
+        SharedData::getInstance()->setBookingRecordInfomation(record);
+        SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSSCeneMyBooking, ecNotifyType::Notify_Update_List, eNotifySubType::NotifySubType_List_Add_New), ecEventRun::RunNow);
     }
 
     // List Invoice
@@ -170,20 +166,16 @@ void BookingControl::loadListItem()
         queryInput.emplace_back(bookigRecord.mBookingID);
         CallBack_Mulitple pCallBack = std::bind(&BookingControl::onUpdateInvoiceInfo, this, std::placeholders::_1);
         err = CoS::DB::requestQuery(ecTableID::DB_INVOICES, (int)ecFieldIdInvoice::TABLE_INVOICE_BOOKING_ID, queryInput, eCreateQueryType::QuerySeach, pCallBack);
+    }
 
-        // If this lisence plate already have booking record
-        if (err == Err_OK)
-        {
-            // Request Clear List before add new
-            SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSSCeneInvoices, ecNotifyType::Notify_Update_List, eNotifySubType::NotifySubType_List_Clear), ecEventRun::RunNow);
-            QList<stInvoice> invoiceInfoList = SharedData::getInstance()->getInvoiceInfoList();
-            // Create List Car base on item get from DB
-            for (auto invoice : invoiceInfoList)
-            {
-                SharedData::getInstance()->setInvoiceInformation(invoice);
-                SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSSCeneInvoices, ecNotifyType::Notify_Update_List, eNotifySubType::NotifySubType_List_Add_New), ecEventRun::RunNow);
-            }
-        }
+    // Request Clear List before add new
+    SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSSCeneInvoices, ecNotifyType::Notify_Update_List, eNotifySubType::NotifySubType_List_Clear), ecEventRun::RunNow);
+    QList<stInvoice> invoiceInfoList = SharedData::getInstance()->getInvoiceInfoList();
+    // Create List Car base on item get from DB
+    for (auto invoice : invoiceInfoList)
+    {
+        SharedData::getInstance()->setInvoiceInformation(invoice);
+        SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSSCeneInvoices, ecNotifyType::Notify_Update_List, eNotifySubType::NotifySubType_List_Add_New), ecEventRun::RunNow);
     }
 }
 
@@ -245,5 +237,57 @@ void BookingControl::onUpdateVehicleList()
             SharedData::getInstance()->setCarInformation(carInfo);
             SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSMyCar, ecNotifyType::Notify_Update_List, eNotifySubType::NotifySubType_List_Add_New), ecEventRun::RunNow);
         }
+    }
+}
+
+void BookingControl::updateBookingRecordList()
+{
+    // List Booking
+    SCPS_Err err = Err_OK;
+    std::vector<stCarInfo> carInfoList = SharedData::getInstance()->getDBCarInformation();
+    // Clear SharedData BookingRecordList before add new
+    SharedData::getInstance()->setBookingRecordInfoList(QList<stBookingRecord>());
+    for (auto carInfo : carInfoList)
+    {
+        QList<std::string> queryInput;
+        queryInput.emplace_back(carInfo.mLicensePlate);
+        CallBack_Mulitple pCallBack = std::bind(&BookingControl::onUpdateBookingRecordInfo, this, std::placeholders::_1);
+        err = CoS::DB::requestQuery(ecTableID::DB_BOOKING_RECORDS, (int)ecFieldId::TABLE_BOOKING_RECORD_LICENSE_PLATE, queryInput, eCreateQueryType::QuerySeach, pCallBack);
+    }
+
+    // Request Clear List before add new
+    SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSSCeneMyBooking, ecNotifyType::Notify_Update_List, eNotifySubType::NotifySubType_List_Clear), ecEventRun::RunNow);
+    QList<stBookingRecord> bookingRecords = SharedData::getInstance()->getBookingRecordInfoList();
+    // Create List Car base on item get from DB
+    for (auto record : bookingRecords)
+    {
+        SharedData::getInstance()->setBookingRecordInfomation(record);
+        SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSSCeneMyBooking, ecNotifyType::Notify_Update_List, eNotifySubType::NotifySubType_List_Add_New), ecEventRun::RunNow);
+    }
+}
+
+void BookingControl::updateInvoiceList()
+{
+    // List Invoice
+    SCPS_Err err = Err_OK;
+    QList<stBookingRecord> bookingRecordList = SharedData::getInstance()->getBookingRecordInfoList();
+    // Clear SharedData Invoice List before update new
+    SharedData::getInstance()->setInvoiceInfoList(QList<stInvoice>());
+    for (auto bookigRecord : bookingRecordList)
+    {
+        QList<std::string> queryInput;
+        queryInput.emplace_back(bookigRecord.mBookingID);
+        CallBack_Mulitple pCallBack = std::bind(&BookingControl::onUpdateInvoiceInfo, this, std::placeholders::_1);
+        err = CoS::DB::requestQuery(ecTableID::DB_INVOICES, (int)ecFieldIdInvoice::TABLE_INVOICE_BOOKING_ID, queryInput, eCreateQueryType::QuerySeach, pCallBack);
+    }
+
+    // Request Clear List before add new
+    SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSSCeneInvoices, ecNotifyType::Notify_Update_List, eNotifySubType::NotifySubType_List_Clear), ecEventRun::RunNow);
+    QList<stInvoice> invoiceInfoList = SharedData::getInstance()->getInvoiceInfoList();
+    // Create List invoice base on item get from DB
+    for (auto invoice : invoiceInfoList)
+    {
+        SharedData::getInstance()->setInvoiceInformation(invoice);
+        SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSSCeneInvoices, ecNotifyType::Notify_Update_List, eNotifySubType::NotifySubType_List_Add_New), ecEventRun::RunNow);
     }
 }

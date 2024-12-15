@@ -799,10 +799,6 @@ bool SCPSScene::processNotifyEvent(const ecNotifyType &_notifyType, const ecSCPS
                     // Clear all list
                     pListCar->reset();
                 }
-                else if (_arg1 == eNotifySubType::NotifySubType_List_Clear)
-                {
-
-                }
                 else
                 {
                     // No action
@@ -827,16 +823,21 @@ bool SCPSScene::processNotifyEvent(const ecNotifyType &_notifyType, const ecSCPS
                     pListBooking->addNewCar(record);
                     pListBooking->onUpdate();
                 }
+                else if (_arg1 == eNotifySubType::NotifySubType_List_Refresh)
+                {
+                    QList<stBookingRecord> bookingRecordList = SharedData::getInstance()->getBookingRecordInfoList();
+                    pListBooking->refreshList(bookingRecordList);
+                }
                 //else if (_arg1 == eNotifySubType::NotifySubType_List_Remove)
                 //{
                 //    stCarRemoveInfo removeInfo = SharedData::getInstance()->getVehicleRemoveInfo();
                 //    pListBooking->removeCarAt(removeInfo.m_removeIndex);
                 //}
-                //else if (_arg1 == eNotifySubType::NotifySubType_List_Clear)
-                //{
-                //    // Clear all list
-                //    pListBooking->reset();
-                //}
+                else if (_arg1 == eNotifySubType::NotifySubType_List_Clear)
+                {
+                    // Clear all list
+                    pListBooking->reset();
+                }
                 else
                 {
                     // No action
@@ -861,16 +862,21 @@ bool SCPSScene::processNotifyEvent(const ecNotifyType &_notifyType, const ecSCPS
                     pListInvoce->addNewCar(invoice);
                     pListInvoce->onUpdate();
                 }
+                else if (_arg1 == eNotifySubType::NotifySubType_List_Refresh)
+                {
+                    QList<stInvoice> invoiceList = SharedData::getInstance()->getInvoiceInfoList();
+                    pListInvoce->refreshList(invoiceList);
+                }
                 //else if (_arg1 == eNotifySubType::NotifySubType_List_Remove)
                 //{
                 //    stCarRemoveInfo removeInfo = SharedData::getInstance()->getVehicleRemoveInfo();
                 //    pListInvoce->removeCarAt(removeInfo.m_removeIndex);
                 //}
-                //else if (_arg1 == eNotifySubType::NotifySubType_List_Clear)
-                //{
-                //    // Clear all list
-                //    pListInvoce->reset();
-                //}
+                else if (_arg1 == eNotifySubType::NotifySubType_List_Clear)
+                {
+                    // Clear all list
+                    pListInvoce->reset();
+                }
                 else
                 {
                     // No action

@@ -46,7 +46,7 @@ std::string DB_Invoices::createQueryInsert(QList<std::string> _insertVals)
 	std::string queryValues = "";
 
 	int idx = 0;
-	for (int i = (int)ecFieldIdInvoice::TABLE_INVOICE_INVOICE_ID; i <= (int)ecFieldIdInvoice::TABLE_INVOICE_PAYMENT_STATUS; i *= 2)
+	for (int i = (int)ecFieldIdInvoice::TABLE_INVOICE_BOOKING_ID; i <= (int)ecFieldIdInvoice::TABLE_INVOICE_PAYMENT_STATUS; i *= 2)
 	{
 		auto colIter = g_mInvoiceIndex.find(static_cast<ecFieldIdInvoice>(i));
 		if (colIter == g_mInvoiceIndex.end())
@@ -74,21 +74,33 @@ std::string DB_Invoices::createQueryInsert(QList<std::string> _insertVals)
 }
 
 // For DB Vehicle -> Update follow key (LicensePlate) field
-std::string DB_Invoices::createQueryUpdate(QList<std::string> _updateVals, const int& _filterIdx, std::string& _filterVal)
+std::string DB_Invoices::createQueryUpdate(QList<std::string> _updateVals, const int& _filterIdx, const std::string& _filterVal)
 {
 	QString sUpdateContent = "";
-	int idx = 0;
-	for (int i = (int)ecFieldIdInvoice::TABLE_INVOICE_INVOICE_ID; i <= (int)ecFieldIdInvoice::TABLE_INVOICE_PAYMENT_STATUS; i *= 2)
+	std::string updateContent = "";
+	QString queryStr = "";
+	if (_filterIdx == DWORD_MAX)
 	{
-		sUpdateContent.append(QString(" AND %1='%2'").arg(g_mInvoiceIndex[(ecFieldIdInvoice)i].c_str()).arg(_updateVals.at(idx++).c_str()));
+		queryStr = QString("UPDATE %1 SET %2='%3' WHERE BookingID='%4'").arg(m_tableName.c_str())\
+			.arg(_updateVals.at(0).c_str())\
+			.arg(_updateVals.at(1).c_str())\
+			.arg(_filterVal.c_str());
+	}
+	else
+	{
+		int idx = 0;
+		for (int i = (int)ecFieldIdInvoice::TABLE_INVOICE_INVOICE_ID; i <= (int)ecFieldIdInvoice::TABLE_INVOICE_PAYMENT_STATUS; i *= 2)
+		{
+			sUpdateContent.append(QString(" , %1='%2'").arg(g_mInvoiceIndex[(ecFieldIdInvoice)i].c_str()).arg(_updateVals.at(idx++).c_str()));
+		}
+
+		updateContent = sUpdateContent.toStdString().substr(5);
+		queryStr = QString("UPDATE %1 SET %2 WHERE %3='%4'").arg(m_tableName.c_str())\
+			.arg(updateContent.c_str())\
+			.arg(g_mInvoiceIndex[(ecFieldIdInvoice)_filterIdx].c_str())\
+			.arg(_filterVal.c_str());
 	}
 
-	std::string updateContent = sUpdateContent.toStdString().substr(5);
-
-	QString queryStr = QString("UPDATE %1 SET %2 WHERE %3='%4'").arg(m_tableName.c_str())\
-		.arg(updateContent.c_str())\
-		.arg(g_mInvoiceIndex[(ecFieldIdInvoice)_filterIdx].c_str())\
-		.arg(_filterVal.c_str());
 
 	return queryStr.toStdString();
 }

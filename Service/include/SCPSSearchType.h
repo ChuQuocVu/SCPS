@@ -8,5 +8,6 @@ enum class ecSearchActionID
 	Update_New_Account_Into_Table,
 	Update_New_Name_Into_Accout,
 	Update_New_PassWord_Into_Account,
+	Update_New_Booking_Record,
 	Max
 };

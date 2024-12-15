@@ -473,6 +473,7 @@ void SCPSListCar::refreshList(QList<stBookingRecord> _bookingRecordList)
     for (auto bookingRecord : _bookingRecordList)
     {
         this->addNewCar(bookingRecord);
+        this->onUpdate();
     }
 }
 
@@ -482,6 +483,7 @@ void SCPSListCar::refreshList(QList<stInvoice> _invoiceList)
     for (auto invoice : _invoiceList)
     {
         this->addNewCar(invoice);
+        this->onUpdate();
     }
 }
 

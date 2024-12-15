@@ -93,6 +93,16 @@ bool BookingService::action(const int& _actionID, const int& _arg1)
         m_pBookingControl->onUpdateVehicleList();
         break;
     }
+    case ecBookingActionID::Refresh_Booking_Record_List:
+    {
+        m_pBookingControl->updateBookingRecordList();
+        break;
+    }
+    case ecBookingActionID::Refresh_Invoice_List:
+    {
+        m_pBookingControl->updateInvoiceList();
+        break;
+    }
     default:
         break;
     }

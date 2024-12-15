@@ -9,6 +9,7 @@
 #include <CoS.h>
 #include <SCPSSceneType.h>
 #include <SCPSSearchType.h>
+#include <SCPSBookingType.h>
 #include <Component/SCPSTextField.h>
 #include <Component/SCPSScene.h>
 #include <Component/SCPSFrame.h>
@@ -604,35 +605,135 @@ bool SCPSMethod::scene_method(const ecMethodId &_methodId, WidgetBase *_object, 
                 bookingInfo.mPeriod = "hours";
                 bookingInfo.mAmount = amountTextField->text().toStdString();
                 SharedData::getInstance()->setVehicleBookingInfo(bookingInfo);
-                QList<std::string> queryInput;
-                QDateTime dateTime = QDateTime::currentDateTime();
-                std::string sDateTime = dateTime.toString(DB_TIME_FORMAT).toStdString();
-                std::string sPeriod = bookingInfo.mAmount + " " + bookingInfo.mPeriod;
-                std::string sAmount = std::to_string((std::stoi(bookingInfo.mAmount) * 2)) + "0000";
-                queryInput.emplace_back(bookingInfo.mParkingSpotID.substr(1));
-                queryInput.emplace_back(bookingInfo.mLicensePlate);
-                queryInput.emplace_back(sDateTime);
-                queryInput.emplace_back(sPeriod);
-                queryInput.emplace_back(sAmount);
-                // Insert new Booking Record
-                CoS::DB::requestQuery(ecTableID::DB_BOOKING_RECORDS, DWORD_MAX, queryInput, eCreateQueryType::QueryInsert, nullptr);
-                stBookingRecord bookingRecord;
-                bookingRecord.mBookingID = "N/A";
-                bookingRecord.mParkingSpotID = bookingInfo.mParkingSpotID.substr(1);
-                bookingRecord.mLicensePlate = bookingInfo.mLicensePlate;
-                bookingRecord.mStartTime = sDateTime;
-                bookingRecord.mPeriod = sPeriod;
-                bookingRecord.mPrice = sAmount;
-                SharedData::getInstance()->setBookingRecordInfomation(bookingRecord);
-                QList<std::string> queryInput1;
-                queryInput1.emplace_back(bookingInfo.mLicensePlate);
-                queryInput1.emplace_back("Booking");
-                queryInput1.emplace_back(parkingSpotId.substr(1));
-                SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSSCeneMyBooking, ecNotifyType::Notify_Update_List, eNotifySubType::NotifySubType_List_Add_New), ecEventRun::RunNow);
-                CoS::DB::requestQuery(ecTableID::DB_PARKING_SPOTS, DWORD_MAX, queryInput1, eCreateQueryType::QueryUpdate, nullptr);
-                SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(ecSCPSScene::SCPSMyCar, ecTransitionType::Transition, ecTransitionSubType::Transition_Forward_Force), ecEventRun::RunNow);
+                // Move to Scene confirm booking
+                SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(ecSCPSScene::SCPSConfirmBooking, ecTransitionType::Transition, ecTransitionSubType::Transition_Forward), ecEventRun::RunNow);
+                //stVehicleBookingInfo bookingInfo = SharedData::getInstance()->getVehicleBookingInfo();
+                //bookingInfo.mParkingSpotID = parkingSpotId;
+                //bookingInfo.mPeriod = "hours";
+                //bookingInfo.mAmount = amountTextField->text().toStdString();
+                //SharedData::getInstance()->setVehicleBookingInfo(bookingInfo);
+                //QList<std::string> queryInput;
+                //QDateTime dateTime = QDateTime::currentDateTime();
+                //std::string sDateTime = dateTime.toString(DB_TIME_FORMAT).toStdString();
+                //std::string sPeriod = bookingInfo.mAmount + " " + bookingInfo.mPeriod;
+                //std::string sAmount = std::to_string((std::stoi(bookingInfo.mAmount) *5)) + "000";
+                //queryInput.emplace_back(bookingInfo.mParkingSpotID.substr(1));
+                //queryInput.emplace_back(bookingInfo.mLicensePlate);
+                //queryInput.emplace_back(sDateTime);
+                //queryInput.emplace_back(sPeriod);
+                //queryInput.emplace_back(sAmount);
+                //// Insert new Booking Record
+                //CoS::DB::requestQuery(ecTableID::DB_BOOKING_RECORDS, DWORD_MAX, queryInput, eCreateQueryType::QueryInsert, nullptr);
+                //stBookingRecord bookingRecord;
+                //bookingRecord.mBookingID = "N/A";
+                //bookingRecord.mParkingSpotID = bookingInfo.mParkingSpotID.substr(1);
+                //bookingRecord.mLicensePlate = bookingInfo.mLicensePlate;
+                //bookingRecord.mStartTime = sDateTime;
+                //bookingRecord.mPeriod = sPeriod;
+                //bookingRecord.mPrice = sAmount;
+                //SharedData::getInstance()->setBookingRecordInfomation(bookingRecord);
+                //QList<std::string> queryInput1;
+                //queryInput1.emplace_back(bookingInfo.mLicensePlate);
+                //queryInput1.emplace_back("Booking");
+                //queryInput1.emplace_back(parkingSpotId.substr(1));
+                //SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSSCeneMyBooking, ecNotifyType::Notify_Update_List, eNotifySubType::NotifySubType_List_Add_New), ecEventRun::RunNow);
+                //CoS::DB::requestQuery(ecTableID::DB_PARKING_SPOTS, DWORD_MAX, queryInput1, eCreateQueryType::QueryUpdate, nullptr);
+                //SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(ecSCPSScene::SCPSMyCar, ecTransitionType::Transition, ecTransitionSubType::Transition_Forward_Force), ecEventRun::RunNow);
             }
         }
+        break;
+    }
+    case ecMethodId::Scene_Confirm_Booking_Continue:
+    {
+        // Create new Booking Record -> Insert into DB
+        stVehicleBookingInfo bookingInfo = SharedData::getInstance()->getVehicleBookingInfo();
+        QList<std::string> queryInput;
+        QDateTime dateTime = QDateTime::currentDateTime();
+        std::string sDateTime = dateTime.toString(DB_TIME_FORMAT).toStdString();
+        std::string sPeriod = bookingInfo.mAmount + " " + bookingInfo.mPeriod;
+        std::string sAmount = std::to_string((std::stoi(bookingInfo.mAmount) *5)) + ".000";
+        queryInput.emplace_back(bookingInfo.mParkingSpotID.substr(1));
+        queryInput.emplace_back(bookingInfo.mLicensePlate);
+        queryInput.emplace_back(sDateTime);
+        queryInput.emplace_back(sPeriod);
+        queryInput.emplace_back(sAmount);
+        // Insert new Booking Record
+        CoS::DB::requestQuery(ecTableID::DB_BOOKING_RECORDS, DWORD_MAX, queryInput, eCreateQueryType::QueryInsert, nullptr);
+
+        // Request Update Booking Record List
+        SCPS::Booking::action((int)ecBookingActionID::Refresh_Booking_Record_List);
+
+        // Insert new Invoice
+        stInvoice invoiceInfo;
+        QList<stBookingRecord> bookingRecordList = SharedData::getInstance()->getBookingRecordInfoList();
+        for (auto bookingRecord : bookingRecordList)
+        {
+            SharedData::getInstance()->setBookingRecordInfomation(bookingRecord);   
+            // Find the newest booking Record created
+            if (bookingRecord.mLicensePlate.compare(bookingInfo.mLicensePlate))
+            {
+                queryInput.clear();
+                queryInput.emplace_back(bookingRecord.mBookingID);
+                queryInput.emplace_back(bookingRecord.mPeriod);
+                queryInput.emplace_back("5000");    // Price per hour
+                queryInput.emplace_back(bookingRecord.mPrice); // Amount
+                queryInput.emplace_back("https://example.com/qrcode");
+                queryInput.emplace_back("VN123456");
+                queryInput.emplace_back("0");
+                // Request insert new Invoice into DB
+                CoS::DB::requestQuery(ecTableID::DB_INVOICES, DWORD_MAX, queryInput, eCreateQueryType::QuerySeach, nullptr);
+                SCPS::Booking::action((int)ecBookingActionID::Refresh_Invoice_List);
+            }
+        }
+
+        // Add 15p to Vehicle ExpiryTime
+        dateTime = QDateTime::currentDateTime();
+        dateTime.addSecs(15 * 50);
+        sDateTime = dateTime.toString(DB_TIME_FORMAT).toStdString();
+        bookingInfo.mVehicleExpiryTime = sDateTime;
+        queryInput.clear();
+        queryInput.emplace_back("ExpiryTime");
+        queryInput.emplace_back(sDateTime.c_str());
+        queryInput.emplace_back(bookingInfo.mLicensePlate);
+        CoS::DB::requestQuery(ecTableID::DB_VEHICLES, DWORD_MAX, queryInput, eCreateQueryType::QueryUpdate, nullptr);
+        
+        // Update Parking Spot State to Booking
+        queryInput.clear();
+        queryInput.emplace_back(bookingInfo.mLicensePlate);
+        queryInput.emplace_back("Booking");
+        queryInput.emplace_back(bookingInfo.mParkingSpotID.substr(1));
+        CoS::DB::requestQuery(ecTableID::DB_PARKING_SPOTS, DWORD_MAX, queryInput, eCreateQueryType::QueryUpdate, nullptr);
+
+        // Update back vehicle booking Info
+        SharedData::getInstance()->setVehicleBookingInfo(bookingInfo);
+
+        // Move to Scene Payment
+        SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(ecSCPSScene::SCPSPayment, ecTransitionType::Transition, ecTransitionSubType::Transition_Forward), ecEventRun::RunNow);
+        break;
+    }
+    case ecMethodId::Scene_Payment_Pay:
+    {
+        stVehicleBookingInfo bookingInfo = SharedData::getInstance()->getVehicleBookingInfo();
+        std::string newExpiryTime = "";
+        QDateTime dateTime = QDateTime::fromString(bookingInfo.mVehicleExpiryTime.c_str(), DB_TIME_FORMAT);
+        std::string sPeriod;
+        sPeriod.push_back(bookingInfo.mPeriod[0]);
+        dateTime.addSecs(std::stoi(sPeriod) * 3600);
+        std::string sDateTime = dateTime.toString(DB_TIME_FORMAT).toStdString();
+        QList<std::string> queryInput;
+        queryInput.clear();
+        queryInput.emplace_back("ExpiryTime");
+        queryInput.emplace_back(sDateTime.c_str());
+        queryInput.emplace_back(bookingInfo.mLicensePlate);
+        CoS::DB::requestQuery(ecTableID::DB_VEHICLES, DWORD_MAX, queryInput, eCreateQueryType::QueryUpdate, nullptr);
+
+        stBookingRecord bookingRecord = SharedData::getInstance()->getBookingRecordInfomation();
+        queryInput.clear();
+        queryInput.emplace_back("PaymentStatus");
+        queryInput.emplace_back("1");
+        queryInput.emplace_back(bookingRecord.mBookingID.c_str());
+        CoS::DB::requestQuery(ecTableID::DB_INVOICES, DWORD_MAX, queryInput, eCreateQueryType::QueryUpdate, nullptr);
+        break;
     }
     case ecMethodId::Scene_MyCar_Label_Edit_Car:
     {

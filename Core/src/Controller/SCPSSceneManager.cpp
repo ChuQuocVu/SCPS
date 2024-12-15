@@ -510,6 +510,52 @@ bool SCPSSceneManager::startScene(const ecSCPSScene &_sceneId)
 		}
 		break;
 	}
+	case ecSCPSScene::SCPSConfirmBooking:
+	{
+		stVehicleBookingInfo bookingInfo = SharedData::getInstance()->getVehicleBookingInfo();
+		SCPSScene* pConfirmBookingScene = dynamic_cast<SCPSScene*>(m_sceneMap[_sceneId]);
+		if (pConfirmBookingScene)
+		{
+			SCPSFrame* pBookingInfoFrame = dynamic_cast<SCPSFrame*>(pConfirmBookingScene->getChild(ID_CONFIRM_BOOKING_BOOKING_INFO));
+			SCPSLabel* pLabel = dynamic_cast<SCPSLabel*>(pBookingInfoFrame->getChild(ID_MY_BOOKNG_LABEL_LICENSE_PLATE));
+			pLabel->setText(bookingInfo.mLicensePlate.c_str());
+			pLabel = dynamic_cast<SCPSLabel*>(pBookingInfoFrame->getChild(ID_MY_BOOKNG_LABEL_PARKING_SPOTID));
+			std::string sParkingSpot = "Parking Spot ID: " + bookingInfo.mParkingSpotID;
+			pLabel->setText(sParkingSpot.c_str());
+			pLabel = dynamic_cast<SCPSLabel*>(pBookingInfoFrame->getChild(ID_CONFIRM_BOOKING_PERIOD_OF_TIME));
+			std::string sTimePeriod = "Period of Time: " + bookingInfo.mPeriod;
+			pLabel->setText(sTimePeriod.c_str());
+			pLabel = dynamic_cast<SCPSLabel*>(pBookingInfoFrame->getChild(ID_INVOICE_LABEL_AMOUNT));
+			std::string sAmount = "Amount: " + bookingInfo.mAmount;
+			pLabel->setText(sAmount.c_str());
+		}
+		else
+		{
+			LOG_ERROR("Failed to get Confirm booking Scene");
+			bRtn = false;
+		}
+		break;
+	}
+	case ecSCPSScene::SCPSPayment:
+	{
+		stVehicleBookingInfo bookingInfo = SharedData::getInstance()->getVehicleBookingInfo();
+		SCPSScene* pPaymentScene = dynamic_cast<SCPSScene*>(m_sceneMap[_sceneId]);
+		if (pPaymentScene)
+		{
+			SCPSLabel* pLabel = dynamic_cast<SCPSLabel*>(pPaymentScene->getChild(ID_PAYMENT_LABEL_AMOUNT));
+			std::string sAmount = std::to_string(std::stoi(bookingInfo.mAmount) * 5) + ".000 VND";
+			pLabel->setText(sAmount.c_str());
+			pLabel = dynamic_cast<SCPSLabel*>(pPaymentScene->getChild(ID_PAYMENT_LABEL_TRANSFER_CONTENT));
+			std::string sContent = "Transfer Content: " + bookingInfo.mLicensePlate;
+			pLabel->setText(sContent.c_str());
+		}
+		else
+		{
+			LOG_ERROR("Failed to get Confirm booking Scene");
+			bRtn = false;
+		}
+		break;
+	}
 	default:
 		break;
 	}
