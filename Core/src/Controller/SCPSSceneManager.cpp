@@ -480,7 +480,7 @@ bool SCPSSceneManager::startScene(const ecSCPSScene &_sceneId)
 		{
 			SCPSTextField* pBrandTextField = dynamic_cast<SCPSTextField*>(pEditCarScene->getChild(ID_ADD_NEW_CAR_TEXTFIELD_BRAND));
 			pBrandTextField->setText("");
-			SCPSLabel* pSuccessLabel = dynamic_cast<SCPSLabel*>(pBrandTextField->getChild(ID_EDIT_CAR_LABEL_SUCCESS));
+			SCPSLabel* pSuccessLabel = dynamic_cast<SCPSLabel*>(pEditCarScene->getChild(ID_EDIT_CAR_LABEL_CHANGE_BRAND_SUCCESS));
 			pSuccessLabel->setVisible(false);
 		}
 		else

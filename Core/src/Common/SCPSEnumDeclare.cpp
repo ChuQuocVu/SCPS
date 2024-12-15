@@ -225,6 +225,14 @@ bool SCPSEnumDeclare::initializeMethodId()
             m_mapMethodId.emplace("button-rectangle-a3", methodId);
             m_mapMethodString.emplace(methodId, "button-rectangle-a3");
             break;
+        case ecMethodId::Scene_MyCar_Label_Edit_Car:
+            m_mapMethodId.emplace("label-car-edit", methodId);
+            m_mapMethodString.emplace(methodId, "label-car-edit");
+            break;
+        case ecMethodId::Scene_Edit_Car_Save_Edit_Car:
+            m_mapMethodId.emplace("button-save-edit-car", methodId);
+            m_mapMethodString.emplace(methodId, "button-save-edit-car");
+            break;
         default:
             m_mapMethodId.emplace("ecMethodId_MAX", methodId);
             m_mapMethodString.emplace(methodId, "ecMethodId_MAX");
@@ -329,6 +337,10 @@ bool SCPSEnumDeclare::initializeSceneId()
         case ecSCPSScene::SCPSSCeneInvoices:
             m_mapSceneId.emplace("scene-my-invoce", sceneId);
             m_mapSceneString.emplace(sceneId, "scene-my-invoce");
+            break;
+        case ecSCPSScene::SCPSEditCar:
+            m_mapSceneId.emplace("scene-edit-car", sceneId);
+            m_mapSceneString.emplace(sceneId, "scene-edit-car");
             break;
         default:
             m_mapSceneId.emplace("SceneId_MAX", sceneId);

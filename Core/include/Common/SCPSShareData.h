@@ -210,6 +210,20 @@ struct stVehicleBookingInfo
     std::string mAmount{ "" };
 };
 
+struct stInforEditCar
+{
+    stInforEditCar() = default;
+    ~stInforEditCar() = default;
+    std::string mLicensePlate = { "" };
+};
+
+struct stChangeInforEditCar
+{
+    stChangeInforEditCar() = default;
+    ~stChangeInforEditCar() = default;
+    std::string mInforCarChanged{ "" };
+};
+
 class WidgetBase;
 class SCPS_API SharedData
 {
@@ -288,6 +302,13 @@ public:
     stQueryAccountInfo getQueryAccountInfo();
     void setQueryAccountInfo(const stQueryAccountInfo&);
 
+    // Edit car
+    stInforEditCar getLicensePlateCarEdit();
+    void setLicensePlateCarEdit(const stInforEditCar&);
+
+    stChangeInforEditCar getCarInforChanged();
+    void setCarInforChanged(const stChangeInforEditCar&);
+
 private:
     SharedData() = default;
     static SharedData *m_Instance;
@@ -303,6 +324,8 @@ private:
     stEditPhone m_PhoneEdit;
     stChangePassWord m_ChangePassWord;
     stParkingSpotId m_ParkingSpotId;
+    stInforEditCar m_LicensePlateCarEdit;
+    stChangeInforEditCar m_CarInforChanged;
     int m_signUpInvalidBitMask;
     int m_forGotPassWordBitMask;
     int m_resetPasswordBitMask;

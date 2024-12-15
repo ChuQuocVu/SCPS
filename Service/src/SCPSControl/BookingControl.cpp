@@ -223,3 +223,26 @@ void BookingControl::onUpdateInvoiceInfo(std::vector<QList<std::string>> _invoic
 
     SharedData::getInstance()->setInvoiceInfoList(invoiceInfoList);
 }
+
+void BookingControl::onUpdateVehicleList()
+{
+    SCPS_Err err = Err_OK;
+    // Load all list items: ListCar, List Booking, List Invoice
+    // List Car
+    QList<std::string> queryInput;
+    queryInput.emplace_back(SharedData::getInstance()->getQueryAccountInfo().mAccountId);
+    CallBack_Mulitple pCallBack = std::bind(&BookingControl::onUpdateVehicleInfo, this, std::placeholders::_1);
+    err = CoS::DB::requestQuery(ecTableID::DB_VEHICLES, (int)ecFieldId::TABLE_VEHICLE_ACCOUNT_ID, queryInput, eCreateQueryType::QuerySeach, pCallBack);
+    if (err == Err_OK)
+    {
+        // Request Clear List before add new
+        SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSMyCar, ecNotifyType::Notify_Update_List, eNotifySubType::NotifySubType_List_Clear), ecEventRun::RunNow);
+        std::vector<stCarInfo> carInfoList = SharedData::getInstance()->getDBCarInformation();
+        // Create List Car base on item get from DB
+        for (auto carInfo : carInfoList)
+        {
+            SharedData::getInstance()->setCarInformation(carInfo);
+            SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSMyCar, ecNotifyType::Notify_Update_List, eNotifySubType::NotifySubType_List_Add_New), ecEventRun::RunNow);
+        }
+    }
+}

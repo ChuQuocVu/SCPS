@@ -6,6 +6,7 @@ std::unordered_map<ecFieldId, std::string> g_mVehicleIndex = {
 	{ecFieldId::TABLE_VEHICLE_ACCOUNT_ID, "AccountID"},
 	{ecFieldId::TABLE_VEHICLE_BRAND, "Brand"},
 	{ecFieldId::TABLE_VEHICLE_COLOR, "Color"},
+	{ecFieldId::TABLE_VEHICLE_EXPIRY_TIME, "ExpiryTime"},
 	{ecFieldId::TABLE_VEHICLE_APPROVED_STATUS, "IsApproved"}
 };
 
@@ -205,21 +206,33 @@ std::string DB_Vehicle::createQueryInsert(QList<std::string> _insertVals)
 }
 
 // For DB Vehicle -> Update follow key (LicensePlate) field
-std::string DB_Vehicle::createQueryUpdate(QList<std::string> _updateVals, const int& _filterIdx, std::string& _filterVal)
+std::string DB_Vehicle::createQueryUpdate(QList<std::string> _updateVals, const int& _filterIdx, const std::string& _filterVal)
 {
 	QString sUpdateContent = "";
-	int idx = 0;
-	for (int i = (int)ecFieldId::TABLE_VEHICLE_LICENSE_PLATE; i <= (int)ecFieldId::TABLE_VEHICLE_APPROVED_STATUS; i *= 2)
+	std::string updateContent = "";
+	QString queryStr = "";
+	if (_filterIdx == DWORD_MAX)
 	{
-		sUpdateContent.append(QString(" AND %1='%2'").arg(g_mVehicleIndex[(ecFieldId)i].c_str()).arg(_updateVals.at(idx++).c_str()));
+		queryStr = QString("UPDATE %1 SET %2='%3' WHERE LicensePlate='%4'").arg(m_tableName.c_str())\
+			.arg(_updateVals.at(0).c_str())\
+			.arg(_updateVals.at(1).c_str())\
+			.arg(_filterVal.c_str());
+	}
+	else
+	{
+		int idx = 0;
+		for (int i = (int)ecFieldId::TABLE_VEHICLE_LICENSE_PLATE; i <= (int)ecFieldId::TABLE_VEHICLE_APPROVED_STATUS; i *= 2)
+		{
+			sUpdateContent.append(QString(" , %1='%2'").arg(g_mVehicleIndex[(ecFieldId)i].c_str()).arg(_updateVals.at(idx++).c_str()));
+		}
+
+		updateContent = sUpdateContent.toStdString().substr(5);
+		queryStr = QString("UPDATE %1 SET %2 WHERE %3='%4'").arg(m_tableName.c_str())\
+			.arg(updateContent.c_str())\
+			.arg(g_mVehicleIndex[(ecFieldId)_filterIdx].c_str())\
+			.arg(_filterVal.c_str());
 	}
 
-	std::string updateContent = sUpdateContent.toStdString().substr(5);
-
-	QString queryStr = QString("UPDATE %1 SET %2 WHERE %3='%4'").arg(m_tableName.c_str())\
-		.arg(updateContent.c_str())\
-		.arg(g_mVehicleIndex[(ecFieldId)_filterIdx].c_str())\
-		.arg(_filterVal.c_str());
 
 	return queryStr.toStdString();
 }

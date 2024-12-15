@@ -319,3 +319,23 @@ stVehicleBookingInfo SharedData::getVehicleBookingInfo()
 {
     return m_vehicleBookingInfo;
 }
+
+stInforEditCar SharedData::getLicensePlateCarEdit()
+{
+    return m_LicensePlateCarEdit;
+}
+
+void SharedData::setLicensePlateCarEdit(const stInforEditCar& _licensecaredit)
+{
+    m_LicensePlateCarEdit = _licensecaredit;
+}
+
+stChangeInforEditCar SharedData::getCarInforChanged()
+{
+    return m_CarInforChanged;
+}
+
+void SharedData::setCarInforChanged(const stChangeInforEditCar& _inforCarChanged)
+{
+    m_CarInforChanged = _inforCarChanged;
+}

@@ -114,9 +114,6 @@
 #define ID_ADD_NEW_CAR_TEXTFIELD_BRAND "textField-brand"
 #define ID_ADD_NEW_CAR_LABEL_LICENSE_ALREADY_REGISTERED "label-this-license-plate-has-been-registered"
 
-// Scene Edit Car
-#define ID_EDIT_CAR_LABEL_SUCCESS "label-edit-name-success"
-
 /*------------------ Definitions for place holder string ------------------*/
 // Sign In Scene
 #define ID_SIGNIN_TEXTFIELD_ENTER_PHONE_NUMBER "textField-enter-your-phone-number"
@@ -165,6 +162,11 @@
 #define ID_BOOKING_SPOT_A3 "button-rectangle-a3"
 #define ID_BOOKING_ENTRY_MAP "frame-entry-map"
 #define ID_BOOKING_TEXTFIELD_AMOUNT "textField-amount"
+
+// Scene edit car
+#define ID_EDIT_CAR_TEXTFIELD_BRAND "textField-brand"
+#define ID_EDIT_CAR_LABEL_CHANGE_BRAND_SUCCESS "label-edit-name-success"
+
 
 #define DEFAULT_STATE_STR "DEFAULT"
 #define PRESSED_STATE_STR "PRESSED"
@@ -407,6 +409,7 @@ enum class ecMethodId
     Scene_Booking_ParkingSpot_Press_A1,
     Scene_Booking_ParkingSpot_Press_A2,
     Scene_Booking_ParkingSpot_Press_A3,
+    Scene_Edit_Car_Save_Edit_Car,
 
     // Label
     Scene_Verify_Label_Resend_Pressed,
@@ -421,6 +424,7 @@ enum class ecMethodId
     Scene_Button_Save_EditName,
     Scene_Button_Save_EditPhone,
     Scene_Verify_Forgot_Pass_Label_Resend_Pressed,
+    Scene_MyCar_Label_Edit_Car,
 
     Scene_Forgot_PassWord,
     Scene_Forgot_PassWord_First,
@@ -438,6 +442,7 @@ enum class ecMethodId
     My_Booking_Check_In,
     My_Booking_Check_Out,
     Booking_Load_List_Item,
+    MyCar_Edit_Car,
 
     MAX
 
@@ -578,17 +583,19 @@ enum class ecFieldId
     TABLE_VEHICLE_ACCOUNT_ID = BIT(8),
     TABLE_VEHICLE_BRAND = BIT(9),
     TABLE_VEHICLE_COLOR = BIT(10),
-    TABLE_VEHICLE_APPROVED_STATUS = BIT(11),
+    TABLE_VEHICLE_EXPIRY_TIME = BIT(11),
+    TABLE_VEHICLE_APPROVED_STATUS = BIT(12),
+    
 
     // Table Barriers
 
-    TABLE_BARRIERS_PARKING_SPOT_ID = BIT(12),
-    TABLE_BARRIERS_STATUS = BIT(13),
+    TABLE_BARRIERS_PARKING_SPOT_ID = BIT(13),
+    TABLE_BARRIERS_STATUS = BIT(14),
 
     // Table ParkingSpot
-    TABLE_PARKING_SPOT_PARKING_SPOT_ID = BIT(14),
-    TABLE_PARKING_SPOT_LICENSE_PLATE = BIT(15),
-    TABLE_PARKING_SPOT_STATUS = BIT(16),
+    TABLE_PARKING_SPOT_PARKING_SPOT_ID = BIT(15),
+    TABLE_PARKING_SPOT_LICENSE_PLATE = BIT(16),
+    TABLE_PARKING_SPOT_STATUS = BIT(17),
 
     // Table BookingRecords
     TABLE_BOOKING_RECORD_BOOKING_ID = BIT(20),
