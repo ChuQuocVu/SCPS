@@ -148,6 +148,10 @@ bool SceneService::action(const int &_actionID, const int &_arg1)
         m_pSceneControl->ChangedPassWordPress();
         break;
     }
+    case ecSceneActionID::Scene_New_Booking_Button_Button_Pressed:
+    {
+        break;
+    }
     default:
         break;
     }

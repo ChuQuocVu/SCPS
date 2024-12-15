@@ -128,7 +128,6 @@ void SCPSAppController::run()
 {
     // Start timer for main Loop
     SCPSTimer::getInstance()->m_timer.start(SCPS_MAIN_DELAYTIME);
-    // Show List Scene on the Screen
 
     auto moveSceneFunc = [=]()
         {
@@ -140,6 +139,21 @@ void SCPSAppController::run()
     SCPSTimerMonitor::getInstance()->createTimer(ID_STARTUP_TIMER, 3000, moveSceneFunc);
     SCPSTimerMonitor::getInstance()->startTimer(ID_STARTUP_TIMER);
     ecSCPSScene startUpSceneId = ecSCPSScene::SCPSStartup;
+    // Hard code for ParkingSpot
+    QList<stParkingSpotInfo> parkingInfo;
+    std::vector<stParkingSpotInfo::ecParkingState> temp = { stParkingSpotInfo::ecParkingState::Using,stParkingSpotInfo::ecParkingState::Booking,stParkingSpotInfo::ecParkingState::Available };
+    for (int i = 0; i < 3; i++)
+    {
+        stParkingSpotInfo info;
+        info.mParkingSpotID = "A" + std::to_string(i + 1);
+        info.mState = temp.at(i);
+        info.mPreState = temp.at(i);
+        parkingInfo.emplace_back(info);
+    }
+    SharedData::getInstance()->setParkingSpotInfo(parkingInfo);
+
+    // Show List Scene on the Screen
+    ecSCPSScene startUpSceneId = ecSCPSScene::SCPSSignIn;
     SCPSSceneManager::getInstance()->switchToScene(startUpSceneId);
     SharedData::getInstance()->setCurrentScene(startUpSceneId);
 

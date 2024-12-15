@@ -5,6 +5,7 @@
 #include <DataBase/DB/DB_Barriers.h>
 #include <DataBase/DB/DB_BookingRecord.h>
 #include <DataBase/DB/DB_Invoices.h>
+#include <DataBase/DB/DB_ParkingSpot.h>
 
 bool SCPSDBManager::onInitialize(std::string _connectionStr)
 {
@@ -128,6 +129,7 @@ void SCPSDBManager::createTables()
 				pTable = new DB_Vehicle(tableName.toStdString());
 				break;
 			case ecTableID::DB_PARKING_SPOTS:
+				pTable = new DB_ParkingSpot(tableName.toStdString());
 				break;
 			case ecTableID::DB_PARKING_RECORDS:
 				break;
