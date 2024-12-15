@@ -373,6 +373,15 @@ SCPS_Err SCPSDBManager::requestQuery(const ecTableID& _tableId, const int& _filt
 					err = pVehicleTable->queryNonCallBack(queryStr.c_str());
 				}
 			}
+			//case eCreateQueryType::QueryUpdate:
+			//{
+			//	queryStr = pVehicleTable->createQueryUpdate(_filterIndex, _filterVal.at(0));
+			//	if (queryStr.compare("") != 0)
+			//	{
+			//		// Perform Query
+			//		err = pVehicleTable->queryNonCallBack(queryStr.c_str());
+			//	}
+			//}
 			default:
 				break;
 			}
@@ -407,6 +416,55 @@ SCPS_Err SCPSDBManager::requestQuery(const ecTableID& _tableId, const int& _filt
 			case eCreateQueryType::QueryDelete:
 			{
 				queryStr = pVehicleTable->createQueryDelete(_filterIndex, _filterVal.at(0));
+				if (queryStr.compare("") != 0)
+				{
+					// Perform Query
+					err = pVehicleTable->queryNonCallBack(queryStr.c_str());
+				}
+			}
+			default:
+				break;
+			}
+			break;
+		}
+		case ecTableID::DB_PARKING_SPOTS:
+		{
+			DB_ParkingSpot* pVehicleTable = dynamic_cast<DB_ParkingSpot*>(m_DBTables[_tableId]);
+			std::string queryStr = "";
+			switch (_queryType)
+			{
+			case eCreateQueryType::QuerySeach:
+			{
+				queryStr = pVehicleTable->createQuery(DWORD_MAX, _filterIndex, _filterVal);
+				if (queryStr.compare("") != 0)
+				{
+					// Perform Query
+					err = pVehicleTable->query(queryStr.c_str(), _callBack);
+				}
+				break;
+			}
+			case eCreateQueryType::QueryInsert:
+			{
+				queryStr = pVehicleTable->createQueryInsert(_filterVal);
+				if (queryStr.compare("") != 0)
+				{
+					// Perform Query
+					err = pVehicleTable->queryNonCallBack(queryStr.c_str());
+				}
+				break;
+			}
+			case eCreateQueryType::QueryDelete:
+			{
+				queryStr = pVehicleTable->createQueryDelete(_filterIndex, _filterVal.at(0));
+				if (queryStr.compare("") != 0)
+				{
+					// Perform Query
+					err = pVehicleTable->queryNonCallBack(queryStr.c_str());
+				}
+			}
+			case eCreateQueryType::QueryUpdate:
+			{
+				queryStr = pVehicleTable->createQueryUpdate(_filterVal);
 				if (queryStr.compare("") != 0)
 				{
 					// Perform Query

@@ -68,20 +68,24 @@ std::string DB_ParkingSpot::createQuery(const int& _queryIndex, const int& _filt
 
 std::string DB_ParkingSpot::createQuery(const int& _queryIndex, const int& _filterIndex, const QList<std::string>& _filterVal)
 {
-	// Create Query Condition
-	std::string queryCondition = "";
-	int idx = 0;
-	QString condition = "";
-	for (int i = (int)ecFieldId::TABLE_PARKING_SPOT_PARKING_SPOT_ID; i <= (int)ecFieldId::TABLE_PARKING_SPOT_STATUS; i *= 2)
+	std::string sCondition = "";
+	if (_filterVal.size())
 	{
-		if (_filterIndex & i)
+		// Create Query Condition
+		std::string queryCondition = "";
+		int idx = 0;
+		QString condition = "";
+		for (int i = (int)ecFieldId::TABLE_PARKING_SPOT_PARKING_SPOT_ID; i <= (int)ecFieldId::TABLE_PARKING_SPOT_STATUS; i *= 2)
 		{
-			condition.append(QString(" AND %1 = '%2'").arg(g_mParkingSpotIndex[(ecFieldId)i].c_str()).arg(_filterVal.at(idx++).c_str()));
+			if (_filterIndex & i)
+			{
+				condition.append(QString(" AND %1 = '%2'").arg(g_mParkingSpotIndex[(ecFieldId)i].c_str()).arg(_filterVal.at(idx++).c_str()));
+			}
 		}
-	}
 
-	// Trim first ' AND '
-	std::string sCondition = condition.toStdString().substr(5);
+		// Trim first ' AND '
+		std::string sCondition = condition.toStdString().substr(5);
+	}
 
 	// Create Query content
 	std::string queryContent = "";
@@ -105,8 +109,16 @@ std::string DB_ParkingSpot::createQuery(const int& _queryIndex, const int& _filt
 	}
 
 	// Make query
-	QString queryStr = QString("SELECT %1 FROM %2 WHERE %3").arg(QString(queryContent.c_str())).arg(QString(m_tableName.c_str()))\
-		.arg(QString(sCondition.c_str()));
+	QString queryStr = "";
+	if (_filterIndex != DWORD_MAX)
+	{
+		queryStr = QString("SELECT %1 FROM %2 WHERE %3").arg(QString(queryContent.c_str())).arg(QString(m_tableName.c_str()))\
+			.arg(QString(sCondition.c_str()));
+	}
+	else
+	{
+		queryStr = QString("SELECT %1 FROM %2").arg(QString(queryContent.c_str())).arg(QString(m_tableName.c_str()));
+	}
 
 	return queryStr.toStdString();
 }
@@ -213,21 +225,11 @@ std::string DB_ParkingSpot::createQueryInsert(QList<std::string> _insertVals)
 }
 
 // For DB Vehicle -> Update follow key (LicensePlate) field
-std::string DB_ParkingSpot::createQueryUpdate(QList<std::string> _updateVals, const int& _filterIdx, std::string& _filterVal)
+std::string DB_ParkingSpot::createQueryUpdate(QList<std::string> _updateVals)
 {
-	QString sUpdateContent = "";
-	int idx = 0;
-	for (int i = (int)ecFieldId::TABLE_PARKING_SPOT_PARKING_SPOT_ID; i <= (int)ecFieldId::TABLE_PARKING_SPOT_STATUS; i *= 2)
-	{
-		sUpdateContent.append(QString(" AND %1='%2'").arg(g_mParkingSpotIndex[(ecFieldId)i].c_str()).arg(_updateVals.at(idx++).c_str()));
-	}
-
-	std::string updateContent = sUpdateContent.toStdString().substr(5);
-
-	QString queryStr = QString("UPDATE %1 SET %2 WHERE %3='%4'").arg(m_tableName.c_str())\
-		.arg(updateContent.c_str())\
-		.arg(g_mParkingSpotIndex[(ecFieldId)_filterIdx].c_str())\
-		.arg(_filterVal.c_str());
+	QString queryStr = QString("UPDATE %1 SET LicensePlate='%2', Status='%3' WHERE ParkingSpotID='%4'").arg(m_tableName.c_str())\
+		.arg(_updateVals.at(0).c_str())\
+		.arg(_updateVals.at(1).c_str()).arg(_updateVals.at(2).c_str());
 
 	return queryStr.toStdString();
 }

@@ -164,6 +164,7 @@
 #define ID_BOOKING_SPOT_A2 "button-rectangle-a2"
 #define ID_BOOKING_SPOT_A3 "button-rectangle-a3"
 #define ID_BOOKING_ENTRY_MAP "frame-entry-map"
+#define ID_BOOKING_TEXTFIELD_AMOUNT "textField-amount"
 
 #define DEFAULT_STATE_STR "DEFAULT"
 #define PRESSED_STATE_STR "PRESSED"

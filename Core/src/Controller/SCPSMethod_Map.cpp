@@ -1,15 +1,18 @@
 #include <Controller/SCPSMethod.h>
 #include <Event/NotifyEvent.h>
 #include <Event/MethodEvent.h>
+#include <Event/TransitionEvent.h>
 #include <Common/SCPSEnumDeclare.h>
 #include <Common/SCPSDef.h>
 #include <Common/SCPSShareData.h>
 #include <SCPS.h>
+#include <CoS.h>
 #include <SCPSSceneType.h>
 #include <SCPSSearchType.h>
 #include <Component/SCPSTextField.h>
 #include <Component/SCPSScene.h>
 #include <Component/SCPSFrame.h>
+#include <Component/SCPSButton.h>
 #include <Component/SCPSLabel.h>
 #include <ListView/View/SCPSListOTP.h>
 #include <ListView/View/SCPSListCar.h>
@@ -559,8 +562,74 @@ bool SCPSMethod::scene_method(const ecMethodId &_methodId, WidgetBase *_object, 
     case ecMethodId::Scene_New_Booking_Button_Button_Pressed:
     {
         // Request update ParkingSpot Information
+        stVehicleBookingInfo vehicleInfo;
+        WidgetBase* vehicleItem = _object->getParent();
+        vehicleInfo.mLicensePlate = dynamic_cast<SCPSLabel*>(vehicleItem->getChild(ID_MY_CAR_ELEMENT_LICENSE_PLATE))->text().toStdString();
+        SharedData::getInstance()->setVehicleBookingInfo(vehicleInfo);
         SCPS::Scene::action((int)ecSceneActionID::Scene_New_Booking_Button_Button_Pressed);
         break;
+    }
+    case ecMethodId::Scene_Booking_ParkingSpot_Press_A1:
+    case ecMethodId::Scene_Booking_ParkingSpot_Press_A2:
+    case ecMethodId::Scene_Booking_ParkingSpot_Press_A3:
+    {
+        bool isAvailable = false;
+        std::string parkingSpotId = dynamic_cast<SCPSButton*>(_object)->text().toStdString();
+        QList<stParkingSpotInfo> parkingSpotInfos = SharedData::getInstance()->getParkingSpotInfo();
+        for (auto spot : parkingSpotInfos)
+        {
+            if (spot.mParkingSpotID.compare(parkingSpotId) == 0)
+            {
+                if (spot.mState == stParkingSpotInfo::ecParkingState::Available)
+                {
+                    isAvailable = true;
+                }
+            }
+        }
+
+        // If Is available -> Process new booking
+        if (isAvailable)
+        {
+            WidgetBase* entryMap = _object->getParent();
+            WidgetBase* pBookingScene = entryMap->getParent();
+            SCPSTextField* amountTextField = dynamic_cast<SCPSTextField*>(pBookingScene->getChild(ID_BOOKING_TEXTFIELD_AMOUNT));
+            if (amountTextField->text().compare("") != 0)
+            {
+                stVehicleBookingInfo bookingInfo = SharedData::getInstance()->getVehicleBookingInfo();
+                bookingInfo.mParkingSpotID = parkingSpotId;
+                bookingInfo.mPeriod = "hours";
+                bookingInfo.mAmount = amountTextField->text().toStdString();
+                SharedData::getInstance()->setVehicleBookingInfo(bookingInfo);
+                QList<std::string> queryInput;
+                QDateTime dateTime = QDateTime::currentDateTime();
+                std::string sDateTime = dateTime.toString(DB_TIME_FORMAT).toStdString();
+                std::string sPeriod = bookingInfo.mAmount + " " + bookingInfo.mPeriod;
+                std::string sAmount = std::to_string((std::stoi(bookingInfo.mAmount) * 2)) + "0000";
+                queryInput.emplace_back("N/A");
+                queryInput.emplace_back(bookingInfo.mParkingSpotID);
+                queryInput.emplace_back(bookingInfo.mLicensePlate);
+                queryInput.emplace_back(sDateTime);
+                queryInput.emplace_back(sPeriod);
+                queryInput.emplace_back(sAmount);
+                // Insert new Booking Record
+                CoS::DB::requestQuery(ecTableID::DB_BOOKING_RECORDS, DWORD_MAX, queryInput, eCreateQueryType::QueryInsert, nullptr);
+                stBookingRecord bookingRecord;
+                bookingRecord.mBookingID = "N/A";
+                bookingRecord.mParkingSpotID = bookingInfo.mParkingSpotID;
+                bookingRecord.mLicensePlate = bookingInfo.mLicensePlate;
+                bookingRecord.mStartTime = sDateTime;
+                bookingRecord.mPeriod = sPeriod;
+                bookingRecord.mPrice = sAmount;
+                SharedData::getInstance()->setBookingRecordInfomation(bookingRecord);
+                QList<std::string> queryInput1;
+                queryInput1.emplace_back(bookingInfo.mLicensePlate);
+                queryInput1.emplace_back("Using");
+                queryInput1.emplace_back(parkingSpotId.substr(1));
+                SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSSCeneMyBooking, ecNotifyType::Notify_Update_List, eNotifySubType::NotifySubType_List_Add_New), ecEventRun::RunNow);
+                CoS::DB::requestQuery(ecTableID::DB_PARKING_SPOTS, DWORD_MAX, queryInput1, eCreateQueryType::QueryUpdate, nullptr);
+                SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(ecSCPSScene::SCPSMyCar, ecTransitionType::Transition, ecTransitionSubType::Transition_Forward_Force), ecEventRun::RunNow);
+            }
+        }
     }
     default:
         break;

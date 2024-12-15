@@ -496,7 +496,12 @@ bool SCPSSceneManager::startScene(const ecSCPSScene &_sceneId)
 		if (pBookingScene)
 		{
 			WidgetBase* pEntryMap = pBookingScene->getChild(ID_BOOKING_ENTRY_MAP);
-			//SCPSButton* pParkingSpot = dynamic_cast<
+			SCPSButton* pParkingSpot = dynamic_cast<SCPSButton*>(pEntryMap->getChild(ID_BOOKING_SPOT_A1));
+			pParkingSpot->changeState();
+			pParkingSpot = dynamic_cast<SCPSButton*>(pEntryMap->getChild(ID_BOOKING_SPOT_A2));
+			pParkingSpot->changeState();
+			pParkingSpot = dynamic_cast<SCPSButton*>(pEntryMap->getChild(ID_BOOKING_SPOT_A3));
+			pParkingSpot->changeState();
 		}
 		else
 		{

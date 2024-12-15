@@ -198,6 +198,16 @@ struct stParkingSpotInfo
     }
 };
 
+struct stVehicleBookingInfo
+{
+    stVehicleBookingInfo() = default;
+    ~stVehicleBookingInfo() = default;
+    std::string mLicensePlate{ "" };
+    std::string mParkingSpotID{ "" };
+    std::string mPeriod{ "" };
+    std::string mAmount{ "" };
+};
+
 class WidgetBase;
 class SCPS_API SharedData
 {
@@ -268,6 +278,10 @@ public:
     void setParkingSpotInfo(const QList<stParkingSpotInfo>&);
     QList<stParkingSpotInfo> getParkingSpotInfo();
 
+    // Vehicle Booking Info
+    void setVehicleBookingInfo(const stVehicleBookingInfo&);
+    stVehicleBookingInfo getVehicleBookingInfo();
+
     // Query Account Info
     stQueryAccountInfo getQueryAccountInfo();
     void setQueryAccountInfo(const stQueryAccountInfo&);
@@ -317,6 +331,9 @@ private:
     QList<stInvoice> m_invoiceInfoList;
     // ParkingSpot Information
     QList<stParkingSpotInfo> m_parkingSpotInfo;
+
+    // Booking Vehicle Info
+    stVehicleBookingInfo m_vehicleBookingInfo;
     
     // Query
     stQueryAccountInfo m_DBAccountInfo;

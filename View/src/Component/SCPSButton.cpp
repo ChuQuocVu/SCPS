@@ -93,7 +93,7 @@ void SCPSButton::changeState()
     std::string currentPath = "";
     for (auto info : parkingInfo)
     {
-        if (info.mParkingSpotID.compare(this->text().toStdString().substr(1)) == 0)
+        if (info.mParkingSpotID.compare(this->text().toStdString()) == 0)
         {
             prePath = info.getStateColor(info.mPreState);
             currentPath = info.getStateColor(info.mState);

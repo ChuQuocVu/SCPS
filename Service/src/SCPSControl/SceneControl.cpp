@@ -383,36 +383,36 @@ bool SceneControl::ChangedPassWordPress()
 
 void SceneControl::onUpdateParkingSpotInfo(std::vector<QList<std::string>> _parkingSpotInfo)
 {
-	QList<stParkingSpotInfo> parkingSpotInfoList;
+	QList<stParkingSpotInfo> parkingSpotInfoList = SharedData::getInstance()->getParkingSpotInfo();
+	QList<stParkingSpotInfo> newParkingSpotInfoList;
+	int idx = 0;
 	for (auto info : _parkingSpotInfo)
 	{
-		stParkingSpotInfo parkingSpotInfo;
-		parkingSpotInfo.mParkingSpotID = info.at(0);
-		parkingSpotInfo.mLicensePlate = info.at(1);
+		stParkingSpotInfo parkingInfo = parkingSpotInfoList.at(idx);
 		if (info.at(2).compare("Using") == 0)
 		{
-			parkingSpotInfo.mPreState = parkingSpotInfo.mState;
-			parkingSpotInfo.mState = stParkingSpotInfo::ecParkingState::Using;
+			parkingInfo.mPreState = parkingInfo.mState;
+			parkingInfo.mState = stParkingSpotInfo::ecParkingState::Using;
 		}
 		else if (info.at(2).compare("Booking") == 0)
 		{
-			parkingSpotInfo.mPreState = parkingSpotInfo.mState;
-			parkingSpotInfo.mState = stParkingSpotInfo::ecParkingState::Booking;
+			parkingInfo.mPreState = parkingInfo.mState;
+			parkingInfo.mState = stParkingSpotInfo::ecParkingState::Booking;
 		}
 		else if (info.at(2).compare("Available") == 0)
 		{
-			parkingSpotInfo.mPreState = parkingSpotInfo.mState;
-			parkingSpotInfo.mState = stParkingSpotInfo::ecParkingState::Available;
+			parkingInfo.mPreState = parkingInfo.mState;
+			parkingInfo.mState = stParkingSpotInfo::ecParkingState::Available;
 		}
 		else
 		{
 			// No Action
 		}
-
-		parkingSpotInfoList.emplace_back(parkingSpotInfo);
+		newParkingSpotInfoList.emplace_back(parkingInfo);
+		idx++;
 	}
 
-	SharedData::getInstance()->setParkingSpotInfo(parkingSpotInfoList);
+	SharedData::getInstance()->setParkingSpotInfo(newParkingSpotInfoList);
 }
 
 void SceneControl::requestNewBooking()

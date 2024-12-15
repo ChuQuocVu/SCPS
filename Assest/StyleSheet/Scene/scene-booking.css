@@ -87,12 +87,11 @@
         .main
         {
             type: TextField;
-            padding: 658 147 106 146;
+            padding: 658 127 106 126;
 			figma-size: 82 48;
             place-content: Amount;
             font-type: Regular;
             font-family: Roboto/Roboto-Regular.ttf;
-            readOnly: true;
 
         }
 }

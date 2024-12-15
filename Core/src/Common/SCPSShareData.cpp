@@ -309,3 +309,13 @@ void SharedData::setParkingSpotInfo(const QList<stParkingSpotInfo>& _parkingSpot
     std::lock_guard<std::mutex> lock(m_shareDataLock);
     m_parkingSpotInfo = _parkingSpotInfo;
 }
+
+void SharedData::setVehicleBookingInfo(const stVehicleBookingInfo& _vehicleBooking)
+{
+    m_vehicleBookingInfo = _vehicleBooking;
+}
+
+stVehicleBookingInfo SharedData::getVehicleBookingInfo()
+{
+    return m_vehicleBookingInfo;
+}
