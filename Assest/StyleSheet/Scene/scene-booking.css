@@ -23,36 +23,36 @@
 		type: Frame;
 		padding: 89 32 210 32;
 	}
-}
+	
+	.button-rectangle-a1
+	{
+		.main
+		{	
+				type: Button;
+				padding: 36 34 378 210;
+				content-text: A1;
+		}
+	}
 
-.button-rectangle-a1
-{
-    .main
-    {
-            type: Button;
-            padding: 125 66 588 242;
-            content-text: A1;
-    }
-}
+	.button-rectangle-a2
+	{
+		.main
+		{
+				type: Button;
+				padding: 36 119 378 125;
+				content-text: A2;
+		}
+	}
 
-.button-rectangle-a2
-{
-    .main
-    {
-            type: Button;
-            padding: 125 151 588 157;
-            content-text: A2;
-    }
-}
-
-.button-rectangle-a3
-{
-    .main
-    {
-            type: Button;
-            padding: 125 238 588 71;
-            content-text: A3;
-    }
+	.button-rectangle-a3
+	{
+		.main
+		{
+				type: Button;
+				padding: 36 206 378 39;
+				content-text: A3;
+		}
+	}
 }
 
 .button-hour

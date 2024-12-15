@@ -27,4 +27,8 @@ public:
 	bool SaveEditNewPhone();
 	bool ChangedPassWordPress();
 	bool PressedNotificationsNavigation();
+
+	// Parking Spot
+	void requestNewBooking();
+	void onUpdateParkingSpotInfo(std::vector<QList<std::string>>);
 };

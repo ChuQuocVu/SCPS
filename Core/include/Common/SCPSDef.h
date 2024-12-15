@@ -135,6 +135,14 @@
 #define ID_MY_CAR_ELEMENT_APPROVAL "label-car-approval"
 #define ID_MY_CAR_LIST_MY_CAR "list-my-car"
 
+// Scene Booking
+#define ID_BOOKING_AVAILABLE_PATH ":/Resource/Assest/Images/Button/button-rectangle-a3.png"
+#define ID_BOOKING_BOOKING_PATH ":/Resource/Assest/Images/Button/button-rectangle-a2.png"
+#define ID_BOOKING_USING_PATH ":/Resource/Assest/Images/Button/button-rectangle-a1.png"
+#define ID_BOOKING_SPOT_A1 "button-rectangle-a1"
+#define ID_BOOKING_SPOT_A2 "button-rectangle-a2"
+#define ID_BOOKING_SPOT_A3 "button-rectangle-a3"
+#define ID_BOOKING_ENTRY_MAP "frame-entry-map"
 
 #define DEFAULT_STATE_STR "DEFAULT"
 #define PRESSED_STATE_STR "PRESSED"
@@ -370,6 +378,9 @@ enum class ecMethodId
     Scene_Add_New_Car_Button_Button_Pressed,
     Scene_Remove_Car_Button_Button_Pressed,
     Scene_New_Booking_Button_Button_Pressed,
+    Scene_Booking_ParkingSpot_Press_A1,
+    Scene_Booking_ParkingSpot_Press_A2,
+    Scene_Booking_ParkingSpot_Press_A3,
 
     // Label
     Scene_Verify_Label_Resend_Pressed,
@@ -534,6 +545,11 @@ enum class ecFieldId
     TABLE_VEHICLE_BRAND = BIT(7),
     TABLE_VEHICLE_COLOR = BIT(8),
     TABLE_VEHICLE_APPROVED_STATUS = BIT(9),
+
+    // Table ParkingSpot
+    TABLE_PARKING_SPOT_PARKING_SPOT_ID = BIT(12),
+    TABLE_PARKING_SPOT_LICENSE_PLATE = BIT(13),
+    TABLE_PARKING_SPOT_STATUS = BIT(14),
 
     MAX
 };

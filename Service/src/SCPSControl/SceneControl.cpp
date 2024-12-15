@@ -9,6 +9,7 @@
 #include <SCPSSceneType.h>
 #include <SCPSSearchType.h>
 #include <SCPS.h>
+#include <CoS.h>
 
 bool SceneControl::onInitialize()
 {
@@ -379,4 +380,55 @@ bool SceneControl::ChangedPassWordPress()
 		SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSEditPassWord, ecNotifyType::Notify_All_Valid_Information), ecEventRun::RunNow);
 	}
 	return bRtn;
+}
+
+void SceneControl::onUpdateParkingSpotInfo(std::vector<QList<std::string>> _parkingSpotInfo)
+{
+	QList<stParkingSpotInfo> parkingSpotInfoList;
+	for (auto info : _parkingSpotInfo)
+	{
+		stParkingSpotInfo parkingSpotInfo;
+		parkingSpotInfo.mParkingSpotID = info.at(0);
+		parkingSpotInfo.mLicensePlate = info.at(1);
+		if (info.at(2).compare("Using") == 0)
+		{
+			parkingSpotInfo.mPreState = parkingSpotInfo.mState;
+			parkingSpotInfo.mState = stParkingSpotInfo::ecParkingState::Using;
+		}
+		else if (info.at(2).compare("Booking") == 0)
+		{
+			parkingSpotInfo.mPreState = parkingSpotInfo.mState;
+			parkingSpotInfo.mState = stParkingSpotInfo::ecParkingState::Booking;
+		}
+		else if (info.at(2).compare("Available") == 0)
+		{
+			parkingSpotInfo.mPreState = parkingSpotInfo.mState;
+			parkingSpotInfo.mState = stParkingSpotInfo::ecParkingState::Available;
+		}
+		else
+		{
+			// No Action
+		}
+
+		parkingSpotInfoList.emplace_back(parkingSpotInfo);
+	}
+
+	SharedData::getInstance()->setParkingSpotInfo(parkingSpotInfoList);
+}
+
+void SceneControl::requestNewBooking()
+{
+	// Request update Parking Spot information
+	SCPS_Err err = Err_OK;
+	auto pCallBack = std::bind(&SceneControl::onUpdateParkingSpotInfo, this, std::placeholders::_1);
+	err = CoS::DB::requestQuery(ecTableID::DB_PARKING_SPOTS, DWORD_MAX, QList<std::string>(), eCreateQueryType::QuerySeach, pCallBack);
+	if (err == Err_OK)
+	{
+		// If load parking spot successfully
+		SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(ecSCPSScene::SCPSBooking, ecTransitionType::Transition, ecTransitionSubType::Transition_Forward), ecEventRun::RunNow);
+	}
+	else
+	{
+		LOG_ERROR("Failed to load Parking Spot ID from DB!");
+	}
 }

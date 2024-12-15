@@ -531,6 +531,12 @@ bool SCPSMethod::scene_method(const ecMethodId &_methodId, WidgetBase *_object, 
 
         break;
     }
+    case ecMethodId::Scene_New_Booking_Button_Button_Pressed:
+    {
+        // Request update ParkingSpot Information
+        SCPS::Scene::action((int)ecSceneActionID::Scene_New_Booking_Button_Button_Pressed);
+        break;
+    }
     default:
         break;
     }

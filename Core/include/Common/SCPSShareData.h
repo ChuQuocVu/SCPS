@@ -90,6 +90,45 @@ struct stCarRemoveInfo
     int m_removeIndex{ -1 };
 };
 
+struct stParkingSpotInfo
+{
+    enum class ecParkingState
+    {
+        None = 0,
+        Available,
+        Booking,
+        Using,
+        MAX
+    };
+
+    stParkingSpotInfo() = default;
+    ~stParkingSpotInfo() = default;
+    std::string mParkingSpotID{ "" };
+    std::string mLicensePlate{ "" };
+    ecParkingState mState{ ecParkingState::Available };
+    ecParkingState mPreState{ ecParkingState::Available };
+    std::string getStateColor(ecParkingState _state)
+    {
+        std::string color = "";
+        switch (_state)
+        {
+        case stParkingSpotInfo::ecParkingState::Available:
+            color = ID_BOOKING_AVAILABLE_PATH;
+            break;
+        case stParkingSpotInfo::ecParkingState::Booking:
+            color = ID_BOOKING_BOOKING_PATH;
+            break;
+        case stParkingSpotInfo::ecParkingState::Using:
+            color = ID_BOOKING_USING_PATH;
+            break;
+        default:
+            break;
+        }
+
+        return color;
+    }
+};
+
 class WidgetBase;
 class SCPS_API SharedData
 {
@@ -143,6 +182,10 @@ public:
     void setVehicleRemoveInfo(const stCarRemoveInfo&);
     stCarRemoveInfo getVehicleRemoveInfo();
 
+    // Parking Spot Information
+    void setParkingSpotInfo(const QList<stParkingSpotInfo>&);
+    QList<stParkingSpotInfo> getParkingSpotInfo();
+
     // Query Account Info
     stQueryAccountInfo getQueryAccountInfo();
     void setQueryAccountInfo(const stQueryAccountInfo&);
@@ -181,6 +224,9 @@ private:
     stCarInfo m_carInfo;
     std::vector<stCarInfo> m_DBVehicleInfos;
     stCarRemoveInfo m_carRemoveInfo;
+
+    // ParkingSpot Information
+    QList<stParkingSpotInfo> m_parkingSpotInfo;
     
     // Query
     stQueryAccountInfo m_DBAccountInfo;

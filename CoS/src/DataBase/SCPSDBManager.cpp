@@ -2,6 +2,7 @@
 #include <Timer/SCPSTimerMonitor.h>
 #include <DataBase/DB/DB_Account.h>
 #include <DataBase/DB/DB_Vehicles.h>
+#include <DataBase/DB/DB_ParkingSpot.h>
 
 bool SCPSDBManager::onInitialize(std::string _connectionStr)
 {
@@ -125,6 +126,7 @@ void SCPSDBManager::createTables()
 				pTable = new DB_Vehicle(tableName.toStdString());
 				break;
 			case ecTableID::DB_PARKING_SPOTS:
+				pTable = new DB_ParkingSpot(tableName.toStdString());
 				break;
 			case ecTableID::DB_PARKING_RECORDS:
 				break;
