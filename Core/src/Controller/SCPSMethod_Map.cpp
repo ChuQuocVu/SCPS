@@ -606,7 +606,7 @@ bool SCPSMethod::scene_method(const ecMethodId &_methodId, WidgetBase *_object, 
                 std::string sPeriod = bookingInfo.mAmount + " " + bookingInfo.mPeriod;
                 std::string sAmount = std::to_string((std::stoi(bookingInfo.mAmount) * 2)) + "0000";
                 queryInput.emplace_back("N/A");
-                queryInput.emplace_back(bookingInfo.mParkingSpotID);
+                queryInput.emplace_back(bookingInfo.mParkingSpotID.substr(1));
                 queryInput.emplace_back(bookingInfo.mLicensePlate);
                 queryInput.emplace_back(sDateTime);
                 queryInput.emplace_back(sPeriod);
@@ -615,7 +615,7 @@ bool SCPSMethod::scene_method(const ecMethodId &_methodId, WidgetBase *_object, 
                 CoS::DB::requestQuery(ecTableID::DB_BOOKING_RECORDS, DWORD_MAX, queryInput, eCreateQueryType::QueryInsert, nullptr);
                 stBookingRecord bookingRecord;
                 bookingRecord.mBookingID = "N/A";
-                bookingRecord.mParkingSpotID = bookingInfo.mParkingSpotID;
+                bookingRecord.mParkingSpotID = bookingInfo.mParkingSpotID.substr(1);
                 bookingRecord.mLicensePlate = bookingInfo.mLicensePlate;
                 bookingRecord.mStartTime = sDateTime;
                 bookingRecord.mPeriod = sPeriod;
