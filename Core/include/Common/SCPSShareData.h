@@ -237,8 +237,8 @@ public:
     std::string getOTPValue();
     void setResetOTPFlag(const bool &);
     bool isResetOTP();
-    std::string getOTPGene();
-    void setOTPGene(const std::string &);
+    std::vector<std::string> getOTPGene();
+    void setOTPGene(const std::vector<std::string> &);
     // sign in
     void setSignInInformation(const stSignInInfo&);
     stSignInInfo getSignInInfomation();
@@ -313,6 +313,7 @@ private:
     std::string m_otpValue{"XXXX"};
     std::string m_otpValueGene;
     bool m_resetOTP{true}; // This flag used to renew OTP Scene (Ex: counter)
+    std::vector<std::string> OtpList;
 
 private:
     std::mutex m_shareDataLock;

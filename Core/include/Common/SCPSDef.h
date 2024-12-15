@@ -648,6 +648,12 @@ enum SCPS_Err
 #define DB_TIME_FORMAT "yyyy-MM-dd HH:mm:ss"
 #define DB_TIME_BOOKING_RECORD "dd/MM/yyyy"
 
+// List OTP
+const std::vector<std::string> otpList = {
+    "1234", "5678", "9101", "1123", "1415",
+    "1617", "1819", "2021", "2223", "2425"
+};
+
 namespace CommonFunc
 {
     std::vector<std::string> splitString(const std::string &_originStr, const char &_delimiter);

@@ -133,14 +133,14 @@ bool SharedData::isResetOTP()
     return m_resetOTP;
 }
 
-void SharedData::setOTPGene(const std::string& _otpVal)
+void SharedData::setOTPGene(const std::vector<std::string>& _otpVal)
 {
-    m_otpValueGene = _otpVal;
+    OtpList = _otpVal;
 }
 
-std::string SharedData::getOTPGene()
+std::vector<std::string> SharedData::getOTPGene()
 {
-    return m_otpValueGene;
+    return OtpList;
 }
 
 void SharedData::setSignInInvalidBitMask(const int& _bitMask)
