@@ -297,3 +297,25 @@ QList<stInvoice> SharedData::getInvoiceInfoList()
     std::lock_guard<std::mutex> lock(m_shareDataLock);
     return m_invoiceInfoList;
 }
+
+QList<stParkingSpotInfo> SharedData::getParkingSpotInfo()
+{
+    std::lock_guard<std::mutex> lock(m_shareDataLock);
+    return m_parkingSpotInfo;
+}
+
+void SharedData::setParkingSpotInfo(const QList<stParkingSpotInfo>& _parkingSpotInfo)
+{
+    std::lock_guard<std::mutex> lock(m_shareDataLock);
+    m_parkingSpotInfo = _parkingSpotInfo;
+}
+
+void SharedData::setVehicleBookingInfo(const stVehicleBookingInfo& _vehicleBooking)
+{
+    m_vehicleBookingInfo = _vehicleBooking;
+}
+
+stVehicleBookingInfo SharedData::getVehicleBookingInfo()
+{
+    return m_vehicleBookingInfo;
+}

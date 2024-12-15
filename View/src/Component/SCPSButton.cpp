@@ -78,3 +78,26 @@ void SCPSButton::mousePressEvent(QMouseEvent *e)
 
     QPushButton::mousePressEvent(e);
 }
+
+void SCPSButton::setBackground(const std::string& _prePath, const std::string& _currentPath)
+{
+    std::string style = this->styleSheet().toStdString();
+    CommonFunc::replaceSubString(style, _prePath, _currentPath);
+    this->setStyleSheet(style.c_str());
+}
+
+void SCPSButton::changeState()
+{
+    QList<stParkingSpotInfo> parkingInfo = SharedData::getInstance()->getParkingSpotInfo();
+    std::string prePath = "";
+    std::string currentPath = "";
+    for (auto info : parkingInfo)
+    {
+        if (info.mParkingSpotID.compare(this->text().toStdString()) == 0)
+        {
+            prePath = info.getStateColor(info.mPreState);
+            currentPath = info.getStateColor(info.mState);
+            this->setBackground(prePath, currentPath);
+        }
+    }
+}

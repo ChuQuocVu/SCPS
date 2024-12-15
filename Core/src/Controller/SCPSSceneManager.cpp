@@ -5,6 +5,8 @@
 #include <Component/SCPSScene.h>
 #include <Component/SCPSLabel.h>
 #include <Component/SCPSTextField.h>
+#include <Component/SCPSFrame.h>
+#include <Component/SCPSButton.h>
 #include <ListView/View/SCPSListOTP.h>
 #include <Thread/SCPSThreadMonitor.h>
 #include <Timer/SCPSTimerMonitor.h>
@@ -484,6 +486,26 @@ bool SCPSSceneManager::startScene(const ecSCPSScene &_sceneId)
 		else
 		{
 			LOG_ERROR("Failed to get Edit Car Scene!");
+			bRtn = false;
+		}
+		break;
+	}
+	case ecSCPSScene::SCPSBooking:
+	{
+		SCPSScene* pBookingScene = dynamic_cast<SCPSScene*>(m_sceneMap[_sceneId]);
+		if (pBookingScene)
+		{
+			WidgetBase* pEntryMap = pBookingScene->getChild(ID_BOOKING_ENTRY_MAP);
+			SCPSButton* pParkingSpot = dynamic_cast<SCPSButton*>(pEntryMap->getChild(ID_BOOKING_SPOT_A1));
+			pParkingSpot->changeState();
+			pParkingSpot = dynamic_cast<SCPSButton*>(pEntryMap->getChild(ID_BOOKING_SPOT_A2));
+			pParkingSpot->changeState();
+			pParkingSpot = dynamic_cast<SCPSButton*>(pEntryMap->getChild(ID_BOOKING_SPOT_A3));
+			pParkingSpot->changeState();
+		}
+		else
+		{
+			LOG_ERROR("Failed to get Booking Scene");
 			bRtn = false;
 		}
 		break;

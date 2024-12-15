@@ -23,5 +23,6 @@ enum class ecSceneActionID
     Scene_Button_Save_EditName,
     Scene_Button_Save_EditPhone,
     Scene_EditPass_Button_ChangePass,
+    Scene_New_Booking_Button_Button_Pressed,
     MAX
 };

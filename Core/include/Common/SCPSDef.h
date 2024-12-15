@@ -156,6 +156,15 @@
 #define ID_INVOICE_LABEL_AMOUNT "label-amount-invoice"
 #define ID_INVOICE_LABEL_PAYMENT_STATUS "label-payment-status"
 
+// Scene Booking
+#define ID_BOOKING_AVAILABLE_PATH ":/Resource/Assest/Images/Button/button-rectangle-a3.png"
+#define ID_BOOKING_BOOKING_PATH ":/Resource/Assest/Images/Button/button-rectangle-a2.png"
+#define ID_BOOKING_USING_PATH ":/Resource/Assest/Images/Button/button-rectangle-a1.png"
+#define ID_BOOKING_SPOT_A1 "button-rectangle-a1"
+#define ID_BOOKING_SPOT_A2 "button-rectangle-a2"
+#define ID_BOOKING_SPOT_A3 "button-rectangle-a3"
+#define ID_BOOKING_ENTRY_MAP "frame-entry-map"
+#define ID_BOOKING_TEXTFIELD_AMOUNT "textField-amount"
 
 #define DEFAULT_STATE_STR "DEFAULT"
 #define PRESSED_STATE_STR "PRESSED"
@@ -395,6 +404,9 @@ enum class ecMethodId
     Scene_New_Booking_Button_Button_Pressed,
     Scene_My_Booking_Button_Check_In,
     Scene_My_Booking_Button_Check_Out,
+    Scene_Booking_ParkingSpot_Press_A1,
+    Scene_Booking_ParkingSpot_Press_A2,
+    Scene_Booking_ParkingSpot_Press_A3,
 
     // Label
     Scene_Verify_Label_Resend_Pressed,
@@ -571,6 +583,11 @@ enum class ecFieldId
     TABLE_BARRIERS_PARKING_SPOT_ID = BIT(10),
     TABLE_BARRIERS_STATUS = BIT(11),
 
+    // Table ParkingSpot
+    TABLE_PARKING_SPOT_PARKING_SPOT_ID = BIT(12),
+    TABLE_PARKING_SPOT_LICENSE_PLATE = BIT(13),
+    TABLE_PARKING_SPOT_STATUS = BIT(14),
+
     // Table BookingRecords
     TABLE_BOOKING_RECORD_BOOKING_ID = BIT(20),
     TABLE_BOOKING_RECORD_PARKING_SPOT_ID = BIT(21),
@@ -591,6 +608,7 @@ enum class ecFieldIdInvoice
     TABLE_INVOICE_QR_CODE_URL = BIT(5),
     TABLE_INVOICE_VNPAY_TRANSACTION_ID= BIT(6),
     TABLE_INVOICE_PAYMENT_STATUS = BIT(7),
+
     MAX
 };
 

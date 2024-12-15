@@ -444,6 +444,14 @@ void SCPSListCar::removeCarAt(const int& _index)
             pWidget->onFinalize();
             SCPS_FREE_MEMORY(pWidget);
             m_carList.removeAt(_index);
+            for (int i = _index; i < m_carList.size(); i++)
+            {
+                // Move each widget up to replace to removed one
+                pWidget = m_carList.at(i);
+                double currentY = pWidget->toWidgetInterface()->y();
+                double currentHeight = pWidget->toWidgetInterface()->height();
+                pWidget->toWidgetInterface()->move(0, currentY - currentHeight - m_mainFormat.mSpacing);
+            }
         }
     }
 }

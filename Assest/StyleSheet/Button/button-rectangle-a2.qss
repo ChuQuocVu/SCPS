@@ -1,7 +1,7 @@
 QPushButton {
         background-image: url(DEFAULT);
         background-position: center;
-        background-color: #C80000;
+        background-color: #FFA500;
         background-repeat: no-repeat;
         text-align: center;
         color: #000;

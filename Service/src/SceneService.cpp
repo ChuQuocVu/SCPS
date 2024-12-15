@@ -2,6 +2,7 @@
 #include <Event/SCPSEventHandler.h>
 #include <Event/MethodEvent.h>
 #include <Event/NotifyEvent.h>
+#include <Event/TransitionEvent.h>
 #include <Factory/Creator.h>
 #include <Controller/SCPSMethod.h>
 #include <SCPSSceneType.h>
@@ -146,6 +147,11 @@ bool SceneService::action(const int &_actionID, const int &_arg1)
     case ecSceneActionID::Scene_EditPass_Button_ChangePass:
     {
         m_pSceneControl->ChangedPassWordPress();
+        break;
+    }
+    case ecSceneActionID::Scene_New_Booking_Button_Button_Pressed:
+    {
+        m_pSceneControl->requestNewBooking();
         break;
     }
     default:
