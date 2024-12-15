@@ -20,6 +20,8 @@ public:
 	DB_Vehicle(const std::string&);
 	~DB_Vehicle() = default;
 
+	virtual void onUpdate() override;
+
 	virtual std::string createQuery(const int& _queryIndex, const int& _filterIndex, const std::string& _filterVal) override; // Create Query to get value base on filterIndex
 	virtual std::string createQueryUpdateAccount(const int& _queryIndex, const int& _filterIndex, const std::string& _filterVal, const std::string& _value, const std::string& _fieldName) override;
 	virtual std::string createQueryInsertAcount(const int& _queryIndex, const std::unordered_map<ecFieldId, std::string>& _accountField, const stSignUpInfo& _signUpInfor) override;

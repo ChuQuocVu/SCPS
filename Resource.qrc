@@ -205,5 +205,6 @@
         <file>Assest/StyleSheet/Label/label-payment-status.qss</file>
         <file>Assest/StyleSheet/Label/label-start-invoice.qss</file>
         <file>Assest/StyleSheet/Label/label-time-charged.qss</file>
+        <file>Assest/StyleSheet/Scene/scene-edit-car.css</file>
     </qresource>
 </RCC>

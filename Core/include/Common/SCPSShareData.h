@@ -97,6 +97,68 @@ struct stParkingSpotId
     std::string mParkingSpotId{ "" };
 };
 
+struct stBookingRecord
+{
+    stBookingRecord() = default;
+    ~stBookingRecord() = default;
+    std::string mBookingID{ "" };
+    std::string mParkingSpotID{ "" };
+    std::string mLicensePlate{ "" };
+    std::string mStartTime{ "" };
+    std::string mPeriod{ "" };
+    std::string mPrice{ "" };
+
+    std::string calculateExpiredTime()
+    {
+        std::string result = "";
+        QDateTime dateTime = QDateTime::fromString(QString(mStartTime.c_str()), DB_TIME_FORMAT);
+        QRegularExpression regex(R"((\d+)\s*(hour?|hours?|days?|day?|months?|month?))", QRegularExpression::CaseInsensitiveOption);
+        QRegularExpressionMatch match = regex.match(mPeriod.c_str());
+        if (!match.hasMatch()) {
+            std::string msg = "Invalid input string:" + mPeriod;
+            LOG_ERROR(msg);
+            return "";
+        }
+
+        int amount = match.captured(1).toInt(); // Extract the numeric value
+        QString unit = match.captured(2).toLower(); // Extract the time unit
+
+        if (unit.startsWith("hour") || unit.startsWith("hours"))
+        {
+            dateTime = dateTime.addSecs(amount * 3600);
+        }
+        else if (unit.startsWith("day") || unit.startsWith("days"))
+        {
+            dateTime = dateTime.addDays(amount);
+        }
+        else if (unit.startsWith("month") || unit.startsWith("months"))
+        {
+            dateTime = dateTime.addMonths(amount);
+        }
+        else
+        {
+            std::string msg = "Unknown time unit:" + unit.toStdString();
+            LOG_ERROR(msg);
+        }
+        result = dateTime.toString(DB_TIME_BOOKING_RECORD).toStdString();
+        return result;
+    }
+};
+
+struct stInvoice
+{
+    stInvoice() = default;
+    ~stInvoice() = default;
+    std::string mInvoiceID{ "" };
+    std::string mBookingID{ "" };
+    std::string mPeriod{ "" };
+    std::string mPrice{ "" };
+    std::string mAmount{ "" };
+    std::string mQRCodeURL{ "" };
+    std::string mVNPayTransactionID{ "" };
+    std::string mPaymentStatus{ "" };
+};
+
 class WidgetBase;
 class SCPS_API SharedData
 {
@@ -152,6 +214,18 @@ public:
     void setVehicleRemoveInfo(const stCarRemoveInfo&);
     stCarRemoveInfo getVehicleRemoveInfo();
 
+    // Booking Record Information
+    void setBookingRecordInfomation(const stBookingRecord&);
+    stBookingRecord getBookingRecordInfomation();
+    void setBookingRecordInfoList(QList<stBookingRecord>);
+    QList<stBookingRecord> getBookingRecordInfoList();
+
+    // Invoice Information
+    void setInvoiceInformation(const stInvoice&);
+    stInvoice getInvoiceInformation();
+    void setInvoiceInfoList(QList<stInvoice>);
+    QList<stInvoice> getInvoiceInfoList();
+
     // Query Account Info
     stQueryAccountInfo getQueryAccountInfo();
     void setQueryAccountInfo(const stQueryAccountInfo&);
@@ -191,6 +265,14 @@ private:
     stCarInfo m_carInfo;
     std::vector<stCarInfo> m_DBVehicleInfos;
     stCarRemoveInfo m_carRemoveInfo;
+
+    // Booking Record Info
+    stBookingRecord m_bookingRecordInfo;
+    QList<stBookingRecord> m_bookingRecordInfoList;
+
+    // Invoice Info
+    stInvoice m_invoiceInfo;
+    QList<stInvoice> m_invoiceInfoList;
     
     // Query
     stQueryAccountInfo m_DBAccountInfo;

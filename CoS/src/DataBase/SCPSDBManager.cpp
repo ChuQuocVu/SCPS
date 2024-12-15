@@ -3,6 +3,8 @@
 #include <DataBase/DB/DB_Account.h>
 #include <DataBase/DB/DB_Vehicles.h>
 #include <DataBase/DB/DB_Barriers.h>
+#include <DataBase/DB/DB_BookingRecord.h>
+#include <DataBase/DB/DB_Invoices.h>
 
 bool SCPSDBManager::onInitialize(std::string _connectionStr)
 {
@@ -130,9 +132,13 @@ void SCPSDBManager::createTables()
 			case ecTableID::DB_PARKING_RECORDS:
 				break;
 			case ecTableID::DB_BOOKING_RECORDS:
+				pTable = new DB_BookingRecord(tableName.toStdString());
 				break;
 			case ecTableID::DB_BARRIERS:
 				pTable = new DB_Barriers(tableName.toStdString());
+				break;
+			case ecTableID::DB_INVOICES:
+				pTable = new DB_Invoices(tableName.toStdString());
 				break;
 			default:
 				LOG_WARNING("TableId is invalid!");
@@ -150,7 +156,14 @@ void SCPSDBManager::createTables()
 
 void SCPSDBManager::onUpdate()
 {
-
+	for (auto table : m_DBTables)
+	{
+		// Update all tables exist
+		if (table.second)
+		{
+			table.second->onUpdate();
+		}
+	}
 }
 
 SCPS_Err SCPSDBManager::requestQuery(const ecTableID& _tableId, const int& _filterIndex, const std::string& _filterVal,const eCreateQueryType& _queryType, CallBack _callBack)
@@ -163,6 +176,13 @@ SCPS_Err SCPSDBManager::requestQuery(const ecTableID& _tableId, const int& _filt
 	}
 	else
 	{
+		IDBTable* pTable = m_DBTables[_tableId];
+		if (!pTable)
+		{
+			LOG_ERROR("DBTable is NULL of Invalid!");
+			return Err_DB_INFO_INVALID;
+		}
+
 		switch (_tableId)
 		{
 		case ecTableID::DB_ACCOUNT:
@@ -246,6 +266,13 @@ SCPS_Err SCPSDBManager::requestQuery(const ecTableID& _tableId, const int& _filt
 	}
 	else
 	{
+		IDBTable* pTable = m_DBTables[_tableId];
+		if (!pTable)
+		{
+			LOG_ERROR("DBTable is NULL of Invalid!");
+			return Err_DB_INFO_INVALID;
+		}
+
 		switch (_tableId)
 		{
 		case ecTableID::DB_VEHICLES:
@@ -309,6 +336,86 @@ SCPS_Err SCPSDBManager::requestQuery(const ecTableID& _tableId, const int& _filt
 			}
 			break;
 		}
+		case ecTableID::DB_BOOKING_RECORDS:
+		{
+			DB_BookingRecord* pVehicleTable = dynamic_cast<DB_BookingRecord*>(m_DBTables[_tableId]);
+			std::string queryStr = "";
+			switch (_queryType)
+			{
+			case eCreateQueryType::QuerySeach:
+			{
+				queryStr = pVehicleTable->createQuery(_filterVal);
+				if (queryStr.compare("") != 0)
+				{
+					// Perform Query
+					err = pVehicleTable->query(queryStr.c_str(), _callBack);
+				}
+				break;
+			}
+			case eCreateQueryType::QueryInsert:
+			{
+				queryStr = pVehicleTable->createQueryInsert(_filterVal);
+				if (queryStr.compare("") != 0)
+				{
+					// Perform Query
+					err = pVehicleTable->queryNonCallBack(queryStr.c_str());
+				}
+				break;
+			}
+			case eCreateQueryType::QueryDelete:
+			{
+				queryStr = pVehicleTable->createQueryDelete(_filterIndex, _filterVal.at(0));
+				if (queryStr.compare("") != 0)
+				{
+					// Perform Query
+					err = pVehicleTable->queryNonCallBack(queryStr.c_str());
+				}
+			}
+			default:
+				break;
+			}
+			break;
+		}
+		case ecTableID::DB_INVOICES:
+		{
+			DB_Invoices* pVehicleTable = dynamic_cast<DB_Invoices*>(m_DBTables[_tableId]);
+			std::string queryStr = "";
+			switch (_queryType)
+			{
+			case eCreateQueryType::QuerySeach:
+			{
+				queryStr = pVehicleTable->createQuery(_filterVal);
+				if (queryStr.compare("") != 0)
+				{
+					// Perform Query
+					err = pVehicleTable->query(queryStr.c_str(), _callBack);
+				}
+				break;
+			}
+			case eCreateQueryType::QueryInsert:
+			{
+				queryStr = pVehicleTable->createQueryInsert(_filterVal);
+				if (queryStr.compare("") != 0)
+				{
+					// Perform Query
+					err = pVehicleTable->queryNonCallBack(queryStr.c_str());
+				}
+				break;
+			}
+			case eCreateQueryType::QueryDelete:
+			{
+				queryStr = pVehicleTable->createQueryDelete(_filterIndex, _filterVal.at(0));
+				if (queryStr.compare("") != 0)
+				{
+					// Perform Query
+					err = pVehicleTable->queryNonCallBack(queryStr.c_str());
+				}
+			}
+			default:
+				break;
+			}
+			break;
+		}
 		default:
 			break;
 		}
@@ -328,6 +435,13 @@ SCPS_Err SCPSDBManager::requestQuery(const ecTableID& _tableId, const stSignUpIn
 	}
 	else
 	{
+		IDBTable* pTable = m_DBTables[_tableId];
+		if (!pTable)
+		{
+			LOG_ERROR("DBTable is NULL of Invalid!");
+			return Err_DB_INFO_INVALID;
+		}
+
 		switch (_tableId)
 		{
 		case ecTableID::DB_ACCOUNT:

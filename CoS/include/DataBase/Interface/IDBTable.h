@@ -15,6 +15,7 @@ public:
 
 	virtual std::string getTableName() { return m_tableName; }
 	virtual ecTableID getTableId() { return m_tableId; }
+	virtual void onUpdate() {}
 
 	virtual SCPS_Err query(const QString& _queryStr, CallBack _callBack) { return Err_OK; }; // Perform query to current table
 	virtual SCPS_Err queryInsert(const QString& _queryStr, CallBack _callBack) { return Err_OK; }

@@ -34,6 +34,10 @@
         ID_SIGNUP_TEXTFIELD_ENTER_PHONE_NUMBER
         -> Present for textfield that is child of Scene SignUp and has Id "textfield-enter-your-phone-number"
 */
+
+// StartUp Scene
+#define ID_STARTUP_TIMER "STARTUP_SCENE_TIMER"
+
 // SignUp Scene
 #define ID_SIGNUP_TEXTFIELD_ENTER_PHONE_NUMBER "textField-enter-your-phone-number"
 #define ID_SIGNUP_TEXTFIELD_ENTER_YOUR_PASSWORD "textField-enter-your-password"
@@ -110,6 +114,9 @@
 #define ID_ADD_NEW_CAR_TEXTFIELD_BRAND "textField-brand"
 #define ID_ADD_NEW_CAR_LABEL_LICENSE_ALREADY_REGISTERED "label-this-license-plate-has-been-registered"
 
+// Scene Edit Car
+#define ID_EDIT_CAR_LABEL_SUCCESS "label-edit-name-success"
+
 /*------------------ Definitions for place holder string ------------------*/
 // Sign In Scene
 #define ID_SIGNIN_TEXTFIELD_ENTER_PHONE_NUMBER "textField-enter-your-phone-number"
@@ -136,7 +143,18 @@
 #define ID_MY_CAR_LIST_MY_CAR "list-my-car"
 
 // Scene my booking
-#define ID_MY_BOOKNG_LABLE_PARKING_SPOTID "label-parking-spotID"
+#define ID_MY_BOOKNG_LABEL_LICENSE_PLATE "label-car-license-plate-booking"
+#define ID_MY_BOOKNG_LABEL_PARKING_SPOTID "label-parking-spotID"
+#define ID_MY_BOOKNG_LABEL_EXPIRED_TIME "label-expiry-time"
+#define ID_MY_BOOKNG_LABEL_STATUS_PARKING "label-status-parking"
+#define ID_MY_BOOKNG_LABEL_EXPIRED_STATUS "label-expiry-yes-no"
+#define ID_MY_BOOKNG_LABEL_TIME_START "label-time-mounth"
+
+// Scene my invoice
+#define ID_INVOICE_LABEL_INVOICE_ID "label-invoiceID"
+#define ID_INVOICE_LABEL_BOOKING_ID "label-bookingID"
+#define ID_INVOICE_LABEL_AMOUNT "label-amount-invoice"
+#define ID_INVOICE_LABEL_PAYMENT_STATUS "label-payment-status"
 
 
 #define DEFAULT_STATE_STR "DEFAULT"
@@ -237,6 +255,7 @@ enum class ecSCPSScene
     SCPSSCeneNotifications,
     SCPSSCeneMyBooking,
     SCPSSCeneInvoices,
+    SCPSEditCar,
     MAX
 };
 
@@ -334,7 +353,8 @@ const std::unordered_map<ecSCPSScene, std::string> g_vSCPSSceneList =
         {ecSCPSScene::SCPSSceneVerifyFogotPassWord, "scene-verify-resetpass"},
         {ecSCPSScene::SCPSSCeneNotifications, "scene-notification"},
         {ecSCPSScene::SCPSSCeneMyBooking, "scene-my-booking"},
-        {ecSCPSScene::SCPSSCeneInvoices, "scene-my-invoce"}
+        {ecSCPSScene::SCPSSCeneInvoices, "scene-my-invoce"},
+        {ecSCPSScene::SCPSEditCar, "scene-edit-car"}
 };
 
 #pragma endregion
@@ -405,6 +425,7 @@ enum class ecMethodId
     Booking_New_Booking,
     My_Booking_Check_In,
     My_Booking_Check_Out,
+    Booking_Load_List_Item,
 
     MAX
 
@@ -499,6 +520,7 @@ enum class ecTableID
 	DB_PARKING_RECORDS,		// ID for Table Parking Records
 	DB_BOOKING_RECORDS,		// ID for Table Booking Records
     DB_BARRIERS,
+    DB_INVOICES,
 
 	MAX
 };
@@ -548,6 +570,27 @@ enum class ecFieldId
 
     TABLE_BARRIERS_PARKING_SPOT_ID = BIT(10),
     TABLE_BARRIERS_STATUS = BIT(11),
+
+    // Table BookingRecords
+    TABLE_BOOKING_RECORD_BOOKING_ID = BIT(20),
+    TABLE_BOOKING_RECORD_PARKING_SPOT_ID = BIT(21),
+    TABLE_BOOKING_RECORD_LICENSE_PLATE = BIT(22),
+    TABLE_BOOKING_RECORD_START_TIME = BIT(23),
+    TABLE_BOOKING_RECORD_BOOKING_PERIOD = BIT(24),
+    TABLE_BOOKING_RECORD_PRICE = BIT(25),
+    MAX
+};
+
+enum class ecFieldIdInvoice
+{
+    TABLE_INVOICE_INVOICE_ID = BIT(0),
+    TABLE_INVOICE_BOOKING_ID = BIT(1),
+    TABLE_INVOICE_BOOKING_PERIOD = BIT(2),
+    TABLE_INVOICE_PRICE = BIT(3),
+    TABLE_INVOICE_AMOUNT = BIT(4),
+    TABLE_INVOICE_QR_CODE_URL = BIT(5),
+    TABLE_INVOICE_VNPAY_TRANSACTION_ID= BIT(6),
+    TABLE_INVOICE_PAYMENT_STATUS = BIT(7),
     MAX
 };
 
@@ -581,6 +624,9 @@ enum SCPS_Err
 
     Err_Max
 };
+
+#define DB_TIME_FORMAT "yyyy-MM-dd HH:mm:ss"
+#define DB_TIME_BOOKING_RECORD "dd/MM/yyyy"
 
 namespace CommonFunc
 {

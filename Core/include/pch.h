@@ -70,6 +70,7 @@
 #include<QStyledItemDelegate>
 #include<QScrollArea>
 #include<QScroller>
+#include<QDateTime>
 
 // Qt Events
 #include<QEventLoop>

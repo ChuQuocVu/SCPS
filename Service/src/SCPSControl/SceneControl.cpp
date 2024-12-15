@@ -4,6 +4,7 @@
 #include <Component/SCPSTextField.h>
 #include <Event/SCPSEventHandler.h>
 #include <Event/NotifyEvent.h>
+#include <Event/MethodEvent.h>
 #include <Event/TransitionEvent.h>
 #include <Controller/SCPSSceneManager.h>
 #include <SCPSSceneType.h>
@@ -295,6 +296,8 @@ bool SceneControl::signIn()
 	{
 		LOG_INFO("All information is valid! Move to Home Scene!");
 		SharedData::getInstance()->setSignInInformation(signInInfo);
+		// Load all List item
+		SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new MethodEvent(ecMethodId::Booking_Load_List_Item, nullptr), ecEventRun::RunNow);
 		// Notify change scene to Scene Home
 		SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(ecSCPSScene::SCPSHome, ecTransitionType::Transition, ecTransitionSubType::Transition_Forward_Force), ecEventRun::RunNow);
 	}

@@ -55,6 +55,61 @@ bool SCPSScene::onInitialize(const std::string &_inputStr)
 
 void SCPSScene::onUpdate()
 {
+    switch (m_sceneId)
+    {
+    case ecSCPSScene::None:
+        break;
+    case ecSCPSScene::SCPSStartup:
+        break;
+    case ecSCPSScene::SCPSSignIn:
+        break;
+    case ecSCPSScene::SCPSSignUp:
+        break;
+    case ecSCPSScene::SCPSForgotPassWord:
+        break;
+    case ecSCPSScene::SCPSResetPassWord:
+        break;
+    case ecSCPSScene::SCPSHome:
+        break;
+    case ecSCPSScene::SCPSAddNewCar:
+        break;
+    case ecSCPSScene::SCPSMyCar:
+    {
+        SCPSListCar* pListCar = dynamic_cast<SCPSListCar*>(this->getChild(ID_MY_CAR_LIST_MY_CAR));
+        pListCar->onUpdate();
+        break;
+    }
+    case ecSCPSScene::SCPSBooking:
+        break;
+    case ecSCPSScene::SCPSProfile:
+        break;
+    case ecSCPSScene::SCPSAccountOptions:
+        break;
+    case ecSCPSScene::SCPSPersonalInformation:
+        break;
+    case ecSCPSScene::SCPSEditName:
+        break;
+    case ecSCPSScene::SCPSEditPhoneNumber:
+        break;
+    case ecSCPSScene::SCPSEditPassWord:
+        break;
+    case ecSCPSScene::SCPSSupportAndHelp:
+        break;
+    case ecSCPSScene::SCPSVerify:
+        break;
+    case ecSCPSScene::SCPSSceneVerifyFogotPassWord:
+        break;
+    case ecSCPSScene::SCPSSCeneNotifications:
+        break;
+    case ecSCPSScene::SCPSSCeneMyBooking:
+        break;
+    case ecSCPSScene::SCPSSCeneInvoices:
+        break;
+    case ecSCPSScene::MAX:
+        break;
+    default:
+        break;
+    }
 }
 
 void SCPSScene::onFinalize()
@@ -732,16 +787,94 @@ bool SCPSScene::processNotifyEvent(const ecNotifyType &_notifyType, const ecSCPS
                 {
                     stCarInfo carInfo = SharedData::getInstance()->getCarInformation();
                     pListCar->addNewCar(carInfo.mLicensePlate, carInfo.mBrand, true);
+                    pListCar->onUpdate();
                 }
                 else if (_arg1 == eNotifySubType::NotifySubType_List_Remove)
                 {
                     stCarRemoveInfo removeInfo = SharedData::getInstance()->getVehicleRemoveInfo();
                     pListCar->removeCarAt(removeInfo.m_removeIndex);
                 }
+                else if (_arg1 == eNotifySubType::NotifySubType_List_Clear)
+                {
+                    // Clear all list
+                    pListCar->reset();
+                }
+                else
+                {
+                    // No action
+                }
             }
             else
             {
                 LOG_ERROR("Cannot get List Car!");
+                bRtn = false;
+            }
+            break;
+        }
+        case ecSCPSScene::SCPSSCeneMyBooking:
+        {
+            SCPSListCar* pListBooking = dynamic_cast<SCPSListCar*>(this->getChild(ID_MY_CAR_LIST_MY_CAR));
+            if (pListBooking)
+            {
+                if (_arg1 == eNotifySubType::NotifySubType_List_Add_New)
+                {
+                    // Create new Booking Record of list
+                    stBookingRecord record = SharedData::getInstance()->getBookingRecordInfomation();
+                    pListBooking->addNewCar(record);
+                    pListBooking->onUpdate();
+                }
+                //else if (_arg1 == eNotifySubType::NotifySubType_List_Remove)
+                //{
+                //    stCarRemoveInfo removeInfo = SharedData::getInstance()->getVehicleRemoveInfo();
+                //    pListBooking->removeCarAt(removeInfo.m_removeIndex);
+                //}
+                //else if (_arg1 == eNotifySubType::NotifySubType_List_Clear)
+                //{
+                //    // Clear all list
+                //    pListBooking->reset();
+                //}
+                else
+                {
+                    // No action
+                }
+            }
+            else
+            {
+                LOG_ERROR("Cannot get List My Booking!");
+                bRtn = false;
+            }
+            break;
+        }
+        case ecSCPSScene::SCPSSCeneInvoices:
+        {
+            SCPSListCar* pListInvoce = dynamic_cast<SCPSListCar*>(this->getChild(ID_MY_CAR_LIST_MY_CAR));
+            if (pListInvoce)
+            {
+                if (_arg1 == eNotifySubType::NotifySubType_List_Add_New)
+                {
+                    // Create new Booking Record of list
+                    stInvoice invoice = SharedData::getInstance()->getInvoiceInformation();
+                    pListInvoce->addNewCar(invoice);
+                    pListInvoce->onUpdate();
+                }
+                //else if (_arg1 == eNotifySubType::NotifySubType_List_Remove)
+                //{
+                //    stCarRemoveInfo removeInfo = SharedData::getInstance()->getVehicleRemoveInfo();
+                //    pListInvoce->removeCarAt(removeInfo.m_removeIndex);
+                //}
+                //else if (_arg1 == eNotifySubType::NotifySubType_List_Clear)
+                //{
+                //    // Clear all list
+                //    pListInvoce->reset();
+                //}
+                else
+                {
+                    // No action
+                }
+            }
+            else
+            {
+                LOG_ERROR("Cannot get List Invoice!");
                 bRtn = false;
             }
             break;
