@@ -21,4 +21,5 @@ public:
 	// CallBacks
 	virtual void onUpdateVehicleInfo(std::vector<QList<std::string>>);
 	virtual void onUpdateBookingRecordInfo(std::vector<QList<std::string>>);
+	virtual void onUpdateInvoiceInfo(std::vector<QList<std::string>>);
 };

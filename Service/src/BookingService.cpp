@@ -85,7 +85,7 @@ bool BookingService::action(const int& _actionID, const int& _arg1)
     }
     case ecBookingActionID::Booking_Load_List_Item:
     {
-
+        m_pBookingControl->loadListItem();
         break;
     }
     default:

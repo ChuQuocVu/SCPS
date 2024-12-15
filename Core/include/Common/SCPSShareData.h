@@ -145,6 +145,20 @@ struct stBookingRecord
     }
 };
 
+struct stInvoice
+{
+    stInvoice() = default;
+    ~stInvoice() = default;
+    std::string mInvoiceID{ "" };
+    std::string mBookingID{ "" };
+    std::string mPeriod{ "" };
+    std::string mPrice{ "" };
+    std::string mAmount{ "" };
+    std::string mQRCodeURL{ "" };
+    std::string mVNPayTransactionID{ "" };
+    std::string mPaymentStatus{ "" };
+};
+
 class WidgetBase;
 class SCPS_API SharedData
 {
@@ -206,6 +220,12 @@ public:
     void setBookingRecordInfoList(QList<stBookingRecord>);
     QList<stBookingRecord> getBookingRecordInfoList();
 
+    // Invoice Information
+    void setInvoiceInformation(const stInvoice&);
+    stInvoice getInvoiceInformation();
+    void setInvoiceInfoList(QList<stInvoice>);
+    QList<stInvoice> getInvoiceInfoList();
+
     // Query Account Info
     stQueryAccountInfo getQueryAccountInfo();
     void setQueryAccountInfo(const stQueryAccountInfo&);
@@ -249,6 +269,10 @@ private:
     // Booking Record Info
     stBookingRecord m_bookingRecordInfo;
     QList<stBookingRecord> m_bookingRecordInfoList;
+
+    // Invoice Info
+    stInvoice m_invoiceInfo;
+    QList<stInvoice> m_invoiceInfoList;
     
     // Query
     stQueryAccountInfo m_DBAccountInfo;

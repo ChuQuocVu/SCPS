@@ -5,6 +5,7 @@
 
 class WidgetBase;
 struct stBookingRecord;
+struct stInvoice;
 class SCPS_API SCPSListCar : public QWidget, public WidgetBase
 {
 	Q_OBJECT
@@ -23,6 +24,7 @@ public:
 	virtual bool addNewCar(WidgetBase*);
 	virtual bool addNewCar(const std::string&, const std::string&, const bool&);
 	virtual bool addNewCar(stBookingRecord);
+	virtual bool addNewCar(stInvoice);
 	virtual void removeCarAt(const int&);		// Remove Car by index
 	virtual void removeCar(WidgetBase*);		// Remove Car by Object
 	virtual void removeCar(const std::string&);	// Remove Car by License Plate

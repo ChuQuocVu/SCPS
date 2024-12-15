@@ -146,6 +146,12 @@
 #define ID_MY_BOOKNG_LABEL_EXPIRED_STATUS "label-expiry-yes-no"
 #define ID_MY_BOOKNG_LABEL_TIME_START "label-time-mounth"
 
+// Scene my invoice
+#define ID_INVOICE_LABEL_INVOICE_ID "label-invoiceID"
+#define ID_INVOICE_LABEL_BOOKING_ID "label-bookingID"
+#define ID_INVOICE_LABEL_AMOUNT "label-amount-invoice"
+#define ID_INVOICE_LABEL_PAYMENT_STATUS "label-payment-status"
+
 
 #define DEFAULT_STATE_STR "DEFAULT"
 #define PRESSED_STATE_STR "PRESSED"
@@ -510,6 +516,7 @@ enum class ecTableID
 	DB_PARKING_RECORDS,		// ID for Table Parking Records
 	DB_BOOKING_RECORDS,		// ID for Table Booking Records
     DB_BARRIERS,
+    DB_INVOICES,
 
 	MAX
 };
@@ -567,6 +574,19 @@ enum class ecFieldId
     TABLE_BOOKING_RECORD_START_TIME = BIT(23),
     TABLE_BOOKING_RECORD_BOOKING_PERIOD = BIT(24),
     TABLE_BOOKING_RECORD_PRICE = BIT(25),
+    MAX
+};
+
+enum class ecFieldIdInvoice
+{
+    TABLE_INVOICE_INVOICE_ID = BIT(0),
+    TABLE_INVOICE_BOOKING_ID = BIT(1),
+    TABLE_INVOICE_BOOKING_PERIOD = BIT(2),
+    TABLE_INVOICE_PRICE = BIT(3),
+    TABLE_INVOICE_AMOUNT = BIT(4),
+    TABLE_INVOICE_QR_CODE_URL = BIT(5),
+    TABLE_INVOICE_VNPAY_TRANSACTION_ID= BIT(6),
+    TABLE_INVOICE_PAYMENT_STATUS = BIT(7),
     MAX
 };
 

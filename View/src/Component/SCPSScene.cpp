@@ -787,6 +787,7 @@ bool SCPSScene::processNotifyEvent(const ecNotifyType &_notifyType, const ecSCPS
                 {
                     stCarInfo carInfo = SharedData::getInstance()->getCarInformation();
                     pListCar->addNewCar(carInfo.mLicensePlate, carInfo.mBrand, true);
+                    pListCar->onUpdate();
                 }
                 else if (_arg1 == eNotifySubType::NotifySubType_List_Remove)
                 {
@@ -820,6 +821,7 @@ bool SCPSScene::processNotifyEvent(const ecNotifyType &_notifyType, const ecSCPS
                     // Create new Booking Record of list
                     stBookingRecord record = SharedData::getInstance()->getBookingRecordInfomation();
                     pListBooking->addNewCar(record);
+                    pListBooking->onUpdate();
                 }
                 //else if (_arg1 == eNotifySubType::NotifySubType_List_Remove)
                 //{
@@ -839,6 +841,40 @@ bool SCPSScene::processNotifyEvent(const ecNotifyType &_notifyType, const ecSCPS
             else
             {
                 LOG_ERROR("Cannot get List My Booking!");
+                bRtn = false;
+            }
+            break;
+        }
+        case ecSCPSScene::SCPSSCeneInvoices:
+        {
+            SCPSListCar* pListInvoce = dynamic_cast<SCPSListCar*>(this->getChild(ID_MY_CAR_LIST_MY_CAR));
+            if (pListInvoce)
+            {
+                if (_arg1 == eNotifySubType::NotifySubType_List_Add_New)
+                {
+                    // Create new Booking Record of list
+                    stInvoice invoice = SharedData::getInstance()->getInvoiceInformation();
+                    pListInvoce->addNewCar(invoice);
+                    pListInvoce->onUpdate();
+                }
+                //else if (_arg1 == eNotifySubType::NotifySubType_List_Remove)
+                //{
+                //    stCarRemoveInfo removeInfo = SharedData::getInstance()->getVehicleRemoveInfo();
+                //    pListInvoce->removeCarAt(removeInfo.m_removeIndex);
+                //}
+                //else if (_arg1 == eNotifySubType::NotifySubType_List_Clear)
+                //{
+                //    // Clear all list
+                //    pListInvoce->reset();
+                //}
+                else
+                {
+                    // No action
+                }
+            }
+            else
+            {
+                LOG_ERROR("Cannot get List Invoice!");
                 bRtn = false;
             }
             break;

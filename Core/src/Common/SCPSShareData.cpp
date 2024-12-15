@@ -275,3 +275,25 @@ QList<stBookingRecord> SharedData::getBookingRecordInfoList()
     std::lock_guard<std::mutex> lock(m_shareDataLock);
     return m_bookingRecordInfoList;
 }
+
+void SharedData::setInvoiceInformation(const stInvoice& _invoiceInfo)
+{
+    m_invoiceInfo = _invoiceInfo;
+}
+
+stInvoice SharedData::getInvoiceInformation()
+{
+    return m_invoiceInfo;
+}
+
+void SharedData::setInvoiceInfoList(QList<stInvoice> _invoiceInfoList)
+{
+    std::lock_guard<std::mutex> lock(m_shareDataLock);
+    m_invoiceInfoList = _invoiceInfoList;
+}
+
+QList<stInvoice> SharedData::getInvoiceInfoList()
+{
+    std::lock_guard<std::mutex> lock(m_shareDataLock);
+    return m_invoiceInfoList;
+}

@@ -162,11 +162,33 @@ void BookingControl::loadListItem()
     }
 
     // List Invoice
+    QList<stBookingRecord> bookingRecordList = SharedData::getInstance()->getBookingRecordInfoList();
+    for (auto bookigRecord : bookingRecordList)
+    {
+        QList<std::string> queryInput;
+        queryInput.emplace_back(bookigRecord.mBookingID);
+        CallBack_Mulitple pCallBack = std::bind(&BookingControl::onUpdateInvoiceInfo, this, std::placeholders::_1);
+        err = CoS::DB::requestQuery(ecTableID::DB_INVOICES, (int)ecFieldIdInvoice::TABLE_INVOICE_BOOKING_ID, queryInput, eCreateQueryType::QuerySeach, pCallBack);
+
+        // If this lisence plate already have booking record
+        if (err == Err_OK)
+        {
+            // Request Clear List before add new
+            SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSSCeneInvoices, ecNotifyType::Notify_Update_List, eNotifySubType::NotifySubType_List_Clear), ecEventRun::RunNow);
+            QList<stInvoice> invoiceInfoList = SharedData::getInstance()->getInvoiceInfoList();
+            // Create List Car base on item get from DB
+            for (auto invoice : invoiceInfoList)
+            {
+                SharedData::getInstance()->setInvoiceInformation(invoice);
+                SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSSCeneInvoices, ecNotifyType::Notify_Update_List, eNotifySubType::NotifySubType_List_Add_New), ecEventRun::RunNow);
+            }
+        }
+    }
 }
 
 void BookingControl::onUpdateBookingRecordInfo(std::vector<QList<std::string>> _bookingRecordInfo)
 {
-    QList<stBookingRecord> bookingRecordList;
+    QList<stBookingRecord> bookingRecordList = SharedData::getInstance()->getBookingRecordInfoList();
     for (auto record : _bookingRecordInfo)
     {
         stBookingRecord bookingRecord;
@@ -180,4 +202,24 @@ void BookingControl::onUpdateBookingRecordInfo(std::vector<QList<std::string>> _
     }
 
     SharedData::getInstance()->setBookingRecordInfoList(bookingRecordList);
+}
+
+void BookingControl::onUpdateInvoiceInfo(std::vector<QList<std::string>> _invoiceInfo)
+{
+    QList<stInvoice> invoiceInfoList = SharedData::getInstance()->getInvoiceInfoList();
+    for (auto invoice : _invoiceInfo)
+    {
+        stInvoice invoiceInfo;
+        invoiceInfo.mInvoiceID = invoice.at(0);
+        invoiceInfo.mBookingID = invoice.at(1);
+        invoiceInfo.mPeriod = invoice.at(2);
+        invoiceInfo.mPrice = invoice.at(3);
+        invoiceInfo.mAmount = invoice.at(4);
+        invoiceInfo.mQRCodeURL = invoice.at(5);
+        invoiceInfo.mVNPayTransactionID = invoice.at(5);
+        invoiceInfo.mPaymentStatus = invoice.at(5);
+        invoiceInfoList.emplace_back(invoiceInfo);
+    }
+
+    SharedData::getInstance()->setInvoiceInfoList(invoiceInfoList);
 }
