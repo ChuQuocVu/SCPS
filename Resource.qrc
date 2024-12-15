@@ -208,5 +208,17 @@
         <file>Assest/StyleSheet/Scene/scene-edit-car.css</file>
         <file>Assest/Images/Button/button-save-edit-car.png</file>
         <file>Assest/StyleSheet/Button/button-save-edit-car.qss</file>
+        <file>Assest/StyleSheet/Scene/scene-confirm-booking.css</file>
+        <file>Assest/StyleSheet/Scene/scene-payment.css</file>
+        <file>Assest/StyleSheet/Frame/frame-booking-information.qss</file>
+        <file>Assest/StyleSheet/Frame/frame-qr-code.qss</file>
+        <file>Assest/StyleSheet/Label/label-amount.qss</file>
+        <file>Assest/StyleSheet/Label/label-period-of-time.qss</file>
+        <file>Assest/StyleSheet/Label/label-transfer-content.qss</file>
+        <file>Assest/StyleSheet/Button/button-booking-continue.qss</file>
+        <file>Assest/Images/Frame/frame-qr-code.png</file>
+        <file>Assest/Images/Button/button-booking-continue.png</file>
+        <file>Assest/Images/Button/button-pay.png</file>
+        <file>Assest/StyleSheet/Button/button-pay.qss</file>
     </qresource>
 </RCC>
