@@ -323,16 +323,6 @@ SCPS_Err SCPSDBManager::requestQuery(const ecTableID& _tableId, const int& _filt
 				}
 				break;
 			}
-			case eCreateQueryType::QueryUpdate:
-			{
-				queryStr = pVehicleTable->createQueryUpdate(_filterVal, _filterIndex, _filterVal.at(2));
-				if (queryStr.compare("") != 0)
-				{
-					// Perform Query
-					err = pVehicleTable->queryNonCallBack(queryStr.c_str());
-				}
-				break;
-			}
 			default:
 				break;
 			}
