@@ -143,6 +143,9 @@ bool SCPSMethod::scene_method(const ecMethodId &_methodId, WidgetBase *_object, 
                 LOG_ERROR("Pointer PassWord TextField is NULL or Invalid!");
                 bRtn = false;
             }
+            QDateTime datetime = QDateTime::currentDateTime();
+            std::string sDateTime = datetime.toString(DB_TIME_FORMAT).toStdString();
+            signUpInfo.mRegistrationDate = sDateTime;
         }
         else
         {

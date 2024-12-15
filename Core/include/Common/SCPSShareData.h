@@ -11,6 +11,8 @@ struct stSignUpInfo
     std::string mPassWord{""};
     std::string mConfirmPassWord{""};
     std::string mFullName{""};
+    std::string mRole{ "2" };
+    std::string mRegistrationDate{ "" };
     bool mIsApproved{ true };
 };
 

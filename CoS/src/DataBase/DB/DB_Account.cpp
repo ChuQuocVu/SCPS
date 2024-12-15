@@ -5,6 +5,8 @@ std::unordered_map<ecFieldId, std::string> g_mAccountIndex = {
 	{ecFieldId::TABLE_ACCOUNT_ACCOUNT_ID, "AccountId"},
 	{ecFieldId::TABLE_ACCOUNT_PASSWORD, "Password"},
 	{ecFieldId::TABLE_ACCOUNT_FULL_NAME, "FullName"},
+	{ecFieldId::TABLE_ACCOUNT_ROLE, "Role"},
+	{ecFieldId::TABLE_ACCOUNT_REGISTRATION_DATE, "RegistrationDate"},
 	{ecFieldId::TABLE_ACCOUNT_APPROVED_STATUS, "IsApproved"}
 };
 
@@ -92,6 +94,12 @@ std::string DB_Account::createQueryInsertAcount(const int& _queryIndex, const st
 			break;
 		case ecFieldId::TABLE_ACCOUNT_FULL_NAME:
 			queryValues.append("'").append(_signUpInfor.mFullName).append("',");
+			break;
+		case ecFieldId::TABLE_ACCOUNT_ROLE:
+			queryValues.append("'").append(_signUpInfor.mRole).append("',");
+			break;
+		case ecFieldId::TABLE_ACCOUNT_REGISTRATION_DATE:
+			queryValues.append("'").append(_signUpInfor.mRegistrationDate).append("',");
 			break;
 		case ecFieldId::TABLE_ACCOUNT_APPROVED_STATUS:
 			queryValues.append("'").append(_signUpInfor.mIsApproved ? "1" : "0").append("',");
