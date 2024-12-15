@@ -153,7 +153,6 @@ void SCPSAppController::run()
     SharedData::getInstance()->setParkingSpotInfo(parkingInfo);
 
     // Show List Scene on the Screen
-    ecSCPSScene startUpSceneId = ecSCPSScene::SCPSSignIn;
     SCPSSceneManager::getInstance()->switchToScene(startUpSceneId);
     SharedData::getInstance()->setCurrentScene(startUpSceneId);
 
