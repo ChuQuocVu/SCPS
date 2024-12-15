@@ -61,7 +61,7 @@
 			.main
 			{
 				type: Label;
-				padding: 36 14 76 247;
+				padding: 36 14 76 217;
 				color: #333333;
 				text-align: left;
 				font-type: Regular;
@@ -75,7 +75,7 @@
 			.main
 			{
 				type: Label;
-				padding: 56 14 56 217;
+				padding: 56 14 56 200;
 				color: #333333;
 				text-align: left;
 				font-type: Regular;
@@ -88,7 +88,7 @@
 			.main
 			{
 				type: Label;
-				padding: 78 14 36 290;
+				padding: 78 14 36 260;
 				color: #333333;
 				text-align: left;
 				font-type: Regular;
@@ -101,7 +101,7 @@
 			.main
 			{
 				type: Label;
-				padding: 99 14 13 255;
+				padding: 99 14 13 220;
 				color: #333333;
 				text-align: left;
 				font-type: Regular;
@@ -114,7 +114,7 @@
 			.main
 			{
 				type: Label;
-				padding: 11 252 89 17;
+				padding: 11 220 89 17;
 				color: #6467DC;
 				text-align: left;
 				font-type: Regular;

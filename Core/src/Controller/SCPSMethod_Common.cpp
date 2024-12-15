@@ -9,6 +9,7 @@
 #include <Controller/SCPSSceneManager.h>
 #include <Event/SCPSEventHandler.h>
 #include <Event/TransitionEvent.h>
+#include<Event/MethodEvent.h>
 
 bool SCPSMethod::common_method(const ecMethodId &_methodId, WidgetBase *_object, const std::string &_objectName, const std::string &_keyword, const int &_arg1, const int &_arg2)
 {

@@ -11,6 +11,8 @@ struct stSignUpInfo
     std::string mPassWord{""};
     std::string mConfirmPassWord{""};
     std::string mFullName{""};
+    std::string mRole{ "2" };
+    std::string mRegistrationDate{ "" };
     bool mIsApproved{ true };
 };
 
@@ -208,6 +210,20 @@ struct stVehicleBookingInfo
     std::string mAmount{ "" };
 };
 
+struct stInforEditCar
+{
+    stInforEditCar() = default;
+    ~stInforEditCar() = default;
+    std::string mLicensePlate = { "" };
+};
+
+struct stChangeInforEditCar
+{
+    stChangeInforEditCar() = default;
+    ~stChangeInforEditCar() = default;
+    std::string mInforCarChanged{ "" };
+};
+
 class WidgetBase;
 class SCPS_API SharedData
 {
@@ -235,8 +251,8 @@ public:
     std::string getOTPValue();
     void setResetOTPFlag(const bool &);
     bool isResetOTP();
-    std::string getOTPGene();
-    void setOTPGene(const std::string &);
+    std::vector<std::string> getOTPGene();
+    void setOTPGene(const std::vector<std::string> &);
     // sign in
     void setSignInInformation(const stSignInInfo&);
     stSignInInfo getSignInInfomation();
@@ -286,6 +302,13 @@ public:
     stQueryAccountInfo getQueryAccountInfo();
     void setQueryAccountInfo(const stQueryAccountInfo&);
 
+    // Edit car
+    stInforEditCar getLicensePlateCarEdit();
+    void setLicensePlateCarEdit(const stInforEditCar&);
+
+    stChangeInforEditCar getCarInforChanged();
+    void setCarInforChanged(const stChangeInforEditCar&);
+
 private:
     SharedData() = default;
     static SharedData *m_Instance;
@@ -301,6 +324,8 @@ private:
     stEditPhone m_PhoneEdit;
     stChangePassWord m_ChangePassWord;
     stParkingSpotId m_ParkingSpotId;
+    stInforEditCar m_LicensePlateCarEdit;
+    stChangeInforEditCar m_CarInforChanged;
     int m_signUpInvalidBitMask;
     int m_forGotPassWordBitMask;
     int m_resetPasswordBitMask;
@@ -311,6 +336,7 @@ private:
     std::string m_otpValue{"XXXX"};
     std::string m_otpValueGene;
     bool m_resetOTP{true}; // This flag used to renew OTP Scene (Ex: counter)
+    std::vector<std::string> OtpList;
 
 private:
     std::mutex m_shareDataLock;

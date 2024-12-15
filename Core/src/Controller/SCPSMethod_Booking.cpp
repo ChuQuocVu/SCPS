@@ -107,6 +107,11 @@ bool SCPSMethod::booking_method(const ecMethodId& _methodId, WidgetBase* _object
         SCPS::Booking::action((int)ecBookingActionID::Booking_Load_List_Item);
         break;
     }
+    case ecMethodId::MyCar_Edit_Car:
+    {
+
+        break;
+    }
     default:
         break;
     }

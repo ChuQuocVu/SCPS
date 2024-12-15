@@ -137,6 +137,20 @@ void SCPSCore::dispatchTransitionEvent(TransitionEvent* _transitionEvent)
                 std::lock_guard<std::mutex> lock(m_lock);
                 pSceneMgr->pushSceneToStack(currentSceneId);
             }
+            // In case transition base on event
+            else
+            {
+                ecSCPSScene currentScene = _transitionEvent->m_currentSceneId;
+                // If force move to Scene Home/Notification/Profile -> Clear all Stack Scene
+                if (currentScene == ecSCPSScene::SCPSHome || currentScene == ecSCPSScene::SCPSProfile || currentScene == ecSCPSScene::SCPSSCeneNotifications)
+                {
+                    pSceneMgr->clearSceneStack();
+                }
+                else
+                {
+                    pSceneMgr->clearSceneStack(currentScene);
+                }
+            }
         }
 
         pSceneMgr->switchToScene(_transitionEvent->m_currentSceneId);

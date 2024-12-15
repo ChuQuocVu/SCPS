@@ -133,14 +133,14 @@ bool SharedData::isResetOTP()
     return m_resetOTP;
 }
 
-void SharedData::setOTPGene(const std::string& _otpVal)
+void SharedData::setOTPGene(const std::vector<std::string>& _otpVal)
 {
-    m_otpValueGene = _otpVal;
+    OtpList = _otpVal;
 }
 
-std::string SharedData::getOTPGene()
+std::vector<std::string> SharedData::getOTPGene()
 {
-    return m_otpValueGene;
+    return OtpList;
 }
 
 void SharedData::setSignInInvalidBitMask(const int& _bitMask)
@@ -318,4 +318,24 @@ void SharedData::setVehicleBookingInfo(const stVehicleBookingInfo& _vehicleBooki
 stVehicleBookingInfo SharedData::getVehicleBookingInfo()
 {
     return m_vehicleBookingInfo;
+}
+
+stInforEditCar SharedData::getLicensePlateCarEdit()
+{
+    return m_LicensePlateCarEdit;
+}
+
+void SharedData::setLicensePlateCarEdit(const stInforEditCar& _licensecaredit)
+{
+    m_LicensePlateCarEdit = _licensecaredit;
+}
+
+stChangeInforEditCar SharedData::getCarInforChanged()
+{
+    return m_CarInforChanged;
+}
+
+void SharedData::setCarInforChanged(const stChangeInforEditCar& _inforCarChanged)
+{
+    m_CarInforChanged = _inforCarChanged;
 }

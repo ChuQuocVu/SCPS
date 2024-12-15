@@ -480,7 +480,7 @@ bool SCPSSceneManager::startScene(const ecSCPSScene &_sceneId)
 		{
 			SCPSTextField* pBrandTextField = dynamic_cast<SCPSTextField*>(pEditCarScene->getChild(ID_ADD_NEW_CAR_TEXTFIELD_BRAND));
 			pBrandTextField->setText("");
-			SCPSLabel* pSuccessLabel = dynamic_cast<SCPSLabel*>(pBrandTextField->getChild(ID_EDIT_CAR_LABEL_SUCCESS));
+			SCPSLabel* pSuccessLabel = dynamic_cast<SCPSLabel*>(pEditCarScene->getChild(ID_EDIT_CAR_LABEL_CHANGE_BRAND_SUCCESS));
 			pSuccessLabel->setVisible(false);
 		}
 		else
@@ -888,5 +888,29 @@ void SCPSSceneManager::onUpdate()
 	for (auto sceneMap : m_sceneMap)
 	{
 		sceneMap.second->onUpdate();
+	}
+}
+
+void SCPSSceneManager::clearSceneStack(const ecSCPSScene& _sceneId)
+{
+	if (_sceneId == ecSCPSScene::None)
+	{
+		// Clear all stack
+		std::stack<ecSCPSScene>().swap(m_sceneStack);
+	}
+	else
+	{
+		while (1)
+		{
+			ecSCPSScene topScene = m_sceneStack.top();
+			if (topScene == _sceneId)
+			{
+				break;
+			}
+			else
+			{
+				m_sceneStack.pop();
+			}
+		}
 	}
 }

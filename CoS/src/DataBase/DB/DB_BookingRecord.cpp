@@ -149,7 +149,7 @@ std::string DB_BookingRecord::createQueryInsert(QList<std::string> _insertVals)
 	std::string queryValues = "";
 
 	int idx = 0;
-	for (int i = (int)ecFieldId::TABLE_BOOKING_RECORD_BOOKING_ID; i <= (int)ecFieldId::TABLE_BOOKING_RECORD_PRICE; i *= 2)
+	for (int i = (int)ecFieldId::TABLE_BOOKING_RECORD_PARKING_SPOT_ID; i <= (int)ecFieldId::TABLE_BOOKING_RECORD_PRICE; i *= 2)
 	{
 		auto colIter = g_mBookingRecordIndex.find(static_cast<ecFieldId>(i));
 		if (colIter == g_mBookingRecordIndex.end())

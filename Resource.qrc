@@ -206,5 +206,7 @@
         <file>Assest/StyleSheet/Label/label-start-invoice.qss</file>
         <file>Assest/StyleSheet/Label/label-time-charged.qss</file>
         <file>Assest/StyleSheet/Scene/scene-edit-car.css</file>
+        <file>Assest/Images/Button/button-save-edit-car.png</file>
+        <file>Assest/StyleSheet/Button/button-save-edit-car.qss</file>
     </qresource>
 </RCC>

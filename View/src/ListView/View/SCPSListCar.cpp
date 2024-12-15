@@ -467,6 +467,24 @@ int SCPSListCar::carIndex(WidgetBase* _pCar)
     return m_carList.indexOf(_pCar);
 }
 
+void SCPSListCar::refreshList(QList<stBookingRecord> _bookingRecordList)
+{
+    this->reset();
+    for (auto bookingRecord : _bookingRecordList)
+    {
+        this->addNewCar(bookingRecord);
+    }
+}
+
+void SCPSListCar::refreshList(QList<stInvoice> _invoiceList)
+{
+    this->reset();
+    for (auto invoice : _invoiceList)
+    {
+        this->addNewCar(invoice);
+    }
+}
+
 void SCPSListCar::reset()
 {
     // Cleanning memory

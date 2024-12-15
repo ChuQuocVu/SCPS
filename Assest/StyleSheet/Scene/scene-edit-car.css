@@ -30,7 +30,7 @@
     .main
     {
         type: Label;
-        padding: 253 41 528 284;
+        padding: 124 41 655 234;
         color: #000;
 		text-align: left;
                 font-type: Regular;
@@ -44,7 +44,7 @@
         .main
         {
             type: TextField;
-            padding: 284 40 480 40;
+            padding: 157 40 607 40;
 			figma-size: 295 48;
             place-content: Input;
             font-type: Regular;
@@ -59,15 +59,6 @@
         {
             type: Button;
             padding: 756 0 0 250;
-        }
-}
-
-.button-add-this-car
-{
-		.main
-        {
-            type: Button;
-            padding: 386 114 387 121;
         }
 }
 
@@ -89,7 +80,7 @@
         }
 }
 
-.button-save-edit-name
+.button-save-edit-car
 {
         .main
         {

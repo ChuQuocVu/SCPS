@@ -16,6 +16,7 @@
 #include <Component/SCPSLabel.h>
 #include <ListView/View/SCPSListOTP.h>
 #include <ListView/View/SCPSListCar.h>
+#include <SCPSBookingType.h>
 
 bool SCPSMethod::scene_method(const ecMethodId &_methodId, WidgetBase *_object, const std::string &_objectName, const std::string &_keyword, const int &_arg1, const int &_arg2)
 {
@@ -143,6 +144,9 @@ bool SCPSMethod::scene_method(const ecMethodId &_methodId, WidgetBase *_object, 
                 LOG_ERROR("Pointer PassWord TextField is NULL or Invalid!");
                 bRtn = false;
             }
+            QDateTime datetime = QDateTime::currentDateTime();
+            std::string sDateTime = datetime.toString(DB_TIME_FORMAT).toStdString();
+            signUpInfo.mRegistrationDate = sDateTime;
         }
         else
         {
@@ -605,7 +609,6 @@ bool SCPSMethod::scene_method(const ecMethodId &_methodId, WidgetBase *_object, 
                 std::string sDateTime = dateTime.toString(DB_TIME_FORMAT).toStdString();
                 std::string sPeriod = bookingInfo.mAmount + " " + bookingInfo.mPeriod;
                 std::string sAmount = std::to_string((std::stoi(bookingInfo.mAmount) * 2)) + "0000";
-                queryInput.emplace_back("N/A");
                 queryInput.emplace_back(bookingInfo.mParkingSpotID.substr(1));
                 queryInput.emplace_back(bookingInfo.mLicensePlate);
                 queryInput.emplace_back(sDateTime);
@@ -623,13 +626,82 @@ bool SCPSMethod::scene_method(const ecMethodId &_methodId, WidgetBase *_object, 
                 SharedData::getInstance()->setBookingRecordInfomation(bookingRecord);
                 QList<std::string> queryInput1;
                 queryInput1.emplace_back(bookingInfo.mLicensePlate);
-                queryInput1.emplace_back("Using");
+                queryInput1.emplace_back("Booking");
                 queryInput1.emplace_back(parkingSpotId.substr(1));
                 SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSSCeneMyBooking, ecNotifyType::Notify_Update_List, eNotifySubType::NotifySubType_List_Add_New), ecEventRun::RunNow);
                 CoS::DB::requestQuery(ecTableID::DB_PARKING_SPOTS, DWORD_MAX, queryInput1, eCreateQueryType::QueryUpdate, nullptr);
                 SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(ecSCPSScene::SCPSMyCar, ecTransitionType::Transition, ecTransitionSubType::Transition_Forward_Force), ecEventRun::RunNow);
             }
         }
+    }
+    case ecMethodId::Scene_MyCar_Label_Edit_Car:
+    {
+        stInforEditCar inforLicense = stInforEditCar();
+        WidgetBase* pFrameCar = _object->getParent();
+        if (pFrameCar)
+        {
+            SCPSLabel* pLabelLisence = dynamic_cast<SCPSLabel*>(pFrameCar->getChild(ID_MY_CAR_ELEMENT_LICENSE_PLATE));
+            std::string lisence = pLabelLisence->text().toStdString();
+            inforLicense.mLicensePlate = lisence;
+        }
+        else
+        {
+            LOG_ERROR("Get false");
+            bRtn = false;
+        }
+
+        if (bRtn)
+        {
+            SharedData::getInstance()->setLicensePlateCarEdit(inforLicense);
+            SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(ecSCPSScene::SCPSEditCar, ecTransitionType::Transition, ecTransitionSubType::Transition_Forward), ecEventRun::RunNow);
+        }
+
+        break;
+    }
+    case ecMethodId::Scene_Edit_Car_Save_Edit_Car:
+    {
+        stChangeInforEditCar carInforChanged = stChangeInforEditCar();
+        WidgetBase* pEditCar = _object->getParent();
+
+        if (pEditCar)
+        {
+            SCPSTextField* pBrandInput = dynamic_cast<SCPSTextField*>(pEditCar->getChild(ID_EDIT_CAR_TEXTFIELD_BRAND));
+            if (pBrandInput)
+            {
+                std::string brandInfor = pBrandInput->text().toStdString();
+                carInforChanged.mInforCarChanged = brandInfor;
+            }
+            else
+            {
+                LOG_ERROR("Get text field brand failed");
+            }
+        }
+        else
+        {
+            LOG_ERROR("Get scene edit car failed");
+            bRtn = false;
+        }
+
+        if (bRtn)
+        {
+            stInforEditCar carinfor = SharedData::getInstance()->getLicensePlateCarEdit();
+            SharedData::getInstance()->setCarInforChanged(carInforChanged);
+            QList<std::string> queryInput;
+            queryInput.emplace_back("Brand");
+            queryInput.emplace_back(carInforChanged.mInforCarChanged);
+            queryInput.emplace_back(carinfor.mLicensePlate);
+
+            bool err = true;
+            err = CoS::DB::requestQuery(ecTableID::DB_VEHICLES,DWORD_MAX, queryInput, eCreateQueryType::QueryUpdate, nullptr);
+
+            if ((int)err == 0)
+            {
+                SCPSLabel* pChangeDone = dynamic_cast<SCPSLabel*>(pEditCar->getChild(ID_EDIT_CAR_LABEL_CHANGE_BRAND_SUCCESS));
+                pChangeDone->setVisible(true);
+                SCPS::Booking::action((int)ecBookingActionID::Mycar_Load_Vehicle_Update);
+            }
+        }
+        break;
     }
     default:
         break;
