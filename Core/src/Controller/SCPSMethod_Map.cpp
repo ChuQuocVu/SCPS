@@ -522,6 +522,7 @@ bool SCPSMethod::scene_method(const ecMethodId &_methodId, WidgetBase *_object, 
             carInfo.mLicensePlate = pTextField->text().toStdString();
             pTextField = dynamic_cast<SCPSTextField*>(pAddNewCarScene->getChild(ID_ADD_NEW_CAR_TEXTFIELD_BRAND));
             carInfo.mBrand = pTextField->text().toStdString();
+            carInfo.mIsApproved = "Approved";
             SharedData::getInstance()->setCarInformation(carInfo);
 
             // Add Event to perform add new vehicle
