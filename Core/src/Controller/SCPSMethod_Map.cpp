@@ -649,6 +649,7 @@ bool SCPSMethod::scene_method(const ecMethodId &_methodId, WidgetBase *_object, 
         stVehicleBookingInfo bookingInfo = SharedData::getInstance()->getVehicleBookingInfo();
         QList<std::string> queryInput;
         QDateTime dateTime = QDateTime::currentDateTime();
+        dateTime = dateTime.addSecs(15 * 60);
         std::string sDateTime = dateTime.toString(DB_TIME_FORMAT).toStdString();
         std::string sPeriod = bookingInfo.mAmount + " " + bookingInfo.mPeriod;
         std::string sAmount = std::to_string((std::stoi(bookingInfo.mAmount) *5)) + ".000";
@@ -688,7 +689,7 @@ bool SCPSMethod::scene_method(const ecMethodId &_methodId, WidgetBase *_object, 
 
         // Add 15p to Vehicle ExpiryTime
         dateTime = QDateTime::currentDateTime();
-        dateTime.addSecs(15 * 50);
+        dateTime = dateTime.addSecs(15 * 60);
         sDateTime = dateTime.toString(DB_TIME_FORMAT).toStdString();
         bookingInfo.mVehicleExpiryTime = sDateTime;
         queryInput.clear();
