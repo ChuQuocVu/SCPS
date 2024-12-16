@@ -140,6 +140,8 @@ void BookingControl::loadListItem()
 
     // List Booking
     std::vector<stCarInfo> carInfoList = SharedData::getInstance()->getDBCarInformation();
+    // Clear SharedData BookingRecordList before add new
+    SharedData::getInstance()->setBookingRecordInfoList(QList<stBookingRecord>());
     for (auto carInfo : carInfoList)
     {
         QList<std::string> queryInput;
@@ -160,6 +162,8 @@ void BookingControl::loadListItem()
 
     // List Invoice
     QList<stBookingRecord> bookingRecordList = SharedData::getInstance()->getBookingRecordInfoList();
+    // Clear SharedData Invoice List before update new
+    SharedData::getInstance()->setInvoiceInfoList(QList<stInvoice>());
     for (auto bookigRecord : bookingRecordList)
     {
         QList<std::string> queryInput;

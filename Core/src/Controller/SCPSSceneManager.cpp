@@ -13,6 +13,8 @@
 #include <Component/SCPSTextField.h>
 #include <Event/SCPSEventHandler.h>
 #include <Event/NotifyEvent.h>
+#include <SCPS.h>
+#include <SCPSBookingType.h>
 
 SCPSSceneManager *SCPSSceneManager::m_pInstance = nullptr;
 
@@ -554,6 +556,16 @@ bool SCPSSceneManager::startScene(const ecSCPSScene &_sceneId)
 			LOG_ERROR("Failed to get Confirm booking Scene");
 			bRtn = false;
 		}
+		break;
+	}
+	case ecSCPSScene::SCPSSCeneMyBooking:
+	{
+		SCPS::Booking::action((int)ecBookingActionID::Refresh_Booking_Record_List);
+		break;
+	}
+	case ecSCPSScene::SCPSSCeneInvoices:
+	{
+		SCPS::Booking::action((int)ecBookingActionID::Refresh_Invoice_List);
 		break;
 	}
 	default:
