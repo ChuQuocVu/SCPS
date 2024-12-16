@@ -86,12 +86,12 @@ bool SceneService::action(const int &_actionID, const int &_arg1)
     }
     case ecSceneActionID::Scene_Verify_Label_Resend_Pressed:
     {
-        m_pSceneControl->resendOTP();
+        m_pSceneControl->resendOTP(_arg1);
         break;
     }
     case ecSceneActionID::Scene_Verify_Forgot_Pass_Label_Resend_Pressed:
     {
-        m_pSceneControl->resendOTP();
+        m_pSceneControl->resendOTP(_arg1);
         break;
     }
     case ecSceneActionID::Scene_Verify_Button_Submit_Pressed:
@@ -106,7 +106,7 @@ bool SceneService::action(const int &_actionID, const int &_arg1)
     }
     case ecSceneActionID::Scene_Verify_Button_Resend_Pressed:
     {
-        m_pSceneControl->resendOTP();
+        m_pSceneControl->resendOTP(_arg1);
         break;
     }
     case ecSceneActionID::Scene_Verify_Button_Exit_Pressed:

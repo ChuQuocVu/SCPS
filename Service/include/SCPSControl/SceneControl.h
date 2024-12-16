@@ -15,7 +15,7 @@ public:
 	bool SaveButtonPressed();
 
 	// OTP
-	bool resendOTP();
+	bool resendOTP(const int&);
 	void submitOTP();
 	void submitOTPForgotPass();
 	void exitOTP();

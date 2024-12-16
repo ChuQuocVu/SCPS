@@ -55,7 +55,7 @@
 #define ID_VERIFY_LABEL_RESEND "label-resend"
 #define ID_VERIFY_LABEL_NOTICE_RESEND_CODE "label-notice-resend-code"
 #define ID_VERIFY_LIST_OTP "list-otp"
-#define ID_VERIFY_COUNT_DOWN_VALUE "30"
+#define ID_VERIFY_COUNT_DOWN_VALUE "60"
 #define ID_VERIFY_COUNT_DOWN_THREAD "COUNT_DOWN_THREAD"
 #define ID_VERIFY_COUNT_DOWN_TIMER "COUNT_DOWN_TIMER"
 #define ID_VERIFY_PHONE_NUM_PLACEHODLER "PHONE_NUM_PLACEHOLDER"
@@ -65,7 +65,7 @@
 #define ID_VERIFY_BUTTON_SUBMIT "button-submit-otp"
 
 // Veryfy scene forgot pass
-#define ID_VERIFY_FORGOT_PASS_COUNT_DOWN_VALUE "30"
+#define ID_VERIFY_FORGOT_PASS_COUNT_DOWN_VALUE "60"
 #define ID_VERIFY_FORGOT_PASS_LABEL_RESEND "label-resend-forgot-password"
 #define ID_VERIFY_FORGOT_PASS_LIST_OTP "list-otp"
 #define ID_VERIFY_FORGOT_PASS_BUTTON_SUBMIT "button-submit-otp-forgot-password"
@@ -551,6 +551,7 @@ enum class ecTableID
 	DB_BOOKING_RECORDS,		// ID for Table Booking Records
     DB_BARRIERS,
     DB_INVOICES,
+    DB_OTP,
 
 	MAX
 };
@@ -576,7 +577,9 @@ const std::unordered_map<std::string, ecTableID> g_DBTableMap =
     {"ParkingRecords", ecTableID::DB_PARKING_RECORDS},
     {"BookingRecords", ecTableID::DB_BOOKING_RECORDS},
     {"RequestOTP", ecTableID::DB_REQUEST_OTP},
-    {"Barriers", ecTableID::DB_BARRIERS}
+    {"Barriers", ecTableID::DB_BARRIERS},
+    {"OTP", ecTableID::DB_OTP},
+    {"Invoices", ecTableID::DB_INVOICES}
 };
 // Define all field type -> Bit index
 enum class ecFieldId
@@ -590,7 +593,6 @@ enum class ecFieldId
     TABLE_ACCOUNT_ROLE = BIT(4),
     TABLE_ACCOUNT_REGISTRATION_DATE = BIT(5),
     TABLE_ACCOUNT_APPROVED_STATUS = BIT(6),
-
     // Table Vehicles
     TABLE_VEHICLE_LICENSE_PLATE = BIT(7),
     TABLE_VEHICLE_ACCOUNT_ID = BIT(8),
@@ -598,18 +600,13 @@ enum class ecFieldId
     TABLE_VEHICLE_COLOR = BIT(10),
     TABLE_VEHICLE_EXPIRY_TIME = BIT(11),
     TABLE_VEHICLE_APPROVED_STATUS = BIT(12),
-    
-
     // Table Barriers
-
     TABLE_BARRIERS_PARKING_SPOT_ID = BIT(13),
     TABLE_BARRIERS_STATUS = BIT(14),
-
     // Table ParkingSpot
     TABLE_PARKING_SPOT_PARKING_SPOT_ID = BIT(15),
     TABLE_PARKING_SPOT_LICENSE_PLATE = BIT(16),
     TABLE_PARKING_SPOT_STATUS = BIT(17),
-
     // Table BookingRecords
     TABLE_BOOKING_RECORD_BOOKING_ID = BIT(20),
     TABLE_BOOKING_RECORD_PARKING_SPOT_ID = BIT(21),
@@ -617,6 +614,12 @@ enum class ecFieldId
     TABLE_BOOKING_RECORD_START_TIME = BIT(23),
     TABLE_BOOKING_RECORD_BOOKING_PERIOD = BIT(24),
     TABLE_BOOKING_RECORD_PRICE = BIT(25),
+    // Table Request OTP
+    TABLE_REQUEST_OTP_PHONE_NUMBER = BIT(26),
+    TABLE_REQUEST_OTP_STATUS = BIT(27),
+    //Table OTP
+    TABLE_OTP_ACCOUNT_ID = BIT(28),
+    TABLE_OTP_OTP_CODE = BIT(29),
     MAX
 };
 
@@ -630,7 +633,6 @@ enum class ecFieldIdInvoice
     TABLE_INVOICE_QR_CODE_URL = BIT(5),
     TABLE_INVOICE_VNPAY_TRANSACTION_ID= BIT(6),
     TABLE_INVOICE_PAYMENT_STATUS = BIT(7),
-
     MAX
 };
 
@@ -665,7 +667,7 @@ enum SCPS_Err
     Err_Max
 };
 
-#define DB_TIME_FORMAT "yyyy-MM-dd HH:mm:ss"
+#define DB_TIME_FORMAT "yyyy-MM-dd HH:mm:ss.zzz"
 #define DB_TIME_BOOKING_RECORD "dd/MM/yyyy"
 
 // List OTP

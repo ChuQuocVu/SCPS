@@ -58,3 +58,29 @@ void SearchControl::onUpdateQueryResult(QList<std::string> _queryResult)
 	// Update QueryAccountInfo
 	pSharedData->setQueryAccountInfo(accountInfo);
 }
+
+SCPS_Err SearchControl::SearchOTPbyPhone(const std::string& _phoneNumber)
+{
+	SCPS_Err err = Err_OK;
+	CallBack_Mulitple callBack = std::bind(&SearchControl::onUpdateOTPResult, this, std::placeholders::_1);
+	// Perform Query
+	QList<std::string> filterVals;
+	filterVals.emplace_back(_phoneNumber);
+	// Reqest to check if this car exist in DB before -> No need to callBack
+	err = CoS::DB::requestQuery(ecTableID::DB_OTP, (int)ecFieldId::TABLE_OTP_ACCOUNT_ID, filterVals, eCreateQueryType::QuerySeach, callBack);
+	return err;
+}
+
+void SearchControl::onUpdateOTPResult(std::vector<QList<std::string>> _otpCode)
+{
+	if (_otpCode.size())
+	{
+		std::string OtpGet = _otpCode.at(0).at(1);
+		SharedData::getInstance()->setDBOTP(OtpGet);
+	}
+	else
+	{
+		LOG_ERROR("Otp code emty");
+	}
+
+}

@@ -75,7 +75,7 @@
 			.main
 			{
 				type: Label;
-				padding: 56 14 56 200;
+				padding: 56 14 56 100;
 				color: #333333;
 				text-align: left;
 				font-type: Regular;
@@ -114,7 +114,7 @@
 			.main
 			{
 				type: Label;
-				padding: 11 220 89 17;
+				padding: 11 252 89 17;
 				color: #6467DC;
 				text-align: left;
 				font-type: Regular;

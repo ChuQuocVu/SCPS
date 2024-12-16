@@ -6,6 +6,8 @@
 #include <DataBase/DB/DB_BookingRecord.h>
 #include <DataBase/DB/DB_Invoices.h>
 #include <DataBase/DB/DB_ParkingSpot.h>
+#include <DataBase/DB/DB_RequestOTP.h>
+#include <DataBase/DB/DB_OTP.h>
 
 bool SCPSDBManager::onInitialize(std::string _connectionStr)
 {
@@ -48,8 +50,7 @@ bool SCPSDBManager::onInitialize(std::string _connectionStr)
 	// Callback function to reconnect database
 	auto heartBeatFunc = [=]()
 	{
-		QSqlQuery query(m_dataBase);
-		if (!query.exec())
+		if (!m_dataBase.open())
 		{
 			LOG_ERROR("Database connection lost. Attempting to reconnect...");
 			if (m_dataBase.isOpen()) m_dataBase.close();
@@ -124,6 +125,7 @@ void SCPSDBManager::createTables()
 				break;
 			}
 			case ecTableID::DB_REQUEST_OTP:
+				pTable = new DB_RequestOTP(tableName.toStdString());
 				break;
 			case ecTableID::DB_VEHICLES:
 				pTable = new DB_Vehicle(tableName.toStdString());
@@ -141,6 +143,9 @@ void SCPSDBManager::createTables()
 				break;
 			case ecTableID::DB_INVOICES:
 				pTable = new DB_Invoices(tableName.toStdString());
+				break;
+			case ecTableID::DB_OTP:
+				pTable = new DB_OTP(tableName.toStdString());
 				break;
 			default:
 				LOG_WARNING("TableId is invalid!");
@@ -493,6 +498,58 @@ SCPS_Err SCPSDBManager::requestQuery(const ecTableID& _tableId, const int& _filt
 				{
 					// Perform Query
 					err = pVehicleTable->queryNonCallBack(queryStr.c_str());
+				}
+				break;
+			}
+			default:
+				break;
+			}
+			break;
+		}
+		case ecTableID::DB_OTP:
+		{
+			DB_OTP* pOTP = dynamic_cast<DB_OTP*>(m_DBTables[_tableId]);
+			std::string queryStr = "";
+			switch (_queryType)
+			{
+			case eCreateQueryType::QueryInsert:
+			{
+				queryStr = pOTP->createQueryInsert(_filterVal);
+				if (queryStr.compare("") != 0)
+				{
+					// Perform Query
+					err = pOTP->queryNonCallBack(queryStr.c_str());
+				}
+				break;
+			}
+			case eCreateQueryType::QuerySeach:
+			{
+				queryStr = pOTP->createQuery(DWORD_MAX, _filterIndex, _filterVal);
+				if (queryStr.compare("") != 0)
+				{
+					// Perform Query
+					err = pOTP->query(queryStr.c_str(), _callBack);
+				}
+				break;
+			}
+			default:
+				break;
+			}
+			break;
+		}
+		case ecTableID::DB_REQUEST_OTP:
+		{
+			DB_RequestOTP* pRequestOTP = dynamic_cast<DB_RequestOTP*>(m_DBTables[_tableId]);
+			std::string queryStr = "";
+			switch (_queryType)
+			{
+			case eCreateQueryType::QueryInsert:
+			{
+				queryStr = pRequestOTP->createQueryInsert(_filterVal);
+				if (queryStr.compare("") != 0)
+				{
+					// Perform Query
+					err = pRequestOTP->queryNonCallBack(queryStr.c_str());
 				}
 				break;
 			}

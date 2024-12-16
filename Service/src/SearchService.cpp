@@ -90,6 +90,18 @@ bool SearchService::action(const int& _actionID, const int& _arg1)
         bRtn = m_pSearchControl->UpdatePassWordtoAccount(accInfor.mAccountId);
         break;
     }
+    case ecSearchActionID::Search_OTP_By_Phone:
+    {
+        stSignUpInfo phoneNumber = SharedData::getInstance()->getSignUpInfomation();
+        bRtn = m_pSearchControl->SearchOTPbyPhone(phoneNumber.mPhoneNumber);
+        break;
+    }
+    case ecSearchActionID::Search_OTP_By_Phone_For_ForgotPass:
+    {
+        stPhoneForgotInfor phoneNumber = SharedData::getInstance()->getPhoneNumberForgot();
+        bRtn = m_pSearchControl->SearchOTPbyPhone(phoneNumber.mPhoneNumber);
+        break;
+    }
     default:
         break;
     }

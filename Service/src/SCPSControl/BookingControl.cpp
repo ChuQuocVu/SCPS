@@ -43,6 +43,7 @@ void BookingControl::addNewCar()
         {
             // Notify update List Car 
             SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSMyCar, ecNotifyType::Notify_Update_List, eNotifySubType::NotifySubType_List_Add_New), ecEventRun::RunNow);
+            //this->onUpdateVehicleList();
 
             // Move Back to Scene My Car
             SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(ecSCPSScene::SCPSMyCar, ecTransitionType::Transition_Back), ecEventRun::RunNow);
@@ -66,11 +67,14 @@ void BookingControl::removeCar()
     stCarRemoveInfo removeInfo = SharedData::getInstance()->getVehicleRemoveInfo();
     QList<std::string> queryInput;
     queryInput.emplace_back(removeInfo.mLicensePlate);
+    err = CoS::DB::requestQuery(ecTableID::DB_BOOKING_RECORDS, (int)ecFieldId::TABLE_BOOKING_RECORD_LICENSE_PLATE, queryInput, eCreateQueryType::QueryDelete, nullptr);
     err = CoS::DB::requestQuery(ecTableID::DB_VEHICLES, (int)ecFieldId::TABLE_VEHICLE_LICENSE_PLATE, queryInput, eCreateQueryType::QueryDelete, nullptr);
     if (err == Err_OK)
     {
         // Notify update List Car 
         SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSMyCar, ecNotifyType::Notify_Update_List, eNotifySubType::NotifySubType_List_Remove), ecEventRun::RunNow);
+        //this->onUpdateVehicleList();
+
     }
     else
     {
@@ -192,7 +196,9 @@ void BookingControl::onUpdateBookingRecordInfo(std::vector<QList<std::string>> _
         bookingRecord.mBookingID = record.at(0);
         bookingRecord.mParkingSpotID = record.at(1);
         bookingRecord.mLicensePlate = record.at(2);
-        bookingRecord.mStartTime = record.at(3);
+        std::vector<std::string> temp = CommonFunc::splitString(record.at(3), 'T');
+        std::string startTime = temp.at(0) + " " + temp.at(1);
+        bookingRecord.mStartTime = startTime;
         bookingRecord.mPeriod = record.at(4);
         bookingRecord.mPrice = record.at(5);
         bookingRecordList.emplace_back(bookingRecord);
@@ -213,8 +219,8 @@ void BookingControl::onUpdateInvoiceInfo(std::vector<QList<std::string>> _invoic
         invoiceInfo.mPrice = invoice.at(3);
         invoiceInfo.mAmount = invoice.at(4);
         invoiceInfo.mQRCodeURL = invoice.at(5);
-        invoiceInfo.mVNPayTransactionID = invoice.at(5);
-        invoiceInfo.mPaymentStatus = invoice.at(5);
+        invoiceInfo.mVNPayTransactionID = invoice.at(6);
+        invoiceInfo.mPaymentStatus = invoice.at(7);
         invoiceInfoList.emplace_back(invoiceInfo);
     }
 

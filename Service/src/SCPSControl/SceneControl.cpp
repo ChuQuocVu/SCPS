@@ -74,8 +74,16 @@ bool SceneControl::signUp()
 	else
 	{
 		// Generate random OTP
+		SCPS_Err err = Err_OK;
+		QList<std::string> queryInput;
+		queryInput.emplace_back(signUpInfo.mPhoneNumber);
+		queryInput.emplace_back("0");;
+		err = CoS::DB::requestQuery(ecTableID::DB_REQUEST_OTP, DWORD_MAX, queryInput, eCreateQueryType::QueryInsert, nullptr);
+
+		//List test otp when need
 		std::string otpGen = CommonFunc::generateOTP(4);
 		SharedData::getInstance()->setOTPGene(otpList);
+		/*----------------------------------------------------*/
 
 		LOG_INFO("All information is valid! Move to verified Scene!");
 		SharedData::getInstance()->SetInformationAccount(signUpInfo);
@@ -107,8 +115,16 @@ bool SceneControl::NextButtonPressed()
 	}
 	else
 	{
+		//test local
 		std::string otpGen = CommonFunc::generateOTP(4);
 		SharedData::getInstance()->setOTPGene(otpList);
+		/*-----------------*/
+
+		SCPS_Err err = Err_OK;
+		QList<std::string> queryInput;
+		queryInput.emplace_back(phoneNumber.mPhoneNumber);
+		queryInput.emplace_back("0");;
+		err = CoS::DB::requestQuery(ecTableID::DB_REQUEST_OTP, DWORD_MAX, queryInput, eCreateQueryType::QueryInsert, nullptr);
 		SharedData::getInstance()->setPhoneNumberForgot(phoneNumber);
 		SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(ecSCPSScene::SCPSSceneVerifyFogotPassWord, ecTransitionType::Transition), ecEventRun::RunNow);
 	}
@@ -157,8 +173,34 @@ bool SceneControl::SaveButtonPressed()
 
 	return bRtn;
 }
-bool SceneControl::resendOTP()
+bool SceneControl::resendOTP(const int& _SceneIndex)
 {
+	ecSCPSScene sceneId = static_cast<ecSCPSScene>(_SceneIndex);
+	switch (sceneId)
+	{
+	case ecSCPSScene::SCPSVerify:
+	{
+		stSignUpInfo signUpInfor = SharedData::getInstance()->getSignUpInfomation();
+		SCPS_Err err = Err_OK;
+		QList<std::string> queryInput;
+		queryInput.emplace_back(signUpInfor.mPhoneNumber);
+		queryInput.emplace_back("0");;
+		err = CoS::DB::requestQuery(ecTableID::DB_REQUEST_OTP, DWORD_MAX, queryInput, eCreateQueryType::QueryInsert, nullptr);
+		break;
+	}
+	case ecSCPSScene::SCPSSceneVerifyFogotPassWord:
+	{
+		stPhoneForgotInfor phoneNumber = SharedData::getInstance()->getPhoneNumberForgot();
+		SCPS_Err err = Err_OK;
+		QList<std::string> queryInput;
+		queryInput.emplace_back(phoneNumber.mPhoneNumber);
+		queryInput.emplace_back("0");;
+		err = CoS::DB::requestQuery(ecTableID::DB_REQUEST_OTP, DWORD_MAX, queryInput, eCreateQueryType::QueryInsert, nullptr);
+		break;
+	}
+	default:
+		break;
+	}
 	LOG_INFO("OTP was resend!");
 	return true;
 }
@@ -166,12 +208,18 @@ bool SceneControl::resendOTP()
 void SceneControl::submitOTP()
 {
 	// This function just for testing
-	std::vector<std::string> sOtpGene = SharedData::getInstance()->getOTPGene();
+
+	bool err = true;
+	err = SCPS::Search::action((int)ecSearchActionID::Search_OTP_By_Phone);
+	//otp list local
 	std::string sOtpInputed = SharedData::getInstance()->getOTPValue();
 	auto otp = std::find(otpList.begin(), otpList.end(), sOtpInputed);
+	/*------------------------------*/
 
-	// If Otp is valid
-		if (otp != otpList.end())
+	if ((int)err == 0)
+	{
+		std::string OTP_DB = SharedData::getInstance()->getDBOTP();
+		if (sOtpInputed.compare(OTP_DB) == 0)
 		{
 			// Request register new account into databse...
 
@@ -184,36 +232,47 @@ void SceneControl::submitOTP()
 				SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(ecSCPSScene::SCPSSignIn, ecTransitionType::Transition, ecTransitionSubType::Transition_Forward), ecEventRun::RunNow);
 			}
 			/*SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(ecSCPSScene::SCPSSignIn, ecTransitionType::Transition, ecTransitionSubType::Transition_Forward), ecEventRun::RunNow);*/
+			SharedData::getInstance()->setDBOTP("");
 		}
 		else
 		{
 			// If OTP is not valid, notify invalid information for Scene Verify
 			SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSVerify, ecNotifyType::Notify_Invalid_Information), ecEventRun::RunNow);
 		}
+	}
 }
 
 void SceneControl::submitOTPForgotPass()
 {
-	// This function just for testing
-	std::vector<std::string> sOtpGene = SharedData::getInstance()->getOTPGene();
 	std::string sOtpInputed = SharedData::getInstance()->getOTPValue();
 
+	// This function just for testing
+	std::vector<std::string> sOtpGene = SharedData::getInstance()->getOTPGene();
 	// If Otp is valid
 	auto otp = std::find(otpList.begin(), otpList.end(), sOtpInputed);
-	
-	if (otp != otpList.end())
-	{
-		// Request register new account into databse...
+	/*-------------------------------------------------------*/
 
-		// Move back to R Scene
-		SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(ecSCPSScene::SCPSResetPassWord, ecTransitionType::Transition, ecTransitionSubType::Transition_Forward), ecEventRun::RunNow);
+	bool err = true;
+	err = SCPS::Search::action((int)ecSearchActionID::Search_OTP_By_Phone_For_ForgotPass);
+
+	if ((int)err == 0)
+	{
+		std::string OTP_DB = SharedData::getInstance()->getDBOTP();
+		if (sOtpInputed.compare(OTP_DB) == 0)
+		{
+			SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(ecSCPSScene::SCPSResetPassWord, ecTransitionType::Transition, ecTransitionSubType::Transition_Forward), ecEventRun::RunNow);
+			SharedData::getInstance()->setDBOTP("");
+		}
+		else
+		{
+			// If OTP is not valid, notify invalid information for Scene Verify
+			SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSSceneVerifyFogotPassWord, ecNotifyType::Notify_Invalid_Information), ecEventRun::RunNow);
+		}
 	}
 	else
 	{
-		// If OTP is not valid, notify invalid information for Scene Verify
-		SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSSceneVerifyFogotPassWord, ecNotifyType::Notify_Invalid_Information), ecEventRun::RunNow);
+		LOG_ERROR("Get otp failed");
 	}
-
 }
 
 void SceneControl::exitOTP()

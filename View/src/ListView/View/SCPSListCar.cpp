@@ -281,6 +281,14 @@ bool SCPSListCar::addNewCar(const std::string& _licensePlate, const std::string&
 
         // If New Car is valid -> Add new Car into List
         m_carList.emplace_back(pNewCar);
+        stCarInfo carInfor;
+        carInfor.mLicensePlate = _licensePlate;
+        carInfor.mBrand = _brand;
+        carInfor.mIsApproved = _bApproval ? "Approved" : "Not Approved";
+
+        std::vector<stCarInfo> vCarInfor = SharedData::getInstance()->getDBCarInformation();
+        vCarInfor.emplace_back(carInfor);
+        SharedData::getInstance()->setDBCarInformation(vCarInfor);
     }
 
     return bRtn;
@@ -335,7 +343,8 @@ bool SCPSListCar::addNewCar(stBookingRecord _bookingRecord)
 
         pWidget = pNewCar->getChild(ID_MY_BOOKNG_LABEL_EXPIRED_STATUS);
         QDateTime dateTime = QDateTime::fromString(_bookingRecord.calculateExpiredTime().c_str(), DB_TIME_FORMAT);
-        std::string sExpiredStatus = "Expired: " + (dateTime < QDateTime::currentDateTime()) ? "Yes" : "No";
+        std::string sStatus = (dateTime < QDateTime::currentDateTime()) ? "Yes" : "No";
+        std::string sExpiredStatus = "Expired: " + sStatus;
         dynamic_cast<SCPSLabel*>(pWidget)->setText(sExpiredStatus.c_str());
 
         pWidget = pNewCar->getChild(ID_MY_BOOKNG_LABEL_TIME_START);
@@ -392,7 +401,7 @@ bool SCPSListCar::addNewCar(stInvoice _invoice)
         dynamic_cast<SCPSLabel*>(pWidget)->setText(sBookingID.c_str());
 
         pWidget = pNewCar->getChild(ID_INVOICE_LABEL_AMOUNT);
-        std::string sAmount = _invoice.mAmount + " VND";
+        std::string sAmount = _invoice.mAmount + "000 VND";
         dynamic_cast<SCPSLabel*>(pWidget)->setText(sAmount.c_str());
 
         pWidget = pNewCar->getChild(ID_INVOICE_LABEL_PAYMENT_STATUS);
@@ -441,6 +450,18 @@ void SCPSListCar::removeCarAt(const int& _index)
         WidgetBase* pWidget = m_carList.at(_index);
         if (pWidget)
         {
+            SCPSFrame* carItem = dynamic_cast<SCPSFrame*>(pWidget);
+            std::string licenseplate = dynamic_cast<SCPSLabel*>(carItem->getChild(ID_MY_CAR_ELEMENT_LICENSE_PLATE))->text().toStdString();
+            std::vector<stCarInfo> carInfor = SharedData::getInstance()->getDBCarInformation();
+            for (auto iter = carInfor.begin(); iter != carInfor.end(); iter++)
+            {
+                if (iter->mLicensePlate.compare(licenseplate) == 0)
+                {
+                    carInfor.erase(iter);
+                    break;
+                }
+            }
+            SharedData::getInstance()->setDBCarInformation(carInfor);
             pWidget->onFinalize();
             SCPS_FREE_MEMORY(pWidget);
             m_carList.removeAt(_index);
