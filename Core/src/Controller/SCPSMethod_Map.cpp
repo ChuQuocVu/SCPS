@@ -289,7 +289,7 @@ bool SCPSMethod::scene_method(const ecMethodId &_methodId, WidgetBase *_object, 
                 SharedData::getInstance()->setResetOTPFlag(true);
 
                 // Resend OTP
-                SCPS::Scene::action(static_cast<int>(ecSceneActionID::Scene_Verify_Label_Resend_Pressed));
+                SCPS::Scene::action(static_cast<int>(ecSceneActionID::Scene_Verify_Label_Resend_Pressed),(int)ecSCPSScene::SCPSVerify);
             }
             else
             {
@@ -319,7 +319,7 @@ bool SCPSMethod::scene_method(const ecMethodId &_methodId, WidgetBase *_object, 
                 SharedData::getInstance()->setResetOTPFlag(true);
 
                 // Resend OTP
-                SCPS::Scene::action(static_cast<int>(ecSceneActionID::Scene_Verify_Forgot_Pass_Label_Resend_Pressed));
+                SCPS::Scene::action(static_cast<int>(ecSceneActionID::Scene_Verify_Forgot_Pass_Label_Resend_Pressed), (int)ecSCPSScene::SCPSSceneVerifyFogotPassWord);
             }
             else
             {
@@ -346,7 +346,7 @@ bool SCPSMethod::scene_method(const ecMethodId &_methodId, WidgetBase *_object, 
         {
             // Set Verify Scene to default state
             dynamic_cast<SCPSScene*>(pVerifyScene)->changeToState(ecSceneState::VERIFY_DEFAULT);
-            SCPS::Scene::action((int)ecSceneActionID::Scene_Verify_Button_Resend_Pressed);
+            SCPS::Scene::action((int)ecSceneActionID::Scene_Verify_Button_Resend_Pressed, (int)ecSCPSScene::SCPSVerify);
         }
         else
         {
@@ -666,27 +666,27 @@ bool SCPSMethod::scene_method(const ecMethodId &_methodId, WidgetBase *_object, 
         SCPS::Booking::action((int)ecBookingActionID::Refresh_Booking_Record_List);
 
         // Insert new Invoice
-        stInvoice invoiceInfo;
-        QList<stBookingRecord> bookingRecordList = SharedData::getInstance()->getBookingRecordInfoList();
-        for (auto bookingRecord : bookingRecordList)
-        {
-            SharedData::getInstance()->setBookingRecordInfomation(bookingRecord);   
-            // Find the newest booking Record created
-            if (bookingRecord.mLicensePlate.compare(bookingInfo.mLicensePlate))
-            {
-                queryInput.clear();
-                queryInput.emplace_back(bookingRecord.mBookingID);
-                queryInput.emplace_back(bookingRecord.mPeriod);
-                queryInput.emplace_back("5000");    // Price per hour
-                queryInput.emplace_back(bookingRecord.mPrice); // Amount
-                queryInput.emplace_back("https://example.com/qrcode");
-                queryInput.emplace_back("VN123456");
-                queryInput.emplace_back("0");
-                // Request insert new Invoice into DB
-                CoS::DB::requestQuery(ecTableID::DB_INVOICES, DWORD_MAX, queryInput, eCreateQueryType::QuerySeach, nullptr);
-                SCPS::Booking::action((int)ecBookingActionID::Refresh_Invoice_List);
-            }
-        }
+        //stInvoice invoiceInfo;
+        //QList<stBookingRecord> bookingRecordList = SharedData::getInstance()->getBookingRecordInfoList();
+        //for (auto bookingRecord : bookingRecordList)
+        //{
+        //    SharedData::getInstance()->setBookingRecordInfomation(bookingRecord);   
+        //    // Find the newest booking Record created
+        //    if (bookingRecord.mLicensePlate.compare(bookingInfo.mLicensePlate))
+        //    {
+        //        queryInput.clear();
+        //        queryInput.emplace_back(bookingRecord.mBookingID);
+        //        queryInput.emplace_back(bookingRecord.mPeriod);
+        //        queryInput.emplace_back("5000");    // Price per hour
+        //        queryInput.emplace_back(bookingRecord.mPrice); // Amount
+        //        queryInput.emplace_back("https://example.com/qrcode");
+        //        queryInput.emplace_back("VN123456");
+        //        queryInput.emplace_back("0");
+        //        // Request insert new Invoice into DB
+        //        CoS::DB::requestQuery(ecTableID::DB_INVOICES, DWORD_MAX, queryInput, eCreateQueryType::QuerySeach, nullptr);
+        //        SCPS::Booking::action((int)ecBookingActionID::Refresh_Invoice_List);
+        //    }
+        //}
 
         // Add 15p to Vehicle ExpiryTime
         dateTime = QDateTime::currentDateTime();
@@ -720,7 +720,7 @@ bool SCPSMethod::scene_method(const ecMethodId &_methodId, WidgetBase *_object, 
         QDateTime dateTime = QDateTime::fromString(bookingInfo.mVehicleExpiryTime.c_str(), DB_TIME_FORMAT);
         std::string sPeriod;
         sPeriod.push_back(bookingInfo.mPeriod[0]);
-        dateTime.addSecs(std::stoi(bookingInfo.mAmount) * 3600);
+        dateTime = dateTime.addSecs(std::stoi(bookingInfo.mAmount) * 3600);
         std::string sDateTime = dateTime.toString(DB_TIME_FORMAT).toStdString();
         QList<std::string> queryInput;
         queryInput.clear();
@@ -729,12 +729,31 @@ bool SCPSMethod::scene_method(const ecMethodId &_methodId, WidgetBase *_object, 
         queryInput.emplace_back(bookingInfo.mLicensePlate);
         CoS::DB::requestQuery(ecTableID::DB_VEHICLES, DWORD_MAX, queryInput, eCreateQueryType::QueryUpdate, nullptr);
 
-        stBookingRecord bookingRecord = SharedData::getInstance()->getBookingRecordInfomation();
+        QList<stBookingRecord> bookingRecordList = SharedData::getInstance()->getBookingRecordInfoList();
+        QList<stBookingRecord> temp;
+        
+        for (auto bookingRecord : bookingRecordList)
+        {
+            if (bookingRecord.mLicensePlate.compare(bookingInfo.mLicensePlate) == 0)
+            {
+                temp.emplace_back(bookingRecord);
+            }
+        }
+
         queryInput.clear();
         queryInput.emplace_back("PaymentStatus");
         queryInput.emplace_back("1");
-        queryInput.emplace_back(bookingRecord.mBookingID.c_str());
+        queryInput.emplace_back(temp.at(temp.size()-1).mBookingID.c_str());
         CoS::DB::requestQuery(ecTableID::DB_INVOICES, DWORD_MAX, queryInput, eCreateQueryType::QueryUpdate, nullptr);
+
+        queryInput.clear();
+        queryInput.emplace_back(bookingInfo.mLicensePlate);
+        queryInput.emplace_back("Using");
+        queryInput.emplace_back(bookingInfo.mParkingSpotID.substr(1));
+        CoS::DB::requestQuery(ecTableID::DB_PARKING_SPOTS, DWORD_MAX, queryInput, eCreateQueryType::QueryUpdate, nullptr);
+
+        SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(ecSCPSScene::SCPSMyCar, ecTransitionType::Transition, ecTransitionSubType::Transition_Forward_Force), ecEventRun::RunNow);
+
         break;
     }
     case ecMethodId::Scene_MyCar_Label_Edit_Car:

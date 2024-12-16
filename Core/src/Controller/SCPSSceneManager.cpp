@@ -111,7 +111,7 @@ bool SCPSSceneManager::startScene(const ecSCPSScene &_sceneId)
 	case ecSCPSScene::SCPSVerify:
 	{
 		// Init vars
-		int nCountDownVal = 30;
+		int nCountDownVal = 60;
 		std::string sCountDownStr = ID_VERIFY_COUNT_DOWN_VALUE;
 		SCPSThreadMonitor *pThreadMonitor = SCPSThreadMonitor::getInstance();
 		SCPSTimerMonitor *pTimerMonitor = SCPSTimerMonitor::getInstance();
@@ -153,14 +153,14 @@ bool SCPSSceneManager::startScene(const ecSCPSScene &_sceneId)
 		auto pUpdateCountDownValueFunc = [pVerifyScene, this, _sceneId]()
 		{
 			LOG_INFO("Timer timed out!");
-			static int nCountDownVal = 30;
+			static int nCountDownVal = 60;
 			static std::string sCountDownStr = ID_VERIFY_COUNT_DOWN_VALUE;
 			static bool bTimeExpired = false;
 
 			// Reset countDown value when resetFlag is set
 			if (SharedData::getInstance()->isResetOTP())
 			{
-				nCountDownVal = 30;
+				nCountDownVal = 60;
 				bTimeExpired = false;
 				SharedData::getInstance()->setResetOTPFlag(false);
 			}
@@ -196,7 +196,7 @@ bool SCPSSceneManager::startScene(const ecSCPSScene &_sceneId)
 		// Create lambda function to count down expired time (about 30s)
 		auto pTimerExpiredFunc = [&nCountDownVal, this, _sceneId, pTimerMonitor, pThreadMonitor, pVerifyScene, pUpdateCountDownValueFunc]()
 		{
-			int nCountDownVal = 30;
+			int nCountDownVal = 60;
 			static bool bMoved = false;
 			std::string sCountDownStr = ID_VERIFY_COUNT_DOWN_VALUE;
 
@@ -348,7 +348,7 @@ bool SCPSSceneManager::startScene(const ecSCPSScene &_sceneId)
 	case ecSCPSScene::SCPSSceneVerifyFogotPassWord:
 	{
 		// Init vars
-		int nCountDownVal = 30;
+		int nCountDownVal = 60;
 		std::string sCountDownStr = ID_VERIFY_FORGOT_PASS_COUNT_DOWN_VALUE;
 		SCPSThreadMonitor* pThreadMonitor = SCPSThreadMonitor::getInstance();
 		SCPSTimerMonitor* pTimerMonitor = SCPSTimerMonitor::getInstance();
@@ -390,14 +390,14 @@ bool SCPSSceneManager::startScene(const ecSCPSScene &_sceneId)
 		auto pUpdateCountDownValueFunc = [pVerifyScene, this, _sceneId]()
 			{
 				LOG_INFO("Timer timed out!");
-				static int nCountDownVal = 30;
+				static int nCountDownVal = 60;
 				static std::string sCountDownStr = ID_VERIFY_FORGOT_PASS_COUNT_DOWN_VALUE;
 				static bool bTimeExpired = false;
 
 				// Reset countDown value when resetFlag is set
 				if (SharedData::getInstance()->isResetOTP())
 				{
-					nCountDownVal = 30;
+					nCountDownVal = 60;
 					bTimeExpired = false;
 					SharedData::getInstance()->setResetOTPFlag(false);
 				}
@@ -433,7 +433,7 @@ bool SCPSSceneManager::startScene(const ecSCPSScene &_sceneId)
 		// Create lambda function to count down expired time (about 30s)
 		auto pTimerExpiredFunc = [&nCountDownVal, this, _sceneId, pTimerMonitor, pThreadMonitor, pVerifyScene, pUpdateCountDownValueFunc]()
 			{
-				int nCountDownVal = 30;
+				int nCountDownVal = 60;
 				static bool bMoved = false;
 				std::string sCountDownStr = ID_VERIFY_FORGOT_PASS_COUNT_DOWN_VALUE;
 
@@ -524,6 +524,9 @@ bool SCPSSceneManager::startScene(const ecSCPSScene &_sceneId)
 			pLabel = dynamic_cast<SCPSLabel*>(pBookingInfoFrame->getChild(ID_MY_BOOKNG_LABEL_PARKING_SPOTID));
 			std::string sParkingSpot = "Parking Spot ID: " + bookingInfo.mParkingSpotID;
 			pLabel->setText(sParkingSpot.c_str());
+			QFont font = pLabel->font();
+			font.setPointSize(13);
+			pLabel->setFont(font);
 			pLabel = dynamic_cast<SCPSLabel*>(pBookingInfoFrame->getChild(ID_CONFIRM_BOOKING_PERIOD_OF_TIME));
 			std::string sTimePeriod = "Period of Time: " + bookingInfo.mPeriod;
 			pLabel->setText(sTimePeriod.c_str());

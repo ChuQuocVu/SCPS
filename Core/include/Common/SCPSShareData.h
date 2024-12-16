@@ -113,7 +113,7 @@ struct stBookingRecord
     std::string calculateExpiredTime()
     {
         std::string result = "";
-        QDateTime dateTime = QDateTime::fromString(QString(mStartTime.c_str()), DB_TIME_FORMAT);
+        QDateTime dateTime = QDateTime::fromString(QString(mStartTime.c_str()), "yyyy-MM-dd HH:mm:ss.zzz");
         QRegularExpression regex(R"((\d+)\s*(hour?|hours?|days?|day?|months?|month?))", QRegularExpression::CaseInsensitiveOption);
         QRegularExpressionMatch match = regex.match(mPeriod.c_str());
         if (!match.hasMatch()) {
@@ -142,7 +142,7 @@ struct stBookingRecord
             std::string msg = "Unknown time unit:" + unit.toStdString();
             LOG_ERROR(msg);
         }
-        result = dateTime.toString(DB_TIME_BOOKING_RECORD).toStdString();
+        result = dateTime.toString("dd/MM/yyyy").toStdString();
         return result;
     }
 };
@@ -309,6 +309,10 @@ public:
 
     stChangeInforEditCar getCarInforChanged();
     void setCarInforChanged(const stChangeInforEditCar&);
+    
+    //DB_OTP
+    void setDBOTP(const std::string&);
+    std::string getDBOTP();
 
 private:
     SharedData() = default;
@@ -364,4 +368,7 @@ private:
     
     // Query
     stQueryAccountInfo m_DBAccountInfo;
+
+    //DB_OTP
+    std::string m_DB_OTP;
 };

@@ -339,3 +339,13 @@ void SharedData::setCarInforChanged(const stChangeInforEditCar& _inforCarChanged
 {
     m_CarInforChanged = _inforCarChanged;
 }
+
+void SharedData::setDBOTP(const std::string& _dbOtp)
+{
+    m_DB_OTP = _dbOtp;
+}
+
+std::string SharedData::getDBOTP()
+{
+    return m_DB_OTP;
+}
