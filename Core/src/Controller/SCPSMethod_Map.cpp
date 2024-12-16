@@ -718,7 +718,7 @@ bool SCPSMethod::scene_method(const ecMethodId &_methodId, WidgetBase *_object, 
         QDateTime dateTime = QDateTime::fromString(bookingInfo.mVehicleExpiryTime.c_str(), DB_TIME_FORMAT);
         std::string sPeriod;
         sPeriod.push_back(bookingInfo.mPeriod[0]);
-        dateTime.addSecs(std::stoi(sPeriod) * 3600);
+        dateTime.addSecs(std::stoi(bookingInfo.mAmount) * 3600);
         std::string sDateTime = dateTime.toString(DB_TIME_FORMAT).toStdString();
         QList<std::string> queryInput;
         queryInput.clear();
