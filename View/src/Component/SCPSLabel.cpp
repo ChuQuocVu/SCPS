@@ -1,7 +1,7 @@
 #include<Component/SCPSLabel.h>
 #include<Interface/WidgetBase.h>
 #include<Common/SCPSEnumDeclare.h>
-#include<Common/SCPSLogger.h>
+//#include<Common/SCPSLogger.h>
 #include<Event/SCPSEventHandler.h>
 #include<Event/MethodEvent.h>
 

@@ -1,6 +1,6 @@
 #include <ListView/View/SCPSListOTP.h>
 #include <Common/SCPSEnumDeclare.h>
-#include <Common/SCPSLogger.h>
+//#include <Common/SCPSLogger.h>
 #include <Common/SCPSShareData.h>
 #include <Component/SCPSTextField.h>
 #include <Factory/Creator.h>

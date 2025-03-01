@@ -1,6 +1,6 @@
 #include <Controller/SCPSSceneManager.h>
 #include <Common/SCPSEnumDeclare.h>
-#include <Common/SCPSLogger.h>
+//#include <Common/SCPSLogger.h>
 #include <Common/SCPSShareData.h>
 #include <Component/SCPSScene.h>
 #include <Component/SCPSLabel.h>

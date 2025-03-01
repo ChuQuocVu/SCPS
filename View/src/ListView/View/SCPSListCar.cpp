@@ -1,6 +1,6 @@
 #include <ListView/View/SCPSListCar.h>
 #include <Common/SCPSEnumDeclare.h>
-#include <Common/SCPSLogger.h>
+//#include <Common/SCPSLogger.h>
 #include <Common/SCPSShareData.h>
 #include <Component/SCPSFrame.h>
 #include <Component/SCPSLabel.h>
