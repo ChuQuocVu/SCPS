@@ -84,7 +84,7 @@ else()
     endif()
 endif()
 
-if(${CMAKE_CXX_COMPILER_ID} STREQUAL MSVC)
+if(${CMAKE_CXX_COMPILER_ID} STREQUAL MSVC OR (CMAKE_CXX_COMPILER_ID STREQUAL "GNU" AND CMAKE_SYSTEM_NAME STREQUAL "Windows"))
     message("Compiler: ${CMAKE_CXX_COMPILER_ID}")
     target_compile_definitions(${PROJECT_NAME} PUBLIC ${WINDOW_FLAG})
 endif()

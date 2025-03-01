@@ -69,21 +69,42 @@ bool SCPSMethod::scene_method(const ecMethodId &_methodId, WidgetBase *_object, 
 
         if (bRtn)
         {
+            // Update SignIn information in SharedData
             SharedData::getInstance()->setSignInInformation(signInInfo);
-            bool err = true;
-            err = SCPS::Search::action((int)ecSearchActionID::Search_Account_By_PhoneNumber);
-            // If Account does not exist in DB
-            if ((int)err == 1)
+            // Update System Role
+            ecRole systemRole = ecRole::Admin;
+            if (signInInfo.mPhoneNumber.compare(ID_SIGNIN_ADMIN_PHONE_NUMBER))
             {
-                LOG_WARNING("Account is not exist!");
-                SharedData::getInstance()->setSignInInvalidBitMask(3);
-		        SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSSignIn, ecNotifyType::Notify_Invalid_Information), ecEventRun::RunNow);
+                systemRole = ecRole::Admin;
+                SharedData::getInstance()->setSystemRole(systemRole);
             }
-            // If Account Exist --> Compare User input with DB Information
-            else
+
+            // SigningIn with admin role
+            if (systemRole == ecRole::Admin)
             {
+                SharedData::getInstance()->setQueryAccountInfo(stQueryAccountInfo(ID_FULL_NAME_ADMIN_ACCOUNT, ID_SIGNIN_ADMIN_PASSWORD, ID_SIGNIN_ADMIN_PHONE_NUMBER));
                 bRtn = SCPS::Scene::action((int)ecSceneActionID::Scene_SignIn_Button_Pressed);
             }
+            // SigningIn with user role
+            else
+            {
+                // Request search account information by phone number in DB
+                bool err = true;
+                err = SCPS::Search::action((int)ecSearchActionID::Search_Account_By_PhoneNumber);
+                // If Account does not exist in DB
+                if ((int)err == 1)
+                {
+                    LOG_WARNING("Account is not exist!");
+                    SharedData::getInstance()->setSignInInvalidBitMask(3);
+                    SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSSignIn, ecNotifyType::Notify_Invalid_Information), ecEventRun::RunNow);
+                }
+                // If Account Exist --> Compare User input with DB Information
+                else
+                {
+                    bRtn = SCPS::Scene::action((int)ecSceneActionID::Scene_SignIn_Button_Pressed);
+                }
+            }
+
         }
 
         break;
@@ -608,38 +629,6 @@ bool SCPSMethod::scene_method(const ecMethodId &_methodId, WidgetBase *_object, 
                 SharedData::getInstance()->setVehicleBookingInfo(bookingInfo);
                 // Move to Scene confirm booking
                 SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(ecSCPSScene::SCPSConfirmBooking, ecTransitionType::Transition, ecTransitionSubType::Transition_Forward), ecEventRun::RunNow);
-                //stVehicleBookingInfo bookingInfo = SharedData::getInstance()->getVehicleBookingInfo();
-                //bookingInfo.mParkingSpotID = parkingSpotId;
-                //bookingInfo.mPeriod = "hours";
-                //bookingInfo.mAmount = amountTextField->text().toStdString();
-                //SharedData::getInstance()->setVehicleBookingInfo(bookingInfo);
-                //QList<std::string> queryInput;
-                //QDateTime dateTime = QDateTime::currentDateTime();
-                //std::string sDateTime = dateTime.toString(DB_TIME_FORMAT).toStdString();
-                //std::string sPeriod = bookingInfo.mAmount + " " + bookingInfo.mPeriod;
-                //std::string sAmount = std::to_string((std::stoi(bookingInfo.mAmount) *5)) + "000";
-                //queryInput.emplace_back(bookingInfo.mParkingSpotID.substr(1));
-                //queryInput.emplace_back(bookingInfo.mLicensePlate);
-                //queryInput.emplace_back(sDateTime);
-                //queryInput.emplace_back(sPeriod);
-                //queryInput.emplace_back(sAmount);
-                //// Insert new Booking Record
-                //CoS::DB::requestQuery(ecTableID::DB_BOOKING_RECORDS, DWORD_MAX, queryInput, eCreateQueryType::QueryInsert, nullptr);
-                //stBookingRecord bookingRecord;
-                //bookingRecord.mBookingID = "N/A";
-                //bookingRecord.mParkingSpotID = bookingInfo.mParkingSpotID.substr(1);
-                //bookingRecord.mLicensePlate = bookingInfo.mLicensePlate;
-                //bookingRecord.mStartTime = sDateTime;
-                //bookingRecord.mPeriod = sPeriod;
-                //bookingRecord.mPrice = sAmount;
-                //SharedData::getInstance()->setBookingRecordInfomation(bookingRecord);
-                //QList<std::string> queryInput1;
-                //queryInput1.emplace_back(bookingInfo.mLicensePlate);
-                //queryInput1.emplace_back("Booking");
-                //queryInput1.emplace_back(parkingSpotId.substr(1));
-                //SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Scene, new NotifyEvent(ecSCPSScene::SCPSSCeneMyBooking, ecNotifyType::Notify_Update_List, eNotifySubType::NotifySubType_List_Add_New), ecEventRun::RunNow);
-                //CoS::DB::requestQuery(ecTableID::DB_PARKING_SPOTS, DWORD_MAX, queryInput1, eCreateQueryType::QueryUpdate, nullptr);
-                //SCPSEventHandler::getInstance()->addEvent(ecReceiverId::Core, new TransitionEvent(ecSCPSScene::SCPSMyCar, ecTransitionType::Transition, ecTransitionSubType::Transition_Forward_Force), ecEventRun::RunNow);
             }
         }
         break;

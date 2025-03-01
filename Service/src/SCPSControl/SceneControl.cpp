@@ -317,21 +317,10 @@ bool SceneControl::signIn()
 	// Get SignIn information from ShareData
 	stSignInInfo signInInfo = pSharedData->getSignInInfomation();
 
-	// Get SignUp information after create account to Login
-
-	/*stSignUpInfo* signUpInfor = pSharedData->GetInformationAccoutByPhone(signInInfo.mPhoneNumber);*/
-
 	stQueryAccountInfo signUpInfor = pSharedData->getQueryAccountInfo();
 
 	// Check invalid status of signup info
 	int invalidBitMask = 0;
-	
-	
-	//if (signInInfo.mPhoneNumber.compare(ID_SIGNIN_ADMIN_PHONE_NUMBER) != 0 || signInInfo.mPassword.compare(ID_SIGNIN_ADMIN_PASSWORD) != 0)
-	//{
-	//	invalidBitMask |= BIT(TEXTFILED_SIGNIN_PHONE_NUMBER);
-	//	invalidBitMask |= BIT(TEXTFILED_SIGNIN_PASSWORD);
-	//}
 	
 	// Check account admin
 	if (signInInfo.mPhoneNumber.compare("") == 0 || signInInfo.mPhoneNumber.compare(ID_SIGNIN_ADMIN_PHONE_NUMBER) != 0)

@@ -349,3 +349,13 @@ std::string SharedData::getDBOTP()
 {
     return m_DB_OTP;
 }
+
+void SharedData::setSystemRole(const ecRole& _systemRole)
+{
+    m_systemRole = _systemRole;
+}
+
+ecRole SharedData::getSystemRole()
+{
+    return m_systemRole;
+}

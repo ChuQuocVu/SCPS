@@ -256,14 +256,8 @@ bool SCPSSceneManager::startScene(const ecSCPSScene &_sceneId)
 		//stSignInInfo InforSignIn = SharedData::getInstance()->getSignInInfomation();
 		//stSignUpInfo InforPersonal = SharedData::getInstance()->getSignUpInfomation();
 
-		if (InforSignInAcc.mPhoneNumber.compare(ID_SIGNIN_ADMIN_PHONE_NUMBER) == 0 && InforSignInAcc.mPassword.compare(ID_SIGNIN_ADMIN_PASSWORD) == 0)
-		{
-			pTextFieldEditName->setText(ID_FULL_NAME_ADMIN_ACCOUNT);
-			pTextFieldEditPhone->setText(ID_SIGNIN_ADMIN_PHONE_NUMBER);
-		}
-
-		pTextFieldEditName->setText(InfornationAccc.mFullName.c_str());
-		pTextFieldEditPhone->setText(InfornationAccc.mAccountId.c_str());
+        pTextFieldEditName->setText(InfornationAccc.mFullName.c_str());
+        pTextFieldEditPhone->setText(InfornationAccc.mAccountId.c_str());
 		break;
 	}
 	case ecSCPSScene::SCPSEditName:
@@ -335,11 +329,6 @@ bool SCPSSceneManager::startScene(const ecSCPSScene &_sceneId)
 
 		//stSignUpInfo signUpinfor = SharedData::getInstance()->getSignUpInfomation();
 		//stSignInInfo signIninfor = SharedData::getInstance()->getSignInInfomation();
-
-		if (InforSignInAcc.mPhoneNumber.compare(ID_SIGNIN_ADMIN_PHONE_NUMBER) == 0 && InforSignInAcc.mPassword.compare(ID_SIGNIN_ADMIN_PASSWORD) == 0)
-		{
-			pLabelName->setText(ID_FULL_NAME_ADMIN_ACCOUNT);
-		}
 
 		pLabelName->setText(InfornationAccc.mFullName.c_str());
 

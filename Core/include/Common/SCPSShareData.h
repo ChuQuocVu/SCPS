@@ -34,7 +34,13 @@ struct stSignInInfo
 
 struct stQueryAccountInfo
 {
-    stQueryAccountInfo() = default;
+    stQueryAccountInfo(const std::string& _fullName="", const std::string& _passWord="", const std::string& _accountId="") :
+        mFullName(_fullName),
+        mPassWord(_passWord),
+        mAccountId(_accountId)
+    {
+
+    }
     ~stQueryAccountInfo() = default;
 
     std::string mAccountId{ "" };
@@ -314,6 +320,10 @@ public:
     void setDBOTP(const std::string&);
     std::string getDBOTP();
 
+    // System Role
+    void setSystemRole(const ecRole&);
+    ecRole getSystemRole();
+
 private:
     SharedData() = default;
     static SharedData *m_Instance;
@@ -371,4 +381,7 @@ private:
 
     //DB_OTP
     std::string m_DB_OTP;
+
+    // System Role
+    ecRole m_systemRole;
 };

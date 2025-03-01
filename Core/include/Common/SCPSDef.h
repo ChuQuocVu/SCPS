@@ -667,6 +667,12 @@ enum SCPS_Err
     Err_Max
 };
 
+enum class ecRole
+{
+    Admin,
+    User
+};
+
 #define DB_TIME_FORMAT "yyyy-MM-dd HH:mm:ss.zzz"
 #define DB_TIME_BOOKING_RECORD "dd/MM/yyyy"
 
